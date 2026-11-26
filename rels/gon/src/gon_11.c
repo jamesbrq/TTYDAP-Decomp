@@ -71,11 +71,13 @@ static EvtWord gonbaba_standup_shake[23];
 static EvtWord gonbaba_fog_change[87];
 static EvtWord gonbaba_down_shake[83];
 #include "version.h"
+#include "gon_ap.h"
+#include "ap/mod.h"
 
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord gonbaba_event[];
 #else
-EvtWord gonbaba_event[1410];
+EvtWord gonbaba_event[1476];
 #endif
 
 static const char* capturemap[2];
@@ -250,6 +252,7 @@ EVT_END()
  * and the story moves to STG1_16_HOOKTAIL and then STG1_17_FATHER_SON_REUNITED.
  */
 EVT_BEGIN(gonbaba_event)
+    CALL(ap_gon_HooktailReplaced, LW(13)) // AP: 1 for a non-dragon replacement (the waits below)
     // Hooktail Castle's last room: fog fills it and Mario loses control.
     CALL(evt_hitobj_onoff, STRING("baba"), 1, 0)
     CALL(evt_npc_pera_onoff, STRING("ゴンババ"), 0)
@@ -290,7 +293,11 @@ EVT_BEGIN(gonbaba_event)
     END_INLINE_EVENT
     CALL(evt_mario_mov_pos2, -450, 0, FLOAT(120.0f))
     SPAWN_EVENT(bero_case_entry)
-    WAIT_MS(1300)
+    IF_INT_NOT_EQUAL(LW(13), 0) // AP: a shorter wait for a non-dragon replacement
+        WAIT_MS(650)
+    ELSE
+        WAIT_MS(1300)
+    END_IF
 
     // A voice from the dark asks who dares approach; Mario jumps in surprise.
     CALL(evt_msg_print, 0, STRING("stg1_gon_19"), 0, 0)
@@ -299,137 +306,155 @@ EVT_BEGIN(gonbaba_event)
     CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, STRING(""), 0, 0, 0, 0, 0, 0, 0, 0, 96)
     CALL(evt_eff_fukidashi, FUKIDASHI_AT_PARTNER, STRING(""), 0, 0, 0, 0, 0, 0, 0, 0, 96)
     CALL(evt_mario_set_pose, STRING("M_N_5B"))
-    WAIT_MS(2000)
+    IF_INT_NOT_EQUAL(LW(13), 0) // AP: a shorter wait for a non-dragon replacement
+        WAIT_MS(750)
+    ELSE
+        WAIT_MS(2000)
+    END_IF
     CALL(evt_mario_set_pose, STRING("M_S_1"))
 
     // Hooktail roars and stands up, the fog changes and the battle music begins.
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_GONBABA_FLY2"))
     BEGIN_INLINE_EVENT
-        CALL(evt_snd_sfxon_3d_ex, STRING("SFX_STG1_GNB_ROAR2"), -900, 30, 490, 255, 255, 4300, 16, 0)
+        CALL(PTR(ap_gon_HooktailRoar), STRING("SFX_STG1_GNB_ROAR2"), -900, 30, 490, 255, 255, 4300, 16, 0)
         CALL(evt_npc_set_anim, STRING("ゴンババ"), STRING("GNB_U_1"))
         CALL(evt_npc_wait_anim, STRING("ゴンババ"), FLOAT(1.0f))
         CALL(evt_npc_set_anim, STRING("ゴンババ"), STRING("GNB_S_1"))
-    END_INLINE_EVENT
-    SPAWN_EVENT(gonbaba_standup_shake)
-    SPAWN_EVENT(gonbaba_fog_change)
-    CALL(evt_cam3d_evt_set, -900, 31, 490, -205, 175, 20, 4500, EASING_SINE_IN_OUT)
-    BEGIN_INLINE_EVENT
-        WAIT_MS(1800)
+        END_INLINE_EVENT
+        SPAWN_EVENT(gonbaba_standup_shake)
+        SPAWN_EVENT(gonbaba_fog_change)
+        CALL(PTR(ap_SceneCamera), -900, 31, 490, -205, 175, 20, 4500, EASING_SINE_IN_OUT)
+        BEGIN_INLINE_EVENT
+        IF_INT_NOT_EQUAL(LW(13), 0) // AP: a shorter wait for a non-dragon replacement
+            WAIT_MS(600)
+        ELSE
+            WAIT_MS(1800)
+        END_IF
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("door10"), MAP_OBJ_FLAG_HIDDEN)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("kesu"), MAP_OBJ_FLAG_HIDDEN)
-    END_INLINE_EVENT
-    WAIT_MS(4000)
-
-    // The camera trembles as Hooktail towers over them.
-    LOOP(30)
-        CALL(evt_cam3d_evt_set, -890, 33, 483, -205, 175, 20, 15, EASING_SINE_IN_OUT)
+        END_INLINE_EVENT
+        IF_INT_NOT_EQUAL(LW(13), 0) // AP: a shorter wait for a non-dragon replacement
+            WAIT_MS(4500)
+        ELSE
+            WAIT_MS(4000)
+        END_IF
+        LOOP(30)
+        CALL(PTR(ap_gon_HooktailShake), -890, 33, 483, -205, 175, 20, 15, EASING_SINE_IN_OUT)
         WAIT_MS(15)
-        CALL(evt_cam3d_evt_set, -900, 31, 490, -205, 175, 20, 15, EASING_SINE_IN_OUT)
+        CALL(PTR(ap_gon_HooktailShake), -900, 31, 490, -205, 175, 20, 15, EASING_SINE_IN_OUT)
         WAIT_MS(15)
-    END_LOOP
-    WAIT_MS(4500)
-    SET_VALUE(LW(0), -246)
-    SET_VALUE(LW(1), 146)
-    SET_VALUE(LW(2), 43)
-
-    // Hooktail taunts them about the strange-garbed one who came before, then threatens to eat them.
-    CALL(evt_msg_toge, MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
-    CALL(evt_msg_print, 0, STRING("stg1_gon_19_2"), 0, STRING("ゴンババ"))
-    CALL(evt_cam3d_evt_set, -545, -14, 417, -225, 227, 12, 0, EASING_SINE_IN_OUT)
-    WAIT_FRAMES(1)
-    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("door10"), MAP_OBJ_FLAG_HIDDEN)
-    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("kesu"), MAP_OBJ_FLAG_HIDDEN)
-    WAIT_MS(1000)
-    SET_VALUE(LW(0), -246)
-    SET_VALUE(LW(1), 146)
-    SET_VALUE(LW(2), 43)
-    CALL(evt_msg_toge, MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
-    CALL(evt_msg_print, 0, STRING("stg1_gon_20"), 0, STRING("ゴンババ"))
-    CALL(evt_cam3d_evt_set, 77, 455, 380, -147, 293, 183, 0, EASING_SINE_IN_OUT)
-    WAIT_MS(500)
-    SET_VALUE(LW(0), -246)
-    SET_VALUE(LW(1), 146)
-    SET_VALUE(LW(2), 43)
-    CALL(evt_msg_toge, MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
-    CALL(evt_msg_print, 0, STRING("stg1_gon_20_2"), 0, STRING("ゴンババ"))
-    WAIT_MS(500)
-    CALL(evt_cam3d_evt_set, -325, 30, 650, -350, 125, -33, 3000, EASING_SINE_IN_OUT)
-    WAIT_MS(2500)
-
-    // The battle with Hooktail starts.
-    CALL(evt_npc_set_battle_info, STRING("ゴンババ"), 20)
-    CALL(evt_npc_battle_start, STRING("ゴンババ"))
-    CALL(evt_npc_wait_battle_end)
-
-    // After the battle: lights and fog are reset and Hooktail is lying on the floor, groaning.
-    LABEL(100)
-    CALL(evt_snd_bgmoff, PSND_FADEOUT)
-    CALL(evt_map_fog_onoff, 0)
-    CALL(evt_hitobj_onoff, STRING("baba"), 1, 1)
-    CALL(evt_cam3d_evt_set, 0, 30, 842, 0, 135, 150, 0, EASING_SINE_IN_OUT)
-    CALL(evt_light_mario_lighting_onoff, 0)
-    CALL(evt_light_party_lighting_onoff, 0)
-    CALL(evt_light_npc_lighting_onoff, 0, STRING("ノコタロウ父"))
-    CALL(evt_light_npc_lighting_onoff, 0, STRING("クリスチーヌ"))
-    CALL(evt_party_stop, 0)
-    CALL(evt_npc_set_position, STRING("ゴンババ"), 0, 70, -100)
-    CALL(evt_npc_set_anim, STRING("ゴンババ"), STRING("GNB_H_1"))
-    CALL(evt_mario_set_pos, 25, 10, 150)
-    CALL(evt_party_set_pos, 0, -25, 10, 150)
-    CALL(evt_mario_set_dir, 270, 0, 0)
-    CALL(evt_party_set_dir, 0, 90, -1)
-    SPAWN_EVENT(gonbaba_down_shake)
-    BEGIN_INLINE_EVENT
+        END_LOOP
+        IF_INT_NOT_EQUAL(LW(13), 0) // AP: a shorter wait for a non-dragon replacement
+            WAIT_MS(200)
+        ELSE
+            WAIT_MS(4500)
+        END_IF
+        SET_VALUE(LW(0), -246)
+        SET_VALUE(LW(1), 146)
+        SET_VALUE(LW(2), 43)
+        CALL(PTR(ap_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+        CALL(PTR(ap_SceneDialogue), 0, STRING("stg1_gon_19_2"), 0, STRING("ゴンババ"))
+        CALL(PTR(ap_SceneCamera), -545, -14, 417, -225, 227, 12, 0, EASING_SINE_IN_OUT)
+        WAIT_FRAMES(1)
+        CALL(PTR(ap_gon_HooktailGeometry), MAPOBJ_GROUP, 0, STRING("door10"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(PTR(ap_gon_HooktailGeometry), MAPOBJ_GROUP, 0, STRING("kesu"), MAP_OBJ_FLAG_HIDDEN)
+        IF_INT_NOT_EQUAL(LW(13), 0) // AP: a shorter wait for a non-dragon replacement
+            WAIT_MS(400)
+        ELSE
+            WAIT_MS(1000)
+        END_IF
+        SET_VALUE(LW(0), -246)
+        SET_VALUE(LW(1), 146)
+        SET_VALUE(LW(2), 43)
+        CALL(PTR(ap_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+        CALL(PTR(ap_SceneDialogue), 0, STRING("stg1_gon_20"), 0, STRING("ゴンババ"))
+        CALL(PTR(ap_SceneCamera), 77, 455, 380, -147, 293, 183, 0, EASING_SINE_IN_OUT)
+        IF_INT_NOT_EQUAL(LW(13), 0) // AP: a shorter wait for a non-dragon replacement
+            WAIT_MS(250)
+        ELSE
+            WAIT_MS(500)
+        END_IF
+        SET_VALUE(LW(0), -246)
+        SET_VALUE(LW(1), 146)
+        SET_VALUE(LW(2), 43)
+        CALL(PTR(ap_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+        CALL(PTR(ap_SceneDialogue), 0, STRING("stg1_gon_20_2"), 0, STRING("ゴンババ"))
+        IF_INT_NOT_EQUAL(LW(13), 0) // AP: a shorter wait for a non-dragon replacement
+            WAIT_MS(250)
+        ELSE
+            WAIT_MS(500)
+        END_IF
+        CALL(PTR(ap_SceneCamera), -325, 30, 650, -350, 125, -33, 3000, EASING_SINE_IN_OUT)
+        IF_INT_NOT_EQUAL(LW(13), 0) // AP: a shorter wait for a non-dragon replacement
+            WAIT_MS(3000)
+        ELSE
+            WAIT_MS(2500)
+        END_IF
+        CALL(evt_npc_set_battle_info, STRING("ゴンババ"), 20)
+        CALL(evt_npc_battle_start, STRING("ゴンババ"))
+        CALL(evt_npc_wait_battle_end)
+        LABEL(100)
+        CALL(evt_snd_bgmoff, PSND_FADEOUT)
+        CALL(evt_map_fog_onoff, 0)
+        CALL(evt_hitobj_onoff, STRING("baba"), 1, 1)
+        CALL(PTR(ap_gon_HooktailCameraRestore), 0, 30, 842, 0, 135, 150, 0, EASING_SINE_IN_OUT)
+        CALL(evt_light_mario_lighting_onoff, 0)
+        CALL(evt_light_party_lighting_onoff, 0)
+        CALL(evt_light_npc_lighting_onoff, 0, STRING("ノコタロウ父"))
+        CALL(evt_light_npc_lighting_onoff, 0, STRING("クリスチーヌ"))
+        CALL(evt_party_stop, 0)
+        CALL(evt_npc_set_position, STRING("ゴンババ"), 0, 70, -100)
+        CALL(evt_npc_set_anim, STRING("ゴンババ"), STRING("GNB_H_1"))
+        CALL(evt_mario_set_pos, 25, 10, 150)
+        CALL(evt_party_set_pos, 0, -25, 10, 150)
+        CALL(evt_mario_set_dir, 270, 0, 0)
+        CALL(evt_party_set_dir, 0, 90, -1)
+        SPAWN_EVENT(gonbaba_down_shake)
+        BEGIN_INLINE_EVENT
         WAIT_MS(300)
         CALL(evt_npc_flag_onoff, 1, STRING("ゴンババ"), NPC_FLAG_FLOOR_COLLISION | NPC_FLAG_GRAVITY)
         CALL(gonbaba_wait_landon)
         CALL(evt_npc_set_anim, STRING("ゴンババ"), STRING("GNB_H_2"))
-    END_INLINE_EVENT
-    WAIT_MS(1000)
-    CALL(evt_cam3d_evt_set, 0, 25, 423, 0, 55, 150, 5000, EASING_SINE_IN_OUT)
-    WAIT_MS(5000)
-    CALL(evt_npc_set_anim, STRING("ゴンババ"), STRING("GNB_H_3"))
-    BEGIN_INLINE_EVENT_GET_ID(LW(10))
+        END_INLINE_EVENT
+        WAIT_MS(1000)
+        CALL(evt_cam3d_evt_set, 0, 25, 423, 0, 55, 150, 5000, EASING_SINE_IN_OUT)
+        WAIT_MS(5000)
+        CALL(evt_npc_set_anim, STRING("ゴンババ"), STRING("GNB_H_3"))
+        BEGIN_INLINE_EVENT_GET_ID(LW(10))
         LOOP(0)
-            CALL(evt_npc_set_anim, STRING("ゴンババ"), STRING("GNB_H_3"))
-            CALL(evt_npc_get_position, STRING("ゴンババ"), LW(0), LW(1), LW(2))
-            CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_GNB_DOWN3"), LW(0), LW(1), LW(2), 0)
-            WAIT_MS(500)
-            CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_GNB_DOWN3"), LW(0), LW(1), LW(2), 0)
-            WAIT_MS(2000)
-            CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_GNB_DOWN3"), LW(0), LW(1), LW(2), 0)
-            WAIT_MS(166)
-            WAIT_MS(2333)
+        CALL(evt_npc_set_anim, STRING("ゴンババ"), STRING("GNB_H_3"))
+        CALL(evt_npc_get_position, STRING("ゴンババ"), LW(0), LW(1), LW(2))
+        CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_GNB_DOWN3"), LW(0), LW(1), LW(2), 0)
+        WAIT_MS(500)
+        CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_GNB_DOWN3"), LW(0), LW(1), LW(2), 0)
+        WAIT_MS(2000)
+        CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_GNB_DOWN3"), LW(0), LW(1), LW(2), 0)
+        WAIT_MS(166)
+        WAIT_MS(2333)
         END_LOOP
-    END_INLINE_EVENT
-
-    // The partner celebrates beating Hooktail and says the Crystal Star still has to be found; Mario nods.
-    CALL(evt_msg_print_party, STRING("stg1_gon_33_01"))
-    CALL(evt_party_set_dir, 0, 270, -1)
-    WAIT_MS(800)
-    CALL(evt_party_set_dir, 0, 90, -1)
-    WAIT_MS(800)
-    CALL(evt_msg_print_party, STRING("stg1_gon_33_02"))
-    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_NOD1_2"), LW(0), LW(1), LW(2), 0)
-    CALL(evt_mario_set_pose, STRING("M_N_2"))
-    WAIT_MS(500)
-
-    // Mario hears a voice and notices something moving in Hooktail.
-    CALL(evt_msg_toge, MSG_TOGE_AT_POS, 220, 160, -160)
-    CALL(evt_msg_print, 0, STRING("stg1_gon_33_03"), 0, 0)
-    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_FIND1"), LW(0), LW(1), LW(2), 0)
-    CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, STRING("eff0"), 0, 0, 0, 0, 0, 0, 0, 0, 0)
-    CALL(evt_eff_fukidashi, FUKIDASHI_AT_PARTNER, STRING("eff1"), 0, 0, 0, 0, 0, 0, 0, 0, 0)
-    WAIT_MS(1500)
-    CALL(evt_mario_set_dir, 90, 300, 0)
-    CALL(evt_cam3d_evt_set, 255, 220, 648, 255, 170, 150, 1000, EASING_SINE_IN_OUT)
-    WAIT_MS(1000)
-    DELETE_EVENT(LW(10))
-
-    // Muffled sounds come from inside Hooktail as someone fights his way out.
-    BEGIN_INLINE_EVENT
+        END_INLINE_EVENT
+        CALL(evt_msg_print_party, STRING("stg1_gon_33_01"))
+        CALL(evt_party_set_dir, 0, 270, -1)
+        WAIT_MS(800)
+        CALL(evt_party_set_dir, 0, 90, -1)
+        WAIT_MS(800)
+        CALL(evt_msg_print_party, STRING("stg1_gon_33_02"))
+        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+        CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_NOD1_2"), LW(0), LW(1), LW(2), 0)
+        CALL(evt_mario_set_pose, STRING("M_N_2"))
+        WAIT_MS(500)
+        CALL(evt_msg_toge, MSG_TOGE_AT_POS, 220, 160, -160)
+        CALL(PTR(ap_SceneDialogue), 0, STRING("stg1_gon_33_03"), 0, 0)
+        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+        CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_FIND1"), LW(0), LW(1), LW(2), 0)
+        CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, STRING("eff0"), 0, 0, 0, 0, 0, 0, 0, 0, 0)
+        CALL(evt_eff_fukidashi, FUKIDASHI_AT_PARTNER, STRING("eff1"), 0, 0, 0, 0, 0, 0, 0, 0, 0)
+        WAIT_MS(1500)
+        CALL(evt_mario_set_dir, 90, 300, 0)
+        CALL(evt_cam3d_evt_set, 255, 220, 648, 255, 170, 150, 1000, EASING_SINE_IN_OUT)
+        WAIT_MS(1000)
+        DELETE_EVENT(LW(10))
+        BEGIN_INLINE_EVENT
         CALL(evt_npc_get_position, STRING("ゴンババ"), LW(0), LW(1), LW(2))
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_NOKOPAPA_OUT1_1"), LW(0), LW(1), LW(2), 0)
         WAIT_MS(1000)
@@ -440,26 +465,24 @@ EVT_BEGIN(gonbaba_event)
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_NOKOPAPA_OUT1_2"), LW(0), LW(1), LW(2), 0)
         WAIT_MS(1100)
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_NOKOPAPA_OUT1_3"), LW(0), LW(1), LW(2), 0)
-    END_INLINE_EVENT
-    CALL(evt_npc_set_anim, STRING("ゴンババ"), STRING("GNB_H_4"))
-    WAIT_MS(2750)
-    SET_VALUE(GW(10), 30)
-
-    // Mr. Koopa spins out of Hooktail's mouth and lands in the room.
-    BEGIN_INLINE_EVENT_GET_ID(LW(10))
+        END_INLINE_EVENT
+        CALL(evt_npc_set_anim, STRING("ゴンババ"), STRING("GNB_H_4"))
+        WAIT_MS(2750)
+        SET_VALUE(GW(10), 30)
+        BEGIN_INLINE_EVENT_GET_ID(LW(10))
         CALL(evt_npc_set_anim, STRING("ノコタロウ父"), STRING("NKP_Z_2"))
         CALL(evt_npc_flag_onoff, 0, STRING("ノコタロウ父"), NPC_FLAG_AUTO_MOVE_ANIM)
         CALL(evt_npc_pera_onoff, STRING("ノコタロウ父"), 0)
         SET_VALUE(LW(0), 0)
         LOOP(0)
-            ADD(LW(0), GW(10))
-            CALL(evt_npc_set_ry, STRING("ノコタロウ父"), LW(0))
-            WAIT_FRAMES(1)
+        ADD(LW(0), GW(10))
+        CALL(evt_npc_set_ry, STRING("ノコタロウ父"), LW(0))
+        WAIT_FRAMES(1)
         END_LOOP
-    END_INLINE_EVENT
-    CALL(evt_npc_set_ry, STRING("ノコタロウ父"), 90)
-    CALL(evt_npc_set_position, STRING("ノコタロウ父"), 280, 60, 0)
-    BEGIN_INLINE_EVENT
+        END_INLINE_EVENT
+        CALL(evt_npc_set_ry, STRING("ノコタロウ父"), 90)
+        CALL(evt_npc_set_position, STRING("ノコタロウ父"), 280, 60, 0)
+        BEGIN_INLINE_EVENT
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_NOKOPAPA_OUT2"), 280, 60, 0, LW(10))
         CALL(evt_npc_jump_position_nohit, STRING("ノコタロウ父"), 275, 10, 200, 2000, 500)
         CALL(evt_snd_sfxoff, LW(10))
@@ -474,175 +497,157 @@ EVT_BEGIN(gonbaba_event)
         ADD(LW(3), 10)
         CALL(evt_eff, STRING(""), STRING("kemuri_test"), 0, LW(3), LW(1), LW(2), FLOAT(1.0f), 0, 0, 0, 0, 0, 0, 0)
         WAIT_FRAMES(1)
-    END_INLINE_EVENT
-    WAIT_MS(1000)
-    CALL(evt_npc_set_anim, STRING("ゴンババ"), STRING("GNB_H_3"))
-    CALL(evt_cam3d_evt_set, 255, 105, 648, 255, 55, 150, 500, EASING_SINE_IN_OUT)
-    WAIT_MS(1000)
-    CALL(evt_npc_get_position, STRING("ノコタロウ父"), LW(0), LW(1), LW(2))
-    CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_NOKOPAPA_OUT3"), LW(0), LW(1), LW(2), 0)
-    LOOP(0)
+        END_INLINE_EVENT
+        WAIT_MS(1000)
+        CALL(evt_npc_set_anim, STRING("ゴンババ"), STRING("GNB_H_3"))
+        CALL(evt_cam3d_evt_set, 255, 105, 648, 255, 55, 150, 500, EASING_SINE_IN_OUT)
+        WAIT_MS(1000)
+        CALL(evt_npc_get_position, STRING("ノコタロウ父"), LW(0), LW(1), LW(2))
+        CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_NOKOPAPA_OUT3"), LW(0), LW(1), LW(2), 0)
+        LOOP(0)
         SUBTRACT(GW(10), 1)
         IF_INT_EQUAL(GW(10), 0)
-            BREAK_LOOP
+        BREAK_LOOP
         END_IF
         WAIT_FRAMES(2)
-    END_LOOP
-    DELETE_EVENT(LW(10))
-    BEGIN_INLINE_EVENT
+        END_LOOP
+        DELETE_EVENT(LW(10))
+        BEGIN_INLINE_EVENT
         WAIT_MS(150)
         CALL(evt_npc_set_anim, STRING("ノコタロウ父"), STRING("NKP_S_1"))
-    END_INLINE_EVENT
-    CALL(evt_npc_get_position, STRING("ノコタロウ父"), LW(0), LW(1), LW(2))
-    CALL(evt_npc_jump_position_nohit, STRING("ノコタロウ父"), LW(0), LW(1), LW(2), 300, 50)
-    CALL(evt_npc_pera_onoff, STRING("ノコタロウ父"), 1)
-    CALL(evt_npc_flag_onoff, 1, STRING("ノコタロウ父"), NPC_FLAG_AUTO_MOVE_ANIM)
-    WAIT_MS(300)
-
-    // He shouts that he is finally free.
-    CALL(evt_msg_print, 0, STRING("stg1_gon_33_04"), 0, STRING("ノコタロウ父"))
-
-    // Koops is swapped in as the partner if someone else was along.
-    CALL(evt_mario_get_party, LW(0))
-    IF_INT_NOT_EQUAL(LW(0), 2)
+        END_INLINE_EVENT
+        CALL(evt_npc_get_position, STRING("ノコタロウ父"), LW(0), LW(1), LW(2))
+        CALL(evt_npc_jump_position_nohit, STRING("ノコタロウ父"), LW(0), LW(1), LW(2), 300, 50)
+        CALL(evt_npc_pera_onoff, STRING("ノコタロウ父"), 1)
+        CALL(evt_npc_flag_onoff, 1, STRING("ノコタロウ父"), NPC_FLAG_AUTO_MOVE_ANIM)
+        WAIT_MS(300)
+        CALL(evt_msg_print, 0, STRING("stg1_gon_33_04"), 0, STRING("ノコタロウ父"))
+        CALL(evt_mario_get_party, LW(0))
+        IF_INT_NOT_EQUAL(LW(0), 2)
         CALL(evt_mario_goodbye_party, 0)
         CALL(evt_mario_hello_party, 0, 2)
         CALL(evt_party_stop, 0)
         SET_VALUE(GSWF_GON_11_KOOPS_SWAPPED_IN, 1)
-    END_IF
-    CALL(evt_mario_set_pos, 25, 10, 200)
-    CALL(evt_party_set_pos, 0, -25, 10, 200)
-    IF_INT_EQUAL(GSWF_GON_11_KOOPS_SWAPPED_IN, 1)
+        END_IF
+        CALL(evt_mario_set_pos, 25, 10, 200)
+        CALL(evt_party_set_pos, 0, -25, 10, 200)
+        IF_INT_EQUAL(GSWF_GON_11_KOOPS_SWAPPED_IN, 1)
         CALL(evt_npc_set_position, STRING("クリスチーヌ"), -10, 10, 160)
         CALL(evt_npc_flag_onoff, 1, STRING("クリスチーヌ"), NPC_FLAG_INSTANT_TURN)
         CALL(evt_npc_set_ry, STRING("クリスチーヌ"), 90)
         CALL(evt_npc_status_onoff, 1, STRING("クリスチーヌ"), NPC_STATUS_FACE_MOVE_DIR)
-    END_IF
-    WAIT_MS(500)
-
-    // Koops recognizes his father and the two have a tearful reunion.
-    CALL(evt_msg_print, 0, STRING("stg1_gon_33_05"), 0, STRING("party"))
-    WAIT_MS(500)
-    BEGIN_INLINE_EVENT
+        END_IF
+        WAIT_MS(500)
+        CALL(evt_msg_print, 0, STRING("stg1_gon_33_05"), 0, STRING("party"))
+        WAIT_MS(500)
+        BEGIN_INLINE_EVENT
         CALL(evt_npc_set_ry, STRING("ノコタロウ父"), 270)
-    END_INLINE_EVENT
-    WAIT_MS(500)
-    WAIT_MS(300)
-    CALL(evt_msg_print, 0, STRING("stg1_gon_33_06"), 0, STRING("ノコタロウ父"))
-    CALL(evt_cam3d_evt_set, 0, 75, 450, 0, 50, 200, 0, EASING_SINE_IN_OUT)
-    WAIT_FRAMES(1)
-    WAIT_MS(500)
-    CALL(evt_snd_bgmoff, PSND_PAUSE)
-    CALL(evt_snd_bgmon, PSND_SLOT(1), STRING("BGM_EVT_NOKO_SAIKAI1"))
-    CALL(evt_msg_print, 0, STRING("stg1_gon_33_07"), 0, STRING("party"))
-
-    // Koops runs to his father while they chat about the ten years apart.
-    CALL(evt_cam3d_evt_set, 240, 75, 450, 240, 50, 200, 1000, EASING_SINE_IN_OUT)
-    SET_VALUE(GF(0), 0)
-    BEGIN_INLINE_EVENT
+        END_INLINE_EVENT
+        WAIT_MS(500)
+        WAIT_MS(300)
+        CALL(evt_msg_print, 0, STRING("stg1_gon_33_06"), 0, STRING("ノコタロウ父"))
+        CALL(evt_cam3d_evt_set, 0, 75, 450, 0, 50, 200, 0, EASING_SINE_IN_OUT)
+        WAIT_FRAMES(1)
+        WAIT_MS(500)
+        CALL(evt_snd_bgmoff, PSND_PAUSE)
+        CALL(evt_snd_bgmon, PSND_SLOT(1), STRING("BGM_EVT_NOKO_SAIKAI1"))
+        CALL(evt_msg_print, 0, STRING("stg1_gon_33_07"), 0, STRING("party"))
+        CALL(evt_cam3d_evt_set, 240, 75, 450, 240, 50, 200, 1000, EASING_SINE_IN_OUT)
+        SET_VALUE(GF(0), 0)
+        BEGIN_INLINE_EVENT
         CALL(evt_party_move_pos2, 0, 215, 200, FLOAT(80.0f))
         SET_VALUE(GF(0), 1)
-    END_INLINE_EVENT
-    WAIT_MS(1000)
-    CALL(evt_msg_print, 0, STRING("stg1_gon_33_08"), 0, STRING("ノコタロウ父"))
-    LOOP(0)
+        END_INLINE_EVENT
+        WAIT_MS(1000)
+        CALL(evt_msg_print, 0, STRING("stg1_gon_33_08"), 0, STRING("ノコタロウ父"))
+        LOOP(0)
         IF_INT_EQUAL(GF(0), 1)
-            BREAK_LOOP
+        BREAK_LOOP
         END_IF
         WAIT_FRAMES(1)
-    END_LOOP
-    WAIT_MS(500)
-    IF_INT_EQUAL(GSWF_GON_11_KOOPS_SWAPPED_IN, 1)
+        END_LOOP
+        WAIT_MS(500)
+        IF_INT_EQUAL(GSWF_GON_11_KOOPS_SWAPPED_IN, 1)
         BEGIN_INLINE_EVENT
-            CALL(evt_npc_move_position, STRING("クリスチーヌ"), 150, 200, 0, FLOAT(80.0f), 1)
+        CALL(evt_npc_move_position, STRING("クリスチーヌ"), 150, 200, 0, FLOAT(80.0f), 1)
         END_INLINE_EVENT
-    END_IF
-    BEGIN_INLINE_EVENT
+        END_IF
+        BEGIN_INLINE_EVENT
         CALL(evt_mario_mov_pos2, 180, 220, FLOAT(80.0f))
-    END_INLINE_EVENT
-    CALL(evt_msg_print, 0, STRING("stg1_gon_33_09"), 0, STRING("party"))
-    CALL(evt_msg_print, 0, STRING("stg1_gon_33_10"), 0, STRING("ノコタロウ父"))
-    CALL(evt_cam3d_evt_set, 500, 380, 856, 250, 130, 190, 0, EASING_SINE_IN_OUT)
-    WAIT_FRAMES(1)
-    WAIT_MS(500)
-    CALL(evt_msg_print, 0, STRING("stg1_gon_33_11"), 0, STRING("party"))
-    CALL(evt_msg_print, 0, STRING("stg1_gon_33_12"), 0, STRING("ノコタロウ父"))
-    CALL(evt_cam3d_evt_set, 220, 75, 450, 220, 50, 200, 0, EASING_SINE_IN_OUT)
-    WAIT_FRAMES(1)
-    CALL(evt_msg_print, 0, STRING("stg1_gon_33_13"), 0, STRING("party"))
-    CALL(evt_eff_fukidashi, FUKIDASHI_AT_NPC, STRING(""), STRING("ノコタロウ父"), 0, 0, 0, 0, 0, 0, 0, 0)
-    WAIT_MS(1000)
-    CALL(evt_cam3d_evt_set, 270, 75, 450, 270, 50, 200, 500, EASING_SINE_IN_OUT)
-    WAIT_MS(500)
-    CALL(evt_msg_print, 0, STRING("stg1_gon_33_14"), 0, STRING("ノコタロウ父"))
-    CALL(evt_cam3d_evt_set, 245, 75, 450, 245, 50, 200, 500, EASING_SINE_IN_OUT)
-    WAIT_MS(500)
-
-    // The father fishes the Crystal Star out of his pocket: he kept it from Hooktail's belly.
-    CALL(evt_npc_set_anim, STRING("ノコタロウ父"), STRING("NKP_A_1"))
-    CALL(evt_item_entry, STRING("stone"), ITEM_DIAMOND_STAR, 245, 45, 220, ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
-    WAIT_MS(500)
-    CALL(evt_item_get_position, STRING("stone"), LW(0), LW(1), LW(2))
-    SET_FLOAT_VALUE(LW(3), FLOAT(-1.0f))
-    SET_FLOAT_VALUE(LW(4), FLOAT(-0.39941406f))
-    SET_VALUE(LF(0), 0)
-    CALL(evt_npc_set_anim, STRING("ノコタロウ父"), STRING("NKP_A_2"))
-    BEGIN_INLINE_EVENT
+        END_INLINE_EVENT
+        CALL(evt_msg_print, 0, STRING("stg1_gon_33_09"), 0, STRING("party"))
+        CALL(evt_msg_print, 0, STRING("stg1_gon_33_10"), 0, STRING("ノコタロウ父"))
+        CALL(evt_cam3d_evt_set, 500, 380, 856, 250, 130, 190, 0, EASING_SINE_IN_OUT)
+        WAIT_FRAMES(1)
+        WAIT_MS(500)
+        CALL(evt_msg_print, 0, STRING("stg1_gon_33_11"), 0, STRING("party"))
+        CALL(evt_msg_print, 0, STRING("stg1_gon_33_12"), 0, STRING("ノコタロウ父"))
+        CALL(evt_cam3d_evt_set, 220, 75, 450, 220, 50, 200, 0, EASING_SINE_IN_OUT)
+        WAIT_FRAMES(1)
+        CALL(evt_msg_print, 0, STRING("stg1_gon_33_13"), 0, STRING("party"))
+        CALL(evt_eff_fukidashi, FUKIDASHI_AT_NPC, STRING(""), STRING("ノコタロウ父"), 0, 0, 0, 0, 0, 0, 0, 0)
+        WAIT_MS(1000)
+        CALL(evt_cam3d_evt_set, 270, 75, 450, 270, 50, 200, 500, EASING_SINE_IN_OUT)
+        WAIT_MS(500)
+        CALL(evt_msg_print, 0, STRING("stg1_gon_33_14"), 0, STRING("ノコタロウ父"))
+        CALL(evt_cam3d_evt_set, 245, 75, 450, 245, 50, 200, 500, EASING_SINE_IN_OUT)
+        WAIT_MS(500)
+        CALL(evt_npc_set_anim, STRING("ノコタロウ父"), STRING("NKP_A_1"))
+        CALL(evt_item_entry, STRING("stone"), ITEM_DIAMOND_STAR, 245, 45, 220, ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+        WAIT_MS(500)
+        CALL(evt_item_get_position, STRING("stone"), LW(0), LW(1), LW(2))
+        SET_FLOAT_VALUE(LW(3), FLOAT(-1.0f))
+        SET_FLOAT_VALUE(LW(4), FLOAT(-0.39941406f))
+        SET_VALUE(LF(0), 0)
+        CALL(evt_npc_set_anim, STRING("ノコタロウ父"), STRING("NKP_A_2"))
+        BEGIN_INLINE_EVENT
         WAIT_MS(1000)
         CALL(evt_npc_set_anim, STRING("ノコタロウ父"), STRING("NKP_S_1"))
-    END_INLINE_EVENT
-
-    // The star bounces on the floor.
-    LOOP(0)
+        END_INLINE_EVENT
+        LOOP(0)
         ADD_FLOAT(LW(1), LW(3))
         ADD_FLOAT(LW(3), LW(4))
         CALL(evt_item_set_position, STRING("stone"), LW(0), LW(1), LW(2))
         IF_FLOAT_LESS(LW(1), FLOAT(10.0f))
-            IF_INT_EQUAL(LF(0), 0)
-                CALL(evt_snd_sfxon_3d, STRING("SFX_EVT_STARSTONE_JUMP1"), LW(0), LW(1), LW(2), 0)
-                MULTIPLY_FLOAT(LW(3), FLOAT(-0.69921875f))
-                SET_FLOAT_VALUE(LW(1), FLOAT(10.0f))
-                SET_VALUE(LF(0), 1)
-            ELSE
-                CALL(evt_snd_sfxon_3d, STRING("SFX_EVT_STARSTONE_JUMP1"), LW(0), LW(1), LW(2), 0)
-                BREAK_LOOP
-            END_IF
+        IF_INT_EQUAL(LF(0), 0)
+        CALL(evt_snd_sfxon_3d, STRING("SFX_EVT_STARSTONE_JUMP1"), LW(0), LW(1), LW(2), 0)
+        MULTIPLY_FLOAT(LW(3), FLOAT(-0.69921875f))
+        SET_FLOAT_VALUE(LW(1), FLOAT(10.0f))
+        SET_VALUE(LF(0), 1)
+        ELSE
+        CALL(evt_snd_sfxon_3d, STRING("SFX_EVT_STARSTONE_JUMP1"), LW(0), LW(1), LW(2), 0)
+        BREAK_LOOP
+        END_IF
         END_IF
         WAIT_FRAMES(1)
-    END_LOOP
-    CALL(evt_item_set_position, STRING("stone"), LW(0), FLOAT(10.0f), LW(2))
-    CALL(evt_npc_set_anim, STRING("ノコタロウ父"), STRING("NKP_S_1"))
-
-    // He insists Mario takes it as a friend of Koops.
-    CALL(evt_msg_print, 0, STRING("stg1_gon_33_15"), 0, STRING("party"))
-    CALL(evt_msg_print, 0, STRING("stg1_gon_33_16"), 0, STRING("ノコタロウ父"))
-    CALL(evt_cam3d_evt_set, 190, 75, 450, 190, 50, 200, 500, EASING_SINE_IN_OUT)
-    WAIT_MS(600)
-    CALL(evt_mario_set_pose, STRING("M_I_G"))
-    WAIT_MS(1000)
-    CALL(evt_mario_set_pose, STRING("M_S_1"))
-    CALL(evt_msg_print, 0, STRING("stg1_gon_33_17"), 0, STRING("ノコタロウ父"))
-    CALL(evt_party_set_dir, 0, 270, -1)
-    WAIT_MS(500)
-    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_NOD1_4"), LW(0), LW(1), LW(2), 0)
-    CALL(evt_mario_set_pose, STRING("M_N_2"))
-    WAIT_MS(1000)
-    BEGIN_INLINE_EVENT
+        END_LOOP
+        CALL(evt_item_set_position, STRING("stone"), LW(0), FLOAT(10.0f), LW(2))
+        CALL(evt_npc_set_anim, STRING("ノコタロウ父"), STRING("NKP_S_1"))
+        CALL(evt_msg_print, 0, STRING("stg1_gon_33_15"), 0, STRING("party"))
+        CALL(evt_msg_print, 0, STRING("stg1_gon_33_16"), 0, STRING("ノコタロウ父"))
+        CALL(evt_cam3d_evt_set, 190, 75, 450, 190, 50, 200, 500, EASING_SINE_IN_OUT)
+        WAIT_MS(600)
+        CALL(evt_mario_set_pose, STRING("M_I_G"))
+        WAIT_MS(1000)
+        CALL(evt_mario_set_pose, STRING("M_S_1"))
+        CALL(evt_msg_print, 0, STRING("stg1_gon_33_17"), 0, STRING("ノコタロウ父"))
+        CALL(evt_party_set_dir, 0, 270, -1)
+        WAIT_MS(500)
+        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+        CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_NOD1_4"), LW(0), LW(1), LW(2), 0)
+        CALL(evt_mario_set_pose, STRING("M_N_2"))
+        WAIT_MS(1000)
+        BEGIN_INLINE_EVENT
         CALL(evt_party_set_dir, 0, 90, -1)
-    END_INLINE_EVENT
-
-    // Mario walks over; the music fades.
-    CALL(evt_cam3d_evt_set, 245, 75, 450, 245, 50, 245, 2000, EASING_SINE_IN_OUT)
-    CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 2000)
-    BEGIN_INLINE_EVENT
+        END_INLINE_EVENT
+        CALL(evt_cam3d_evt_set, 245, 75, 450, 245, 50, 245, 2000, EASING_SINE_IN_OUT)
+        CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 2000)
+        BEGIN_INLINE_EVENT
         CALL(evt_mario_mov_pos2, 245, 215, FLOAT(30.0f))
-    END_INLINE_EVENT
-    WAIT_MS(2000)
-
-    // Hooktail is defeated, father and son are reunited: the story advances and the Diamond Star is awarded.
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_16_HOOKTAIL)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_17_FATHER_SON_REUNITED)
+        END_INLINE_EVENT
+        WAIT_MS(2000)
+        SET_VALUE(GSW(1711), 7)
+        SET_VALUE(GSW(1711), 8)
 #if VERSION <= VERSION_DEMO_JP
     CALL(evt_snd_bgmoff, PSND_FADEOUT)
 #else
@@ -1075,14 +1080,14 @@ EVT_END()
  * plays the success jingle and sets GSWF_TROUBLE_WORK(1).
  */
 static EVT_BEGIN(iri_16_cloud_evt)
-    CALL(evt_mobj_itembox, STRING("box"), 0, 0, 0, MOBJ_ITEMBOX_NORMAL, 0, PTR(iri_16_box_evt), GSWF_TROUBLE_WORK(2))
+    CALL(evt_mobj_itembox, STRING("box"), 0, 0, 0, MOBJ_ITEMBOX_NORMAL, 0, PTR(iri_16_box_evt), GSWF(6354))
     CALL(evt_hitobj_onoff, STRING("A_kura"), 1, 0)
     CALL(evt_snd_bgmoff, PSND_PAUSE)
     CALL(evt_snd_bgmon, PSND_SLOT(1), STRING("BGM_FF_ENV_SUCCESS1"))
     WAIT_MS(2000)
     CALL(evt_snd_bgmoff, PSND_FADEOUT | PSND_SLOT(1))
     CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_FADEIN, 0)
-    SET_VALUE(GSWF_TROUBLE_WORK(1), 1)
+    SET_VALUE(GSWF(6355), 1)
     RETURN
 EVT_END()
 
@@ -1097,15 +1102,15 @@ EVT_END()
  * when the request is not active it disables the hit objects A_taka and A_kura.
  */
 static EVT_BEGIN(iri_16_init)
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_ELUSIVE_BADGE)
-        CALL(evt_hitobj_onoff, STRING("A_taka"), 1, 0)
-        IF_INT_EQUAL(GSWF_TROUBLE_WORK(1), 0)
-            CALL(evt_iri_16_cloud_init)
-            CALL(evt_iri_16_cloud_ent, PTR(&capturemap), STRING("A_kura"), PTR(iri_16_cloud_evt))
-            CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_kura"), 0, PTR(iri_16_touch_evt), 0)
-        ELSE
-            CALL(evt_hitobj_onoff, STRING("A_kura"), 1, 0)
-            CALL(evt_mobj_itembox, STRING("box"), 0, 0, 0, MOBJ_ITEMBOX_NORMAL, 0, PTR(iri_16_box_evt), GSWF_TROUBLE_WORK(2))
+    IF_INT_GREATER_OR_EQUAL(GSW(1746), 1)
+    CALL(evt_hitobj_onoff, STRING("A_taka"), 1, 0)
+    IF_INT_EQUAL(GSWF(6355), 0)
+    CALL(evt_iri_16_cloud_init)
+    CALL(evt_iri_16_cloud_ent, PTR(&capturemap), STRING("A_kura"), PTR(iri_16_cloud_evt))
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_kura"), 0, PTR(iri_16_touch_evt), 0)
+    ELSE
+    CALL(evt_hitobj_onoff, STRING("A_kura"), 1, 0)
+    CALL(evt_mobj_itembox, STRING("box"), 0, 0, 0, MOBJ_ITEMBOX_NORMAL, 0, PTR(iri_16_box_evt), GSWF(6354))
         END_IF
     ELSE
         CALL(evt_hitobj_onoff, STRING("A_taka"), 1, 0)
@@ -1124,13 +1129,13 @@ EVT_END()
 EVT_BEGIN(gon_11_init_evt)
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG1_16_HOOKTAIL)
+    SWITCH(GSW(1711)) // AP: the mod's chapter-1 progress byte (vanilla: GSW_STORY_PROGRESS, STG1_16_HOOKTAIL)
+        CASE_LESS(7)
         CASE_DEFAULT
             CALL_CHILD(evt_bero_info_run)
     END_SWITCH
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG1_16_HOOKTAIL)
+    SWITCH(GSW(1711)) // AP: the mod's chapter-1 progress byte (vanilla: GSW_STORY_PROGRESS, STG1_16_HOOKTAIL)
+        CASE_LESS(7)
             CALL(evt_snd_bgmoff, PSND_FADEOUT)
         CASE_DEFAULT
             CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG1_GON1"))
@@ -1140,7 +1145,7 @@ EVT_BEGIN(gon_11_init_evt)
     CALL(evt_npc_flag_onoff, 1, STRING("ノコタロウ父"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
     CALL(evt_npc_change_fbat_mode, FBAT_MODE_FIELD)
     CALL(evt_npc_flag_onoff, 1, STRING("ゴンババ"), NPC_FLAG_NO_HIT)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG1_16_HOOKTAIL)
+    IF_INT_GREATER_OR_EQUAL(GSW(1711), 7) // AP: the mod's chapter-1 progress byte (vanilla: GSW_STORY_PROGRESS, STG1_16_HOOKTAIL)
         CALL(evt_npc_set_position, STRING("ゴンババ"), 0, -1000, 0)
         CALL(evt_hitobj_onoff, STRING("baba"), 1, 0)
     ELSE
@@ -1155,7 +1160,7 @@ EVT_BEGIN(gon_11_init_evt)
     CALL_CHILD(iri_16_init)
 #else
     CALL_CHILD(iri_16_init)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG1_16_HOOKTAIL)
+    IF_INT_GREATER_OR_EQUAL(GSW(1711), 7) // AP: the mod's chapter-1 progress byte (vanilla: GSW_STORY_PROGRESS, STG1_16_HOOKTAIL)
         CALL(evt_npc_delete, STRING("ノコタロウ父"))
         CALL(evt_npc_delete, STRING("ゴンババ"))
     END_IF

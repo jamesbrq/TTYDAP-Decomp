@@ -35,6 +35,7 @@
 #include "sfx_name_word.h"
 #include "manager/fontmgr.h"
 #include "eff/eff_magic1_n64.h"
+#include "ap/ap.h"
 #include "driver/msgdrv.h"
 #include "libc_decls.h"
 #include "win/win_log.h"
@@ -389,9 +390,10 @@ void winLogInit(WindowWork* w) {
     w->log.cursor = 0;
     w->log.count = 0;
     logEntry(w, WIN_LOG_ENTRY_MAP);
-    if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) >= STG0_16_FRANKLYS_HOUSE) logEntry(w, WIN_LOG_ENTRY_STONES);
-    if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) >= STG0_07_GOOMBELLA_JOINS) logEntry(w, WIN_LOG_ENTRY_TATTLE);
-    if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) >= STG0_17_BADGE_TUTORIAL) logEntry(w, WIN_LOG_ENTRY_BADGES);
+    // AP: the Crystal Stars, Tattle Log and Badge Log entries are always there
+    logEntry(w, WIN_LOG_ENTRY_STONES);
+    logEntry(w, WIN_LOG_ENTRY_TATTLE);
+    logEntry(w, WIN_LOG_ENTRY_BADGES);
     if (swGet(GSWF_ID(GSWF_GOR_ZESS_T_DISH_RECEIVED))) logEntry(w, WIN_LOG_ENTRY_RECIPES);
     w->log.stoneNum = 0;
     for (i = 0; i < 7; i++) {
@@ -400,7 +402,8 @@ void winLogInit(WindowWork* w) {
         }
     }
     for (i = 0; i < 7; i++) {
-        if (i < w->log.stoneNum) {
+        // AP: each slot by its own star (the stars come in any order), not the first stoneNum slots
+        if (pouchCheckItem(stone_tbl[i])) {
             e = effStarStoneEntry(i, 0.0f, -1000.0f, 0.0f, 2.0f);
             w->log.eff[i] = e;
         } else {
@@ -430,9 +433,10 @@ void winLogInit(WindowWork* w) {
     if (!strcmp(gp->currentMapName, "pik_02") || !strcmp(gp->currentMapName, "pik_03")) area = "sin";
     if (!strcmp(gp->currentMapName, "win_04") || !strcmp(gp->currentMapName, "win_05")) area = "hou";
     if (!strncmp(gp->currentMapName, "rsh", 3)) {
-        if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) < STG6_27_RIVERSIDE_STATION) {
+        // AP: the mod's progress bytes (GSW(1720), chapter 6's GSW(1706))
+        if (swByteGet(AP_GSW(20)) < 1) {
             area = "gor";
-        } else if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) < STG6_49_POSHLEY_HEIGHTS || swGet(GSWF_ID(GSWF_HOM_TRAIN_STOPPED_AT_RIVERSIDE))) {
+        } else if (swByteGet(AP_GSW(6)) < 38 || swGet(GSWF_ID(GSWF_HOM_TRAIN_STOPPED_AT_RIVERSIDE))) {
             area = "eki";
         } else if (swGet(GSWF_ID(GSWF_HOM_TRAIN_AT_POSHLEY))) {
             area = "pik";
@@ -533,7 +537,7 @@ void winLogInit(WindowWork* w) {
         if (itemDataTable[i].type_sort_order != -1) {
             w->log.recipeIds[w->log.recipe.num++] = i - ITEM_SHROOM_FRY;
 #if VERSION >= VERSION_US
-            if (swGet(i - ITEM_SHROOM_FRY + GSWF_RECIPE_FOUND_BASE)) {
+            if (swGet(i - ITEM_SHROOM_FRY + AP_GSWF_RECIPE_BASE)) {
                 w->log.recipe.page++;
             }
 #endif
@@ -552,12 +556,13 @@ void winLogInit(WindowWork* w) {
     for (i = 1; i < 0xD8; i++) {
         t = battleGetUnitMonosiriPtr(i);
         if (!t->tattleLogTag) continue;
-        if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG8_07_BELDAM_CONFRONTATION) {
+        // AP: chapter 8's progress byte, GSW(1708)
+        if (evtGetValue(NULL, GSW(AP_GSW(8))) < 9) {
             if (i == UNIT_BELDAM_CHAPTER8 || i == UNIT_MARILYN_CHAPTER8 || i == UNIT_DOOPLISS_CHAPTER8) continue;
         } else {
             if (i == UNIT_BELDAM_CHAPTER2 || i == UNIT_MARILYN_CHAPTER2 || i == UNIT_DOOPLISS_CHAPTER4_FIGHT1) continue;
         }
-        if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG8_15_GRODUS) {
+        if (evtGetValue(NULL, GSW(AP_GSW(8))) < 16) {
             if (i == UNIT_BOWSER_CHAPTER8) continue;
         } else {
             if (i == UNIT_BOWSER_CHAPTER3) continue;
@@ -651,6 +656,42 @@ static inline BOOL tubuCheck(u8 type) {
     return FALSE;
 }
 
+/*
+ * AP: the map's markers (mapGX, winLogMain). ap_map_markers is tubuDt plus the mod's virtual markers
+ * (tattles, recipes), filled by the mod at boot (TTYDAP init/OWR.cpp). A marker shows once its area
+ * was visited, GSWF(6300 + win_log_mapGX_arr[k]), or by tubuCheck; with the tracker on, every marker
+ * shows, the virtual ones included. win_map_marker_tex: each big marker's texture (0xBA, the big dot,
+ * until the tracker colors it: TTYDAP tracker.cpp).
+ */
+TubuDt ap_map_markers[95];
+u8 win_log_mapGX_arr[95] = {
+    0, 1, 1, 1, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 6, 6, 7, 7, 7, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11,
+    12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 13, 13, 21, 21, 21, 21, 14, 14, 14, 14, 15, 15, 15,
+    15, 15, 16, 16, 16, 17, 18, 18, 18, 18, 18, 18, 18, 18, 19, 19, 19, 19, 20, 22, 20, 0, 0,
+};
+u16 win_map_marker_tex[95] = {
+    0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA,
+    0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA,
+    0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA,
+    0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA,
+    0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA,
+    0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA,
+};
+
+static u32 ap_map_marker_count(void) {
+    u32 n = 93;
+    if (AP_SETTINGS->tracker) {
+        if (AP_SETTINGS->tattlesanity) n++;
+        if (AP_SETTINGS->cooksanity) n++;
+    }
+    return n;
+}
+
+static BOOL ap_map_marker_visited(u32 k) {
+    return AP_SETTINGS->tracker || swGet(6300 + win_log_mapGX_arr[k]);
+}
+
 /**
  * Journal input (states: WinLogMainState).
  * WIN_LOG_ENTRIES picks an entry; WIN_LOG_MAP is the world map (load the map TPL, move the cursor with the stick
@@ -662,8 +703,10 @@ static inline BOOL tubuCheck(u8 type) {
  * rest); B on a page slides them back (WIN_LOG_BUTTON_BACK / WIN_LOG_BUTTON_SHOW).
  * Returns -1 on B at the top level, -2 on Start, else 0.
  */
-s32 winLogMain(WindowWork* w) {
-    static char name[0x40];
+/** AP: winLogMain's static name of the hovered map place, global: the mod reads it (fast travel). */
+char main_win_log_name[0x40];
+
+s32 ap_vanilla_winLogMain(WindowWork* w) {
     static char help[0x40];
     s32 i;
     s32 sel;
@@ -832,9 +875,10 @@ s32 winLogMain(WindowWork* w) {
                 }
                 {
 #else
-            for (k = 0; k < sizeof(tubuDt) / sizeof(TubuDt); k++) {
-                t = &tubuDt[k];
-                if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) >= t->progress || tubuCheck(t->type)) {
+            // AP: the AP markers, shown by area visits (was tubuDt by story progress)
+            for (k = 0; k < ap_map_marker_count(); k++) {
+                t = &ap_map_markers[k];
+                if (ap_map_marker_visited(k) || tubuCheck(t->type)) {
 #endif
                     if (t->big) {
                         f32 d = distABf(bx + t->x, by + t->y, x, y);
@@ -846,13 +890,13 @@ s32 winLogMain(WindowWork* w) {
                 }
             }
             if (min < 50.0f) {
-                sprintf(name, "menu_monosiri_%s", tubuDt[sel].map);
-                sprintf(help, "menu_map_%s", tubuDt[sel].map);
+                sprintf(main_win_log_name, "menu_monosiri_%s", ap_map_markers[sel].map);
+                sprintf(help, "menu_map_%s", ap_map_markers[sel].map);
                 if (w->log.mapSel != sel) {
                     psndSFXOn(SFX_NAME_WORD(PSND_SFX_STATUS_WINDOW_TABI_MOVE1 | PSND_SFX_BYPASS_MUTE));
                 }
                 w->log.mapSel = sel;
-                winMsgEntry(w, 0, help, name);
+                winMsgEntry(w, 0, help, main_win_log_name);
             } else {
                 w->log.mapSel = -1;
                 winMsgEntry(w, 0, "msg_menu_kiroku_map", 0);
@@ -872,8 +916,8 @@ s32 winLogMain(WindowWork* w) {
                 }
             }
             if (dx == 0.0f && dy == 0.0f && w->log.mapSel != -1) {
-                dx = 304.0f + tubuDt[w->log.mapSel].x - w->log.mapX;
-                dy = 240.0f + tubuDt[w->log.mapSel].y - w->log.mapY;
+                dx = 304.0f + ap_map_markers[w->log.mapSel].x - w->log.mapX;
+                dy = 240.0f + ap_map_markers[w->log.mapSel].y - w->log.mapY;
                 dx *= 0.2f;
                 dy *= 0.2f;
             }
@@ -1046,7 +1090,7 @@ s32 winLogMain(WindowWork* w) {
             }
             w->helpTgtX = w->log.recipe.cursor % 28 % 7 * 56 - 140;
             w->helpTgtY = 90 - w->log.recipe.cursor % 28 / 7 * 56;
-            if (swGet(w->log.recipeIds[w->log.recipe.cursor] + GSWF_RECIPE_FOUND_BASE)) {
+            if (swGet(w->log.recipeIds[w->log.recipe.cursor] + AP_GSWF_RECIPE_BASE)) {
                 winMsgEntry(w, -2,
                             itemDataTable[w->log.recipeIds[w->log.recipe.cursor] + ITEM_SHROOM_FRY].menu_description,
                             itemDataTable[w->log.recipeIds[w->log.recipe.cursor] + ITEM_SHROOM_FRY].name);
@@ -1158,6 +1202,17 @@ s32 winLogMain(WindowWork* w) {
             break;
     }
     return 0;
+}
+
+/** AP: the mod's hook on winLogMain (ap/dol_hooks.txt; set by the mod, NULL before). */
+s32 (*ap_hook_winLogMain)(WindowWork* w) = NULL;
+
+/** AP: the mod's hook when it is set (WinLogMainHook), else the game's winLogMain (ap_vanilla_winLogMain). */
+s32 winLogMain(WindowWork* w) {
+    if (ap_hook_winLogMain != NULL) {
+        return ap_hook_winLogMain(w);
+    }
+    return ap_vanilla_winLogMain(w);
 }
 
 /**
@@ -1378,7 +1433,7 @@ void winLogDisp(CameraId cam, void* param, s32 idx) {
 #endif
         winTexInit(*w->res->data);
         winTexSet(0x96, (Vec){x + w->log.recipe.iconX, y + w->log.recipe.iconY, 0.0f}, (Vec){1.0f, 1.0f, 1.0f}, c2);
-        if (swGet(w->log.recipeIds[w->log.recipe.cursor] + GSWF_RECIPE_FOUND_BASE)) {
+        if (swGet(w->log.recipeIds[w->log.recipe.cursor] + AP_GSWF_RECIPE_BASE)) {
             winIconInit();
             winIconSet(itemDataTable[w->log.recipeIds[w->log.recipe.cursor] + ITEM_SHROOM_FRY].icon_id,
                        (Vec){x + w->log.recipe.iconX, (y + w->log.recipe.iconY) - 10.0f, 0.0f}, (Vec){1.0f, 1.0f, 1.0f},
@@ -1420,13 +1475,14 @@ void winLogDisp(CameraId cam, void* param, s32 idx) {
  * Preloaded by winMain and loaded by the Journal map.
  */
 const char* winGetMapTplName(void) {
-    if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) < STG0_16_FRANKLYS_HOUSE) return "map0.tpl";
-    if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) < STG1_31_FRANKLYS_HOUSE_STG_1) return "map1.tpl";
-    if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) < STG2_41_FRANKLYS_HOUSE_STG_2) return "map2.tpl";
-    if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) < STG3_51_FRANKLYS_HOUSE_STG_3) return "map3.tpl";
-    if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) < STG4_31_FRANKLYS_HOUSE_STG_4) return "map4.tpl";
-    if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) < STG5_61_FRANKLYS_HOUSE_STG_5) return "map5.tpl";
-    if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) < STG6_71_FRANKLYS_HOUSE_STG_6) return "map6.tpl";
+    // AP: the map texture follows the mod's per-chapter progress bytes
+    if (swByteGet(AP_GSW(1)) < 1) return "map0.tpl";
+    if (swByteGet(AP_GSW(2)) < 1) return "map1.tpl";
+    if (swByteGet(AP_GSW(3)) < 1) return "map2.tpl";
+    if (swByteGet(AP_GSW(4)) < 1) return "map3.tpl";
+    if (swByteGet(AP_GSW(5)) < 10) return "map4.tpl";
+    if (swByteGet(AP_GSW(6)) < 2) return "map5.tpl";
+    if (swByteGet(AP_GSW(7)) < 1) return "map6.tpl";
     return "map7.tpl";
 }
 
@@ -1489,21 +1545,22 @@ static void mapGX(WindowWork* w, f32 x, f32 y) {
         // the route dots revealed by story progress (or by tubuCheck's flags, from JP on); the early demos stop
         // at the first dot not yet reached, since the table is in story order
         winTexInit(*w->res->data);
-        for (i = 0; i < sizeof(tubuDt) / sizeof(TubuDt); i++) {
-            t = &tubuDt[i];
+        // AP: the AP markers, shown by area visits, big ones in their tracker texture
+        for (i = 0; i < ap_map_marker_count(); i++) {
+            t = &ap_map_markers[i];
 #if VERSION <= VERSION_DEMO_JP
             if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) < t->progress) {
                 break;
             }
             {
 #else
-            if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) >= t->progress || tubuCheck(t->type)) {
+            if (ap_map_marker_visited(i) || tubuCheck(t->type)) {
 #endif
                 if (w->log.mapSel == i) {
-                    winTexSet(((gp->retraceCount >> 4) & 1) ? WIN_TEX_MAP_DOT_BLINK : WIN_TEX_MAP_DOT_BIG,
+                    winTexSet(((gp->retraceCount >> 4) & 1) ? win_map_marker_tex[i] - 1 : win_map_marker_tex[i],
                               (Vec){mx + t->x, my + t->y, 0.0f}, (Vec){1.0f, 1.0f, 1.0f}, white);
                 } else {
-                    winTexSet(t->big ? WIN_TEX_MAP_DOT_BIG : WIN_TEX_MAP_DOT, (Vec){mx + t->x, my + t->y, 0.0f},
+                    winTexSet(t->big ? win_map_marker_tex[i] : WIN_TEX_MAP_DOT, (Vec){mx + t->x, my + t->y, 0.0f},
                               (Vec){1.0f, 1.0f, 1.0f}, white);
                 }
             }
@@ -1512,7 +1569,9 @@ static void mapGX(WindowWork* w, f32 x, f32 y) {
         // The goal icon of the chapter under way (k = chapter - 1), from that chapter's briefing at Frankly's
         // (chapter 1: from the prologue's visit) until the story reaches the chapter's boss or Crystal Star.
         // The early demos pair the chapters with other icons.
-        sw = swByteGet(GSW_ID(GSW_STORY_PROGRESS));
+        // AP: no chapter goal icon (the chapters come in any order; the mod's patch left sw = 1700, past
+        // every chapter's range)
+        sw = 1700;
         id = -1;
         if (sw >= STG0_16_FRANKLYS_HOUSE && sw < STG1_16_HOOKTAIL) {
             id = ICON_SAC_DEKA;
@@ -1675,7 +1734,7 @@ static void monoshiriGX(WindowWork* w, f32 x, f32 y) {
         if (w->log.enemyPage * TATTLE_LIST_PAGE + i >= w->log.enemyNum) break;
         if (swGet(id + GSWF_TATTLE_BASE)) {
             if (id == UNIT_DOOPLISS_CHAPTER4_FIGHT1 || id == UNIT_DOOPLISS_CHAPTER8) {
-                if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG4_14_NAME_GUESSING) {
+                if (evtGetValue(NULL, GSW(AP_GSW(15))) < 5 /* AP: Doopliss named, GSW(1715) */) {
                     name = msgSearch("btl_un_hatena");
                 } else {
                     name = msgSearch("btl_un_rampell");
@@ -2203,7 +2262,7 @@ static void monosiri_disp(CameraId camera, void* param) {
         sprintf(buf, "%d．%s", enemy_monoshiri_sort_table[id], msgSearch(te->enemyTag));
 #elif VERSION <= VERSION_JP
         if (id == UNIT_DOOPLISS_CHAPTER4_FIGHT1 || id == UNIT_DOOPLISS_CHAPTER8) {
-            if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG4_14_NAME_GUESSING) {
+            if (evtGetValue(NULL, GSW(AP_GSW(15))) < 5 /* AP: Doopliss named, GSW(1715) */) {
                 sprintf(buf, "%d．%s", enemy_monoshiri_sort_table[id], msgSearch("btl_un_hatena"));
             } else {
                 sprintf(buf, "%d．%s", enemy_monoshiri_sort_table[id], msgSearch("btl_un_rampell"));
@@ -2213,7 +2272,7 @@ static void monosiri_disp(CameraId camera, void* param) {
         }
 #else
         if (id == UNIT_DOOPLISS_CHAPTER4_FIGHT1 || id == UNIT_DOOPLISS_CHAPTER8) {
-            if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG4_14_NAME_GUESSING) {
+            if (evtGetValue(NULL, GSW(AP_GSW(15))) < 5 /* AP: Doopliss named, GSW(1715) */) {
                 sprintf(buf, gp->language != LANGUAGE_JP ? "%d. %s" : "%d．%s", enemy_monoshiri_sort_table[id],
                         msgSearch("btl_un_hatena"));
             } else {

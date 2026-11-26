@@ -64,7 +64,7 @@ EVT_END()
  */
 static EVT_BEGIN(out_func)
     CALL(evt_sub_countdown_end)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG1_13_A_SUSPICIOUS_ROOM)
+    IF_INT_EQUAL(GSWF(6012), 1)
         CALL(evt_snd_sfxoff, GW(10))
     END_IF
     SET_VALUE(LW(0), 0)
@@ -162,12 +162,10 @@ EVT_END()
  * animation's remaining time starts: if it runs out before Mario leaves through an exit, the game is over.
  */
 static EVT_BEGIN(item_evt)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG1_13_A_SUSPICIOUS_ROOM)
-        RETURN
+    IF_INT_GREATER_OR_EQUAL(GSWF(6012), 1)
+    RETURN
     END_IF
-
-    // Story advances and the chest is marked opened; the room music stops.
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_13_A_SUSPICIOUS_ROOM)
+    SET_VALUE(GSWF(6012), 1)
     SET_VALUE(GSWF_GON_07_BLACK_KEY_CHEST, 1)
     CALL(evt_snd_bgmoff, PSND_FADEOUT)
     CALL(evt_mario_key_onoff, 0)
@@ -354,7 +352,7 @@ EVT_BEGIN(gon_07_init_evt)
     CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG1_GON1"))
     CALL(evt_snd_set_rev_mode, 2)
     CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(4))
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG1_13_A_SUSPICIOUS_ROOM)
+    IF_INT_GREATER_OR_EQUAL(GSWF(6012), 1)
         SET_VALUE(GSWF_GON_07_BLACK_KEY_CHEST, 1)
     END_IF
     CALL(evt_mobj_itembox, STRING("gon07treasure"), 0, 0, 0, MOBJ_ITEMBOX_NORMAL, 0, PTR(item_evt), GSWF_GON_07_BLACK_KEY_CHEST)

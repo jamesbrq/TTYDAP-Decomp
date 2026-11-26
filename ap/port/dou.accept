@@ -1,0 +1,2 @@
+# dou: differences from the subrel's run-time result that were reviewed by hand (ap/tools/verify_area.py).
+bombwall_init: the subrel wrote CASE_SMALL_EQUAL's threshold 10 into the command's header (word 32 instead of 33), which broke the first CASE at run time; ported as intended: SWITCH(GSW(1717)) CASE <=10 / 11..12 / >=13

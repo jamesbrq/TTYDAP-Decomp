@@ -61,6 +61,7 @@
 #include "evt/evt_nannpc.h"
 #include "evt/evt_npc.h"
 #include "gor.h"
+#include "ap/ap.h"
 #include "data_tables.h"
 #include "driver/hitdrv.h"
 #include "driver/msgdrv.h"
@@ -72,6 +73,7 @@ static void suifu100taikikan_seq00(NanNPC* npc);
 #include <dolphin/pad.h>
 static u8* _ap;
 static s32* itemsel_table_ram;
+static ItemEntry* ap_irai_item; // AP: the reward item ap_irai_complete_item_get shows
 static KaitenParam* ckp0;
 static KaitenParam* ckp1;
 static KaitenParam* ckpw;
@@ -107,6 +109,9 @@ static USER_FUNC(gundan1000tai_totsugeki);
 static USER_FUNC(hosei_mario_pos);
 static USER_FUNC(hosei_party_pos);
 static USER_FUNC(make_itemsel_table);
+static USER_FUNC(ap_evt_get_setting);
+static USER_FUNC(ap_irai_complete_item_get);
+static USER_FUNC(ap_irai_complete_item_delete);
 static USER_FUNC(scale_func);
 static USER_FUNC(suifu100taikikan_away);
 static USER_FUNC(suifu100taikikan_init);
@@ -157,46 +162,46 @@ static EvtWord marco_talk[364];
 #endif
 
 static EvtWord garawaru_urouro2[25];
-static EvtWord garawaru_init[74];
-static EvtWord garawaru_regl[60];
-static EvtWord garawaru_talk[77];
+static EvtWord garawaru_init[85];
+static EvtWord garawaru_regl[72];
+static EvtWord garawaru_talk[46];
 static EvtWord megane_init[18];
 static EvtWord megane_regl[2];
 static EvtWord megane_talk[14];
-static EvtWord odoodo_init[61];
-static EvtWord odoodo_regl[29];
-static EvtWord odoodo_talk[108];
+static EvtWord odoodo_init[69];
+static EvtWord odoodo_regl[37];
+static EvtWord odoodo_talk[74];
 static EvtWord odoodo_ani_urouro[31];
 static EvtWord odoodo_ani_init[17];
 static EvtWord odoodo_ani_regl[9];
-static EvtWord odoodo_ani_talk[37];
+static EvtWord odoodo_ani_talk[8];
 static EvtWord suifu_a_init[36];
-static EvtWord suifu_a_regl[28];
-static EvtWord suifu_a_talk[116];
-static EvtWord suifu_b_init[48];
-static EvtWord suifu_b_regl[29];
-static EvtWord suifu_b_talk[116];
+static EvtWord suifu_a_regl[32];
+static EvtWord suifu_a_talk[53];
+static EvtWord suifu_b_init[50];
+static EvtWord suifu_b_regl[37];
+static EvtWord suifu_b_talk[53];
 static EvtWord suifu_d_init[14];
 static EvtWord suifu_d_talk[8];
 static EvtWord suifubomb_a_urouro2[31];
-static EvtWord suifubomb_a_init[53];
-static EvtWord suifubomb_a_regl[30];
+static EvtWord suifubomb_a_init[50];
+static EvtWord suifubomb_a_regl[36];
 
 #if VERSION == VERSION_DEMO_JP
 static EvtWord suifubomb_a_talk[224];
 #else
-static EvtWord suifubomb_a_talk[VERSION_PICK(226, 218)];
+static EvtWord suifubomb_a_talk[175];
 #endif
 
 static EvtWord suifubomb_b_urouro2[27];
 static EvtWord suifubomb_b_init[39];
-static EvtWord suifubomb_b_regl[60];
-static EvtWord suifubomb_b_talk[116];
-static EvtWord suifubomb_c_init[14];
-static EvtWord suifubomb_c_talk[8];
+static EvtWord suifubomb_b_regl[72];
+static EvtWord suifubomb_b_talk[53];
+static EvtWord suifubomb_c_init[16];
+static EvtWord suifubomb_c_talk[40];
 static EvtWord sanders_init[42];
 static EvtWord sanders_talk[8];
-static EvtWord korutesu_init[19];
+static EvtWord korutesu_init[22];
 static EvtWord korutesu_talk[33];
 
 #if VERSION <= VERSION_DEMO_JP
@@ -217,7 +222,7 @@ static EvtWord tenin_talk[14];
 static EvtWord borodo2_init[42];
 static EvtWord borodo2_escape[43];
 static EvtWord borodo2_talk[13];
-static EvtWord mokorim_init[28];
+static EvtWord mokorim_init[14];
 
 #if VERSION == VERSION_DEMO_JP
 static EvtWord mokorim_talk[521];
@@ -226,10 +231,10 @@ static EvtWord mokorim_talk[546];
 #endif
 
 static EvtWord baba_init[9];
-static EvtWord luigi_init[18];
+static EvtWord luigi_init[20];
 static EvtWord luigi_talk[4];
 static NpcSetupInfo luigiEnt[2];
-static EvtWord luigi_npcEnt[30];
+static EvtWord luigi_npcEnt[32];
 static EvtWord rakgan_init[12];
 static EvtWord rakgan_talk[8];
 static NpcSetupInfo rakganEnt[2];
@@ -269,7 +274,7 @@ static EvtWord shukko_event_move_ship_se00[20];
 static EvtWord shukko_event_move_ship_se01[20];
 static const char* shukko_npc_list[10];
 static EvtWord shukko_event_move_ship[223];
-static EvtWord shukko_event[498];
+static EvtWord shukko_event[514];
 static ExtTexInfo nannpc_entry_data01[41];
 static s16 suifu_animtbl[41];
 static s16 suifu_run_animtbl[21];
@@ -336,7 +341,7 @@ EvtWord return_gorotsuki_town[625];
 #if VERSION == VERSION_DEMO_JP
 EvtWord gor_00_init_evt[535];
 #else
-EvtWord gor_00_init_evt[VERSION_PICK(537, 540)];
+EvtWord gor_00_init_evt[292];
 #endif
 
 /**
@@ -433,7 +438,7 @@ static s16 dai3_run_animtbl[] = {
  * at any other time it returns 0 and the exit works normally.
  */
 static EVT_BEGIN(no00_custom)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG0_05_1000_X_NAUTS_BEFORE)
+    IF_INT_EQUAL(GSW(1700), 5)
         CALL(evt_mario_wait_landon)
         CALL(evt_mario_flag_onoff, 1, MARIO_FLAG_FLOORS_DISABLED)
         CALL(evt_mario_key_onoff, 0)
@@ -506,8 +511,8 @@ static USER_FUNC(alpha_set_func) {
  * stands at (130, 15, 250) facing 90 degrees.
  */
 static EVT_BEGIN(mony_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_44_FINDING_DON_PIANTA, STG2_45_DAUGHTER_LOCATED)
+    SWITCH(GSW(1709))
+        CASE_BETWEEN(1, 2)
             CALL(evt_npc_set_ry, STRING("me"), 90)
             CALL(evt_npc_set_position, STRING("me"), 130, 15, 250)
     END_SWITCH
@@ -521,8 +526,8 @@ EVT_END()
  * mony_run_away; the US and later releases first wait for GF(15).
  */
 EVT_BEGIN(gor_00_mony_regl)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG5_64_03_F_F_ARRIVE)
+    SWITCH(GSW(1709))
+        CASE_EQUAL(9)
 #if VERSION >= VERSION_US
             WAIT_WHILE(GF(15))
 #endif
@@ -601,7 +606,7 @@ static EVT_BEGIN(mony_peton_talk)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     CALL(evt_party_run, 0)
     CALL(evt_run_case_evt, CASE_STAND_ON, 1, STRING("A_oku_yuka_01"), 0, PTR(mony_peton_after), 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_45_DAUGHTER_LOCATED)
+    SET_VALUE(GSW(1709), 2)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT | PSND_SLOT(1), 2000)
     CALL(evt_snd_bgmon_f, PSND_CONTINUE | PSND_FADEIN, 0, 2000)
@@ -613,10 +618,10 @@ EVT_END()
  * STG2_45_DAUGHTER_LOCATED she says mac_2_087, or mac_2_085 when GSWF_GOR_00_RUNAWAYS_SECRET_KEPT is set.
  */
 static EVT_BEGIN(mony_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG2_44_FINDING_DON_PIANTA)
+    SWITCH(GSW(1709))
+        CASE_EQUAL(1)
             CALL_CHILD(mony_peton_talk)
-        CASE_EQUAL(STG2_45_DAUGHTER_LOCATED)
+        CASE_EQUAL(2)
             IF_INT_EQUAL(GSWF_GOR_00_RUNAWAYS_SECRET_KEPT, 0)
                 CALL(evt_msg_print, 0, STRING("mac_2_087"), 0, STRING("me"))
             ELSE
@@ -631,8 +636,8 @@ EVT_END()
  * stands at (185, 15, 250) facing 270 degrees, next to Francesca.
  */
 static EVT_BEGIN(peton_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_44_FINDING_DON_PIANTA, STG2_45_DAUGHTER_LOCATED)
+    SWITCH(GSW(1709))
+        CASE_BETWEEN(1, 2)
             CALL(evt_npc_set_ry, STRING("me"), 270)
             CALL(evt_npc_set_position, STRING("me"), 185, 15, 250)
     END_SWITCH
@@ -646,8 +651,8 @@ EVT_END()
  * the US and later releases first wait for GF(15).
  */
 EVT_BEGIN(gor_00_peton_regl)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG5_64_03_F_F_ARRIVE)
+    SWITCH(GSW(1709))
+        CASE_EQUAL(9)
 #if VERSION >= VERSION_US
             WAIT_WHILE(GF(15))
 #endif
@@ -664,10 +669,10 @@ EVT_END()
  * or mac_2_085_01 once Mario has helped him and Francesca.
  */
 static EVT_BEGIN(peton_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG2_44_FINDING_DON_PIANTA)
+    SWITCH(GSW(1709))
+        CASE_EQUAL(1)
             CALL_CHILD(mony_peton_talk)
-        CASE_EQUAL(STG2_45_DAUGHTER_LOCATED)
+        CASE_EQUAL(2)
             IF_INT_EQUAL(GSWF_GOR_00_RUNAWAYS_SECRET_KEPT, 0)
                 CALL(evt_msg_print, 0, STRING("mac_2_087_01"), 0, STRING("me"))
             ELSE
@@ -683,8 +688,8 @@ EVT_END()
  * and enters a spare third-force grunt NPC ("c_zako_n", an X-Naut grunt) hidden below the map.
  */
 static EVT_BEGIN(marco_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
+    SWITCH(GSW(1705))
+        CASE_BETWEEN(1, 7)
             CALL(evt_npc_set_ry, STRING("me"), 90)
             CALL(evt_npc_set_position, STRING("me"), 77, 51, 110)
             CALL(evt_npc_entry, STRING("第三部下"), STRING("c_zako_n")) // an X-Naut grunt who reports the ship infiltration
@@ -757,8 +762,8 @@ EVT_END()
  * later mac_4_091, and asks mac_4_090_yesno; the first answer starts shukko_event, the departure.
  */
 static EVT_BEGIN(marco_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG4_32_CHATTING_WITH_FLAVIO)
+    SWITCH(GSW(1705))
+        CASE_EQUAL(1)
 
             // Chapter 4: the partner steps aside while Flavio addresses Mario.
             CALL(evt_party_stop, 0)
@@ -841,8 +846,8 @@ static EVT_BEGIN(marco_talk)
             CALL(evt_msg_print, 0, STRING("mac_4_044"), 0, STRING("me"))
             CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
             CALL(evt_party_run, 0)
-            SET_VALUE(GSW_STORY_PROGRESS, STG4_33_MEET_BOBBERY)
-        CASE_EQUAL(STG4_33_MEET_BOBBERY)
+            SET_VALUE(GSW(1705), 2)
+        CASE_EQUAL(2)
             IF_INT_EQUAL(GSWF_GOR_BOBBERY_FIRST_DENIAL_HEARD, 0)
                 CALL(evt_msg_print, 0, STRING("mac_4_045"), 0, STRING("me"))
             ELSE
@@ -850,11 +855,11 @@ static EVT_BEGIN(marco_talk)
             END_IF
 
         // Flavio nags Mario after Bobbery refused.
-        CASE_LESS(STG4_36_BOBBERYS_DECISION)
+        CASE_LESS(5)
             CALL(evt_msg_print, 0, STRING("mac_4_045_02"), 0, STRING("me"))
 
         // Bobbery is aboard: Flavio announces the voyage.
-        CASE_EQUAL(STG4_37_TO_THE_PORT)
+        CASE_EQUAL(6)
 #if VERSION >= VERSION_JP
             SPAWN_EVENT(marco_party_move)
 #endif
@@ -902,94 +907,92 @@ static EVT_BEGIN(garawaru_urouro2)
     RETURN
 EVT_END()
 
-/**
- * Init event of the rough sailor (Garawaru): enables facing the movement direction
- * and places him by story stage: at (-200, 15, -175) facing 90 before Goombella is assaulted,
- * hidden below the map at the Bowser interlude (STG4_15_07),
- * and at another spot during Chapter 4's Flavio scene.
- */
+/** AP: garawaru_init with the Archipelago mod's version from word 5 on (vanilla: decomp main branch). */
 static EVT_BEGIN(garawaru_init)
     CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG0_04_GOOMBELLA_ASSAULTED)
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-            CALL(evt_npc_set_position, STRING("me"), -200, 15, -175)
-        CASE_EQUAL(STG4_15_07_BOWSER_ACTION_STAGE)
-            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-            CALL(evt_npc_change_interrupt, STRING("me"), 1, 0)
-            CALL(evt_npc_restart_regular_event, STRING("me"))
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
+    IF_INT_LESS(GSW(1700), 4)
+        CALL(evt_npc_set_ry, STRING("me"), 90)
+        CALL(evt_npc_set_position, STRING("me"), -200, 15, -175)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1715), 12)
+        CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
+        CALL(evt_npc_set_ry, STRING("me"), 90)
+        CALL(evt_npc_change_interrupt, STRING("me"), 1, 0)
+        CALL(evt_npc_restart_regular_event, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1705), 1)
+        IF_INT_LESS_OR_EQUAL(GSW(1705), 7)
             CALL(evt_npc_set_ry, STRING("me"), 270)
             CALL(evt_npc_set_position, STRING("me"), 160, 73, 135)
-        CASE_LESS(STG4_END_OFF_TO_THE_KEYS)
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-            CALL(evt_npc_set_position, STRING("me"), -200, 15, -200)
-        CASE_DEFAULT
-            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
-    END_SWITCH
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_LESS(GSW(1705), 7)
+        CALL(evt_npc_set_ry, STRING("me"), 90)
+        CALL(evt_npc_set_position, STRING("me"), -200, 15, -175)
+        RETURN
+    END_IF
+    CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
     RETURN
 EVT_END()
 
-/**
- * Regular event of the rough sailor.
- * Before Goombella joins he paces the pier until the X-Naut ambush has been seen
- * (GSWF_GOR_00_GOOMBELLA_ASSAULT_STARTED) and then stands facing right;
- * at most other stages he runs garawaru_urouro2, and he stays put during Chapter 4's Flavio scene.
- */
+/** AP: garawaru_regl as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(garawaru_regl)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG0_07_GOOMBELLA_JOINS)
-            IF_INT_EQUAL(GSWF_GOR_00_GOOMBELLA_ASSAULT_STARTED, 1)
-                RETURN
+    IF_INT_LESS(GSW(1700), 7)
+        IF_INT_EQUAL(GSWF(1179), 1)
+            RETURN
+        END_IF
+        LOOP(0)
+            CALL(evt_npc_move_position, STRING("me"), 450, -175, 0, FLOAT(40.0f), 0)
+            WAIT_MS(1000)
+            CALL(evt_npc_move_position, STRING("me"), -200, -175, 0, FLOAT(40.0f), 0)
+            IF_INT_EQUAL(GSWF(1179), 1)
+                BREAK_LOOP
             END_IF
-            LOOP(0)
-                CALL(evt_npc_move_position, STRING("me"), 450, -175, 0, FLOAT(40.0f), 0)
-                WAIT_MS(1000)
-                CALL(evt_npc_move_position, STRING("me"), -200, -175, 0, FLOAT(40.0f), 0)
-                IF_INT_EQUAL(GSWF_GOR_00_GOOMBELLA_ASSAULT_STARTED, 1)
-                    BREAK_LOOP
-                END_IF
-                WAIT_MS(1000)
-                IF_INT_EQUAL(GSWF_GOR_00_GOOMBELLA_ASSAULT_STARTED, 1)
-                    BREAK_LOOP
-                END_IF
-            END_LOOP
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-        CASE_LESS(STG4_32_CHATTING_WITH_FLAVIO)
-            CALL_CHILD(garawaru_urouro2)
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
-        CASE_GREATER(STG4_END_OFF_TO_THE_KEYS)
-            CALL_CHILD(garawaru_urouro2)
-    END_SWITCH
+            WAIT_MS(1000)
+            IF_INT_EQUAL(GSWF(1179), 1)
+                BREAK_LOOP
+            END_IF
+        END_LOOP
+        CALL(evt_npc_set_ry, STRING("me"), 90)
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1705), 1)
+        CALL_CHILD(garawaru_urouro2)
+        RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1705), 1)
+        IF_INT_LESS_OR_EQUAL(GSW(1705), 7)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_GREATER(GSW(1705), 7)
+        CALL_CHILD(garawaru_urouro2)
+        RETURN
+    END_IF
     RETURN
 EVT_END()
 
-/**
- * Talk event of the rough sailor: one line per story stage (gor_00_06_01 and on),
- * picked with CASE_LESS on the story progress.
- */
+/** AP: garawaru_talk as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(garawaru_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG0_07_GOOMBELLA_JOINS)
-            CALL(evt_msg_print, 0, STRING("gor_00_06_01"), 0, STRING("me"))
-        CASE_LESS(STG1_17_FATHER_SON_REUNITED)
-            CALL(evt_msg_print, 0, STRING("gor_00_06_02"), 0, STRING("me"))
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_00_06_03"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_00_06_04"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("gor_00_06_05"), 0, STRING("me"))
-        CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
-            CALL(evt_msg_print, 0, STRING("gor_00_06_06"), 0, STRING("me"))
-        CASE_LESS(STG4_32_CHATTING_WITH_FLAVIO)
-            CALL(evt_msg_print, 0, STRING("gor_00_06_07"), 0, STRING("me"))
-        CASE_LESS(STG4_37_TO_THE_PORT)
-            CALL(evt_msg_print, 0, STRING("gor_00_06_08"), 0, STRING("me"))
-        CASE_LESS(STG4_END_OFF_TO_THE_KEYS)
-            CALL(evt_msg_print, 0, STRING("mac_4_025"), 0, STRING("me"))
-    END_SWITCH
+    IF_INT_LESS(GSW(1700), 7)
+        CALL(evt_msg_print, 0, STRING("gor_00_06_01"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1705), 0)
+        CALL(evt_msg_print, 0, STRING("gor_00_06_07"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1705), 6)
+        CALL(evt_msg_print, 0, STRING("gor_00_06_08"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1705), 7)
+        CALL(evt_msg_print, 0, STRING("mac_4_025"), 0, STRING("me"))
+        RETURN
+    END_IF
     RETURN
 EVT_END()
 
@@ -998,8 +1001,8 @@ EVT_END()
  * STG4_END_OFF_TO_THE_KEYS) he stands at (220, 71, 80) facing 270 degrees.
  */
 static EVT_BEGIN(megane_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
+    SWITCH(GSW(1705))
+        CASE_BETWEEN(1, 7)
             CALL(evt_npc_set_ry, STRING("me"), 270)
             CALL(evt_npc_set_position, STRING("me"), 220, 71, 80)
     END_SWITCH
@@ -1013,88 +1016,86 @@ EVT_END()
 
 /** Talk event of the bespectacled sailor: says mac_4_029 during Chapter 4's Flavio scene and nothing otherwise. */
 static EVT_BEGIN(megane_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
+    SWITCH(GSW(1705))
+        CASE_BETWEEN(1, 7)
             CALL(evt_msg_print, 0, STRING("mac_4_029"), 0, STRING("me"))
     END_SWITCH
     RETURN
 EVT_END()
 
-/**
- * Init event of the nervous sailor (Odoodo): places him by story stage:
- * (-225, 15, -400) before Goombella joins, (-208, 15, 192) at the Bowser interlude with his regular event
- * restarted, (34, 77, 40) during Chapter 4's Flavio scene.
- */
+/** AP: odoodo_init as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(odoodo_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG0_07_GOOMBELLA_JOINS)
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-            CALL(evt_npc_set_position, STRING("me"), -225, 15, -400)
-        CASE_EQUAL(STG4_15_07_BOWSER_ACTION_STAGE)
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-            CALL(evt_npc_set_position, STRING("me"), -208, 15, 192)
-            CALL(evt_npc_change_interrupt, STRING("me"), 1, 0)
-            CALL(evt_npc_restart_regular_event, STRING("me"))
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
+    IF_INT_LESS(GSW(1700), 7)
+        CALL(evt_npc_set_ry, STRING("me"), 90)
+        CALL(evt_npc_set_position, STRING("me"), -225, 15, -400)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1715), 12)
+        CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
+        CALL(evt_npc_set_ry, STRING("me"), 90)
+        CALL(evt_npc_change_interrupt, STRING("me"), 1, 0)
+        CALL(evt_npc_restart_regular_event, STRING("me"))
+        RETURN
+    END_IF
+    SWITCH(GSW(1705))
+        CASE_BETWEEN(1, 7)
             CALL(evt_npc_set_ry, STRING("me"), 90)
             CALL(evt_npc_set_position, STRING("me"), 34, 77, 40)
+        CASE_END
         CASE_DEFAULT
             CALL(evt_npc_set_ry, STRING("me"), 90)
             CALL(evt_npc_set_position, STRING("me"), -200, 15, -400)
+        CASE_END
     END_SWITCH
     RETURN
 EVT_END()
 
-/**
- * Regular event of the nervous sailor (Odoodo).
- * From Chapter 1 on he wanders around his spot with urouro_main_func (radius 100, speed 30),
- * except during Chapter 4's Flavio scene and at the Chapter 5 departure.
- */
+/** AP: odoodo_regl as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(odoodo_regl)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
-        CASE_EQUAL(STG5_58_FAIR_WINDS)
-        CASE_GREATER_OR_EQUAL(STG1_00_PETAL_MEADOWS)
-            CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
-            CALL(urouro_init_func, STRING("me"), LW(0), LW(2), FLOAT(100.0f), FLOAT(30.0f), 0)
-            CALL(urouro_main_func, STRING("me"))
+    SWITCH(GSW(1705))
+        CASE_BETWEEN(1, 7)
+            RETURN
+        CASE_END
     END_SWITCH
+    IF_INT_EQUAL(GSW(1717), 25)
+        RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1701), 1)
+        CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
+        CALL(urouro_init_func, STRING("me"), LW(0), LW(2), FLOAT(100.0f), FLOAT(30.0f), 0)
+        CALL(urouro_main_func, STRING("me"))
+        RETURN
+    END_IF
     RETURN
 EVT_END()
 
-/**
- * Talk event of the nervous sailor: one line per story stage (gor_00_05_01 and on),
- * picked with CASE_LESS on the story progress.
- */
+/** AP: odoodo_talk as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(odoodo_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG0_07_GOOMBELLA_JOINS)
-            CALL(evt_msg_print, 0, STRING("gor_00_05_01"), 0, STRING("me"))
-        CASE_LESS(STG1_17_FATHER_SON_REUNITED)
-            CALL(evt_msg_print, 0, STRING("gor_00_05_02"), 0, STRING("me"))
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_00_05_03"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_00_05_04"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("gor_00_05_05"), 0, STRING("me"))
-        CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
-            CALL(evt_msg_print, 0, STRING("gor_00_05_06"), 0, STRING("me"))
-        CASE_LESS(STG4_32_CHATTING_WITH_FLAVIO)
-            CALL(evt_msg_print, 0, STRING("gor_00_05_07"), 0, STRING("me"))
-        CASE_LESS(STG4_37_TO_THE_PORT)
-            CALL(evt_msg_print, 0, STRING("gor_00_05_08"), 0, STRING("me"))
-        CASE_LESS(STG4_END_OFF_TO_THE_KEYS)
-            CALL(evt_msg_print, 0, STRING("mac_4_024"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("gor_00_05_09"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("gor_00_05_10"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
-            CALL(evt_msg_print, 0, STRING("gor_00_05_11"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("gor_00_05_12"), 0, STRING("me"))
-    END_SWITCH
+    IF_INT_LESS(GSW(1700), 7)
+        CALL(evt_msg_print, 0, STRING("gor_00_05_01"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1705), 1)
+        CALL(evt_msg_print, 0, STRING("gor_00_05_07"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1705), 6)
+        CALL(evt_msg_print, 0, STRING("gor_00_05_08"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1705), 7)
+        CALL(evt_msg_print, 0, STRING("mac_4_024"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1706), 43)
+        CALL(evt_msg_print, 0, STRING("gor_00_05_09"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1708), 17)
+        CALL(evt_msg_print, 0, STRING("gor_00_05_11"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("gor_00_05_12"), 0, STRING("me"))
     RETURN
 EVT_END()
 
@@ -1119,8 +1120,8 @@ EVT_END()
  * from the Chapter 5 dock step on he stands at (-200, 15, -200) facing right.
  */
 static EVT_BEGIN(odoodo_ani_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG5_59_ROGUEPORT_DOCK)
+    SWITCH(GSW(1717))
+        CASE_GREATER_OR_EQUAL(26)
             CALL(evt_npc_set_ry, STRING("me"), 90)
             CALL(evt_npc_set_position, STRING("me"), -200, 15, -200)
     END_SWITCH
@@ -1132,28 +1133,16 @@ EVT_END()
  * from the Chapter 5 departure on he paces the pier (odoodo_ani_urouro).
  */
 static EVT_BEGIN(odoodo_ani_regl)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG5_58_FAIR_WINDS)
+    SWITCH(GSW(1717))
+        CASE_GREATER_OR_EQUAL(25)
             CALL_CHILD(odoodo_ani_urouro)
     END_SWITCH
     RETURN
 EVT_END()
 
-/**
- * Talk event of the nervous sailor's elder brother, who only appears after Chapter 5:
- * one line per later story stage (gor_00_07_09 to gor_00_07_12).
- */
+/** AP: odoodo_ani_talk as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(odoodo_ani_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("gor_00_07_09"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("gor_00_07_10"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
-            CALL(evt_msg_print, 0, STRING("gor_00_07_11"), 0, STRING("me"))
-        CASE_GREATER_OR_EQUAL(STG8_16_THE_RETURN_OF_THE_QUEEN)
-            CALL(evt_msg_print, 0, STRING("gor_00_07_12"), 0, STRING("me"))
-    END_SWITCH
+    CALL(evt_msg_print, 0, STRING("gor_00_07_09"), 0, STRING("me"))
     RETURN
 EVT_END()
 
@@ -1162,8 +1151,8 @@ EVT_END()
  * otherwise placed at (-215, 15, 0) facing 90 degrees.
  */
 static EVT_BEGIN(suifu_a_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG4_15_07_BOWSER_ACTION_STAGE)
+    SWITCH(GSW(1715))
+        CASE_EQUAL(12)
             CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
             CALL(evt_npc_set_ry, STRING("me"), 90)
             CALL(evt_npc_change_interrupt, STRING("me"), 1, 0)
@@ -1175,136 +1164,112 @@ static EVT_BEGIN(suifu_a_init)
     RETURN
 EVT_END()
 
-/**
- * Regular event of sailor A: wanders around his spot with urouro_main_func (radius 100, speed 30),
- * except during Chapter 4's Flavio scene and at the Chapter 5 departure.
- */
+/** AP: suifu_a_regl as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(suifu_a_regl)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
-        CASE_EQUAL(STG5_58_FAIR_WINDS)
-        CASE_DEFAULT
-            CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
-            CALL(urouro_init_func, STRING("me"), LW(0), LW(2), FLOAT(100.0f), FLOAT(30.0f), 0)
-            CALL(urouro_main_func, STRING("me"))
+    SWITCH(GSW(1705))
+        CASE_BETWEEN(1, 7)
+            RETURN
+        CASE_END
     END_SWITCH
+    IF_INT_EQUAL(GSW(1717), 25)
+        RETURN
+    END_IF
+    CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
+    CALL(urouro_init_func, STRING("me"), LW(0), LW(2), FLOAT(100.0f), FLOAT(30.0f), 0)
+    CALL(urouro_main_func, STRING("me"))
     RETURN
 EVT_END()
 
-/**
- * Talk event of sailor A: one line per story stage (gor_00_03_01 and on),
- * picked with CASE_LESS on the story progress.
- */
+/** AP: suifu_a_talk as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(suifu_a_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG0_07_GOOMBELLA_JOINS)
-            CALL(evt_msg_print, 0, STRING("gor_00_03_01"), 0, STRING("me"))
-        CASE_LESS(STG1_17_FATHER_SON_REUNITED)
-            CALL(evt_msg_print, 0, STRING("gor_00_03_02"), 0, STRING("me"))
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_00_03_03"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_00_03_04"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("gor_00_03_05"), 0, STRING("me"))
-        CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
-            CALL(evt_msg_print, 0, STRING("gor_00_03_06"), 0, STRING("me"))
-        CASE_LESS(STG4_32_CHATTING_WITH_FLAVIO)
+    IF_INT_LESS(GSW(1700), 7)
+        CALL(evt_msg_print, 0, STRING("gor_00_03_01"), 0, STRING("me"))
+        RETURN
+    END_IF
+    SWITCH(GSW(1705))
+        CASE_LESS(1)
             CALL(evt_msg_print, 0, STRING("gor_00_03_07"), 0, STRING("me"))
-        CASE_LESS(STG4_33_MEET_BOBBERY)
+            RETURN
+        CASE_END
+        CASE_LESS(7)
             CALL(evt_msg_print, 0, STRING("gor_00_03_08"), 0, STRING("me"))
-        CASE_LESS(STG4_37_TO_THE_PORT)
-            CALL(evt_msg_print, 0, STRING("gor_00_03_08_01"), 0, STRING("me"))
-        CASE_LESS(STG4_END_OFF_TO_THE_KEYS)
-            CALL(evt_msg_print, 0, STRING("gor_00_03_08_02"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("gor_00_03_09"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("gor_00_03_10"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
-            CALL(evt_msg_print, 0, STRING("gor_00_03_11"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("gor_00_03_12"), 0, STRING("me"))
+            RETURN
+        CASE_END
     END_SWITCH
+    IF_INT_GREATER_OR_EQUAL(GSW(1708), 18)
+        CALL(evt_msg_print, 0, STRING("gor_00_03_12"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("gor_00_03_02"), 0, STRING("me"))
     RETURN
 EVT_END()
 
-/**
- * Init event of sailor B: hidden below the map before Goombella joins,
- * at (-191, 15, 36) during the Bowser interlude (Chapter 4), otherwise at (0, 15, -300).
- */
+/** AP: suifu_b_init as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(suifu_b_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG0_07_GOOMBELLA_JOINS)
-            CALL(evt_npc_set_ry, STRING("me"), 270)
-            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
-        CASE_EQUAL(STG4_15_07_BOWSER_ACTION_STAGE)
-            CALL(evt_npc_set_position, STRING("me"), -191, 15, 36)
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-            CALL(evt_npc_change_interrupt, STRING("me"), 1, 0)
-            CALL(evt_npc_restart_regular_event, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-            CALL(evt_npc_set_position, STRING("me"), 0, 15, -300)
-    END_SWITCH
+    IF_INT_LESS(GSW(1700), 7)
+        CALL(evt_npc_set_ry, STRING("me"), 270)
+        CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1715), 12)
+        CALL(evt_npc_set_position, STRING("me"), -191, 15, 36)
+        CALL(evt_npc_set_ry, STRING("me"), 90)
+        CALL(evt_npc_change_interrupt, STRING("me"), 1, 0)
+        CALL(evt_npc_restart_regular_event, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_npc_set_ry, STRING("me"), 90)
+    CALL(evt_npc_set_position, STRING("me"), 0, 15, -300)
     RETURN
 EVT_END()
 
-/**
- * Regular event of sailor B: from Chapter 1 on he wanders around his spot with urouro_main_func,
- * except during Chapter 4's Flavio scene and at the Chapter 5 departure.
- */
+/** AP: suifu_b_regl as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(suifu_b_regl)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
-        CASE_EQUAL(STG5_58_FAIR_WINDS)
-        CASE_GREATER_OR_EQUAL(STG1_00_PETAL_MEADOWS)
-            CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
-            CALL(urouro_init_func, STRING("me"), LW(0), LW(2), FLOAT(100.0f), FLOAT(30.0f), 0)
-            CALL(urouro_main_func, STRING("me"))
+    SWITCH(GSW(1705))
+        CASE_BETWEEN(1, 7)
+            RETURN
+        CASE_END
     END_SWITCH
+    IF_INT_EQUAL(GSW(1717), 25)
+        RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1701), 1)
+        CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
+        CALL(urouro_init_func, STRING("me"), LW(0), LW(2), FLOAT(100.0f), FLOAT(30.0f), 0)
+        CALL(urouro_main_func, STRING("me"))
+        RETURN
+    END_IF
     RETURN
 EVT_END()
 
-/** Talk event of sailor B: one line per story stage (gor_00_04_01 to gor_00_04_12). */
+/** AP: suifu_b_talk as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(suifu_b_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG0_07_GOOMBELLA_JOINS)
-            CALL(evt_msg_print, 0, STRING("gor_00_04_01"), 0, STRING("me"))
-        CASE_LESS(STG1_17_FATHER_SON_REUNITED)
-            CALL(evt_msg_print, 0, STRING("gor_00_04_02"), 0, STRING("me"))
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_00_04_03"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_00_04_04"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("gor_00_04_05"), 0, STRING("me"))
-        CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
-            CALL(evt_msg_print, 0, STRING("gor_00_04_06"), 0, STRING("me"))
-        CASE_LESS(STG4_32_CHATTING_WITH_FLAVIO)
+    IF_INT_LESS(GSW(1700), 7)
+        CALL(evt_msg_print, 0, STRING("gor_00_04_01"), 0, STRING("me"))
+        RETURN
+    END_IF
+    SWITCH(GSW(1705))
+        CASE_LESS(1)
             CALL(evt_msg_print, 0, STRING("gor_00_04_07"), 0, STRING("me"))
-        CASE_LESS(STG4_33_MEET_BOBBERY)
+            RETURN
+        CASE_END
+        CASE_LESS(7)
             CALL(evt_msg_print, 0, STRING("gor_00_04_08"), 0, STRING("me"))
-        CASE_LESS(STG4_37_TO_THE_PORT)
-            CALL(evt_msg_print, 0, STRING("gor_00_04_08_01"), 0, STRING("me"))
-        CASE_LESS(STG4_END_OFF_TO_THE_KEYS)
-            CALL(evt_msg_print, 0, STRING("gor_00_04_08_02"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("gor_00_04_09"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("gor_00_04_10"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
-            CALL(evt_msg_print, 0, STRING("gor_00_04_11"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("gor_00_04_12"), 0, STRING("me"))
+            RETURN
+        CASE_END
     END_SWITCH
+    IF_INT_GREATER_OR_EQUAL(GSW(1708), 18)
+        CALL(evt_msg_print, 0, STRING("gor_00_04_12"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("gor_00_04_02"), 0, STRING("me"))
     RETURN
 EVT_END()
 
 /** Init event of sailor D: only during Chapter 4's Flavio scene, when he stands at (125, 49, 20). */
 static EVT_BEGIN(suifu_d_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
+    SWITCH(GSW(1705))
+        CASE_BETWEEN(1, 7)
             CALL(evt_npc_set_position, STRING("me"), 125, 49, 20)
     END_SWITCH
     RETURN
@@ -1375,9 +1340,9 @@ static f32 accdec_type(s32 step, s32 total, f32 start, f32 end) {
 }
 
 /**
- * Builds the list of food items Mario carries for Sailor Bob-omb A's Trouble Center request:
- * every pouch item that is a recipe dish or ingredient (0xB3 to 0xEB,
- * plus the plain restoratives 0x94 to 0xA0 and several ingredients), terminated with -1.
+ * AP: builds the list of items Mario can hand Sailor Bob-omb A for his Trouble Center request. The
+ * Archipelago mod makes the request ask for the Walrus Whiskers (a key item), so the list holds every
+ * Walrus Whiskers among the key items, terminated with -1.
  * Returns the count in args[0] and the table pointer in LW(10).
  */
 static USER_FUNC(make_itemsel_table) {
@@ -1387,39 +1352,62 @@ static USER_FUNC(make_itemsel_table) {
     s32 count;
     s32 i;
 
-    itemsel_table_ram = _mapAlloc((MAX_HELD_ITEMS + 1) * sizeof(s32));
+    itemsel_table_ram = _mapAlloc((MAX_KEY_ITEMS + 1) * sizeof(s32));
     p = itemsel_table_ram;
     count = 0;
-    for (i = 0; i < MAX_HELD_ITEMS; i++) {
-        s32 item = pouch->heldItems[i];
+    for (i = 0; i < MAX_KEY_ITEMS; i++) {
+        s32 item = pouch->keyItems[i];
 
-        if (item >= ITEM_SHROOM_FRY && item < ITEM_AUDIENCE_CAN) {
+        if (item == ITEM_AP_WALRUS_WHISKERS) {
             *p++ = item;
             count++;
-        }
-        if (item >= ITEM_MUSHROOM && item < ITEM_POINT_SWAP) {
-            *p++ = item;
-            count++;
-        }
-        switch (item) {
-            case ITEM_COCONUT:
-            case ITEM_DRIED_BOUQUET:
-            case ITEM_MYSTIC_EGG:
-            case ITEM_GOLDEN_LEAF:
-            case ITEM_KEEL_MANGO:
-            case ITEM_FRESH_PASTA:
-            case ITEM_HOT_SAUCE:
-            case ITEM_TURTLEY_LEAF:
-            case ITEM_HORSETAIL:
-            case ITEM_PEACHY_PEACH:
-                *p++ = item;
-                count++;
-                break;
         }
     }
     *p = -1;
     evtSetValue(event, args[0], count);
     event->lwData[10] = (EvtWord)itemsel_table_ram;
+    return EVT_RETURN_DONE;
+}
+
+/** AP: reads one byte of the AP settings block: args[0] is its offset (AP_SETTING_*), args[1] gets the value. */
+static USER_FUNC(ap_evt_get_setting) {
+    EvtWord* args = event->args;
+
+    evtSetValue(event, args[1], ((volatile u8*)AP_SETTINGS)[evtGetValue(event, args[0])]);
+    return EVT_RETURN_DONE;
+}
+
+/** AP: shows the trouble reward above Mario, has him take it and removes it again. */
+static EVT_BEGIN(ap_irai_complete_reward)
+    CALL(evt_item_get_item, STRING("irai_c"))
+    WAIT_MS(800)
+    CALL(evt_item_delete, STRING("irai_c"))
+    CALL(ap_irai_complete_item_delete)
+    RETURN
+EVT_END()
+
+/**
+ * AP: hands out a trouble reward the AP way: enters item args[0] as "irai_c" at Mario's position, runs
+ * ap_irai_complete_reward and waits until that has removed it. (The mod's irai_complete_item_get.)
+ */
+static USER_FUNC(ap_irai_complete_item_get) {
+    if (isFirstCall) {
+        MarioWork* mario = marioGetPtr();
+
+        ap_irai_item = itemEntry(mario->position.x, mario->position.y, mario->position.z, "irai_c",
+                                 evtGetValue(event, event->args[0]), 16, -1, NULL);
+        evtEntry(ap_irai_complete_reward, 0, 0);
+        return EVT_RETURN_BLOCK;
+    }
+    if (ap_irai_item != NULL) {
+        return EVT_RETURN_BLOCK;
+    }
+    return EVT_RETURN_DONE;
+}
+
+/** AP: tells ap_irai_complete_item_get that the reward has been taken. */
+static USER_FUNC(ap_irai_complete_item_delete) {
+    ap_irai_item = NULL;
     return EVT_RETURN_DONE;
 }
 
@@ -1445,56 +1433,50 @@ static EVT_BEGIN(suifubomb_a_urouro2)
     RETURN
 EVT_END()
 
-/**
- * Init event of sailor Bob-omb A: places him on the pier by story stage (at (-160, 15, 207) during the Bowser
- * interlude).
- */
+/** AP: suifubomb_a_init as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(suifubomb_a_init)
-    CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG0_07_GOOMBELLA_JOINS)
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-            CALL(evt_npc_set_position, STRING("me"), -215, 15, 175)
-        CASE_EQUAL(STG4_15_07_BOWSER_ACTION_STAGE)
-            CALL(evt_npc_set_position, STRING("me"), -160, 15, 207)
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-            CALL(evt_npc_change_interrupt, STRING("me"), 1, 0)
-            CALL(evt_npc_restart_regular_event, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-            CALL(evt_npc_set_position, STRING("me"), -215, 15, -150)
-    END_SWITCH
+    IF_INT_LESS(GSW(1700), 7)
+        CALL(evt_npc_set_ry, STRING("me"), 90)
+        CALL(evt_npc_set_position, STRING("me"), -215, 15, 175)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1715), 12)
+        CALL(evt_npc_set_position, STRING("me"), -160, 15, 207)
+        CALL(evt_npc_set_ry, STRING("me"), 90)
+        CALL(evt_npc_change_interrupt, STRING("me"), 1, 0)
+        CALL(evt_npc_restart_regular_event, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_npc_set_ry, STRING("me"), 90)
+    CALL(evt_npc_set_position, STRING("me"), -215, 15, -150)
     RETURN
 EVT_END()
 
-/**
- * Regular event of sailor Bob-omb A: before Goombella joins he wanders around his spot,
- * during the Flavio scene he stays put, otherwise he paces the pier (suifubomb_a_urouro2).
- */
+/** AP: suifubomb_a_regl as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(suifubomb_a_regl)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG0_07_GOOMBELLA_JOINS)
-            CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
-            CALL(urouro_init_func, STRING("me"), LW(0), LW(2), FLOAT(100.0f), FLOAT(30.0f), 0)
-            CALL(urouro_main_func, STRING("me"))
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
+    IF_INT_LESS(GSW(1700), 7)
+        CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
+        CALL(urouro_init_func, STRING("me"), LW(0), LW(2), FLOAT(100.0f), FLOAT(30.0f), 0)
+        CALL(urouro_main_func, STRING("me"))
+        RETURN
+    END_IF
+    SWITCH(GSW(1705))
+        CASE_BETWEEN(1, 7)
+            RETURN
+        CASE_END
         CASE_DEFAULT
             CALL_CHILD(suifubomb_a_urouro2)
+        CASE_END
     END_SWITCH
     RETURN
 EVT_END()
 
-/**
- * Talk event of sailor Bob-omb A. While TROUBLE_IM_HUNGRY is the accepted trouble, the first talk takes the
- * request (GSWF_TROUBLE_WORK(0)) and later talks let Mario pick an item to hand over (make_itemsel_table), for 11
- * coins, which ends the trouble. Otherwise one line per story stage (gor_00_01_01 on), with a short pose scene
- * before STG4_32_CHATTING_WITH_FLAVIO.
- */
+/** AP: suifubomb_a_talk with the Archipelago mod's version from word 91 on (vanilla: decomp main branch). */
 static EVT_BEGIN(suifubomb_a_talk)
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_IM_HUNGRY)
-        IF_INT_EQUAL(GSWF_TROUBLE_WORK(0), 0)
+    IF_INT_EQUAL(GSW(1736), 1)
+        IF_INT_EQUAL(GSW(1766), 0)
             CALL(evt_msg_print, 0, STRING("irai_06_001"), 0, STRING("me"))
-            SET_VALUE(GSWF_TROUBLE_WORK(0), 1)
+            SET_VALUE(GSW(1766), 1)
         ELSE
             CALL(evt_msg_print, 0, STRING("irai_06_002"), 0, STRING("me"))
             CALL(make_itemsel_table, LW(11))
@@ -1515,54 +1497,45 @@ static EVT_BEGIN(suifubomb_a_talk)
                 RETURN
             END_IF
             CALL(evt_pouch_remove_item, LW(0), LW(1))
-            CALL(evt_msg_print, 0, STRING("irai_06_003"), 0, STRING("me"))
-            CALL(evt_sub_get_coin, 11)
+            CALL(evt_msg_print, 0, STRING("suifubomb_a_walrus"), 0, STRING("me"))
+            CALL(ap_irai_complete_item_get, 11)
             CALL(evt_msg_print, 0, STRING("irai_06_005"), 0, STRING("me"))
             SET_VALUE(GSW_TROUBLE_ACCEPTED, TROUBLE_NONE)
-            SET_VALUE(GSWF_TROUBLE_DONE(TROUBLE_IM_HUNGRY), 1)
+            SET_VALUE(GSW(1736), 2)
             CALL(evt_msg_print, 0, STRING("sys_request_finish"), 0, 0)
         END_IF
         RETURN
     END_IF
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG0_07_GOOMBELLA_JOINS)
-            CALL(evt_msg_print, 0, STRING("gor_00_01_01"), 0, STRING("me"))
-        CASE_LESS(STG1_17_FATHER_SON_REUNITED)
-            CALL(evt_msg_print, 0, STRING("gor_00_01_02"), 0, STRING("me"))
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_00_01_03"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_00_01_04"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("gor_00_01_05"), 0, STRING("me"))
-        CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
-            CALL(evt_msg_print, 0, STRING("gor_00_01_06"), 0, STRING("me"))
-        CASE_LESS(STG4_32_CHATTING_WITH_FLAVIO)
-#if VERSION < VERSION_US
-            CALL(evt_mario_dispflag_onoff, 1, MARIO_DISP_FLAG_POSE_LOCK)
-#endif
+    IF_INT_LESS(GSW(1700), 7)
+        CALL(evt_msg_print, 0, STRING("gor_00_01_01"), 0, STRING("me"))
+        RETURN
+    END_IF
+    SWITCH(GSW(1705))
+        CASE_LESS(1)
             CALL(evt_msg_print, 0, STRING("gor_00_01_07"), 0, STRING("me"))
             CALL(evt_mario_set_pose, STRING("M_I_2"))
             WAIT_MS(1000)
             CALL(evt_msg_print, 0, STRING("gor_00_01_07_01"), 0, STRING("me"))
-#if VERSION < VERSION_US
-            CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_POSE_LOCK)
-#endif
-        CASE_LESS(STG4_33_MEET_BOBBERY)
+            RETURN
+        CASE_END
+        CASE_LESS(2)
             CALL(evt_msg_print, 0, STRING("gor_00_01_08"), 0, STRING("me"))
-        CASE_LESS(STG4_37_TO_THE_PORT)
+            RETURN
+        CASE_END
+        CASE_LESS(6)
             CALL(evt_msg_print, 0, STRING("gor_00_01_08_01"), 0, STRING("me"))
-        CASE_LESS(STG4_END_OFF_TO_THE_KEYS)
+            RETURN
+        CASE_END
+        CASE_LESS(7)
             CALL(evt_msg_print, 0, STRING("gor_00_01_08_02"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("gor_00_01_09"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("gor_00_01_10"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
-            CALL(evt_msg_print, 0, STRING("gor_00_01_11"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("gor_00_01_12"), 0, STRING("me"))
+            RETURN
+        CASE_END
     END_SWITCH
+    IF_INT_GREATER_OR_EQUAL(GSW(1708), 18)
+        CALL(evt_msg_print, 0, STRING("gor_00_01_12"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("gor_00_01_02"), 0, STRING("me"))
     RETURN
 EVT_END()
 
@@ -1586,7 +1559,7 @@ static EVT_BEGIN(suifubomb_b_init)
     CALL(evt_npc_set_position, STRING("me"), -250, 15, -350)
     CALL(evt_npc_set_ry, STRING("me"), 90)
     CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_15_07_BOWSER_ACTION_STAGE)
+    IF_INT_EQUAL(GSW(1715), 12)
         CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
         CALL(evt_npc_set_ry, STRING("me"), 90)
         CALL(evt_npc_change_interrupt, STRING("me"), 1, 0)
@@ -1595,86 +1568,91 @@ static EVT_BEGIN(suifubomb_b_init)
     RETURN
 EVT_END()
 
-/**
- * Regular event of sailor Bob-omb B: before Goombella joins he paces z=-350
- * until the X-Naut ambush has been seen; at most other stages he keeps pacing (suifubomb_b_urouro2),
- * and he stays put during Chapter 4's Flavio scene.
- */
+/** AP: suifubomb_b_regl as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(suifubomb_b_regl)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG0_07_GOOMBELLA_JOINS)
-            IF_INT_EQUAL(GSWF_GOR_00_GOOMBELLA_ASSAULT_STARTED, 1)
-                RETURN
+    IF_INT_LESS(GSW(1700), 7)
+        IF_INT_EQUAL(GSWF(1179), 1)
+            RETURN
+        END_IF
+        LOOP(0)
+            CALL(evt_npc_move_position, STRING("me"), 450, -175, 0, FLOAT(40.0f), 0)
+            WAIT_MS(1000)
+            CALL(evt_npc_move_position, STRING("me"), -200, -175, 0, FLOAT(40.0f), 0)
+            IF_INT_EQUAL(GSWF(1179), 1)
+                BREAK_LOOP
             END_IF
-            LOOP(0)
-                CALL(evt_npc_move_position, STRING("me"), 0, -350, 0, FLOAT(40.0f), 0)
-                WAIT_MS(1000)
-                CALL(evt_npc_move_position, STRING("me"), -250, -350, 0, FLOAT(40.0f), 0)
-                IF_INT_EQUAL(GSWF_GOR_00_GOOMBELLA_ASSAULT_STARTED, 1)
-                    BREAK_LOOP
-                END_IF
-                WAIT_MS(1000)
-                IF_INT_EQUAL(GSWF_GOR_00_GOOMBELLA_ASSAULT_STARTED, 1)
-                    BREAK_LOOP
-                END_IF
-            END_LOOP
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-        CASE_LESS(STG4_32_CHATTING_WITH_FLAVIO)
-            CALL_CHILD(suifubomb_b_urouro2)
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
-        CASE_GREATER(STG4_END_OFF_TO_THE_KEYS)
-            CALL_CHILD(suifubomb_b_urouro2)
-    END_SWITCH
+            WAIT_MS(1000)
+            IF_INT_EQUAL(GSWF(1179), 1)
+                BREAK_LOOP
+            END_IF
+        END_LOOP
+        CALL(evt_npc_set_ry, STRING("me"), 90)
+        RETURN
+        END_IF
+    IF_INT_LESS(GSW(1705), 1)
+        CALL_CHILD(suifubomb_b_urouro2)
+        RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1705), 1)
+        IF_INT_LESS_OR_EQUAL(GSW(1705), 7)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_GREATER(GSW(1705), 7)
+        CALL_CHILD(suifubomb_b_urouro2)
+        RETURN
+    END_IF
     RETURN
 EVT_END()
 
-/** Talk event of sailor Bob-omb B: one line per story stage (gor_00_02_01 to gor_00_02_12). */
+/** AP: suifubomb_b_talk as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(suifubomb_b_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG0_07_GOOMBELLA_JOINS)
-            CALL(evt_msg_print, 0, STRING("gor_00_02_01"), 0, STRING("me"))
-        CASE_LESS(STG1_17_FATHER_SON_REUNITED)
-            CALL(evt_msg_print, 0, STRING("gor_00_02_02"), 0, STRING("me"))
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_00_02_03"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_00_02_04"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("gor_00_02_05"), 0, STRING("me"))
-        CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
-            CALL(evt_msg_print, 0, STRING("gor_00_02_06"), 0, STRING("me"))
-        CASE_LESS(STG4_32_CHATTING_WITH_FLAVIO)
+    IF_INT_LESS(GSW(1700), 7)
+        CALL(evt_msg_print, 0, STRING("gor_00_02_01"), 0, STRING("me"))
+        RETURN
+    END_IF
+    SWITCH(GSW(1705))
+        CASE_LESS(1)
             CALL(evt_msg_print, 0, STRING("gor_00_02_07"), 0, STRING("me"))
-        CASE_LESS(STG4_33_MEET_BOBBERY)
+            RETURN
+        CASE_END
+        CASE_LESS(7)
             CALL(evt_msg_print, 0, STRING("gor_00_02_08"), 0, STRING("me"))
-        CASE_LESS(STG4_37_TO_THE_PORT)
-            CALL(evt_msg_print, 0, STRING("gor_00_02_08_01"), 0, STRING("me"))
-        CASE_LESS(STG4_END_OFF_TO_THE_KEYS)
-            CALL(evt_msg_print, 0, STRING("gor_00_02_08_02"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("gor_00_02_09"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("gor_00_02_10"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
-            CALL(evt_msg_print, 0, STRING("gor_00_02_11"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("gor_00_02_12"), 0, STRING("me"))
+            RETURN
+        CASE_END
     END_SWITCH
+    IF_INT_GREATER_OR_EQUAL(GSW(1708), 18)
+        CALL(evt_msg_print, 0, STRING("gor_00_02_12"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("gor_00_02_02"), 0, STRING("me"))
     RETURN
 EVT_END()
 
-/** Init event of sailor Bob-omb C: only present during Chapter 4's Flavio scene, standing at (140, 15, 200). */
+/** AP: suifubomb_c_init as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(suifubomb_c_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
+    IF_INT_GREATER_OR_EQUAL(GSW(1705), 1)
+        IF_INT_LESS(GSW(1717), 24)
             CALL(evt_npc_set_position, STRING("me"), 140, 15, 200)
-    END_SWITCH
+        END_IF
+    END_IF
     RETURN
 EVT_END()
 
-/** Talk event of sailor Bob-omb C during Chapter 4's Flavio scene (mac_4_028). */
+/** AP: suifubomb_c_talk as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(suifubomb_c_talk)
-    CALL(evt_msg_print, 0, STRING("mac_4_028"), 0, STRING("me"))
+    IF_INT_LESS(GSW(1705), 7)
+        CALL(evt_msg_print, 0, STRING("gor_00_02_02"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("keelhaul_return"), 0, STRING("me"))
+    CALL(evt_msg_select, 0, STRING("keelhaul_return_yn"))
+    IF_INT_EQUAL(LW(0), 0)
+        CALL(evt_msg_print_add, 0, STRING("keelhaul_return_yes"))
+        CALL(evt_bero_mapchange, STRING("muj_01"), 0)
+    ELSE
+        CALL(evt_msg_print_add, 0, STRING("keelhaul_return_no"))
+    END_IF
     RETURN
 EVT_END()
 
@@ -1684,13 +1662,13 @@ EVT_END()
  * at STG4_37_TO_THE_PORT he stands at (100, 50, 80), otherwise he waits hidden below the map.
  */
 static EVT_BEGIN(sanders_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
+    SWITCH(GSW(1705))
+        CASE_BETWEEN(1, 7)
             CALL(evt_npc_entry, STRING("サンダース"), STRING("c_bomt_n")) // Admiral Bobbery
             CALL(evt_npc_set_tribe, STRING("サンダース"), STRING("サンダース"))
             CALL(evt_npc_set_ry, STRING("サンダース"), 90)
             CALL(evt_npc_change_interrupt, STRING("サンダース"), 6, PTR(sanders_talk))
-            IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_37_TO_THE_PORT)
+            IF_INT_EQUAL(GSW(1705), 6)
                 CALL(evt_npc_set_position, STRING("サンダース"), 100, 50, 80)
             ELSE
                 CALL(evt_npc_set_position, STRING("サンダース"), 0, -1000, 0)
@@ -1705,17 +1683,16 @@ static EVT_BEGIN(sanders_talk)
     RETURN
 EVT_END()
 
-/**
- * Init event of Cortez (korutesu): from STG5_58_FAIR_WINDS onward (except at the end credits) he stands at
- * (210, 40, 92) facing 270 degrees.
- */
+/** AP: korutesu_init as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(korutesu_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG9_01_END_CREDITS)
-        CASE_GREATER_OR_EQUAL(STG5_58_FAIR_WINDS)
-            CALL(evt_npc_set_ry, STRING("me"), 270)
-            CALL(evt_npc_set_position, STRING("me"), 210, 40, 92)
-    END_SWITCH
+    IF_INT_EQUAL(GSW(1708), 20)
+        RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 25)
+        CALL(evt_npc_set_ry, STRING("me"), 270)
+        CALL(evt_npc_set_position, STRING("me"), 210, 40, 92)
+        RETURN
+    END_IF
     RETURN
 EVT_END()
 
@@ -1743,8 +1720,8 @@ EVT_END()
  * and sets tentyou_talk as his talk event.
  */
 EVT_BEGIN(tentyou_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
+    SWITCH(GSW(1705))
+        CASE_BETWEEN(1, 7)
             CALL(evt_npc_entry, STRING("店長"), STRING("c_gshop_m")) // Thriff T. (Toad Bros. Bazaar)
             CALL(evt_npc_set_tribe, STRING("店長"), STRING("店員男"))
             CALL(evt_npc_set_ry, STRING("店長"), 90)
@@ -1759,8 +1736,8 @@ EVT_END()
 
 /** Talk event of the shop manager during Chapter 4's Flavio scene (mac_4_029_01). */
 static EVT_BEGIN(tentyou_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
+    SWITCH(GSW(1705))
+        CASE_BETWEEN(1, 7)
             CALL(evt_msg_print, 0, STRING("mac_4_029_01"), 0, STRING("me"))
     END_SWITCH
     RETURN
@@ -1771,8 +1748,8 @@ EVT_END()
  * and sets tenin_talk as her talk event.
  */
 EVT_BEGIN(tenin_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
+    SWITCH(GSW(1705))
+        CASE_BETWEEN(1, 7)
             CALL(evt_npc_entry, STRING("店員"), STRING("c_gshop_w")) // a Toad of the Keelhaul Key crew
             CALL(evt_npc_set_tribe, STRING("店員"), STRING("店員女"))
             CALL(evt_npc_set_ry, STRING("店員"), 90)
@@ -1787,8 +1764,8 @@ EVT_END()
 
 /** Talk event of the shop clerk during Chapter 4's Flavio scene (mac_4_029_02). */
 static EVT_BEGIN(tenin_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
+    SWITCH(GSW(1705))
+        CASE_BETWEEN(1, 7)
             CALL(evt_msg_print, 0, STRING("mac_4_029_02"), 0, STRING("me"))
     END_SWITCH
     RETURN
@@ -1800,10 +1777,10 @@ EVT_END()
  * his talk event.
  */
 static EVT_BEGIN(borodo2_init)
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_FIND_THIS_GUY)
-        IF_INT_EQUAL(GSWF_TROUBLE_WORK(0), 1)
-            IF_INT_EQUAL(GSWF_TROUBLE_WORK(1), 1)
-                IF_INT_EQUAL(GSWF_TROUBLE_WORK(2), 0)
+    IF_INT_EQUAL(GSW(1734), 1)
+        IF_INT_EQUAL(GSW(1764), 2)
+            IF_INT_EQUAL(GSW(1764), 2)
+                IF_INT_EQUAL(GSW(1764), 2)
                     CALL(evt_npc_entry, STRING("ボロドー２"), STRING("c_borodo_n")) // Larson, the thief from Goomther's request
                     CALL(evt_npc_set_tribe, STRING("ボロドー２"), STRING("盗賊"))
                     CALL(evt_npc_flag_onoff, 1, STRING("ボロドー２"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
@@ -1838,24 +1815,15 @@ EVT_END()
 /** Talk event of Borodo for Trouble Center job 4 (irai_04_004): sets GSWF_TROUBLE_WORK_2 and starts borodo2_escape. */
 static EVT_BEGIN(borodo2_talk)
     CALL(evt_msg_print, 0, STRING("irai_04_004"), 0, STRING("me"))
-    SET_VALUE(GSWF_TROUBLE_WORK(2), 1)
+    SET_VALUE(GSW(1764), 3)
     SPAWN_EVENT(borodo2_escape)
     RETURN
 EVT_END()
 
-/**
- * Init event of Lumpy (Mokorim, the coin investor):
- * from the pedestal step of the prologue to the end of Chapter 3 and again
- * from STG6_56_ROGUEPORT_STATION on he stands at (525, 15, -270) facing left.
- */
+/** AP: mokorim_init with the Archipelago mod's version from word 2 on (vanilla: decomp main branch). */
 static EVT_BEGIN(mokorim_init)
     CALL_CHILD(npc_init_evt)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG0_15_THE_PEDESTAL, STG3_END_TO_STAGE_4)
-            CALL(evt_npc_set_position, STRING("me"), 525, 15, -270)
-        CASE_GREATER_OR_EQUAL(STG6_56_ROGUEPORT_STATION)
-            CALL(evt_npc_set_position, STRING("me"), 525, 15, -270)
-    END_SWITCH
+    CALL(evt_npc_set_position, STRING("me"), 525, 15, -270)
     CALL(evt_npc_set_ry, STRING("me"), 270)
     RETURN
 EVT_END()
@@ -1868,8 +1836,8 @@ EVT_END()
  */
 static EVT_BEGIN(mokorim_talk)
     SET_VALUE(LF(15), 0)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG0_15_THE_PEDESTAL, STG3_END_TO_STAGE_4)
+    SWITCH(GSW(1706))
+        CASE_BETWEEN(0, 48)
 
             // Lumpy has already received three investments: he only thanks Mario.
             IF_INT_EQUAL(GSW_GOR_LUMPY_INVESTMENT_COUNT, 3)
@@ -1959,7 +1927,7 @@ static EVT_BEGIN(mokorim_talk)
             WAIT_MS(500)
 
         // After the Rogueport station chapter: Lumpy has returned from the desert.
-        CASE_GREATER_OR_EQUAL(STG6_56_ROGUEPORT_STATION)
+        CASE_GREATER_OR_EQUAL(49)
 
             // First return visit: Lumpy reveals he struck oil and shares his story.
             IF_INT_EQUAL(GSWF_GOR_LUMPY_REPAYMENT_DONE, 0)
@@ -2091,16 +2059,14 @@ static EVT_BEGIN(baba_init)
     RETURN
 EVT_END()
 
-/**
- * Init event of Luigi (the Luigi diary NPC): between STG5_43_X_NAUTS_RETREAT
- * and STG6_53_THE_REAL_GARNET_STAR he stands at (420, 15, -210) facing left.
- */
+/** AP: luigi_init as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(luigi_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_43_X_NAUTS_RETREAT, STG6_53_THE_REAL_GARNET_STAR)
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 18)
+        IF_INT_LESS_OR_EQUAL(GSW(1706), 42)
             CALL(evt_npc_set_position, STRING("me"), 420, 15, -210)
             CALL(evt_npc_set_ry_lr, STRING("me"), 0)
-    END_SWITCH
+        END_IF
+    END_IF
     RETURN
 EVT_END()
 
@@ -2127,20 +2093,18 @@ static NpcSetupInfo luigiEnt[] = {
     {0},
 };
 
-/**
- * Enters Luigi ("c_luigi") and his companion Rakugan ("c_lp_pansy") with their NPC setup tables,
- * between STG5_43_X_NAUTS_RETREAT and STG6_53_THE_REAL_GARNET_STAR.
- */
+/** AP: luigi_npcEnt as rewritten by the Archipelago mod (vanilla: decomp main branch). */
 static EVT_BEGIN(luigi_npcEnt)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_43_X_NAUTS_RETREAT, STG6_53_THE_REAL_GARNET_STAR)
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 18)
+        IF_INT_LESS_OR_EQUAL(GSW(1706), 42)
             CALL(evt_npc_entry, STRING("ルイージ"), STRING("c_luigi"))
             CALL(evt_npc_set_tribe, STRING("ルイージ"), STRING("ルイージ"))
             CALL(evt_npc_setup, PTR(luigiEnt))
             CALL(evt_npc_entry, STRING("ラクガン"), STRING("c_lp_pansy"))
             CALL(evt_npc_set_tribe, STRING("ラクガン"), STRING("ラクガン"))
             CALL(evt_npc_setup, PTR(rakganEnt))
-    END_SWITCH
+        END_IF
+    END_IF
     RETURN
 EVT_END()
 
@@ -2923,7 +2887,7 @@ EVT_BEGIN(enter_gorotsuki_town)
     BEGIN_INLINE_EVENT
         CALL(evt_telop_entry, 0)
     END_INLINE_EVENT
-    SET_VALUE(GSW_STORY_PROGRESS, STG0_03_TO_ROGUEPORT)
+    SET_VALUE(GSW(1700), STG0_03_TO_ROGUEPORT)
 #if VERSION >= VERSION_JP
     CALL(evt_bero_set_mario_bottomless_respawn_pos_to_current_mario_pos)
 #endif
@@ -3039,7 +3003,7 @@ static EVT_BEGIN(christine_osoware)
     // Goombella threatens to scream. Story set to the Goombella assault; the crowd of X-Naut extras is created.
     CALL(evt_msg_print, 0, STRING("mac_0_021"), 0, STRING("クリスチーヌ"))
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG0_04_GOOMBELLA_ASSAULTED)
+    SET_VALUE(GSW(1700), STG0_04_GOOMBELLA_ASSAULTED)
     CALL(evt_mario_key_onoff, 1)
 #if VERSION >= VERSION_US
     CALL(evt_nannpc_init, PTR(nannpc_entry_data), 0, 0, 0, 400)
@@ -3197,7 +3161,7 @@ EVT_BEGIN(gundan1000tai_beforebattle)
     CALL(evt_npc_set_ry, STRING("第三勢力部下Ａ"), 270)
     CALL(evt_npc_set_position, STRING("第三勢力部下Ｂ"), 130, 15, -330)
     CALL(evt_npc_set_ry, STRING("第三勢力部下Ｂ"), 270)
-    SET_VALUE(GSW_STORY_PROGRESS, STG0_05_1000_X_NAUTS_BEFORE)
+    SET_VALUE(GSW(1700), STG0_05_1000_X_NAUTS_BEFORE)
     CALL(evt_npc_get_reglid, STRING("ガラの悪い水夫"), LW(0))
     DELETE_EVENT(LW(0))
     CALL(evt_npc_get_reglid, STRING("水夫ボム兵Ｂ"), LW(0))
@@ -4000,7 +3964,7 @@ static EVT_BEGIN(gundan1000tai_afterbattle)
     WAIT_MS(700)
     CALL(evt_msg_print, 0, STRING("mac_0_033"), 0, STRING("第三勢力幹部"))
     WAIT_MS(1000)
-    SET_VALUE(GSW_STORY_PROGRESS, STG0_06_1000_X_NAUTS_AFTER)
+    SET_VALUE(GSW(1700), STG0_06_1000_X_NAUTS_AFTER)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 2000)
     CALL(evt_fade_set_mapchange_type, 0, FADE_OUT_IRIS, 500, FADE_IN_IRIS, 500)
     CALL(evt_bero_mapchange, STRING("gor_01"), STRING("s_bero"))
@@ -4466,8 +4430,14 @@ static EVT_BEGIN(shukko_event)
     CALL(evt_msg_print, 0, STRING("mac_4_095"), 0, STRING("第三部下"))
 
     // Chapter 4 ends with the trip to the Keys; the game moves on to the sailing map.
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_END_OFF_TO_THE_KEYS)
-    CALL(evt_bero_mapchange, STRING("sys_01"), STRING("stg_5"))
+    CALL(ap_evt_get_setting, AP_SETTING_CUTSCENE_SKIP, LW(15))
+    IF_INT_EQUAL(LW(15), 0)
+        SET_VALUE(GSW(1705), 7)
+        CALL(evt_bero_mapchange, STRING("sys_01"), STRING("stg_5"))
+    ELSE
+        SET_VALUE(GSW(1705), 9)
+        CALL(evt_bero_mapchange, STRING("muj_00"), 0)
+    END_IF
     RETURN
 EVT_END()
 
@@ -4784,7 +4754,7 @@ EVT_BEGIN(gorotsuki_kikan)
 #if VERSION >= VERSION_JP
     CALL(evt_bero_set_mario_bottomless_respawn_pos_to_current_mario_pos)
 #endif
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_59_ROGUEPORT_DOCK)
+    SET_VALUE(GSW(1717), 26)
     BEGIN_INLINE_EVENT
         CALL(evt_npc_set_ry, STRING("水夫Ａ"), 270)
         CALL(evt_npc_move_position, STRING("水夫Ａ"), -146, 218, 0, FLOAT(240.0f), 0)
@@ -4913,7 +4883,7 @@ EVT_BEGIN(into_gor_ship)
     CALL(evt_party_set_dir, 0, 90, 0)
     CALL(evt_party_set_dir, 1, 90, 0)
     CALL(evt_npc_set_ry, STRING("コルテス"), 270)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_64_02_F_F_SAIL_OFF)
+    IF_INT_EQUAL(GSW(1709), 8)
         SET_FLOAT_VALUE(LW(4), FLOAT(145.0f))
         ADD_FLOAT(LW(4), LW(10))
         SET_FLOAT_VALUE(LW(5), FLOAT(185.0f))
@@ -4965,7 +4935,7 @@ EVT_BEGIN(into_gor_ship)
     CALL(evt_party_cont_onoff, 1, 1)
 
     // If the couple is aboard, Frankie and Francesca get off the ship.
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_64_02_F_F_SAIL_OFF)
+    IF_INT_EQUAL(GSW(1709), 8)
         CALL_CHILD(mony_peton_event)
     END_IF
 
@@ -5083,7 +5053,7 @@ EVT_END()
  * runs itself; from JP on they are mony_run_away and peton_run_away, restarted as the couple's regular events.
  */
 static EVT_BEGIN(mony_peton_event)
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_64_03_F_F_ARRIVE)
+    SET_VALUE(GSW(1709), 9)
 #if VERSION >= VERSION_US
     SET_VALUE(GF(15), 0)
 #endif
@@ -5436,7 +5406,7 @@ static EVT_BEGIN(gor_00_koopa_evt)
     CALL(evt_msg_print, 0, STRING("kpa_stg4_020"), 0, STRING("mario"))
 
     // Story advances to Bowser at the Rogueport dock; fade out, save and go to the next Bowser scene.
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_15_08_BOWSER_ROGUEPORT_DOCK)
+    SET_VALUE(GSW(1715), 13)
     WAIT_MS(2000)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_fade_entry, FADE_OUT_SPOT_3D, 300, 0, 0, 0)
@@ -5521,7 +5491,7 @@ static EVT_BEGIN(peach_mail)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_cam_shift_reset)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_59_01_A_MAIL_FROM_PEACH)
+    SET_VALUE(GSW(1717), 27)
     CALL(evt_pouch_receive_mail, 4)
     CALL(evt_pouch_open_mail, 4)
     RETURN
@@ -5663,7 +5633,7 @@ static EVT_BEGIN(option_ship_mario)
         CALL(evt_npc_get_position, STRING("コルテス"), LW(1), LW(2), LW(3))
         ADD_FLOAT(LW(1), LW(4))
         CALL(evt_npc_set_position, STRING("コルテス"), LW(1), LW(2), LW(3))
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_64_02_F_F_SAIL_OFF)
+        IF_INT_EQUAL(GSW(1709), 8)
             CALL(evt_npc_get_position, STRING("モニー"), LW(1), LW(2), LW(3))
             ADD_FLOAT(LW(1), LW(4))
             ADD_FLOAT(LW(2), LW(5))
@@ -5924,7 +5894,7 @@ USER_FUNC(npc_all_delete) {
  * It ends once GF(13) is set (korutesu_talk, sailing to Keelhaul Key).
  */
 static EVT_BEGIN(tsumini)
-    IF_INT_LESS_OR_EQUAL(GSW_STORY_PROGRESS, STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
+    IF_INT_LESS_OR_EQUAL(GSW(1715), 10)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ni_03"), MAP_OBJ_FLAG_HIDDEN)
         CALL(evt_hitobj_onoff, STRING("A_ni_03"), 1, 0)
     ELSE
@@ -5958,8 +5928,8 @@ static EVT_BEGIN(tsumini)
         END_IF
         IF_INT_EQUAL(LF(0), 0)
             CALL(funeflag_reset)
-            SWITCH(GSW_STORY_PROGRESS)
-                CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
+            SWITCH(GSW(1705))
+                CASE_BETWEEN(1, 7)
                     CALL(evt_npc_flag_onoff, 1, STRING("マルコ"), NPC_FLAG_NO_DRAW)
                     CALL(evt_npc_flag_onoff, 1, STRING("ガラの悪い水夫"), NPC_FLAG_NO_DRAW)
                     CALL(evt_npc_flag_onoff, 1, STRING("オドオド水夫"), NPC_FLAG_NO_DRAW)
@@ -5973,8 +5943,8 @@ static EVT_BEGIN(tsumini)
             END_SWITCH
         ELSE
             CALL(funeflag_load)
-            SWITCH(GSW_STORY_PROGRESS)
-                CASE_BETWEEN(STG4_32_CHATTING_WITH_FLAVIO, STG4_END_OFF_TO_THE_KEYS)
+            SWITCH(GSW(1705))
+                CASE_BETWEEN(1, 7)
                     CALL(evt_npc_flag_onoff, 0, STRING("マルコ"), NPC_FLAG_NO_DRAW)
                     CALL(evt_npc_flag_onoff, 0, STRING("ガラの悪い水夫"), NPC_FLAG_NO_DRAW)
                     CALL(evt_npc_flag_onoff, 0, STRING("オドオド水夫"), NPC_FLAG_NO_DRAW)
@@ -6903,13 +6873,143 @@ EVT_BEGIN(return_gorotsuki_town)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
     CALL(evt_msg_print, 0, STRING("mac_8_02"), 0, STRING("party"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG9_02_RETURN_TO_ROGUEPORT)
+    SET_VALUE(GSW(1708), 21)
 #if VERSION >= VERSION_JP
     CALL(evt_bero_set_mario_bottomless_respawn_pos_to_current_mario_pos)
 #endif
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_snd_bgm_scope, 0, 0)
+    RETURN
+EVT_END()
+
+/** AP: music for gor_00 by the mod's per-area progress (replaces the init event's music switch). */
+static EVT_BEGIN(ap_gor_00_init_bgm)
+    IF_INT_EQUAL(GSW(1708), 18)
+        CALL(evt_bero_get_entername, LW(0))
+        IF_STR_EQUAL(LW(0), STRING("epilogue2"))
+            CALL(evt_snd_bgmon_f, 768, STRING("BGM_ENDING2"), 800)
+            CALL(evt_snd_bgmoff, 34816)
+            CALL(evt_snd_envoff, 512)
+        ELSE
+            CALL(evt_snd_bgmon_f, 768, STRING("BGM_ENDING2"), 800)
+            CALL(evt_snd_envon, 272, STRING("ENV_STG0_GOR0"))
+        END_IF
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1717), 25)
+        CALL(evt_snd_bgmon_f, 768, STRING("BGM_STG0_GOR1"), 2000)
+        CALL(evt_snd_bgmoff, 30784)
+        CALL(evt_snd_envon, 272, STRING("ENV_STG0_GOR0"))
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1715), 12)
+        CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_KUPPA1"))
+        CALL(evt_snd_bgm_scope, 0, 1)
+        CALL(evt_snd_bgmon, 512, STRING("ENV_STG0_GOR0"))
+        RETURN
+    END_IF
+    SWITCH(GSW(1700))
+        CASE_BETWEEN(0, 3)
+            IF_INT_NOT_EQUAL(GSW(1700), 2)
+                CALL(evt_snd_bgmon, 512, STRING("BGM_STG0_GOR1"))
+            ELSE
+                CALL(evt_snd_bgmon_f, 768, STRING("BGM_STG0_GOR1"), 2000)
+            END_IF
+            CALL(evt_snd_bgm_scope, 0, 1)
+            CALL(evt_snd_envon, 272, STRING("ENV_STG0_GOR0"))
+            RETURN
+        CASE_END
+        CASE_BETWEEN(4, 6)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_DANGER4"))
+            CALL(evt_snd_envoff, 512)
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_NOT_EQUAL(GSWF(1178), 1)
+        CALL(evt_snd_bgmon, 512, STRING("BGM_STG0_GOR1"))
+        CALL(evt_snd_bgmoff, 30720)
+    END_IF
+    CALL(evt_snd_envon, 272, STRING("ENV_STG0_GOR0"))
+    RETURN
+EVT_END()
+
+/** AP: story event for gor_00 by the mod's per-area progress (replaces the init event's story switch). */
+static EVT_BEGIN(ap_gor_00_init_story)
+    SWITCH(GSW(1708))
+        CASE_EQUAL(18)
+            CALL(evt_mario_kill_party, 0)
+            CALL(evt_bero_get_entername, LW(0))
+            IF_STR_EQUAL(LW(0), STRING("epilogue2"))
+                CALL_CHILD(epilogue_npc_entry2)
+                SPAWN_EVENT(epilogue_evt2)
+            ELSE
+                CALL_CHILD(epilogue_npc_entry)
+                SPAWN_EVENT(epilogue_evt)
+            END_IF
+            RETURN
+        CASE_END
+        CASE_EQUAL(20)
+            CALL_CHILD(return_gorotsuki_town_init)
+            SPAWN_EVENT(return_gorotsuki_town)
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_EQUAL(GSW(1717), 25)
+        SPAWN_EVENT(gorotsuki_kikan)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1715), 12)
+        CALL(evt_mario_kill_party, 0)
+        CALL(evt_npc_entry, STRING("houki"), STRING("c_kamek_be"))
+        CALL(evt_npc_set_anim, STRING("houki"), STRING("H_2"))
+        CALL(evt_npc_flag_onoff, 1, STRING("houki"), 32)
+        CALL(evt_npc_flag_onoff, 1, STRING("houki"), 64)
+        CALL(evt_npc_set_position, STRING("houki"), 0, -1000, 0)
+        CALL(evt_npc_set_ry, STRING("houki"), 90)
+        SPAWN_EVENT(gor_00_koopa_evt)
+        RETURN
+    END_IF
+    SWITCH(GSW(1700))
+        CASE_EQUAL(2)
+            CALL_CHILD(enter_gorotsuki_town_init)
+            SPAWN_EVENT(enter_gorotsuki_town)
+            RETURN
+        CASE_END
+        CASE_EQUAL(3)
+            CALL_CHILD(enter_gorotsuki_town_init)
+            SET_VALUE(LW(0), 1)
+            SPAWN_EVENT(christine_osoware)
+            RETURN
+        CASE_END
+        CASE_EQUAL(4)
+            CALL_CHILD(enter_gorotsuki_town_init)
+            CALL_CHILD(christine_osoware_setup)
+            CALL(evt_nannpc_init, PTR(nannpc_entry_data), 0, 0, 0, 400)
+            CALL(evt_nannpc_set_subfunc, 1, PTR(nannpc_ext_main_sub_fast))
+            SET_VALUE(LW(0), 1)
+            SPAWN_EVENT(gundan1000tai_beforebattle)
+            RETURN
+        CASE_END
+        CASE_EQUAL(5)
+            CALL_CHILD(enter_gorotsuki_town_init)
+            CALL_CHILD(christine_osoware_setup)
+            CALL(evt_nannpc_init, PTR(nannpc_entry_data), 0, 0, 0, 400)
+            CALL(evt_nannpc_set_subfunc, 1, PTR(nannpc_ext_main_sub_fast))
+            SET_VALUE(LW(0), 1)
+            SPAWN_EVENT(gundan1000tai_afterbattle)
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_LESS_OR_EQUAL(GSW(1705), 7)
+        IF_INT_GREATER_OR_EQUAL(GSW(1705), 1)
+            IF_INT_GREATER_OR_EQUAL(GSW(1700), 7)
+                CALL(evt_mapobj_flag_onoff, 1, 0, STRING("S_fune_c"), 1)
+                CALL(evt_hitobj_onoff, STRING("A_fune_C"), 1, 1)
+                RETURN
+            END_IF
+        END_IF
+    END_IF
     RETURN
 EVT_END()
 
@@ -6935,47 +7035,7 @@ EVT_BEGIN(gor_00_init_evt)
     BEGIN_INLINE_EVENT
         CALL(evt_light_bind_mapobj, STRING("pointLight4"), STRING("S_fune_b"), 0)
     END_INLINE_EVENT
-    SWITCH(GSW_STORY_PROGRESS)
-
-        // Choose the background music and ambient sound for the current story stage.
-        CASE_BETWEEN(STG0_00_PROLOGUE, STG0_03_TO_ROGUEPORT)
-            IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG0_02_MARIOS_HOUSE)
-                CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG0_GOR1"))
-            ELSE
-                CALL(evt_snd_bgmon_f, PSND_FADEIN | PSND_FADEOUT, STRING("BGM_STG0_GOR1"), 2000)
-            END_IF
-#if VERSION >= VERSION_JP
-            CALL(evt_snd_bgm_scope, 0, 1)
-#endif
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG0_GOR0"))
-        CASE_BETWEEN(STG0_04_GOOMBELLA_ASSAULTED, STG0_06_1000_X_NAUTS_AFTER)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
-            CALL(evt_snd_envoff, PSND_FADEOUT)
-        CASE_EQUAL(STG4_15_07_BOWSER_ACTION_STAGE)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_KUPPA1"))
-            CALL(evt_snd_bgm_scope, 0, 1)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("ENV_STG0_GOR0"))
-        CASE_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_bero_get_entername, LW(0))
-            IF_STR_EQUAL(LW(0), STRING("epilogue2"))
-                CALL(evt_snd_bgmon_f, PSND_FADEIN | PSND_FADEOUT, STRING("BGM_ENDING2"), 800)
-                CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(8))
-                CALL(evt_snd_envoff, PSND_FADEOUT)
-            ELSE
-                CALL(evt_snd_bgmon_f, PSND_FADEIN | PSND_FADEOUT, STRING("BGM_ENDING2"), 800)
-                CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG0_GOR0"))
-            END_IF
-        CASE_EQUAL(STG5_58_FAIR_WINDS)
-            CALL(evt_snd_bgmon_f, PSND_FADEIN | PSND_FADEOUT, STRING("BGM_STG0_GOR1"), 2000)
-            CALL(evt_snd_bgmoff, PSND_QUICK | PSND_SILENT | PSND_SILENT_LEVEL(7))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG0_GOR0"))
-        CASE_DEFAULT
-            IF_INT_NOT_EQUAL(GSWF_MUJ_SAILING_TO_ROGUEPORT, 1)
-                CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG0_GOR1"))
-                CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(7))
-            END_IF
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG0_GOR0"))
-    END_SWITCH
+    CALL_CHILD(ap_gor_00_init_bgm)
 
     // Set up the doors, NPCs, ships and the save block.
     SET_VALUE(LW(0), PTR(bero_entry_data))
@@ -6988,7 +7048,7 @@ EVT_BEGIN(gor_00_init_evt)
 #endif
     CALL_CHILD(luigi_npcEnt)
     CALL(evt_npc_setup, PTR(npcEnt))
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG5_64_02_F_F_SAIL_OFF)
+    IF_INT_GREATER_OR_EQUAL(GSW(1709), 8)
         CALL(evt_npc_set_tribe, STRING("モニー"), STRING("モニー（指輪）"))
         CALL(evt_npc_set_tribe, STRING("ピートン"), STRING("ピートン（指輪）"))
     END_IF
@@ -6999,7 +7059,7 @@ EVT_BEGIN(gor_00_init_evt)
     CALL(evt_npc_entry, STRING("船ダミー"), STRING("c_suifu_b")) // invisible stand-in whose motion drives the ship's hop
     CALL(evt_npc_flag_onoff, 1, STRING("船ダミー"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_DRAW | NPC_FLAG_NO_WALL_COLLISION)
     CALL_CHILD(borodo2_init)
-    IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG4_15_07_BOWSER_ACTION_STAGE)
+    IF_INT_NOT_EQUAL(GSW(1715), 12)
         CALL(evt_mobj_save_blk, STRING("mobj_save"), -275, 75, 100, 0, 0)
     END_IF
     CALL(evt_map_playanim, STRING("nami"), MAP_ANIM_PLAY_LOOP, 0)
@@ -7025,94 +7085,25 @@ EVT_BEGIN(gor_00_init_evt)
 
     // Start the harbor background task, the Peach mail event and the Frankie and Francesca reaction when their
     // stage is reached.
-    IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG8_END_AFTER_THE_BATTLE)
+    IF_INT_NOT_EQUAL(GSW(1708), 18)
         SPAWN_EVENT(tsumini)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_59_ROGUEPORT_DOCK)
+    IF_INT_EQUAL(GSW(1717), 99)
         SPAWN_EVENT(peach_mail)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_45_DAUGHTER_LOCATED)
+    IF_INT_EQUAL(GSW(1709), 2)
         IF_INT_EQUAL(GSWF_GOR_00_RUNAWAYS_REMARK_DONE, 0)
             CALL(evt_run_case_evt, CASE_STAND_ON, 1, STRING("A_oku_yuka_01"), 0, PTR(mony_peton_after), 0)
         END_IF
     END_IF
 
     // Start the story scene that belongs to the current stage.
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG0_02_MARIOS_HOUSE)
-            CALL_CHILD(enter_gorotsuki_town_init)
-            SPAWN_EVENT(enter_gorotsuki_town)
-        CASE_EQUAL(STG0_03_TO_ROGUEPORT)
-            CALL_CHILD(enter_gorotsuki_town_init)
-            SET_VALUE(LW(0), 1)
-            SPAWN_EVENT(christine_osoware)
-        CASE_EQUAL(STG0_04_GOOMBELLA_ASSAULTED)
-            CALL_CHILD(enter_gorotsuki_town_init)
-            CALL_CHILD(christine_osoware_setup)
-#if VERSION >= VERSION_US
-            CALL(evt_nannpc_init, PTR(nannpc_entry_data), 0, 0, 0, 400)
-#else
-            CALL(evt_nannpc_init, PTR(nannpc_entry_data), 0, 0, 0, 1000)
-#endif
-            CALL(evt_nannpc_set_subfunc, 1, PTR(nannpc_ext_main_sub_fast))
-            SET_VALUE(LW(0), 1)
-            SPAWN_EVENT(gundan1000tai_beforebattle)
-        CASE_EQUAL(STG0_05_1000_X_NAUTS_BEFORE)
-            CALL_CHILD(enter_gorotsuki_town_init)
-#if VERSION >= VERSION_US
-            CALL(evt_nannpc_init, PTR(nannpc_entry_data), 0, 0, 0, 400)
-#else
-            CALL(evt_nannpc_init, PTR(nannpc_entry_data), 0, 0, 0, 1000)
-#endif
-            CALL(evt_nannpc_set_subfunc, 1, PTR(nannpc_ext_main_sub_fast))
-            SET_VALUE(LW(0), 1)
-            SPAWN_EVENT(gundan1000tai_afterbattle)
-
-        // Chapter 4 Bowser interlude.
-        CASE_EQUAL(STG4_15_07_BOWSER_ACTION_STAGE)
-            CALL(evt_mario_kill_party, 0)
-            CALL(evt_npc_entry, STRING("houki"), STRING("c_kamek_be")) // Kammy Koopa's broom
-            CALL(evt_npc_set_anim, STRING("houki"), STRING("H_2"))
-            CALL(evt_npc_flag_onoff, 1, STRING("houki"), NPC_FLAG_NO_HIT)
-            CALL(evt_npc_flag_onoff, 1, STRING("houki"), NPC_FLAG_NO_CULL)
-            CALL(evt_npc_set_position, STRING("houki"), 0, -1000, 0)
-            CALL(evt_npc_set_ry, STRING("houki"), 90)
-            SPAWN_EVENT(gor_00_koopa_evt)
-
-        // Between Chapters 3 and 4's departure, the Chapter 4 ship is shown at the pier.
-        CASE_BETWEEN(STG3_34_RETURN_TO_ROGUEPORT, STG4_END_OFF_TO_THE_KEYS)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_fune_c"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_hitobj_onoff, STRING("A_fune_C"), 1, 1)
-
-        // The ending: the epilogue on the dock, or its short second scene when arriving from the credits.
-        CASE_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_mario_kill_party, 0)
-            CALL(evt_bero_get_entername, LW(0))
-            IF_STR_EQUAL(LW(0), STRING("epilogue2"))
-                CALL_CHILD(epilogue_npc_entry2)
-                SPAWN_EVENT(epilogue_evt2)
-            ELSE
-                CALL_CHILD(epilogue_npc_entry)
-                SPAWN_EVENT(epilogue_evt)
-            END_IF
-
-        // Chapter 5: Mario returns from Keelhaul Key.
-        CASE_EQUAL(STG5_58_FAIR_WINDS)
-#if VERSION <= VERSION_DEMO_JP
-            CALL_CHILD(gor_muj_ship_init)
-#endif
-            SPAWN_EVENT(gorotsuki_kikan)
-
-        // After the credits: the return to Rogueport.
-        CASE_EQUAL(STG9_01_END_CREDITS)
-            CALL_CHILD(return_gorotsuki_town_init)
-            SPAWN_EVENT(return_gorotsuki_town)
-    END_SWITCH
+    CALL_CHILD(ap_gor_00_init_story)
 
     // Late in the game, handle a ship arriving at the dock.
-    IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG8_END_AFTER_THE_BATTLE)
-        IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG9_01_END_CREDITS)
-            IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG5_58_FAIR_WINDS)
+    IF_INT_NOT_EQUAL(GSW(1708), 18)
+        IF_INT_NOT_EQUAL(GSW(1708), 20)
+            IF_INT_GREATER_OR_EQUAL(GSW(1717), 25)
                 CALL_CHILD(gor_muj_ship_init)
                 IF_INT_EQUAL(GSWF_GOR_00_PLACE_BY_SHIP, 1)
                     SET_VALUE(GSWF_GOR_00_PLACE_BY_SHIP, 0)

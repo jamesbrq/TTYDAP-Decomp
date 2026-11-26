@@ -45,6 +45,7 @@
 #include "battle/battle_seq_command.h"
 #include "battle/battle_seq_end.h"
 #include "battle/unit_work.h"
+#include "ap/ap.h"
 
 // external prototypes
 
@@ -293,7 +294,7 @@ static BattleWeapon* _GetFirstAttackWeapon(s32 type) {
  * closes the walls in no-escape battles; applies Lucky Start; runs the stage nozzle check;
  * then starts the turn loop. Ends the battle at once if the first strike decided it.
  */
-static void btlseqFirstAct(BattleWork* wp) {
+void ap_vanilla_btlseqFirstAct(BattleWork* wp) {
     s32 type;
     NpcBattleInfo* info;
     int i;
@@ -569,6 +570,18 @@ static void btlseqFirstAct(BattleWork* wp) {
             BattleSetSeq(wp, SEQ_TURN, 0x3000000);
             break;
     }
+}
+
+/** AP: the mod's hook on btlseqFirstAct (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_btlseqFirstAct)(BattleWork* wp) = NULL;
+
+/** AP: the mod's hook when it is set (btlseqFirstAct_Hook), else the game's btlseqFirstAct (ap_vanilla_btlseqFirstAct). */
+static void btlseqFirstAct(BattleWork* wp) {
+    if (ap_hook_btlseqFirstAct != NULL) {
+        ap_hook_btlseqFirstAct(wp);
+        return;
+    }
+    ap_vanilla_btlseqFirstAct(wp);
 }
 
 /**
@@ -1832,7 +1845,7 @@ static void _rule_disp(CameraId cameraId, void* param) {
     u16 lines;
     u16 width;
 
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT) {
+    if (evtGetValue(NULL, GSW(AP_GSW(3))) < 28) { // AP: chapter 3's byte, GSW(1703) (was < STG3_34)
         if (evtGetValue(NULL, GSW_GLITZ_PIT_RANK) < 11) {
             sprintf(buf, msgSearch(_rule_msg_table_1bu[info->ruleType]), info->ruleParam);
         } else {
@@ -2755,7 +2768,7 @@ BOOL BattleWaitAllActiveEvtEnd_NoBgSetEndWait(BattleWork* wp) {
  * an unused alliance counts as met), or the party ran away or the battle was interrupted.
  * Records clearConditionMet per alliance.
  */
-BOOL BattleCheckConcluded(BattleWork* wp) {
+BOOL ap_vanilla_BattleCheckConcluded(BattleWork* wp) {
     BattleUnit* unit;
     s32 count;
     s32 i;
@@ -2805,6 +2818,17 @@ BOOL BattleCheckConcluded(BattleWork* wp) {
         return TRUE;
     }
     return (wp->flags & (BATTLE_FLAG_ESCAPED | BATTLE_FLAG_INTERRUPT_STOP)) != 0;
+}
+
+/** AP: the mod's hook on BattleCheckConcluded (ap/dol_hooks.txt; set by the mod, NULL before). */
+BOOL (*ap_hook_BattleCheckConcluded)(BattleWork* wp) = NULL;
+
+/** AP: the mod's hook when it is set (BattleCheckConcludedHook), else the game's BattleCheckConcluded (ap_vanilla_BattleCheckConcluded). */
+BOOL BattleCheckConcluded(BattleWork* wp) {
+    if (ap_hook_BattleCheckConcluded != NULL) {
+        return ap_hook_BattleCheckConcluded(wp);
+    }
+    return ap_vanilla_BattleCheckConcluded(wp);
 }
 
 /**

@@ -130,6 +130,30 @@ static USER_FUNC(evt_chuchu_back_loop) {
  */
 static EVT_BEGIN(chuchurina_sogu)
     // Ms. Mowz is only met once; after that she is removed from the room.
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_GREATER_OR_EQUAL(GSWF(6016), 1)
+    CALL(evt_npc_set_position, STRING("チュチュリーナ"), 0, -1000, 0)
+    RETURN
+    END_IF
+    CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    CALL(evt_snd_envoff, PSND_FADEOUT)
+    CALL(evt_mario_key_onoff, 0)
+    CALL(evt_mario_normalize)
+    CALL(evt_mario_set_pos, 200, 0, 0)
+    CALL(evt_party_set_pos, 0, 230, 0, 15)
+    CALL(evt_bero_mario_go_init)
+    CALL(evt_seq_wait, SEQ_GAME)
+    SET_VALUE(LW(1), 0)
+    SPAWN_EVENT(bero_play_enter_anime)
+    CALL(evt_bero_mario_go_wait)
+    BEGIN_INLINE_EVENT
+    CALL(evt_party_move_pos2, 0, 160, 15, FLOAT(150.0f))
+    END_INLINE_EVENT
+    CALL(evt_mario_mov_pos2, 130, 0, FLOAT(150.0f))
+    CALL(evt_bero_set_mario_bottomless_respawn_pos_to_current_mario_pos)
+    CALL(evt_party_stop, 0)
+    SET_VALUE(GSWF(6016), 1)
+#else
     IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG1_15_MS_MOWZ_W_GOOMBELLA)
         CALL(evt_npc_set_position, STRING("チュチュリーナ"), 0, -1000, 0)
         RETURN
@@ -158,6 +182,7 @@ static EVT_BEGIN(chuchurina_sogu)
     // The story advances: Mario has met Ms. Mowz.
     CALL(evt_party_stop, 0)
     SET_VALUE(GSW_STORY_PROGRESS, STG1_15_MS_MOWZ_W_GOOMBELLA)
+#endif
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("s_heya"), MAP_OBJ_FLAG_CLIP)
     CALL(evt_npc_flag_onoff, 1, STRING("チュチュリーナ"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_WALL_COLLISION)
     CALL(evt_npc_flag_onoff, 0, STRING("チュチュリーナ"), NPC_FLAG_AUTO_MOVE_ANIM)
@@ -325,7 +350,7 @@ static EVT_BEGIN(item_get00)
     CALL(evt_mobj_wait_animation_end, STRING("mobj_box00"))
     CALL(evt_item_get_item, STRING("item00"))
     CALL(evt_mario_key_onoff, 1)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_15_01_KEY_3)
+    SET_VALUE(GSWF(6017), 1)
     RETURN
 EVT_END()
 
@@ -361,8 +386,8 @@ EVT_END()
 EVT_BEGIN(gon_12_init_evt)
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG1_15_MS_MOWZ_W_GOOMBELLA)
-        CALL_CHILD(evt_bero_info_run)
+    IF_INT_GREATER_OR_EQUAL(GSWF(6016), 1)
+    CALL_CHILD(evt_bero_info_run)
     END_IF
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG1_GON1"))
     CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG1_GON1"))
@@ -370,7 +395,7 @@ EVT_BEGIN(gon_12_init_evt)
     CALL(evt_npc_setup, PTR(npcEnt))
     CALL(evt_npc_change_fbat_mode, FBAT_MODE_FIELD)
     SPAWN_EVENT(chuchurina_sogu)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG1_15_01_KEY_3)
+    IF_INT_GREATER_OR_EQUAL(GSWF(6017), 1)
         SET_VALUE(GSWF_GON_12_CASTLE_KEY_CHEST, 1)
     END_IF
     CALL(evt_mobj_itembox, STRING("mobj_box00"), -117, 0, -75, MOBJ_ITEMBOX_NORMAL, 0, PTR(item_get00), GSWF_GON_12_CASTLE_KEY_CHEST)

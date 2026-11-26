@@ -18,6 +18,7 @@
 #include "statuswindow.h"
 #include "party.h"
 #include "evt/evt_save_flags.h"
+#include "ap/ap.h"
 static void stg3_12_2_init(void);
 static void stg7_03_white_1(void);
 static void stg3_52_init(void);
@@ -819,7 +820,7 @@ void stg0_00_init(void) {
     pouchGetItem(ITEM_BOOTS);
     pouchGetItem(ITEM_MAGICAL_MAP);
     pouchGetItem(ITEM_HAMMER);
-    pouchSetCoin(100);
+    pouchSetCoin(AP_SETTINGS->startingCoins); // AP: the seed's starting coins (was 100)
     pouchReviseMarioParam();
     badgeShop_init();
     yuugijou_init();

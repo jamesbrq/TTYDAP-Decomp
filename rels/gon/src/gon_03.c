@@ -254,7 +254,7 @@ static EVT_BEGIN(tegami_event)
     END_LOOP
 
     // Story set to the father's letter step; Koops joins as the partner if someone else was with Mario.
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_10_FATHERS_LETTER)
+    SET_VALUE(GSW(1711), 4)
     CALL(evt_mario_key_onoff, 0)
     CALL(evt_mario_get_party, LW(0))
     IF_INT_NOT_EQUAL(LW(0), 2)
@@ -359,6 +359,199 @@ EVT_END()
  */
 static EVT_BEGIN(senkaron_event)
     // Only before the Dull Bones leader fight has happened: the swarm is set up and the music stops.
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_LESS_OR_EQUAL(GSW(1711), 5)
+    CALL(senkaronFlagOffMesPushing)
+    SET_VALUE(GW(14), 0)
+    SET_VALUE(GW(15), 1)
+    CALL(evt_npc_change_interrupt, STRING("リチャード"), 6, 0)
+    CALL_CHILD(senkaron_entry_event)
+    CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    CALL(evt_snd_envoff, PSND_FADEOUT)
+    CALL(evt_mario_key_onoff, 0)
+    CALL(evt_mario_dispflag_onoff, 1, MARIO_DISP_FLAG_POSE_LOCK)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, STRING("fukidashi"), 0, 0, 0, 0, 0, 0, 0, 0, 0)
+    CALL(evt_npc_set_anim, STRING("リーダー"), STRING("KRN_D_3"))
+    WAIT_MS(1000)
+    CALL(evt_cam3d_evt_set, 350, 80, 310, 350, 30, -90, 300, EASING_LINEAR)
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg1_gon_10"), 0, 0)
+    WAIT_MS(300)
+    BEGIN_INLINE_EVENT
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
+    END_INLINE_EVENT
+    BEGIN_SIBLING_EVENT
+    CALL(evt_mario_set_pose, STRING("M_N_5B"))
+    WAIT_MS(500)
+    CALL(evt_mario_set_pose, STRING("M_I_Y"))
+    END_SIBLING_EVENT
+    SET_VALUE(LW(0), 0)
+    CALL(evt_npc_set_anim, STRING("リーダー"), STRING("KRN_D_4"))
+    LOOP(0)
+    SET_FLOAT_VALUE(LW(10), FLOAT(0.0f))
+    SET_FLOAT_VALUE(LW(11), FLOAT(10.0f))
+    SET_FLOAT_VALUE(LW(12), FLOAT(-1.0f))
+    LOOP(0)
+    WAIT_FRAMES(1)
+    CALL(evt_npc_get_position, STRING("リーダー"), LW(13), LW(10), LW(14))
+    ADD_FLOAT(LW(10), LW(11))
+    ADD_FLOAT(LW(11), LW(12))
+    IF_INT_LESS_OR_EQUAL(LW(10), FLOAT(0.0f))
+    SET_FLOAT_VALUE(LW(10), FLOAT(0.0f))
+    CALL(evt_npc_set_position, STRING("リーダー"), LW(13), LW(10), LW(14))
+    BREAK_LOOP
+    END_IF
+    CALL(evt_npc_set_position, STRING("リーダー"), LW(13), LW(10), LW(14))
+    END_LOOP
+    ADD(LW(0), 1)
+    IF_INT_GREATER_OR_EQUAL(LW(0), 1)
+    BREAK_LOOP
+    END_IF
+    END_LOOP
+    CALL(evt_npc_set_anim, STRING("リーダー"), STRING("KRN_R_1"))
+    CALL(evt_cam3d_evt_off, 300, EASING_LINEAR)
+    WAIT_MS(700)
+    CALL(evt_snd_sfxon, STRING("SFX_STG1_HONE_DOWN1_2"), 0)
+    CALL(senkaronAttackStart)
+    BEGIN_INLINE_EVENT
+    WAIT_MS(400)
+    CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.0f), FLOAT(0.001953125f), 1500)
+    END_INLINE_EVENT
+    SET_FLOAT_VALUE(LW(3), FLOAT(-1.0996094f))
+    SET_FLOAT_VALUE(LW(4), FLOAT(0.009765625f))
+    SET_VALUE(LW(5), 90)
+    WAIT_MS(1300)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_HONE__MOVE1"), 0, 0, 0, GW(13))
+    CALL(evt_mario_set_pose, STRING("M_I_O"))
+    WAIT_FRAMES(1)
+    CALL(evt_mario_cont_onoff, 0)
+    CALL(evt_mario_dispflag_onoff, 1, MARIO_DISP_FLAG_NO_MAKE_DISP_DIR)
+    LOOP(0)
+    WAIT_FRAMES(1)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    IF_INT_LESS_OR_EQUAL(LW(0), 100)
+    BREAK_LOOP
+    END_IF
+    ADD_FLOAT(LW(0), LW(3))
+    ADD_FLOAT(LW(3), LW(4))
+    IF_INT_GREATER_OR_EQUAL(LW(3), FLOAT(-0.009765625f))
+    SET_FLOAT_VALUE(LW(3), FLOAT(-0.009765625f))
+    END_IF
+    CALL(evt_mario_set_pos, LW(0), LW(1), LW(2))
+    ADD(LW(5), 10)
+    IF_INT_GREATER_OR_EQUAL(LW(5), 360)
+    SUBTRACT(LW(5), 360)
+    END_IF
+    CALL(evt_mario_set_dispdir, LW(5))
+    END_LOOP
+    CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_NO_MAKE_DISP_DIR)
+    CALL(evt_mario_cont_onoff, 1)
+    CALL(evt_cam_letter_box_disable, 1)
+    CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_POSE_LOCK)
+    CALL(evt_mario_key_onoff, 1)
+    SET_VALUE(LW(0), STRING("w_bero"))
+    CALL_CHILD(bero_case_switch_off)
+    IF_INT_EQUAL(GSWF_GON_03_PUSHING_TALK_DONE, 0)
+    CALL(evt_mario_cont_onoff, 0)
+    CALL(senkaronFlagOnMesPushing)
+    CALL(evt_mario_get_party, LW(3))
+    SWITCH(LW(3))
+    CASE_EQUAL(1)
+    CALL(evt_msg_print, 0, STRING("stg1_gon_11"), 0, STRING("party"))
+    CASE_EQUAL(2)
+    CALL(evt_msg_print, 0, STRING("stg1_gon_12"), 0, STRING("party"))
+    END_SWITCH
+    SET_VALUE(GSWF_GON_03_PUSHING_TALK_DONE, 1)
+    CALL(senkaronFlagOffMesPushing)
+    CALL(evt_mario_cont_onoff, 1)
+    END_IF
+    CALL(evt_cam_letter_box_disable, 0)
+    BEGIN_SIBLING_EVENT
+    LOOP(0)
+    CALL(senkaronGetMarioPushedFlag, LW(6))
+    IF_INT_NOT_EQUAL(LW(6), 0)
+    SET_VALUE(LW(7), 18)
+    END_IF
+    IF_INT_GREATER(LW(7), 0)
+    CALL(evt_mario_get_motion, LW(8))
+    IF_INT_EQUAL(LW(8), MARIO_MOTION_STAY)
+    CALL(evt_mario_get_pose, LW(9))
+    IF_STR_NOT_EQUAL(LW(9), STRING("M_I_O"))
+    CALL(evt_mario_set_pose, STRING("M_I_O"))
+    END_IF
+    CALL(evt_mario_get_dispdir, LW(5))
+    ADD(LW(5), 10)
+    IF_INT_GREATER_OR_EQUAL(LW(5), 360)
+    SUBTRACT(LW(5), 360)
+    END_IF
+    CALL(evt_mario_set_dispdir, LW(5))
+    SUBTRACT(LW(7), 1)
+    IF_INT_EQUAL(LW(7), 0)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    END_IF
+    ELSE
+    SET_VALUE(LW(7), 0)
+    END_IF
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    END_SIBLING_EVENT
+    LOOP(0)
+    WAIT_FRAMES(1)
+    CALL(leader_touch_check)
+    IF_INT_GREATER_OR_EQUAL(LW(0), 1)
+    BREAK_LOOP
+    END_IF
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_sub_area_check, 0, -390, 0, 50, LW(0), LW(2), LW(10))
+    IF_INT_EQUAL(LW(10), 1)
+    IF_INT_EQUAL(GW(14), 0)
+    SET_VALUE(GW(14), 1)
+    CALL(evt_map_playanim, STRING("m_door01_b"), MAP_ANIM_PLAY_ONCE, 0)
+    END_IF
+    END_IF
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_sub_area_check, 0, -390, 0, 20, LW(0), LW(2), LW(10))
+    IF_INT_EQUAL(LW(10), 1)
+    SET_VALUE(GW(15), 0)
+    CALL(evt_npc_change_interrupt, STRING("リチャード"), 6, PTR(richard_talk_event))
+    CALL(evt_mario_key_onoff, 0)
+    BEGIN_INLINE_EVENT
+    LOOP(0)
+    CALL(evt_mario_get_dispdir, LW(5))
+    ADD(LW(5), 10)
+    CALL(evt_mario_set_dispdir, LW(5))
+    WAIT_FRAMES(1)
+    END_LOOP
+    END_INLINE_EVENT
+    SET_VALUE(GSWF_GON_03_PUSHED_OUT_PENDING, 1)
+    IF_INT_EQUAL(GSWF_GON_03_PUSHED_OUT_ONCE, 0)
+    SET_VALUE(GSWF_GON_03_PUSHED_OUT_ONCE, 1)
+    ELSE
+    SET_VALUE(GSWF_GON_03_PUSHED_OUT_AGAIN, 1)
+    END_IF
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    ADD(LW(1), 50)
+    CALL(evt_fade_set_spot_pos, LW(0), LW(1), LW(2))
+    CALL(evt_fade_set_mapchange_type, 0, FADE_OUT_SPOT, 500, FADE_IN_BLACK, 300)
+    CALL(evt_bero_mapchange, STRING("gon_01"), STRING("e_bero"))
+    END_IF
+    END_LOOP
+    CALL(senkaronFlagOnMesPushing)
+    CALL(evt_npc_set_battle_info, STRING("リーダー"), 6)
+    CALL(evt_npc_battle_start, STRING("リーダー"))
+    CALL(evt_npc_wait_battle_end)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG1_GON1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG1_GON1"))
+    CALL(evt_snd_sfxoff, GW(13))
+    SET_VALUE(GW(15), 0)
+    CALL(evt_npc_change_interrupt, STRING("リチャード"), 6, PTR(richard_talk_event))
+    CALL(evt_npc_set_position, STRING("リーダー"), 0, -1000, 0)
+    CALL(evt_snd_sfxon, STRING("SFX_STG1_HONE_ESCAPE1"), 0)
+    SPAWN_EVENT(senkaron_escape_event)
+    SET_VALUE(GSW(1711), 5)
+#else
     IF_INT_LESS_OR_EQUAL(GSW_STORY_PROGRESS, STG1_11_1000_DRY_BONES)
         CALL(senkaronFlagOffMesPushing)
         SET_VALUE(GW(14), 0)
@@ -575,6 +768,7 @@ static EVT_BEGIN(senkaron_event)
         CALL(evt_snd_sfxon, STRING("SFX_STG1_HONE_ESCAPE1"), 0)
         SPAWN_EVENT(senkaron_escape_event)
         SET_VALUE(GSW_STORY_PROGRESS, STG1_11_1000_DRY_BONES)
+#endif
         CALL(evt_map_playanim, STRING("m_door01_a"), MAP_ANIM_PLAY_ONCE, 0)
         SET_VALUE(LW(0), STRING("w_bero"))
         CALL_CHILD(bero_case_switch_on)
@@ -586,7 +780,7 @@ EVT_END()
 
 /** Runs when Mario picks up the second Hooktail Castle key in this hall: sets the story to STG1_13_02_KEY_2. */
 static EVT_BEGIN(key_get)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_13_02_KEY_2)
+    SET_VALUE(GSWF(6002), 1)
     RETURN
 EVT_END()
 
@@ -607,16 +801,16 @@ EVT_BEGIN(gon_03_init_evt)
     CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG1_GON1"))
     CALL(evt_snd_set_rev_mode, 2)
     SET_VALUE(GW(15), 0)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG1_11_1000_DRY_BONES)
-        SET_VALUE(LW(0), STRING("e_bero"))
-        CALL_CHILD(bero_case_switch_on)
+    IF_INT_GREATER_OR_EQUAL(GSW(1711), 5)
+    SET_VALUE(LW(0), STRING("e_bero"))
+    CALL_CHILD(bero_case_switch_on)
     END_IF
     CALL(evt_npc_setup, PTR(npcEnt))
     CALL(evt_npc_change_fbat_mode, FBAT_MODE_FIELD)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_10_FATHERS_LETTER)
-        SPAWN_EVENT(tegami_event)
+    IF_INT_LESS(GSW(1711), 0)
+    SPAWN_EVENT(tegami_event)
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_13_02_KEY_2)
+    IF_INT_LESS(GSWF(6002), 1)
         CALL(evt_item_entry, STRING("key00"), ITEM_CASTLE_KEY_0x0C, 200, 0, -200, ITEM_TYPE_STILL, -1, PTR(key_get))
     END_IF
     CALL(evt_npc_entry, STRING("\"カロン2\""), STRING("c_karon_g")) // a Dull Bones lying as a bone pile
@@ -710,7 +904,7 @@ EVT_END()
  */
 static EVT_BEGIN(leaderkaron_init_event)
     CALL(evt_npc_flag_onoff, 0, STRING("me"), NPC_FLAG_TALK_POSE)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_11_1000_DRY_BONES)
+    IF_INT_LESS(GSW(1711), 5)
         CALL(evt_npc_set_position, STRING("リーダー"), 380, 0, 10)
         CALL(evt_npc_set_width, STRING("リーダー"), FLOAT(48.0f))
         CALL(evt_npc_set_anim, STRING("リーダー"), STRING("KRN_Z_2"))

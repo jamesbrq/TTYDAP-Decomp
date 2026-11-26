@@ -14,10 +14,11 @@
 #include "party/party_motion.h"
 #include "evt/evt_mobj.h"
 #include "pmario_sound.h"
+#include "tik_ap.h"
 
 static BeroEntry bero_entry_data[7];
 static HitDamageReturn hitDmgRetPoints[13];
-EvtWord tik_15_init_evt[91];
+EvtWord tik_15_init_evt[94];
 
 /**
  * Doors of this room: the pipes to tik_04 and tik_01, two west exits to tik_16, the east exit to tik_20
@@ -159,12 +160,13 @@ EVT_BEGIN(tik_15_init_evt)
     CALL(evt_hit_damage_return_set, PTR(hitDmgRetPoints))
     CALL_CHILD(evt_gazigazi_entry)
     CALL(evt_map_playanim, STRING("anm_mizu"), MAP_ANIM_PLAY_LOOP, 0)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG1_17_FATHER_SON_REUNITED)
-        CALL(evt_npc_check_delete, STRING("クリボー"))
-        CALL(evt_npc_check_delete, STRING("パタクリボー"))
-        CALL(evt_npc_check_delete, STRING("トゲクリボー"))
+    IF_INT_GREATER_OR_EQUAL(GSW(1711), 8)
+    CALL(evt_npc_check_delete, STRING("クリボー"))
+    CALL(evt_npc_check_delete, STRING("パタクリボー"))
+    CALL(evt_npc_check_delete, STRING("トゲクリボー"))
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG5_43_X_NAUTS_RETREAT)
+    CALL(ap_tik_Ch5Threshold, LW(13)) // AP: 99 with the enemy randomizer, else 18 (the subrel chose when the area loaded)
+    IF_INT_LESS(GSW(1717), LW(13))
         CALL(evt_npc_check_delete, STRING("ハンマーブロス"))
         CALL(evt_npc_check_delete, STRING("カメック"))
     END_IF

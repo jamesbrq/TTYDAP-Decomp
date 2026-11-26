@@ -697,11 +697,11 @@ EVT_END()
 EVT_BEGIN(tou_00_init_evt)
     SET_VALUE(GW(11), 0)
     CALL(evt_npc_setup, PTR(npcEnt))
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_mario_set_mode, 2)
-        SPAWN_EVENT(tou_00_koopa_evt)
-        RETURN
+    IF_INT_EQUAL(GSW(1715), 10)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mario_set_mode, 2)
+    SPAWN_EVENT(tou_00_koopa_evt)
+    RETURN
     END_IF
     CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU8"))
     CALL(evt_map_playanim, STRING("jet"), MAP_ANIM_PLAY_LOOP, 0)
@@ -715,12 +715,12 @@ EVT_BEGIN(tou_00_init_evt)
     SPAWN_EVENT(evt_wing)
     CALL(evt_bero_get_entername, LW(0))
     IF_STR_EQUAL(LW(0), STRING("modoru"))
-        SPAWN_EVENT(evt_to_gor)
+    SPAWN_EVENT(evt_to_gor)
     ELSE
-        SPAWN_EVENT(evt_to_tou)
+    SPAWN_EVENT(evt_to_tou)
     END_IF
     SPAWN_EVENT(evt_tou_balloon)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG3_00_WELCOME_TO_GLITZVILLE)
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 1)
         SPAWN_EVENT_GET_ID(PTR(evt_skip), GW(15))
     END_IF
     RETURN

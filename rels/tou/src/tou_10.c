@@ -41,6 +41,8 @@
 #include "tou.h"
 #include "evt/evt_npc.h"
 #include "driver/seqdrv.h"
+#include "ap/ap.h"
+#include "ap/mod.h"
 
 static USER_FUNC(getYoshiColor);
 static USER_FUNC(name_check);
@@ -75,9 +77,9 @@ static NpcSetupInfo npcEnt[11];
 #if VERSION >= VERSION_US
 static EvtWord evt_saisyo_after[733];
 static EvtWord evt_saisyo_after_re[367];
-EvtWord evt_tou_chibi_yoshi[424];
-static EvtWord evt_1st_leagu[235];
-static EvtWord evt_1st_leagu_re[249];
+EvtWord evt_tou_chibi_yoshi[344];
+static EvtWord evt_1st_leagu[233];
+static EvtWord evt_1st_leagu_re[226];
 static EvtWord evt_door[25];
 static EvtWord evt_rec[274];
 static EvtWord evt_gardman[202];
@@ -109,7 +111,7 @@ static EvtWord evt_okorareru[301];
 static EvtWord evt_syorui[92];
 static EvtWord first_tamago[52];
 static EvtWord evt_block[5];
-EvtWord tou_10_init_evt[254];
+EvtWord tou_10_init_evt[255];
 
 // Descriptive name (not in the symbol maps); placeholder unk_tou_00006e5c, JP tou .text+0x6D98. See docs/NAME_PROVENANCE.md.
 #if VERSION >= VERSION_JP
@@ -150,8 +152,9 @@ USER_FUNC(tou_10_mario_free_wait) {
     if (!marioKeyOffChk() && !marioCtrlOffChk() &&
         (mario->currMotionId == MARIO_MOTION_STAY || mario->currMotionId == MARIO_MOTION_WALK || mario->currMotionId == MARIO_MOTION_DASH)) {
         event->userdata[0]++;
-        if (event->userdata[0] > 240) {
-            event->userdata[0] = 240;
+        // AP: done after the first safe frame (vanilla waits for 240)
+        if (event->userdata[0] > 0) {
+            event->userdata[0] = 1;
             return EVT_RETURN_DONE;
         }
     }
@@ -211,8 +214,8 @@ static BeroEntry bero_data[] = {
 
 /** NPC init for Jolene (キノシコワ): placed at (0, 0, -160) until the first match. */
 static EVT_BEGIN(init_kino)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_05_MATCH)
+    SWITCH(GSW(1703))
+    CASE_LESS(6)
             CALL(evt_npc_set_position, STRING("me"), 0, 0, -160)
     END_SWITCH
     RETURN
@@ -224,8 +227,8 @@ EVT_END()
  * or once GF(0) is set says she doesn't date fighters (stg3_tou_73).
  */
 static EVT_BEGIN(talk_kino)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_05_MATCH)
+    SWITCH(GSW(1703))
+    CASE_LESS(6)
             IF_INT_EQUAL(GF(0), 0)
                 CALL(evt_msg_print, 0, STRING("stg3_tou_66"), 0, 0)
             ELSE
@@ -276,8 +279,8 @@ EVT_END()
  * from that story stage on he is always there.
  */
 static EVT_BEGIN(init_michel)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_34_RETURN_TO_ROGUEPORT)
+    SWITCH(GSW(1703))
+    CASE_LESS(28)
             IF_INT_EQUAL(GSWF_GLITZ_PIT_KP_KOOPAS_RETIRED, 0)
                 CALL(evt_npc_set_position, STRING("me"), 120, 0, -30)
                 CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
@@ -296,7 +299,7 @@ EVT_END()
  * (20 down to 13; no line at other rankings); after that on GSWF_TOU_REMATCH_DEMOTED_TO_MINORS.
  */
 static EVT_BEGIN(talk_michel)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
+    IF_INT_LESS(GSW(1703), 28)
         CALL(evt_tou_get_ranking, LW(0))
         SWITCH(LW(0))
             CASE_EQUAL(20)
@@ -341,32 +344,32 @@ EVT_END()
  * GSWF_TOU_REMATCH_DEMOTED_TO_MINORS is set.
  */
 static EVT_BEGIN(talk_octo)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
-        CALL(evt_tou_get_ranking, LW(0))
-        SWITCH(LW(0))
-            CASE_EQUAL(20)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_04"), 0, 0)
-            CASE_EQUAL(19)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_05"), 0, 0)
-            CASE_EQUAL(18)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_06"), 0, 0)
-            CASE_EQUAL(17)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_07"), 0, 0)
-            CASE_EQUAL(16)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_08"), 0, 0)
-            CASE_EQUAL(15)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_09"), 0, 0)
-            CASE_EQUAL(14)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_10"), 0, 0)
-            CASE_EQUAL(13)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_11"), 0, 0)
-            CASE_EQUAL(12)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_12"), 0, 0)
-            CASE_EQUAL(11)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_13"), 0, 0)
-            CASE_DEFAULT
-                SWITCH(GSW_STORY_PROGRESS)
-                    CASE_BETWEEN(STG3_20_02_BACK_TO_THE_MINORS, STG3_20_04_CONFISCATED)
+    IF_INT_LESS(GSW(1703), 28)
+    CALL(evt_tou_get_ranking, LW(0))
+    SWITCH(LW(0))
+    CASE_EQUAL(20)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_04"), 0, 0)
+    CASE_EQUAL(19)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_05"), 0, 0)
+    CASE_EQUAL(18)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_06"), 0, 0)
+    CASE_EQUAL(17)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_07"), 0, 0)
+    CASE_EQUAL(16)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_08"), 0, 0)
+    CASE_EQUAL(15)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_09"), 0, 0)
+    CASE_EQUAL(14)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_10"), 0, 0)
+    CASE_EQUAL(13)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_11"), 0, 0)
+    CASE_EQUAL(12)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_12"), 0, 0)
+    CASE_EQUAL(11)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_13"), 0, 0)
+    CASE_DEFAULT
+    SWITCH(GSW(1703))
+    CASE_BETWEEN(0, 0)
                         IF_INT_EQUAL(GSWF_TOU_04_CONFISCATED_EXIT_SEEN, 0)
                             CALL(evt_msg_print, 0, STRING("stg3_npc_10_02_15"), 0, 0)
                         ELSE
@@ -391,7 +394,7 @@ EVT_END()
  * or worse (unless GSWF_TOU_RANK_18_KING_K_TALK_DONE has played), and always from STG3_34_RETURN_TO_ROGUEPORT on.
  */
 static EVT_BEGIN(init_brots)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
+    IF_INT_LESS(GSW(1703), 28)
         CALL(evt_tou_get_ranking, LW(0))
         IF_INT_LESS(LW(0), 19)
         ELSE
@@ -414,7 +417,7 @@ EVT_END()
  * 19 or more (stg3_npc_10_04_04); afterwards the line depends on GSWF_TOU_REMATCH_DEMOTED_TO_MINORS.
  */
 static EVT_BEGIN(talk_brots)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
+    IF_INT_LESS(GSW(1703), 28)
         CALL(evt_tou_get_ranking, LW(0))
         SWITCH(LW(0))
             CASE_GREATER_OR_EQUAL(19)
@@ -440,32 +443,32 @@ EVT_END()
 
 /** Talk script of Gangan: story-dependent lines like talk_octo. */
 static EVT_BEGIN(talk_gangan)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
-        CALL(evt_tou_get_ranking, LW(0))
-        SWITCH(LW(0))
-            CASE_EQUAL(20)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_04"), 0, 0)
-            CASE_EQUAL(19)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_05"), 0, 0)
-            CASE_EQUAL(18)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_06"), 0, 0)
-            CASE_EQUAL(17)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_07"), 0, 0)
-            CASE_EQUAL(16)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_08"), 0, 0)
-            CASE_EQUAL(15)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_09"), 0, 0)
-            CASE_EQUAL(14)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_10"), 0, 0)
-            CASE_EQUAL(13)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_11"), 0, 0)
-            CASE_EQUAL(12)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_12"), 0, 0)
-            CASE_EQUAL(11)
-                CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_13"), 0, 0)
-            CASE_DEFAULT
-                SWITCH(GSW_STORY_PROGRESS)
-                    CASE_BETWEEN(STG3_20_02_BACK_TO_THE_MINORS, STG3_20_04_CONFISCATED)
+    IF_INT_LESS(GSW(1703), 28)
+    CALL(evt_tou_get_ranking, LW(0))
+    SWITCH(LW(0))
+    CASE_EQUAL(20)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_04"), 0, 0)
+    CASE_EQUAL(19)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_05"), 0, 0)
+    CASE_EQUAL(18)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_06"), 0, 0)
+    CASE_EQUAL(17)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_07"), 0, 0)
+    CASE_EQUAL(16)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_08"), 0, 0)
+    CASE_EQUAL(15)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_09"), 0, 0)
+    CASE_EQUAL(14)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_10"), 0, 0)
+    CASE_EQUAL(13)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_11"), 0, 0)
+    CASE_EQUAL(12)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_12"), 0, 0)
+    CASE_EQUAL(11)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_13"), 0, 0)
+    CASE_DEFAULT
+    SWITCH(GSW(1703))
+    CASE_BETWEEN(0, 0)
                         IF_INT_EQUAL(GSWF_TOU_04_CONFISCATED_EXIT_SEEN, 0)
                             CALL(evt_msg_print, 0, STRING("stg3_npc_10_03_15"), 0, 0)
                         ELSE
@@ -493,12 +496,12 @@ EVT_END()
  */
 static EVT_BEGIN(init_poku)
     CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_34_RETURN_TO_ROGUEPORT)
-            IF_INT_EQUAL(GSWF_TOU_ARMORED_HARRIERS_OPENING_SEEN, 1)
-                CALL(evt_npc_set_position, STRING("me"), 120, 0, -30)
-            END_IF
-        CASE_EQUAL(STG3_34_RETURN_TO_ROGUEPORT)
+    SWITCH(GSW(1703))
+    CASE_LESS(28)
+    IF_INT_EQUAL(GSWF_TOU_ARMORED_HARRIERS_OPENING_SEEN, 1)
+    CALL(evt_npc_set_position, STRING("me"), 120, 0, -30)
+    END_IF
+    CASE_EQUAL(28)
             IF_INT_EQUAL(GSWF_TOU_LEFT_AFTER_CHAPTER, 0)
                 CALL(evt_npc_set_position, STRING("me"), 120, 0, -30)
             END_IF
@@ -523,8 +526,8 @@ static EVT_BEGIN(talk_poku)
         CASE_EQUAL(11)
             CALL(evt_msg_print, 0, STRING("stg3_npc_10_05_13"), 0, 0)
         CASE_DEFAULT
-            SWITCH(GSW_STORY_PROGRESS)
-                CASE_BETWEEN(STG3_20_02_BACK_TO_THE_MINORS, STG3_20_04_CONFISCATED)
+            SWITCH(GSW(1703))
+            CASE_BETWEEN(0, 0)
                     IF_INT_EQUAL(GSWF_TOU_04_CONFISCATED_EXIT_SEEN, 0)
                         CALL(evt_msg_print, 0, STRING("stg3_npc_10_05_15"), 0, 0)
                     ELSE
@@ -539,9 +542,9 @@ EVT_END()
 
 /** NPC init for the first Iron Cleft: placed at (75, 0, -100) facing 270, scaled 1.5 in X and Y. */
 static EVT_BEGIN(init_iron)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
-        CALL(evt_tou_get_ranking, LW(0))
-        IF_INT_LESS(LW(0), 11)
+    IF_INT_LESS(GSW(1703), 28)
+    CALL(evt_tou_get_ranking, LW(0))
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 12)
             CALL(evt_npc_set_position, STRING("me"), 75, 0, -100)
         END_IF
     ELSE
@@ -557,7 +560,7 @@ EVT_END()
 
 /** Talk script of the first Iron Cleft (stg3_npc_10_06_07, rematch lines stg3_npc_re_080/081). */
 static EVT_BEGIN(talk_iron)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
+    IF_INT_LESS(GSW(1703), 28)
         CALL(evt_msg_print, 0, STRING("stg3_npc_10_06_07"), 0, 0)
     ELSE
         IF_INT_EQUAL(GSWF_TOU_REMATCH_DEMOTED_TO_MINORS, 0)
@@ -571,9 +574,9 @@ EVT_END()
 
 /** NPC init for the second Iron Cleft: placed at (100, 0, -80) facing 270, scaled 1.5 in X and Y. */
 static EVT_BEGIN(init_iron2)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
-        CALL(evt_tou_get_ranking, LW(0))
-        IF_INT_LESS(LW(0), 11)
+    IF_INT_LESS(GSW(1703), 28)
+    CALL(evt_tou_get_ranking, LW(0))
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 12)
             CALL(evt_npc_set_position, STRING("me"), 100, 0, -80)
         END_IF
     ELSE
@@ -589,7 +592,7 @@ EVT_END()
 
 /** Talk script of the second Iron Cleft (stg3_npc_10_06_08, rematch lines). */
 static EVT_BEGIN(talk_iron2)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
+    IF_INT_LESS(GSW(1703), 28)
         CALL(evt_msg_print, 0, STRING("stg3_npc_10_06_08"), 0, 0)
     ELSE
         IF_INT_EQUAL(GSWF_TOU_REMATCH_DEMOTED_TO_MINORS, 0)
@@ -961,7 +964,7 @@ static EVT_BEGIN(evt_saisyo_after)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     CALL(evt_npc_move_position, STRING("マイケル"), 120, -30, 0, FLOAT(60.0f), 1)
     CALL(evt_set_dir_to_target, STRING("マイケル"), STRING("mario"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_07_MINORS_9TH_PL)
+    SET_VALUE(GSW(1703), 8)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_npc_restart_regular_event, STRING("オクトール"))
     RETURN
@@ -1141,19 +1144,51 @@ static USER_FUNC(setYoshiColor) {
     return EVT_RETURN_DONE;
 }
 
-/**
- * Scene where the hatched Yoshi joins (called from tou.c):
- * his color is chosen and the matching baby Yoshi NPC is created.
- * The partner notices the egg is gone (stg3_tou_278),
- * Yoshi appears and thanks Mario for hatching him safely (279, 280),
- * wants to help win the Crystal Star (282) and asks for a name (283).
- * The name entry window opens (name_check replaces a blank name), Yoshi approves the name (284),
- * it is stored with evt_pouch_set_yoshiname and Yoshi joins as partner 4 (all_party_lecture).
- */
-EVT_BEGIN(evt_tou_chibi_yoshi)
-    // Yoshi's colour comes from the time since the egg was received and the matching baby Yoshi is created off-screen.
-    CALL(setYoshiColor)
-    CALL(getYoshiColor, LW(0))
+// Archipelago (from the subrel)
+static EVT_BEGIN(jolene_egg_evt)
+    WAIT_MS(300)
+    IF_INT_EQUAL(GSWF(6075), 1)
+        GOTO(99)
+    END_IF
+    CALL(evt_npc_set_ry, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 90)
+    WAIT_MS(300)
+    CALL(evt_eff_fukidashi, 1, 0, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 0, 0, 0, 0, 0, 0, 0, 0)
+    CALL(evt_msg_print, 0, STRING("jolene_fukidashi"), 0, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), STRING("M_1"))
+    WAIT_MS(600)
+    CALL(evt_npc_set_anim, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), STRING("S_1"))
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_set_ry, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 270)
+    WAIT_MS(600)
+    CALL(evt_npc_move_position, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), -90, -60, 0, FLOAT(80.0f), 1)
+    CALL(evt_npc_move_position, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), -130, -60, 0, FLOAT(80.0f), 1)
+    CALL(evt_npc_set_ry, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 90)
+    WAIT_MS(300)
+    END_INLINE_EVENT
+    CALL_CHILD(&evt_tou_chibi_yoshi)
+    WAIT_MS(300)
+    CALL(evt_npc_move_position, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 10, -60, 0, FLOAT(80.0f), 1)
+    CALL(evt_npc_move_position, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 10, -95, 0, FLOAT(80.0f), 1)
+    CALL(evt_npc_set_ry, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 270)
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("jolene_fukidashi_end"), 0, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), STRING("M_1"))
+    WAIT_MS(600)
+    CALL(evt_npc_set_anim, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), STRING("S_1"))
+    CALL(evt_npc_status_onoff, 1, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 2)
+    LABEL(99)
+    CALL(evt_npc_move_position, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 0, -130, 0, FLOAT(80.0f), 1)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(babyyoshi_select_evt)
+    IF_INT_EQUAL(GSWF(6079), 1)
+        SET_VALUE(LW(1), 1)
+        RETURN
+    END_IF
     SWITCH(LW(0))
         CASE_EQUAL(0)
             SET_VALUE(LW(0), STRING("c_babyyoshi"))
@@ -1170,24 +1205,46 @@ EVT_BEGIN(evt_tou_chibi_yoshi)
         CASE_EQUAL(6)
             SET_VALUE(LW(0), STRING("c_babyyoshi7"))
     END_SWITCH
+    SET_VALUE(LW(1), 0)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(tou_party_evt)
+    IF_INT_EQUAL(GSWF(6079), 0) // skip the spawn once collected (get_item would hang)
+        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+        CALL(evt_item_entry, STRING("item01"), LW(3), LW(0), LW(1), LW(2), 16, GSWF(6079), 0)
+        CALL(evt_item_get_item, STRING("item01"))
+        WAIT_MS(800)
+    END_IF
+    RETURN
+EVT_END()
+
+/**
+ * Scene where the hatched Yoshi joins (called from tou.c):
+ * his color is chosen and the matching baby Yoshi NPC is created.
+ * The partner notices the egg is gone (stg3_tou_278),
+ * Yoshi appears and thanks Mario for hatching him safely (279, 280),
+ * wants to help win the Crystal Star (282) and asks for a name (283).
+ * The name entry window opens (name_check replaces a blank name), Yoshi approves the name (284),
+ * it is stored with evt_pouch_set_yoshiname and Yoshi joins as partner 4 (all_party_lecture).
+ */
+EVT_BEGIN(evt_tou_chibi_yoshi)
+    // Yoshi's colour comes from the time since the egg was received and the matching baby Yoshi is created off-screen.
+    CALL(getYoshiColor, LW(0))
+    CALL_CHILD(babyyoshi_select_evt)
+    IF_INT_EQUAL(LW(1), 1)
+    RETURN
+    END_IF
     CALL(evt_npc_check, STRING("ヨッシー"), LW(10))
     IF_INT_NOT_EQUAL(LW(10), 0)
-        CALL(evt_npc_delete, STRING("ヨッシー"))
+    CALL(evt_npc_delete, STRING("ヨッシー"))
     END_IF
     CALL(evt_npc_entry, STRING("ヨッシー"), LW(0))
     CALL(evt_npc_set_position, STRING("ヨッシー"), 0, -1000, 0)
     CALL(evt_npc_set_tribe, STRING("ヨッシー"), STRING("ヨッシー"))
     CALL(evt_npc_flag_onoff, 1, STRING("ヨッシー"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM | NPC_FLAG_NO_WALL_COLLISION)
-
-    // The partner notices the egg is gone and looks around; Yoshi appears and says "Yo!".
-    CALL(evt_mario_set_dir, 270, 300, 0)
-    CALL(evt_msg_print_party, STRING("stg3_tou_278"))
-    CALL(evt_party_set_dir, 0, 270, -1)
-    WAIT_MS(800)
-    CALL(evt_party_set_dir, 0, 90, -1)
-    WAIT_MS(1000)
-    CALL(evt_party_set_dir, 0, 270, -1)
-    WAIT_MS(800)
+    SET_VALUE(GSWF(6075), 1)
     CALL(evt_npc_set_position, STRING("ヨッシー"), 100, 0, -100)
     CALL(evt_set_dir_to_target, STRING("ヨッシー"), STRING("mario"))
     CALL(evt_msg_print, 0, STRING("stg3_tou_279"), 0, STRING("ヨッシー"))
@@ -1196,27 +1253,22 @@ EVT_BEGIN(evt_tou_chibi_yoshi)
     CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)
     CALL(evt_eff_fukidashi, FUKIDASHI_AT_PARTNER, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)
     WAIT_MS(1500)
-
-    // Everyone turns as Yoshi walks up and thanks Mario for hatching him.
     BEGIN_INLINE_EVENT
-        CALL(evt_party_set_dir, 0, 90, 200)
+    CALL(evt_party_set_dir, 0, 90, 200)
     END_INLINE_EVENT
     CALL(evt_mario_set_dir, 90, 200, 0)
     CALL(evt_cam3d_evt_set, 60, 91, 266, 60, 57, -11, 1000, EASING_SINE_IN_OUT)
     WAIT_MS(1500)
     BEGIN_INLINE_EVENT
-        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-        ADD(LW(0), 50)
-        CALL(evt_npc_move_position, STRING("ヨッシー"), LW(0), LW(2), 0, FLOAT(70.0f), 1)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    ADD(LW(0), 50)
+    CALL(evt_npc_move_position, STRING("ヨッシー"), LW(0), LW(2), 0, FLOAT(70.0f), 1)
     END_INLINE_EVENT
     WAIT_MS(1000)
     CALL(evt_cam3d_evt_set, -75, 91, 266, -75, 57, -11, 0, EASING_SINE_IN_OUT)
     WAIT_MS(2000)
     CALL(evt_msg_print, 0, STRING("stg3_tou_280"), 0, STRING("ヨッシー"))
     WAIT_MS(300)
-
-    // Mario is startled, the partner reacts, and Yoshi offers to help win the Crystal Star
-    // and asks for a name.
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_SURPRISED2"), LW(0), LW(1), LW(2), 0)
     CALL(evt_mario_set_pose, STRING("M_N_5B"))
@@ -1231,8 +1283,6 @@ EVT_BEGIN(evt_tou_chibi_yoshi)
     CALL(evt_mario_set_pose, STRING("M_S_1"))
     CALL(evt_msg_print, 0, STRING("stg3_tou_283"), 0, STRING("ヨッシー"))
     WAIT_MS(300)
-
-    // The name entry window unrolls; a blank name becomes "Yoshi".
     CALL(evt_paper_entry, STRING("OFF_d_roll"))
     CALL(evt_img_entry, STRING("img"))
     CALL(evt_img_set_paper, STRING("img"), STRING("OFF_d_roll"))
@@ -1245,9 +1295,9 @@ EVT_BEGIN(evt_tou_chibi_yoshi)
     CALL(evt_cam_letter_box_onoff, 0, 0)
     CALL(evt_win_nameent_on, NAMEENT_YOSHI)
     BEGIN_INLINE_EVENT
-        WAIT_MS(300)
-        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_OFF3_NAME_ENTRY1"), LW(0), LW(1), LW(2), 0)
+    WAIT_MS(300)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_OFF3_NAME_ENTRY1"), LW(0), LW(1), LW(2), 0)
     END_INLINE_EVENT
     CALL(evt_img_set_paper_anim, STRING("img"), STRING("A_2"))
     CALL(evt_img_wait_animend, STRING("img"))
@@ -1255,9 +1305,9 @@ EVT_BEGIN(evt_tou_chibi_yoshi)
     CALL(evt_win_nameent_name, LW(0))
     CALL(name_check, LW(0))
     BEGIN_INLINE_EVENT
-        WAIT_MS(300)
-        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_OFF3_NAME_ENTRY2"), LW(0), LW(1), LW(2), 0)
+    WAIT_MS(300)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_OFF3_NAME_ENTRY2"), LW(0), LW(1), LW(2), 0)
     END_INLINE_EVENT
     CALL(evt_img_set_paper_anim, STRING("img"), STRING("A_1"))
     CALL(evt_img_wait_animend, STRING("img"))
@@ -1265,18 +1315,50 @@ EVT_BEGIN(evt_tou_chibi_yoshi)
     CALL(evt_img_release, STRING("img"))
     CALL(evt_paper_delete, STRING("OFF_d_roll"))
     CALL(evt_cam_letter_box_disable, 0)
-
-    // Yoshi approves the name, which is saved, and he joins the party.
     CALL(evt_msg_print_insert, 0, STRING("stg3_tou_284"), 0, STRING("ヨッシー"), LW(0))
     WAIT_MS(300)
     CALL(evt_mario_clear_party, 1)
-    CALL(evt_cam3d_evt_set, -35, 70, 180, -35, 50, -10, 800, EASING_SINE_IN_OUT)
-    WAIT_MS(800)
-    CALL(evt_pouch_set_yoshiname, LW(0))
-    SET_VALUE(LW(8), STRING("ヨッシー"))
-    SET_VALUE(LW(9), 4)
-    CALL_CHILD(all_party_lecture)
-    CALL(evt_party_run, 0)
+    SET_VALUE(LW(3), -35)
+    CALL_CHILD(tou_party_evt)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(ap_jolene_egg_evt)
+    WAIT_MS(300)
+    IF_INT_EQUAL(GSWF(6075), 1)
+        GOTO(99)
+    END_IF
+    CALL(evt_npc_set_ry, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 90)
+    WAIT_MS(300)
+    CALL(evt_eff_fukidashi, 1, 0, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 0, 0, 0, 0, 0, 0, 0, 0)
+    CALL(evt_msg_print, 0, STRING("jolene_fukidashi"), 0, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), STRING("M_1"))
+    WAIT_MS(600)
+    CALL(evt_npc_set_anim, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), STRING("S_1"))
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_set_ry, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 270)
+    WAIT_MS(600)
+    CALL(evt_npc_move_position, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), -90, -60, 0, FLOAT(80.0f), 1)
+    CALL(evt_npc_move_position, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), -130, -60, 0, FLOAT(80.0f), 1)
+    CALL(evt_npc_set_ry, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 90)
+    WAIT_MS(300)
+    END_INLINE_EVENT
+    CALL_CHILD(&evt_tou_chibi_yoshi)
+    WAIT_MS(300)
+    CALL(evt_npc_move_position, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 10, -60, 0, FLOAT(80.0f), 1)
+    CALL(evt_npc_move_position, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 10, -95, 0, FLOAT(80.0f), 1)
+    CALL(evt_npc_set_ry, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 270)
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("jolene_fukidashi_end"), 0, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), STRING("M_1"))
+    WAIT_MS(600)
+    CALL(evt_npc_set_anim, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), STRING("S_1"))
+    CALL(evt_npc_status_onoff, 1, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 2)
+    LABEL(99)
+    CALL(evt_npc_move_position, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"), 0, -130, 0, FLOAT(80.0f), 1)
     RETURN
 EVT_END()
 
@@ -1298,8 +1380,13 @@ static EVT_BEGIN(evt_1st_leagu)
     CALL(evt_party_set_dir, 0, 90, 0)
     CALL(evt_seq_wait, SEQ_GAME)
     WAIT_MS(1000)
+    CALL(ap_evt_get_setting, AP_SETTING_CUTSCENE_SKIP, LW(13)) // AP: cutscene skip (also the map change below)
     IF_INT_EQUAL(GSWF_GLITZ_PIT_BEAT_LAST_OPPONENT, 1)
-        SET_VALUE(LW(10), 7)
+        IF_INT_NOT_EQUAL(LW(13), 0)
+            SET_VALUE(LW(10), 37) // AP: cutscene skip
+        ELSE
+            SET_VALUE(LW(10), 7)
+        END_IF
     ELSE
         SET_VALUE(LW(10), 1)
     END_IF
@@ -1331,12 +1418,7 @@ static EVT_BEGIN(evt_1st_leagu)
     CALL(evt_pouch_add_coin, LW(10))
     WAIT_MS(300)
     CALL(evt_msg_print, 0, STRING("stg3_tou_286"), 0, STRING("キノシコワ"))
-    WAIT_MS(300)
-    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("M_1"))
-    WAIT_MS(600)
-    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("S_1"))
-    CALL(evt_npc_status_onoff, 1, STRING("キノシコワ"), NPC_STATUS_FACE_MOVE_DIR)
-    CALL(evt_npc_move_position, STRING("キノシコワ"), 0, -130, 0, FLOAT(80.0f), 1)
+    CALL_CHILD(ap_jolene_egg_evt)
     SET_VALUE(LW(1), 0)
     SPAWN_EVENT(bero_open_door_play_se)
     CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 0, 180, 500)
@@ -1357,7 +1439,11 @@ static EVT_BEGIN(evt_1st_leagu)
         CALL(evt_mario_mov_pos2, 0, -200, FLOAT(60.0f))
     END_INLINE_EVENT
     SET_VALUE(GSWF_TOU_PROMOTION_TO_MAJORS_PENDING, 1)
-    CALL(evt_bero_mapchange, STRING("tou_05"), 0)
+    IF_INT_NOT_EQUAL(LW(13), 0) // AP: cutscene skip: straight to tou_08
+        CALL(evt_bero_mapchange, STRING("tou_08"), 0)
+    ELSE
+        CALL(evt_bero_mapchange, STRING("tou_05"), 0)
+    END_IF
     RETURN
 EVT_END()
 
@@ -1410,12 +1496,7 @@ static EVT_BEGIN(evt_1st_leagu_re)
     CALL(evt_pouch_add_coin, LW(10))
     WAIT_MS(300)
     CALL(evt_msg_print, 0, STRING("stg3_tou_re_085"), 0, STRING("キノシコワ"))
-    WAIT_MS(300)
-    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("M_1"))
-    WAIT_MS(600)
-    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("S_1"))
-    CALL(evt_npc_status_onoff, 1, STRING("キノシコワ"), NPC_STATUS_FACE_MOVE_DIR)
-    CALL(evt_npc_move_position, STRING("キノシコワ"), 0, -130, 0, FLOAT(80.0f), 1)
+    CALL_CHILD(jolene_egg_evt)
     SET_VALUE(LW(1), 0)
     SPAWN_EVENT(bero_open_door_play_se)
     CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 0, 180, 500)
@@ -1858,7 +1939,7 @@ static EVT_BEGIN(evt_okorareru)
     WAIT_MS(1000)
     CALL(evt_msg_print_party, STRING("stg3_tou_297_21"))
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_20_04_CONFISCATED)
+    SET_VALUE(GSWF(6036), 1)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_party_run, 0)
     CALL(evt_snd_bgmon_f, PSND_FADEIN | PSND_FADEOUT, STRING("BGM_STG3_TOU1"), 2000)
@@ -1930,7 +2011,7 @@ EVT_END()
  * STG3_20_03_THE_YELLOW_BLOCK.
  */
 static EVT_BEGIN(evt_block)
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_20_03_THE_YELLOW_BLOCK)
+    SET_VALUE(GSWF(6037), 1)
     RETURN
 EVT_END()
 
@@ -1940,6 +2021,98 @@ EVT_END()
  */
 EVT_BEGIN(tou_10_init_evt)
     // Music for the story stage, and the story jump to the Yoshi egg stage (GSWF_TOU_10_JUMP_STORY_TO_EGG).
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SWITCH(GSW(1703))
+    CASE_BETWEEN(1, 11)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU6"))
+    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
+    CASE_GREATER_OR_EQUAL(21)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU6"))
+    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
+    CASE_DEFAULT
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU6"))
+    END_SWITCH
+    IF_INT_EQUAL(GSWF_TOU_10_JUMP_STORY_TO_EGG, 1)
+    IF_INT_LESS(GSW(1703), 11)
+    SET_VALUE(GSW(1703), 11)
+    END_IF
+    END_IF
+    SET_VALUE(LW(0), PTR(bero_data))
+    CALL(evt_bero_get_info)
+    CALL_CHILD(evt_bero_info_run)
+    CALL_CHILD(evt_tou_locker_init)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("fuku_M"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_npc_setup, PTR(npcEnt))
+    CALL_CHILD(init_octo)
+    CALL(evt_npc_change_interrupt, STRING("オクトール"), 6, PTR(talk_octo))
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("isu"), MAP_OBJ_FLAG_CLIP)
+    IF_INT_LESS(GSW(1703), 7)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("M_make"), 0, PTR(evt_match_make), 0)
+    ELSE
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("M_make"), 0, PTR(evt_tou_match_make_default), 0)
+    END_IF
+    CALL_CHILD(evt_tou_monitor_init)
+    IF_INT_LESS(GSWF(6037), 1)
+    CALL(evt_mobj_lv_blk, STRING("blk"), -280, 0, 100, PTR(evt_block), GSWF_TOU_10_BIG_BIG_BLOCK_BROKEN, STRING("MOBJ_Lv1BigBigBlock"))
+    CALL(evt_mobj_flag_onoff, 1, STRING("blk"), MOBJ_FLAG_NO_CULL)
+    END_IF
+    SWITCH(GSW(1703))
+    CASE_LESS(6)
+    SPAWN_EVENT(evt_rec)
+    SET_VALUE(LW(0), 0)
+    CALL_CHILD(bero_case_switch_off)
+    RETURN
+    END_SWITCH
+    GOTO(100)
+    IF_INT_EQUAL(GSWF_TOU_POISON_CAKE_EATEN, 1)
+    IF_INT_EQUAL(GSWF_TOU_POISON_CAKE_RECOVERED, 0)
+    CALL(evt_pouch_party_join, 1)
+    CALL(evt_pouch_party_join, 2)
+    CALL(evt_pouch_party_join, 5)
+    CALL(evt_party_run, 0)
+    END_IF
+    END_IF
+    END_IF
+    LABEL(100)
+    IF_INT_EQUAL(GSWF_GLITZ_PIT_MATCH_JUST_ENDED, 1)
+    SET_VALUE(GSWF_GLITZ_PIT_MATCH_JUST_ENDED, 0)
+    SWITCH(GSW_GLITZ_PIT_OPPONENT)
+    CASE_EQUAL(19)
+    IF_INT_EQUAL(GSWF_TOU_GOOMBA_BROS_AFTER_MATCH_SEEN, 0)
+    SET_VALUE(GSWF_TOU_GOOMBA_BROS_AFTER_MATCH_SEEN, 1)
+    IF_INT_LESS(GSW(1703), 28)
+    SPAWN_EVENT(evt_saisyo_after)
+    ELSE
+    SPAWN_EVENT(evt_saisyo_after_re)
+    END_IF
+    ELSE
+    SPAWN_EVENT(evt_tou_match_after_default)
+    END_IF
+    CASE_EQUAL(10)
+    CALL(evt_tou_get_ranking, LW(0))
+    IF_INT_LESS_OR_EQUAL(LW(0), 10)
+    IF_INT_LESS(GSW(1703), 28)
+    SPAWN_EVENT(evt_1st_leagu)
+    ELSE
+    SPAWN_EVENT(evt_1st_leagu_re)
+    END_IF
+    ELSE
+    SPAWN_EVENT(evt_tou_match_after_default)
+    END_IF
+    CASE_DEFAULT
+    SPAWN_EVENT(evt_tou_match_after_default)
+    END_SWITCH
+    END_IF
+    CALL(evt_hitobj_name_callback, STRING("a_b_H"), PTR(bed_entry))
+    CALL(evt_sub_animgroup_async, STRING("p_slit"))
+    IF_INT_LESS(GSWF(6036), 1)
+    CALL(evt_item_entry, STRING("syorui"), ITEM_DUBIOUS_PAPER, -475, 90, 75, ITEM_TYPE_STILL, GSWF(6036), PTR(evt_syorui))
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 11)
+#else
     SWITCH(GSW_STORY_PROGRESS)
         CASE_BETWEEN(STG3_00_WELCOME_TO_GLITZVILLE, STG3_12_THE_MINI_YOSHI_EGG)
             CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
@@ -2046,6 +2219,7 @@ EVT_BEGIN(tou_10_init_evt)
         CALL(evt_item_entry, STRING("syorui"), ITEM_DUBIOUS_PAPER, -475, 90, 75, ITEM_TYPE_STILL, -1, PTR(evt_syorui))
     END_IF
     IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG3_12_THE_MINI_YOSHI_EGG)
+#endif
         IF_INT_EQUAL(GSWF_TOU_10_HARRIERS_PEP_TALK_CHECKED, 0)
             IF_INT_GREATER_OR_EQUAL(GSW_TOU_ARMORED_HARRIERS_LOSS_COUNT, 2)
                 SPAWN_EVENT(first_tamago)

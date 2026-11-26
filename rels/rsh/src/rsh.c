@@ -37,6 +37,7 @@
 #include "driver/swdrv.h"
 #include "npc_event.h"
 #include "rsh.h"
+#include "rsh_ap.h"
 
 static USER_FUNC(debug_print_func);
 static USER_FUNC(evt_rsh_set_rnd_npc_talk_evt);
@@ -154,7 +155,9 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
-    if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) < STG6_54_WELCOME_BACK) {
+    ap_apply_area_groups(&ap_rsh_area_groups); // AP: the randomizers' battle groups
+    // AP: the mod's chapter-6 progress byte GSW(1706) (vanilla: GSW_STORY_PROGRESS < STG6_54_WELCOME_BACK)
+    if (swByteGet(1706) < 43) {
         relSetEvtAddr("rsh_00_a", rsh_00_a_init_evt);
         relSetEvtAddr("rsh_00_b", rsh_00_b_init_evt);
         relSetEvtAddr("rsh_00_c", rsh_00_c_init_evt);
@@ -230,8 +233,8 @@ static EVT_BEGIN(simi_check)
         SET_VALUE(LF(0), 1)
     END_IF
     IF_INT_EQUAL(LF(0), 1)
-        SWITCH(GSW_STORY_PROGRESS)
-            CASE_BETWEEN(STG6_01_THE_CONDUCTOR, STG6_20_END_OF_DAY_1)
+        SWITCH(GSW(1706))
+        CASE_BETWEEN(3, 22)
                 CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("s_yuka"), MAP_OBJ_FLAG_HIDDEN)
                 CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("s_yuka_simi"), MAP_OBJ_FLAG_HIDDEN)
             CASE_DEFAULT
@@ -256,8 +259,8 @@ static EVT_BEGIN(simi_offscreen_check)
         SET_VALUE(LF(0), 1)
     END_IF
     IF_INT_EQUAL(LF(0), 1)
-        SWITCH(GSW_STORY_PROGRESS)
-            CASE_BETWEEN(STG6_01_THE_CONDUCTOR, STG6_20_END_OF_DAY_1)
+        SWITCH(GSW(1706))
+        CASE_BETWEEN(3, 22)
                 CALL(evt_mapobj_clear_offscreen, 0, STRING("s_yuka"))
             CASE_DEFAULT
                 CALL(evt_mapobj_clear_offscreen, 0, STRING("s_yuka_simi"))
@@ -274,17 +277,17 @@ EVT_END()
 static EVT_BEGIN(kami_check)
     CALL(evt_sub_get_mapname, LW(10))
     IF_STR_EQUAL(LW(10), STRING("rsh_01_a"))
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_22_DOCUMENT)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("yuka_3_kami"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("yuka_3"), MAP_OBJ_FLAG_HIDDEN)
+        IF_INT_EQUAL(GSW(1706), 24)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("yuka_3_kami"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("yuka_3"), MAP_OBJ_FLAG_HIDDEN)
         ELSE
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("yuka_3_kami"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("yuka_3"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("yuka_3_kami"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("yuka_3"), MAP_OBJ_FLAG_HIDDEN)
         END_IF
-    END_IF
-    IF_STR_EQUAL(LW(10), STRING("rsh_02_a"))
-        SWITCH(GSW_STORY_PROGRESS)
-            CASE_BETWEEN(STG6_24_A_VITAL_CLUE, STG6_24_02_ANOTHER_CLUE)
+        END_IF
+        IF_STR_EQUAL(LW(10), STRING("rsh_02_a"))
+        SWITCH(GSW(1706))
+        CASE_BETWEEN(26, 27)
                 CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("yuka_5_kami"), MAP_OBJ_FLAG_HIDDEN)
                 CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("yuka_5_kami_2"), MAP_OBJ_FLAG_HIDDEN)
                 CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("yuka_5"), MAP_OBJ_FLAG_HIDDEN)
@@ -304,15 +307,15 @@ EVT_END()
 static EVT_BEGIN(kami_offscreen_check)
     CALL(evt_sub_get_mapname, LW(10))
     IF_STR_EQUAL(LW(10), STRING("rsh_01_a"))
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_22_DOCUMENT)
-            CALL(evt_mapobj_clear_offscreen, 0, STRING("yuka_3"))
+        IF_INT_EQUAL(GSW(1706), 24)
+        CALL(evt_mapobj_clear_offscreen, 0, STRING("yuka_3"))
         ELSE
-            CALL(evt_mapobj_clear_offscreen, 0, STRING("yuka_3_kami"))
+        CALL(evt_mapobj_clear_offscreen, 0, STRING("yuka_3_kami"))
         END_IF
-    END_IF
-    IF_STR_EQUAL(LW(10), STRING("rsh_02_a"))
-        SWITCH(GSW_STORY_PROGRESS)
-            CASE_BETWEEN(STG6_24_A_VITAL_CLUE, STG6_24_02_ANOTHER_CLUE)
+        END_IF
+        IF_STR_EQUAL(LW(10), STRING("rsh_02_a"))
+        SWITCH(GSW(1706))
+        CASE_BETWEEN(26, 27)
                 CALL(evt_mapobj_clear_offscreen, 0, STRING("yuka_5"))
             CASE_DEFAULT
                 CALL(evt_mapobj_clear_offscreen, 0, STRING("yuka_5_kami"))
@@ -481,38 +484,34 @@ EVT_BEGIN(evt_rsh_door_open)
         // Entering cabin 5 at the blanket stage makes Mario's partner remark that they should leave
         // everything to the conductor.
         IF_STR_EQUAL(LW(1), STRING("heya_5"))
-            SWITCH(GSW_STORY_PROGRESS)
-                CASE_EQUAL(STG6_19_GIVE_BLANKET)
-                    CALL(evt_mario_key_onoff, 0)
-                    CALL(evt_img_wait_animend, STRING("capture_img"))
-                    CALL(evt_party_stop, 0)
-                    WAIT_MS(300)
-                    CALL(evt_mario_get_party, LW(0))
-                    SWITCH(LW(0))
-                        CASE_EQUAL(1)
-                            CALL(evt_msg_print, 0, STRING("stg6_rsh_146_0"), 0, STRING("party"))
-                        CASE_EQUAL(2)
-                            CALL(evt_msg_print, 0, STRING("stg6_rsh_146_1"), 0, STRING("party"))
-                        CASE_EQUAL(4)
-                            CALL(evt_msg_print, 0, STRING("stg6_rsh_146_2"), 0, STRING("party"))
-                        CASE_EQUAL(5)
-                            CALL(evt_msg_print, 0, STRING("stg6_rsh_146_3"), 0, STRING("party"))
-                        CASE_EQUAL(6)
-                            CALL(evt_msg_print, 0, STRING("stg6_rsh_146_4"), 0, STRING("party"))
-                        CASE_EQUAL(3)
-                            CALL(evt_msg_print, 0, STRING("stg6_rsh_146_5"), 0, STRING("party"))
-                        CASE_EQUAL(7)
-                            CALL(evt_msg_print, 0, STRING("stg6_rsh_146_6"), 0, STRING("party"))
-                    END_SWITCH
-                    CALL(evt_party_run, 0)
-                    CALL(evt_mario_key_onoff, 1)
-
-                // During the vital clue stage the background music dips for the ghost scenes.
-                CASE_BETWEEN(STG6_24_A_VITAL_CLUE, STG6_24_02_ANOTHER_CLUE)
-                    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(4))
-
-                // When the conductor appears, the partner comments on entering cabin 5.
-                CASE_EQUAL(STG6_43_CONDUCTOR_APPEARS)
+            SWITCH(GSW(1706))
+            CASE_EQUAL(21)
+            CALL(evt_mario_key_onoff, 0)
+            CALL(evt_img_wait_animend, STRING("capture_img"))
+            CALL(evt_party_stop, 0)
+            WAIT_MS(300)
+            CALL(evt_mario_get_party, LW(0))
+            SWITCH(LW(0))
+            CASE_EQUAL(1)
+            CALL(evt_msg_print, 0, STRING("stg6_rsh_146_0"), 0, STRING("party"))
+            CASE_EQUAL(2)
+            CALL(evt_msg_print, 0, STRING("stg6_rsh_146_1"), 0, STRING("party"))
+            CASE_EQUAL(4)
+            CALL(evt_msg_print, 0, STRING("stg6_rsh_146_2"), 0, STRING("party"))
+            CASE_EQUAL(5)
+            CALL(evt_msg_print, 0, STRING("stg6_rsh_146_3"), 0, STRING("party"))
+            CASE_EQUAL(6)
+            CALL(evt_msg_print, 0, STRING("stg6_rsh_146_4"), 0, STRING("party"))
+            CASE_EQUAL(3)
+            CALL(evt_msg_print, 0, STRING("stg6_rsh_146_5"), 0, STRING("party"))
+            CASE_EQUAL(7)
+            CALL(evt_msg_print, 0, STRING("stg6_rsh_146_6"), 0, STRING("party"))
+            END_SWITCH
+            CALL(evt_party_run, 0)
+            CALL(evt_mario_key_onoff, 1)
+            CASE_BETWEEN(26, 27)
+            CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(4))
+            CASE_EQUAL(30)
                     CALL(evt_mario_key_onoff, 0)
                     CALL(evt_img_wait_animend, STRING("capture_img"))
                     CALL(evt_party_stop, 0)
@@ -628,42 +627,40 @@ EVT_BEGIN(evt_rsh_door_close)
     CALL(img_wait)
     BEGIN_INLINE_EVENT
         // Leaving a cabin at certain stages starts a scripted map change to rsh_04.
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_06_PENNINGTONS_ASSISTANT)
-            CALL(evt_sub_get_mapname, LW(0))
-            IF_STR_EQUAL(LW(0), STRING("rsh_04_a"))
-                WAIT_MS(1000)
-                SET_VALUE(GSWF_RSH_EVENT_ENTRY_PENDING, 1)
-                CALL(evt_bero_mapchange, STRING("rsh_04_b"), STRING("e_bero"))
-            END_IF
+        IF_INT_EQUAL(GSW(1706), 8)
+        CALL(evt_sub_get_mapname, LW(0))
+        IF_STR_EQUAL(LW(0), STRING("rsh_04_a"))
+        WAIT_MS(1000)
+        SET_VALUE(GSWF_RSH_EVENT_ENTRY_PENDING, 1)
+        CALL(evt_bero_mapchange, STRING("rsh_04_b"), STRING("e_bero"))
         END_IF
-    END_INLINE_EVENT
-    BEGIN_INLINE_EVENT
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_12_GIVE_AUTOGRAPH)
-            CALL(evt_sub_get_mapname, LW(0))
-            IF_STR_EQUAL(LW(0), STRING("rsh_04_b"))
-                WAIT_MS(1000)
-                SET_VALUE(GSWF_RSH_EVENT_ENTRY_PENDING, 1)
-                CALL(evt_bero_mapchange, STRING("rsh_04_c"), STRING("e_bero"))
-            END_IF
         END_IF
-    END_INLINE_EVENT
-
-    // In rsh_02_c the ghost's voice is heard once as Mario leaves.
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_15_GHOST_REQUEST)
+        END_INLINE_EVENT
+        BEGIN_INLINE_EVENT
+        IF_INT_EQUAL(GSW(1706), 14)
+        CALL(evt_sub_get_mapname, LW(0))
+        IF_STR_EQUAL(LW(0), STRING("rsh_04_b"))
+        WAIT_MS(1000)
+        SET_VALUE(GSWF_RSH_EVENT_ENTRY_PENDING, 1)
+        CALL(evt_bero_mapchange, STRING("rsh_04_c"), STRING("e_bero"))
+        END_IF
+        END_IF
+        END_INLINE_EVENT
+        IF_INT_EQUAL(GSW(1706), 17)
         CALL(evt_sub_get_mapname, LW(10))
         IF_STR_EQUAL(LW(10), STRING("rsh_02_c"))
-            IF_INT_EQUAL(GSWF_RSH_GHOST_DIARY_WARNING_SEEN, 0)
-                SET_VALUE(GSWF_RSH_GHOST_DIARY_WARNING_SEEN, 1)
-                CALL(evt_msg_print, 0, STRING("stg6_rsh_123"), 0, STRING("ゆうれい"))
-            END_IF
+        IF_INT_EQUAL(GSWF_RSH_GHOST_DIARY_WARNING_SEEN, 0)
+        SET_VALUE(GSWF_RSH_GHOST_DIARY_WARNING_SEEN, 1)
+        CALL(evt_msg_print, 0, STRING("stg6_rsh_123"), 0, STRING("ゆうれい"))
         END_IF
-    END_IF
-    BEGIN_INLINE_EVENT
+        END_IF
+        END_IF
+        BEGIN_INLINE_EVENT
         CALL(evt_sub_get_mapname, LW(10))
         IF_STR_EQUAL(LW(10), STRING("rsh_02_a"))
-            IF_STR_EQUAL(LW(1), STRING("heya_5"))
-                SWITCH(GSW_STORY_PROGRESS)
-                    CASE_BETWEEN(STG6_24_A_VITAL_CLUE, STG6_24_02_ANOTHER_CLUE)
+        IF_STR_EQUAL(LW(1), STRING("heya_5"))
+        SWITCH(GSW(1706))
+        CASE_BETWEEN(26, 27)
                         CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_UNSILENT, 0)
                 END_SWITCH
             END_IF

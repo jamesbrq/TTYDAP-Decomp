@@ -19,6 +19,7 @@
 #include <string.h>
 #include "evt/evt_map.h"
 #include "eff/eff_torch.h"
+#include "ap/mod.h"
 
 /**
  * Sets the translation of the map object named in args[1] to args[2..4];
@@ -203,14 +204,15 @@ USER_FUNC(evt_map_blend_set_flag) {
     } else if (strcmp(name, "party") == 0) {
         // BUG: no check that a partner (or, below, a follower) is out: partyGetPtr returns NULL for id -1
         // and party->paperAnimGroup is then read through a null pointer.
-        PartyEntry* party = partyGetPtr(marioGetPartyId());
+        // AP: with no partner out, the mod brings one out (TTYDAP cFixEvtMapSetFlagCrash)
+        PartyEntry* party = ap_cFixEvtMapSetFlagCrash(partyGetPtr(marioGetPartyId()), TRUE);
         if (on == 1) {
             animPoseSetMaterialFlagOn(party->paperAnimGroup, flags);
         } else {
             animPoseSetMaterialFlagOff(party->paperAnimGroup, flags);
         }
     } else if (strcmp(name, "extparty") == 0) {
-        PartyEntry* party = partyGetPtr(marioGetExtraPartyId());
+        PartyEntry* party = ap_cFixEvtMapSetFlagCrash(partyGetPtr(marioGetExtraPartyId()), FALSE); // AP: as above
         if (on == 1) {
             animPoseSetMaterialFlagOn(party->paperAnimGroup, flags);
         } else {

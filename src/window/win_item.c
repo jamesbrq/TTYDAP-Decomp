@@ -27,6 +27,7 @@
 #include "win/win_item.h"
 #include "evt/evt_cmd.h"
 #include "evt/evt_save_flags.h"
+#include "ap/mod.h"
 
 static void itemUseDisp(WinMgrEntry* entry);
 static void itemUseDisp2(WinMgrEntry* entry);
@@ -248,7 +249,7 @@ void winItemExit(WindowWork* w) {
  * Ragged Diary in the field), else 0.
  * Luigi's books are the Super Luigi key items.
  */
-s32 winItemMain(WindowWork* w) {
+s32 ap_vanilla_winItemMain(WindowWork* w) {
     s32 cnt;
     s32 mode;
     s32 pages;
@@ -734,6 +735,17 @@ s32 winItemMain(WindowWork* w) {
     return 0;
 }
 
+/** AP: the mod's hook on winItemMain (ap/dol_hooks.txt; set by the mod, NULL before). */
+s32 (*ap_hook_winItemMain)(WindowWork* w) = NULL;
+
+/** AP: the mod's hook when it is set (WinItemMainHook), else the game's winItemMain (ap_vanilla_winItemMain). */
+s32 winItemMain(WindowWork* w) {
+    if (ap_hook_winItemMain != NULL) {
+        return ap_hook_winItemMain(w);
+    }
+    return ap_vanilla_winItemMain(w);
+}
+
 /** Every frame: eases the list scrolls toward their pages, and the book and mail panels toward their targets. */
 void winItemMain2(WindowWork* w) {
     w->item.scrollTgt[0] = 190.0f * (f32)w->item.page[0];
@@ -1006,22 +1018,9 @@ static void itemUseDisp(WinMgrEntry* entry) {
         // then the others in winPartyDt order (PAL demo and later: only partners who have joined and are
         // not away). Only the first w->party.count entries are drawn.
         party = !marioBgmodeChk() ? marioGetParty() : marioGetPtr()->prevPartyMemberId[0];
-        n = 0;
-        for (i = 0; i < 7; i++) {
-            if (party == winPartyDt[i].partyId) {
-                list[n++] = &winPartyDt[i];
-            }
-        }
-        for (i = 0; i < 7; i++) {
-#if VERSION >= VERSION_DEMO_EU
-            if (party != winPartyDt[i].partyId && (pouchGetPtr()->partyData[winPartyDt[i].partyId].flags & POUCH_PARTY_FLAG_JOINED) &&
-                !(pouchGetPtr()->partyData[winPartyDt[i].partyId].flags & POUCH_PARTY_FLAG_AWAY)) {
-#else
-            if (party != winPartyDt[i].partyId) {
-#endif
-                list[n++] = &winPartyDt[i];
-            }
-        }
+        // AP: the mod builds the list (TTYDAP winItemBuildPartyList): the current partner, then every joined
+        // partner, away or not, the rest padded with the last
+        ap_winItemBuildPartyList(list, party);
 
         // Row 0 is Mario, rows 1..count the partners in list[]
         for (i = 0; i < w->party.count + 1; i++) {

@@ -28,8 +28,20 @@ void swReInit(void) {
 // Global Saved Work Flags --------------------------------------
 
 /** Sets global saved flag GSWF(index). */
-void swSet(s32 index) {
+void ap_vanilla_swSet(s32 index) {
     gp->gSWF[index / 32] |= (1 << (index % 32));
+}
+
+/** AP: the mod's hook on swSet (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_swSet)(s32 index) = NULL;
+
+/** AP: the mod's hook when it is set (swSetHook), else the game's swSet (ap_vanilla_swSet). */
+void swSet(s32 index) {
+    if (ap_hook_swSet != NULL) {
+        ap_hook_swSet(index);
+        return;
+    }
+    ap_vanilla_swSet(index);
 }
 
 /** Returns whether global saved flag GSWF(index) is set. */

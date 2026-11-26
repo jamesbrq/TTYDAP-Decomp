@@ -1,0 +1,3 @@
+# DOL names the AP RELs import that a version's vanilla RELs don't, kept by the DOL link (ap/tools/ap_ldscript.py).
+# JP: tik_00's AP script calls evt_msg_fmt_int (src/event/evt_msg.c, JP's AP-only copy)
+evt_msg_fmt_int

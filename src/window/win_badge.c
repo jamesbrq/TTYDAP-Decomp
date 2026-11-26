@@ -109,7 +109,12 @@ static void mario_change(WindowWork* w, s32 unused) {
             animPoseSetMaterialFlagOn(w->log.pose, (MAP_OBJ_FLAG_NO_MAP_BLEND | MAP_OBJ_FLAG_NO_MAP_BLEND2));
         }
     } else {
+#ifdef AP_MOD
+        model = "a_mario"; // AP: the mod recolours it to the emblem
+        if (0) {
+#else
         if (hasLeft && !hasRight) {
+#endif
             model = "a_mario_l";
         } else if (!hasLeft && hasRight) {
             model = "a_mario_w";

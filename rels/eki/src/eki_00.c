@@ -212,7 +212,7 @@ static s32 item_tbl[2];
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord evt_elv[];
 #else
-EvtWord evt_elv[61];
+EvtWord evt_elv[30];
 #endif
 
 static EvtWord evt_elv_nomsg[14];
@@ -1488,7 +1488,7 @@ static EVT_BEGIN(evt_bridge2)
     CALL(evt_party_cont_onoff, 0, 1)
     CALL(evt_mapobj_rotate, 1, STRING("s_lever"), 0, 0, -80)
     SET_VALUE(GF(0), 1)
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_42_DRAWBRIDGE_DOWN)
+    SET_VALUE(GSW(1720), 8)
     SET_VALUE(GSWF_EKI_BRIDGE_LOWERING_IN_PROGRESS, 0)
     RETURN
 EVT_END()
@@ -1549,7 +1549,7 @@ static EVT_BEGIN(evt_origami)
     IF_INT_EQUAL(LW(1), 1)
         GOTO(0)
     END_IF
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_41_ORIGAMI_STAIRS)
+    SET_VALUE(GSW(1720), 7)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
     CALL(evt_mario_key_onoff, 1)
@@ -1641,7 +1641,7 @@ static EVT_BEGIN(evt_meet_moamoa)
     END_SWITCH
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_39_SMORG_1ST_ENCOUNTER)
+    SET_VALUE(GSW(1720), 5)
     CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_POSE_LOCK)
     CALL(evt_party_run, 0)
     RETURN
@@ -1664,7 +1664,7 @@ static EVT_BEGIN(evt_moamoa_escape)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
     CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_lever"), 0, PTR(evt_origami), GW(10))
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_40_SWATTING_SMORGS)
+    SET_VALUE(GSW(1720), 6)
     CALL(evt_mario_key_onoff, 1)
     RETURN
 EVT_END()
@@ -1812,6 +1812,91 @@ EVT_BEGIN(evt_elv_down)
     CALL(evt_mapobj_clear_offscreen, 1, STRING("s_eki_00"))
     CALL(evt_mapobj_set_offscreen, 1, STRING("s_eki_07"), STRING("offscreen"))
     CALL(evt_img_onoff, STRING("capture_img"), 1)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_LESS(GSW(1720), 6)
+    CALL(evt_moamoa_flag_onoff, 0, MOAMOA_WORK_FLAG_ACTIVE)
+    CALL(evt_moamoa_flag_onoff, 1, MOAMOA_WORK_FLAG_DRAW_OFFSCREEN)
+    END_IF
+    BEGIN_INLINE_EVENT
+    CALL(evt_mapobj_get_position, STRING("d_1"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG6_ELEVATOR_OPEN1"), LW(0), LW(1), LW(2), 0)
+    WAIT_MS(1000)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG6_ELEVATOR_OPEN1"), LW(0), LW(1), LW(2), 0)
+    END_INLINE_EVENT
+    CALL(evt_map_playanim, STRING("anm_ere_door_1"), MAP_ANIM_PLAY_ONCE, 0)
+    CALL(evt_map_checkanim, STRING("anm_ere_door_1"), LW(0), LW(2))
+    CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 0, 255, LW(2))
+    LOOP(0)
+    CALL(evt_sub_intpl_msec_get_value)
+    CALL(img_set_color, STRING("capture_img"), 255, 255, 255, LW(0))
+    WAIT_FRAMES(1)
+    IF_INT_EQUAL(LW(1), 0)
+    BREAK_LOOP
+    END_IF
+    END_LOOP
+    CALL(evt_img_onoff, STRING("capture_img"), 0)
+    IF_INT_LESS(GSW(1720), 6)
+    CALL(evt_moamoa_flag_onoff, 1, MOAMOA_WORK_FLAG_ACTIVE)
+    CALL(evt_moamoa_flag_onoff, 0, MOAMOA_WORK_FLAG_DRAW_OFFSCREEN)
+    END_IF
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("s_eki_07"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_eki_07"), 1, 1)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("s_eki_00"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_eki_00"), 1, 0)
+    SWITCH(GSW(1720))
+    CASE_LESS(6)
+    CASE_EQUAL(6)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_lever"), 0, PTR(evt_origami), GW(10))
+    CASE_DEFAULT
+    CALL(evt_mapobj_rotate, 1, STRING("s_lever"), 0, 0, -80)
+    END_SWITCH
+    IF_INT_EQUAL(GSW(1720), 7)
+    CALL(evt_mobj_switch_blue, 0, STRING("bridge_sw"), -220, 60, 0, PTR(evt_bridge), GSWF_EKI_00_BRIDGE_SWITCH_PRESSED)
+    END_IF
+    CALL(evt_item_delete_check, STRING("item"), LW(0))
+    IF_INT_EQUAL(LW(0), 0)
+    CALL(evt_item_get_position, STRING("item"), LW(0), LW(1), LW(2))
+    SUBTRACT(LW(1), 2000)
+    CALL(evt_item_set_position, STRING("item"), LW(0), LW(1), LW(2))
+    END_IF
+    IF_INT_LESS(GSW(1720), 7)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("kaidann"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("ori"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("n_kaidan"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("n_ori"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("kaidann_A"), 1, 0)
+    ELSE
+    CALL(evt_map_playanim, STRING("anm_ori"), MAP_ANIM_PLAY_AT_END, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("kaidann"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("ori"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("n_kaidan"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("n_ori"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("n_kabe"), MAP_OBJ_FLAG_HIDDEN)
+    END_IF
+    BEGIN_INLINE_EVENT
+    CALL(evt_party_stop, 0)
+    WAIT_MS(100)
+    CALL(evt_party_move_pos2, 0, 190, -65, FLOAT(60.0f))
+    CALL(evt_party_stop, 0)
+    WAIT_MS(100)
+    CALL(evt_party_move_pos2, 0, 150, -65, FLOAT(60.0f))
+    CALL(evt_party_stop, 0)
+    END_INLINE_EVENT
+    WAIT_MS(500)
+    CALL(evt_mario_mov_pos2, 190, -65, FLOAT(60.0f))
+    BEGIN_INLINE_EVENT
+    CALL(evt_mapobj_get_position, STRING("d_1"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG6_ELEVATOR_CLOSE1"), LW(0), LW(1), LW(2), 0)
+    WAIT_MS(1000)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG6_ELEVATOR_CLOSE1"), LW(0), LW(1), LW(2), 0)
+    END_INLINE_EVENT
+    CALL(evt_map_playanim, STRING("anm_ere_door_2"), MAP_ANIM_PLAY_ONCE, 0)
+    WAIT_MS(500)
+    IF_INT_LESS(GSW(1720), 5)
+    CALL_CHILD(evt_meet_moamoa)
+    END_IF
+    IF_INT_EQUAL(GSW(1720), 5)
+#else
     IF_INT_LESS(GSW_STORY_PROGRESS, STG6_40_SWATTING_SMORGS)
         CALL(evt_moamoa_flag_onoff, 0, MOAMOA_WORK_FLAG_ACTIVE)
         CALL(evt_moamoa_flag_onoff, 1, MOAMOA_WORK_FLAG_DRAW_OFFSCREEN)
@@ -1917,6 +2002,7 @@ EVT_BEGIN(evt_elv_down)
         CALL_CHILD(evt_meet_moamoa)
     END_IF
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_39_SMORG_1ST_ENCOUNTER)
+#endif
         CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
     END_IF
     CALL(evt_map_checkanim, STRING("anm_ere_door_2"), LW(0), LW(1))
@@ -1966,7 +2052,7 @@ EVT_BEGIN(evt_elv_up)
     CALL(evt_mapobj_set_offscreen, 1, STRING("s_eki_07"), STRING("offscreen"))
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("s_eki_07"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_img_onoff, STRING("capture_img"), 1)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_40_SWATTING_SMORGS)
+    IF_INT_LESS(GSW(1720), 6) // AP: the mod's chapter-6 progress byte (vanilla: GSW_STORY_PROGRESS, STG6_40_SWATTING_SMORGS)
         CALL(evt_moamoa_flag_onoff, 0, MOAMOA_WORK_FLAG_ACTIVE)
         CALL(evt_moamoa_flag_onoff, 1, MOAMOA_WORK_FLAG_DRAW_OFFSCREEN)
     END_IF
@@ -1990,7 +2076,7 @@ EVT_BEGIN(evt_elv_up)
         END_IF
     END_LOOP
     CALL(evt_img_onoff, STRING("capture_img"), 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_40_SWATTING_SMORGS)
+    IF_INT_LESS(GSW(1720), 6) // AP: the mod's chapter-6 progress byte (vanilla: GSW_STORY_PROGRESS, STG6_40_SWATTING_SMORGS)
         CALL(evt_moamoa_flag_onoff, 0, MOAMOA_WORK_FLAG_DRAW_OFFSCREEN)
     END_IF
 
@@ -2035,9 +2121,9 @@ EVT_BEGIN(evt_elv_up)
 
     // The upper floor replaces the picture: the lower floor's bridge switch is removed, the uncollected
     // Close Call P is moved back up, and the floors' hit areas swap.
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_41_ORIGAMI_STAIRS)
+    IF_INT_LESS(GSW(1720), 7) // AP: the mod's chapter-6 progress byte (vanilla: GSW_STORY_PROGRESS, STG6_41_ORIGAMI_STAIRS)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_41_ORIGAMI_STAIRS)
+    IF_INT_EQUAL(GSW(1720), 7) // AP: the mod's chapter-6 progress byte (vanilla: GSW_STORY_PROGRESS, STG6_41_ORIGAMI_STAIRS)
         CALL(evt_mobj_delete, STRING("bridge_sw"))
     END_IF
     CALL(evt_item_delete_check, STRING("item"), LW(0))
@@ -2051,7 +2137,7 @@ EVT_BEGIN(evt_elv_up)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("s_eki_00"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_hitobj_onoff, STRING("a_eki_00"), 1, 1)
 #if VERSION >= VERSION_JP
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_40_SWATTING_SMORGS)
+    IF_INT_EQUAL(GSW(1720), 6) // AP: the mod's chapter-6 progress byte (vanilla: GSW_STORY_PROGRESS, STG6_40_SWATTING_SMORGS)
         CALL(evt_del_case_evt, 0, GW(10))
     END_IF
 #endif
@@ -2082,6 +2168,34 @@ static s32 item_tbl[] = {
     ITEM_ELEVATOR_KEY_0x1A, -1,
 };
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(evt_elv_evt)
+    CALL(evt_mario_key_onoff, 0)
+    IF_INT_LESS(GSW(1720), 4)
+        CALL(evt_pouch_check_item, 26, LW(0))
+        IF_INT_LESS_OR_EQUAL(LW(0), 0)
+            CALL(evt_msg_print, 0, STRING("stg6_eki_06"), 0, 0)
+            CALL(evt_mario_key_onoff, 1)
+            RETURN
+        END_IF
+        CALL(evt_win_item_select, 0, PTR(item_tbl), LW(1), 0)
+        IF_INT_EQUAL(LW(1), -1)
+            CALL(evt_mario_key_onoff, 1)
+            SET_VALUE(LW(0), 0)
+            RETURN
+        END_IF
+        CALL(evt_pouch_remove_item, 26, LW(0))
+        SET_VALUE(GSW(1720), 4)
+        CALL(evt_snd_sfxon, STRING("SFX_STG6_ELEVATOR_KEY1"), 0)
+        CALL(evt_msg_print, 0, STRING("stg6_eki_07"), 0, 0)
+        SET_VALUE(LW(0), 1)
+        RETURN
+    ELSE
+        SET_VALUE(LW(0), 1)
+    END_IF
+    RETURN
+EVT_END()
+
 /**
  * Case event on the elevator switch (a_suitti).
  * Before the ride story step it asks Mario to pick the Elevator Key from the item list,
@@ -2089,6 +2203,12 @@ static s32 item_tbl[] = {
  * depending on GF(0), the current floor, and flips GF(0).
  */
 EVT_BEGIN(evt_elv)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    CALL_CHILD(evt_elv_evt)
+    IF_INT_EQUAL(LW(0), 0)
+    RETURN
+    END_IF
+#else
     CALL(evt_mario_key_onoff, 0)
     IF_INT_LESS(GSW_STORY_PROGRESS, STG6_38_RIDE_THE_ELEVATOR)
 #if VERSION <= VERSION_DEMO_JP
@@ -2105,6 +2225,7 @@ EVT_BEGIN(evt_elv)
         CALL(evt_snd_sfxon, STRING("SFX_STG6_ELEVATOR_KEY1"), 0)
         CALL(evt_msg_print, 0, STRING("stg6_eki_07"), 0, 0)
     END_IF
+#endif
     IF_INT_EQUAL(GF(0), 0)
         CALL_CHILD(evt_elv_down)
         SET_VALUE(GF(0), 1)
@@ -2172,13 +2293,13 @@ EVT_BEGIN(eki_00_init_evt)
     END_IF
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("s_eki_07"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_hitobj_onoff, STRING("a_eki_07"), 1, 0)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG6_37_ELEVATOR_KEY)
-        CALL_CHILD(evt_elv_init)
-        CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_suitti"), 0, PTR(evt_elv), 0)
+    IF_INT_GREATER_OR_EQUAL(GSW(1720), 0)
+    CALL_CHILD(evt_elv_init)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_suitti"), 0, PTR(evt_elv), 0)
     ELSE
-        CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_suitti"), 0, PTR(evt_elv_nomsg), 0)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_suitti"), 0, PTR(evt_elv_nomsg), 0)
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_40_SWATTING_SMORGS)
+    IF_INT_LESS(GSW(1720), 6)
         CALL_CHILD(evt_moamoa_init)
     END_IF
     CALL(evt_item_entry, STRING("item"), ITEM_CLOSE_CALL_P, -260, 130, -60, ITEM_TYPE_STILL_NO_TOUCH, GSWF_EKI_00_CLOSE_CALL_P, 0)

@@ -11,6 +11,7 @@
 #include "data/mapdata.h"
 #include "aji.h"
 #include "evt/evt_save_flags.h"
+#include "aji_ap.h"
 
 typedef void (*voidfunctionptr)(void);
 extern voidfunctionptr _ctors[];
@@ -53,6 +54,7 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
+    ap_apply_area_groups(&ap_aji_area_groups); // AP: the randomizers' battle groups
     relSetEvtAddr("aji_00", aji_00_init_evt);
     relSetEvtAddr("aji_01", aji_01_init_evt);
     relSetEvtAddr("aji_02", aji_02_init_evt);

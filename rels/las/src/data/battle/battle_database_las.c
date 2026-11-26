@@ -17,6 +17,7 @@
 #include "las.h"
 #include "battle/battle_stage.h"
 #include "driver/npcdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 #if VERSION >= VERSION_JP
 EffectEntry* hi_fire_eff[6];
@@ -396,7 +397,7 @@ static BattleStageData las_btlstage_data[] = {
 
 static BattleUnitSetup btlparty_las_las_05_01[] = {
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -406,7 +407,7 @@ static BattleUnitSetup btlparty_las_las_05_01[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -416,7 +417,7 @@ static BattleUnitSetup btlparty_las_las_05_01[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_black_karon, // unitKindParams
+        AP_STUB_las_unit_black_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -426,7 +427,7 @@ static BattleUnitSetup btlparty_las_las_05_01[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -436,7 +437,7 @@ static BattleUnitSetup btlparty_las_las_05_01[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -459,7 +460,7 @@ static BattleGroupSetup btlgrp_las_las_05_01 = {
 
 static BattleUnitSetup btlparty_las_las_17_01_off_1[] = {
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_las_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -482,7 +483,7 @@ static BattleGroupSetup btlgrp_las_las_17_01_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_17_02_off_1[] = {
     {
-        &unit_red_honenoko, // unitKindParams
+        AP_STUB_las_unit_red_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -505,7 +506,7 @@ static BattleGroupSetup btlgrp_las_las_17_02_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_17_03_off_1[] = {
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -528,7 +529,7 @@ static BattleGroupSetup btlgrp_las_las_17_03_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_17_04_off_1[] = {
     {
-        &unit_black_karon, // unitKindParams
+        AP_STUB_las_unit_black_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -551,7 +552,7 @@ static BattleGroupSetup btlgrp_las_las_17_04_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_09_rampell[] = {
     {
-        &unit_boss_rampell_las, // unitKindParams
+        AP_STUB_las_unit_boss_rampell_las, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -574,7 +575,7 @@ static BattleGroupSetup btlgrp_las_las_09_rampell = {
 
 static BattleUnitSetup btlparty_las_las_bunbaba[] = {
     {
-        &unit_boss_bunbaba, // unitKindParams
+        AP_STUB_las_unit_boss_bunbaba, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -597,7 +598,7 @@ static BattleGroupSetup btlgrp_las_las_bunbaba = {
 
 static BattleUnitSetup btlparty_las_las_28_batten_leader[] = {
     {
-        &unit_boss_batten_leader, // unitKindParams
+        AP_STUB_las_unit_boss_batten_leader, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -620,7 +621,7 @@ static BattleGroupSetup btlgrp_las_las_28_batten_leader = {
 
 static BattleUnitSetup btlparty_las_las_28_koopa[] = {
     {
-        &unit_boss_koopa, // unitKindParams
+        AP_STUB_las_unit_boss_koopa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -643,7 +644,7 @@ static BattleGroupSetup btlgrp_las_las_28_koopa = {
 
 static BattleUnitSetup btlparty_las_las_29_black_peach_1[] = {
     {
-        &unit_boss_black_peach, // unitKindParams
+        AP_STUB_las_unit_boss_black_peach, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -666,7 +667,7 @@ static BattleGroupSetup btlgrp_las_las_29_black_peach_1 = {
 
 static BattleUnitSetup btlparty_las_las_29_black_peach_2[] = {
     {
-        &unit_boss_black_peach, // unitKindParams
+        AP_STUB_las_unit_boss_black_peach, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -689,7 +690,7 @@ static BattleGroupSetup btlgrp_las_las_29_black_peach_2 = {
 
 static BattleUnitSetup btlparty_las_las_01_01_off_1[] = {
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -699,7 +700,7 @@ static BattleUnitSetup btlparty_las_las_01_01_off_1[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -723,7 +724,7 @@ static BattleGroupSetup btlgrp_las_las_01_01_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_01_02_off_1[] = {
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -733,7 +734,7 @@ static BattleUnitSetup btlparty_las_las_01_02_off_1[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -743,7 +744,7 @@ static BattleUnitSetup btlparty_las_las_01_02_off_1[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -767,7 +768,7 @@ static BattleGroupSetup btlgrp_las_las_01_02_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_01_03_off_1[] = {
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -777,7 +778,7 @@ static BattleUnitSetup btlparty_las_las_01_03_off_1[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -787,7 +788,7 @@ static BattleUnitSetup btlparty_las_las_01_03_off_1[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -797,7 +798,7 @@ static BattleUnitSetup btlparty_las_las_01_03_off_1[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -821,7 +822,7 @@ static BattleGroupSetup btlgrp_las_las_01_03_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_01_01_off_2[] = {
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -831,7 +832,7 @@ static BattleUnitSetup btlparty_las_las_01_01_off_2[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -855,7 +856,7 @@ static BattleGroupSetup btlgrp_las_las_01_01_off_2 = {
 
 static BattleUnitSetup btlparty_las_las_01_02_off_2[] = {
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -865,7 +866,7 @@ static BattleUnitSetup btlparty_las_las_01_02_off_2[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -875,7 +876,7 @@ static BattleUnitSetup btlparty_las_las_01_02_off_2[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -899,7 +900,7 @@ static BattleGroupSetup btlgrp_las_las_01_02_off_2 = {
 
 static BattleUnitSetup btlparty_las_las_01_03_off_2[] = {
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -909,7 +910,7 @@ static BattleUnitSetup btlparty_las_las_01_03_off_2[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -919,7 +920,7 @@ static BattleUnitSetup btlparty_las_las_01_03_off_2[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -929,7 +930,7 @@ static BattleUnitSetup btlparty_las_las_01_03_off_2[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -953,7 +954,7 @@ static BattleGroupSetup btlgrp_las_las_01_03_off_2 = {
 
 static BattleUnitSetup btlparty_las_las_02_01_off_1[] = {
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -963,7 +964,7 @@ static BattleUnitSetup btlparty_las_las_02_01_off_1[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -987,7 +988,7 @@ static BattleGroupSetup btlgrp_las_las_02_01_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_02_02_off_1[] = {
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -997,7 +998,7 @@ static BattleUnitSetup btlparty_las_las_02_02_off_1[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1007,7 +1008,7 @@ static BattleUnitSetup btlparty_las_las_02_02_off_1[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1031,7 +1032,7 @@ static BattleGroupSetup btlgrp_las_las_02_02_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_02_03_off_1[] = {
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1041,7 +1042,7 @@ static BattleUnitSetup btlparty_las_las_02_03_off_1[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1051,7 +1052,7 @@ static BattleUnitSetup btlparty_las_las_02_03_off_1[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1075,7 +1076,7 @@ static BattleGroupSetup btlgrp_las_las_02_03_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_02_04_off_1[] = {
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1085,7 +1086,7 @@ static BattleUnitSetup btlparty_las_las_02_04_off_1[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1095,7 +1096,7 @@ static BattleUnitSetup btlparty_las_las_02_04_off_1[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1105,7 +1106,7 @@ static BattleUnitSetup btlparty_las_las_02_04_off_1[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1129,7 +1130,7 @@ static BattleGroupSetup btlgrp_las_las_02_04_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_02_05_off_1[] = {
     {
-        &unit_super_killer_cannon, // unitKindParams
+        AP_STUB_las_unit_super_killer_cannon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1139,7 +1140,7 @@ static BattleUnitSetup btlparty_las_las_02_05_off_1[] = {
         battle_item_super_killer_cannon, // itemDropTable
     },
     {
-        &unit_super_killer_cannon, // unitKindParams
+        AP_STUB_las_unit_super_killer_cannon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1163,7 +1164,7 @@ static BattleGroupSetup btlgrp_las_las_02_05_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_02_06_off_1[] = {
     {
-        &unit_super_killer_cannon, // unitKindParams
+        AP_STUB_las_unit_super_killer_cannon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1173,7 +1174,7 @@ static BattleUnitSetup btlparty_las_las_02_06_off_1[] = {
         battle_item_super_killer_cannon, // itemDropTable
     },
     {
-        &unit_super_killer_cannon, // unitKindParams
+        AP_STUB_las_unit_super_killer_cannon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1197,7 +1198,7 @@ static BattleGroupSetup btlgrp_las_las_02_06_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_02_99_off_1[] = {
     {
-        &unit_super_killer, // unitKindParams
+        AP_STUB_las_unit_super_killer, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1207,7 +1208,7 @@ static BattleUnitSetup btlparty_las_las_02_99_off_1[] = {
         battle_item_super_killer, // itemDropTable
     },
     {
-        &unit_super_killer, // unitKindParams
+        AP_STUB_las_unit_super_killer, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1231,7 +1232,7 @@ static BattleGroupSetup btlgrp_las_las_02_99_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_03_01_off_1[] = {
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1255,7 +1256,7 @@ static BattleGroupSetup btlgrp_las_las_03_01_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_03_02_off_1[] = {
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1279,7 +1280,7 @@ static BattleGroupSetup btlgrp_las_las_03_02_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_03_03_off_1[] = {
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1303,7 +1304,7 @@ static BattleGroupSetup btlgrp_las_las_03_03_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_03_01_off_2[] = {
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1327,7 +1328,7 @@ static BattleGroupSetup btlgrp_las_las_03_01_off_2 = {
 
 static BattleUnitSetup btlparty_las_las_03_02_off_2[] = {
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1351,7 +1352,7 @@ static BattleGroupSetup btlgrp_las_las_03_02_off_2 = {
 
 static BattleUnitSetup btlparty_las_las_03_03_off_2[] = {
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_las_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1375,7 +1376,7 @@ static BattleGroupSetup btlgrp_las_las_03_03_off_2 = {
 
 static BattleUnitSetup btlparty_las_las_04_01_off_1[] = {
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1399,7 +1400,7 @@ static BattleGroupSetup btlgrp_las_las_04_01_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_06_01_off_1[] = {
     {
-        &unit_super_killer_cannon, // unitKindParams
+        AP_STUB_las_unit_super_killer_cannon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1409,7 +1410,7 @@ static BattleUnitSetup btlparty_las_las_06_01_off_1[] = {
         battle_item_super_killer_cannon, // itemDropTable
     },
     {
-        &unit_super_killer_cannon, // unitKindParams
+        AP_STUB_las_unit_super_killer_cannon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1433,7 +1434,7 @@ static BattleGroupSetup btlgrp_las_las_06_01_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_06_02_off_1[] = {
     {
-        &unit_super_killer_cannon, // unitKindParams
+        AP_STUB_las_unit_super_killer_cannon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1443,7 +1444,7 @@ static BattleUnitSetup btlparty_las_las_06_02_off_1[] = {
         battle_item_super_killer_cannon, // itemDropTable
     },
     {
-        &unit_super_killer_cannon, // unitKindParams
+        AP_STUB_las_unit_super_killer_cannon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1467,7 +1468,7 @@ static BattleGroupSetup btlgrp_las_las_06_02_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_06_03_off_1[] = {
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1477,7 +1478,7 @@ static BattleUnitSetup btlparty_las_las_06_03_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1501,7 +1502,7 @@ static BattleGroupSetup btlgrp_las_las_06_03_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_06_04_off_1[] = {
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1511,7 +1512,7 @@ static BattleUnitSetup btlparty_las_las_06_04_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1521,7 +1522,7 @@ static BattleUnitSetup btlparty_las_las_06_04_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1531,7 +1532,7 @@ static BattleUnitSetup btlparty_las_las_06_04_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1555,7 +1556,7 @@ static BattleGroupSetup btlgrp_las_las_06_04_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_06_05_off_1[] = {
     {
-        &unit_super_killer_cannon, // unitKindParams
+        AP_STUB_las_unit_super_killer_cannon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1565,7 +1566,7 @@ static BattleUnitSetup btlparty_las_las_06_05_off_1[] = {
         battle_item_super_killer_cannon, // itemDropTable
     },
     {
-        &unit_super_killer_cannon, // unitKindParams
+        AP_STUB_las_unit_super_killer_cannon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1589,7 +1590,7 @@ static BattleGroupSetup btlgrp_las_las_06_05_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_06_06_off_1[] = {
     {
-        &unit_super_killer_cannon, // unitKindParams
+        AP_STUB_las_unit_super_killer_cannon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1599,7 +1600,7 @@ static BattleUnitSetup btlparty_las_las_06_06_off_1[] = {
         battle_item_super_killer_cannon, // itemDropTable
     },
     {
-        &unit_super_killer_cannon, // unitKindParams
+        AP_STUB_las_unit_super_killer_cannon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1623,7 +1624,7 @@ static BattleGroupSetup btlgrp_las_las_06_06_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_06_99_off_1[] = {
     {
-        &unit_super_killer, // unitKindParams
+        AP_STUB_las_unit_super_killer, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1633,7 +1634,7 @@ static BattleUnitSetup btlparty_las_las_06_99_off_1[] = {
         battle_item_super_killer, // itemDropTable
     },
     {
-        &unit_super_killer, // unitKindParams
+        AP_STUB_las_unit_super_killer, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1657,7 +1658,7 @@ static BattleGroupSetup btlgrp_las_las_06_99_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_07_01_off_1[] = {
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1667,7 +1668,7 @@ static BattleUnitSetup btlparty_las_las_07_01_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1677,7 +1678,7 @@ static BattleUnitSetup btlparty_las_las_07_01_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1701,7 +1702,7 @@ static BattleGroupSetup btlgrp_las_las_07_01_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_07_02_off_1[] = {
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1711,7 +1712,7 @@ static BattleUnitSetup btlparty_las_las_07_02_off_1[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1721,7 +1722,7 @@ static BattleUnitSetup btlparty_las_las_07_02_off_1[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1745,7 +1746,7 @@ static BattleGroupSetup btlgrp_las_las_07_02_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_07_03_off_1[] = {
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1755,7 +1756,7 @@ static BattleUnitSetup btlparty_las_las_07_03_off_1[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_las_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1765,7 +1766,7 @@ static BattleUnitSetup btlparty_las_las_07_03_off_1[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1789,7 +1790,7 @@ static BattleGroupSetup btlgrp_las_las_07_03_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_09_01_off_1[] = {
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_las_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1799,7 +1800,7 @@ static BattleUnitSetup btlparty_las_las_09_01_off_1[] = {
         battle_item_wanwan, // itemDropTable
     },
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_las_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1823,7 +1824,7 @@ static BattleGroupSetup btlgrp_las_las_09_01_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_09_02_off_1[] = {
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_las_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1833,7 +1834,7 @@ static BattleUnitSetup btlparty_las_las_09_02_off_1[] = {
         battle_item_wanwan, // itemDropTable
     },
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_las_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1843,7 +1844,7 @@ static BattleUnitSetup btlparty_las_las_09_02_off_1[] = {
         battle_item_wanwan, // itemDropTable
     },
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_las_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1867,7 +1868,7 @@ static BattleGroupSetup btlgrp_las_las_09_02_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_19_01_off_1[] = {
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_las_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1891,7 +1892,7 @@ static BattleGroupSetup btlgrp_las_las_19_01_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_19_02_off_1[] = {
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_las_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1901,7 +1902,7 @@ static BattleUnitSetup btlparty_las_las_19_02_off_1[] = {
         battle_item_super_mahorn, // itemDropTable
     },
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_las_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1925,7 +1926,7 @@ static BattleGroupSetup btlgrp_las_las_19_02_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_19_03_off_1[] = {
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_las_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1935,7 +1936,7 @@ static BattleUnitSetup btlparty_las_las_19_03_off_1[] = {
         battle_item_super_mahorn, // itemDropTable
     },
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_las_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1945,7 +1946,7 @@ static BattleUnitSetup btlparty_las_las_19_03_off_1[] = {
         battle_item_super_mahorn, // itemDropTable
     },
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_las_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1969,7 +1970,7 @@ static BattleGroupSetup btlgrp_las_las_19_03_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_20_01_off_1[] = {
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_las_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1993,7 +1994,7 @@ static BattleGroupSetup btlgrp_las_las_20_01_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_21_01_off_1[] = {
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_las_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2003,7 +2004,7 @@ static BattleUnitSetup btlparty_las_las_21_01_off_1[] = {
         battle_item_wanwan, // itemDropTable
     },
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_las_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2027,7 +2028,7 @@ static BattleGroupSetup btlgrp_las_las_21_01_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_21_02_off_1[] = {
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_las_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2037,7 +2038,7 @@ static BattleUnitSetup btlparty_las_las_21_02_off_1[] = {
         battle_item_wanwan, // itemDropTable
     },
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_las_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2061,7 +2062,7 @@ static BattleGroupSetup btlgrp_las_las_21_02_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_22_01_off_1[] = {
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_las_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2071,7 +2072,7 @@ static BattleUnitSetup btlparty_las_las_22_01_off_1[] = {
         battle_item_super_mahorn, // itemDropTable
     },
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_las_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2095,7 +2096,7 @@ static BattleGroupSetup btlgrp_las_las_22_01_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_22_02_off_1[] = {
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2105,7 +2106,7 @@ static BattleUnitSetup btlparty_las_las_22_02_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2115,7 +2116,7 @@ static BattleUnitSetup btlparty_las_las_22_02_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -2125,7 +2126,7 @@ static BattleUnitSetup btlparty_las_las_22_02_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -2149,7 +2150,7 @@ static BattleGroupSetup btlgrp_las_las_22_02_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_22_03_off_1[] = {
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_las_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2159,7 +2160,7 @@ static BattleUnitSetup btlparty_las_las_22_03_off_1[] = {
         battle_item_wanwan, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2183,7 +2184,7 @@ static BattleGroupSetup btlgrp_las_las_22_03_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_24_01_off_1[] = {
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_las_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2193,7 +2194,7 @@ static BattleUnitSetup btlparty_las_las_24_01_off_1[] = {
         battle_item_wanwan, // itemDropTable
     },
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_las_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2217,7 +2218,7 @@ static BattleGroupSetup btlgrp_las_las_24_01_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_25_01_off_1[] = {
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2241,7 +2242,7 @@ static BattleGroupSetup btlgrp_las_las_25_01_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_25_02_off_1[] = {
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2251,7 +2252,7 @@ static BattleUnitSetup btlparty_las_las_25_02_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2261,7 +2262,7 @@ static BattleUnitSetup btlparty_las_las_25_02_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -2285,7 +2286,7 @@ static BattleGroupSetup btlgrp_las_las_25_02_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_25_03_off_1[] = {
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2295,7 +2296,7 @@ static BattleUnitSetup btlparty_las_las_25_03_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2305,7 +2306,7 @@ static BattleUnitSetup btlparty_las_las_25_03_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -2315,7 +2316,7 @@ static BattleUnitSetup btlparty_las_las_25_03_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_las_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2339,7 +2340,7 @@ static BattleGroupSetup btlgrp_las_las_25_03_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_25_04_off_1[] = {
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2349,7 +2350,7 @@ static BattleUnitSetup btlparty_las_las_25_04_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2373,7 +2374,7 @@ static BattleGroupSetup btlgrp_las_las_25_04_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_25_05_off_1[] = {
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2383,7 +2384,7 @@ static BattleUnitSetup btlparty_las_las_25_05_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2393,7 +2394,7 @@ static BattleUnitSetup btlparty_las_las_25_05_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_las_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2417,7 +2418,7 @@ static BattleGroupSetup btlgrp_las_las_25_05_off_1 = {
 
 static BattleUnitSetup btlparty_las_las_25_06_off_1[] = {
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2427,7 +2428,7 @@ static BattleUnitSetup btlparty_las_las_25_06_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2437,7 +2438,7 @@ static BattleUnitSetup btlparty_las_las_25_06_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_las_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -3638,3 +3639,92 @@ EVT_BEGIN(stg_08_6_init_event)
     SPAWN_EVENT(stg_08_6_init_sub_event)
     RETURN
 EVT_END()
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "las_ap.h"
+
+static BattleGroupSetup* const ap_groups[] = {
+    &btlgrp_las_las_05_01,
+    &btlgrp_las_las_17_01_off_1,
+    &btlgrp_las_las_17_02_off_1,
+    &btlgrp_las_las_17_03_off_1,
+    &btlgrp_las_las_17_04_off_1,
+    &btlgrp_las_las_01_01_off_1,
+    &btlgrp_las_las_01_02_off_1,
+    &btlgrp_las_las_01_03_off_1,
+    &btlgrp_las_las_01_01_off_2,
+    &btlgrp_las_las_01_02_off_2,
+    &btlgrp_las_las_01_03_off_2,
+    &btlgrp_las_las_02_01_off_1,
+    &btlgrp_las_las_02_02_off_1,
+    &btlgrp_las_las_02_03_off_1,
+    &btlgrp_las_las_02_04_off_1,
+    &btlgrp_las_las_02_05_off_1,
+    &btlgrp_las_las_02_06_off_1,
+    &btlgrp_las_las_02_99_off_1,
+    &btlgrp_las_las_03_01_off_1,
+    &btlgrp_las_las_03_02_off_1,
+    &btlgrp_las_las_03_03_off_1,
+    &btlgrp_las_las_03_01_off_2,
+    &btlgrp_las_las_03_02_off_2,
+    &btlgrp_las_las_03_03_off_2,
+    &btlgrp_las_las_04_01_off_1,
+    &btlgrp_las_las_06_01_off_1,
+    &btlgrp_las_las_06_02_off_1,
+    &btlgrp_las_las_06_03_off_1,
+    &btlgrp_las_las_06_04_off_1,
+    &btlgrp_las_las_06_05_off_1,
+    &btlgrp_las_las_06_06_off_1,
+    &btlgrp_las_las_06_99_off_1,
+    &btlgrp_las_las_07_01_off_1,
+    &btlgrp_las_las_07_02_off_1,
+    &btlgrp_las_las_07_03_off_1,
+    &btlgrp_las_las_09_01_off_1,
+    &btlgrp_las_las_09_02_off_1,
+    &btlgrp_las_las_19_01_off_1,
+    &btlgrp_las_las_19_02_off_1,
+    &btlgrp_las_las_19_03_off_1,
+    &btlgrp_las_las_20_01_off_1,
+    &btlgrp_las_las_21_01_off_1,
+    &btlgrp_las_las_21_02_off_1,
+    &btlgrp_las_las_22_01_off_1,
+    &btlgrp_las_las_22_02_off_1,
+    &btlgrp_las_las_22_03_off_1,
+    &btlgrp_las_las_24_01_off_1,
+    &btlgrp_las_las_25_01_off_1,
+    &btlgrp_las_las_25_02_off_1,
+    &btlgrp_las_las_25_03_off_1,
+    &btlgrp_las_las_25_04_off_1,
+    &btlgrp_las_las_25_05_off_1,
+    &btlgrp_las_las_25_06_off_1,
+};
+
+static BattleGroupSetup* const ap_boss_groups[] = {
+    &btlgrp_las_las_09_rampell,
+    &btlgrp_las_las_bunbaba,
+    &btlgrp_las_las_28_koopa,
+    &btlgrp_las_las_28_batten_leader,
+    &btlgrp_las_las_29_black_peach_1,
+    &btlgrp_las_las_29_black_peach_2,
+};
+
+static NpcBattleSelect* const ap_boss_setups[] = {
+    btlgrpsel_las_btlno_las_09_rampell_off,
+    btlgrpsel_las_btlno_las_bunbaba_off,
+    btlgrpsel_las_btlno_las_28_koopa_off,
+    btlgrpsel_las_btlno_las_28_batten_leader_off,
+    btlgrpsel_las_btlno_las_29_black_peach_1_off,
+    btlgrpsel_las_btlno_las_29_black_peach_2_off,
+};
+
+const ApAreaGroups ap_las_area_groups = {ap_groups, 314, 366, ap_boss_groups, ap_boss_setups, 9, 14};
+/* AP: end of battle groups */
+
+/** AP: las_17's four battle groups for the mod (FieldEnemy.cpp) while las is loaded, NULL after (on = FALSE). */
+void ap_las_link(BOOL on) {
+    ap_las17_groups[0] = on ? &btlgrp_las_las_17_01_off_1 : NULL;
+    ap_las17_groups[1] = on ? &btlgrp_las_las_17_02_off_1 : NULL;
+    ap_las17_groups[2] = on ? &btlgrp_las_las_17_03_off_1 : NULL;
+    ap_las17_groups[3] = on ? &btlgrp_las_las_17_04_off_1 : NULL;
+}

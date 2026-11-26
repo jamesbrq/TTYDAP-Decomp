@@ -424,7 +424,7 @@ static EVT_BEGIN(kpa_07_evt)
     WAIT_MS(2000)
 
     // The story advances; saving is offered and the scene ends in Rogueport (gor_04).
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_55_04_BOWSER_RAWK_HAWK)
+    SET_VALUE(GSW(1706), 48)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_fade_entry, FADE_OUT_SPOT_3D, 300, 0, 0, 0)
     CALL(evt_fade_end_wait)
@@ -459,7 +459,7 @@ EVT_BEGIN(kpa_07_init_evt)
     CALL(evt_npc_set_anim, STRING("belt"), STRING("C_1"))
     CALL(evt_npc_set_ry, STRING("belt"), 80)
     CALL(evt_npc_set_position, STRING("belt"), 190, 52, 0)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_55_03_BOWSER_ACTION_STAGE)
+    IF_INT_EQUAL(GSW(1706), 47)
         SPAWN_EVENT(kpa_07_evt)
     END_IF
     RETURN

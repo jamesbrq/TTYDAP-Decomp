@@ -136,7 +136,7 @@ void titleInit(SequenceWork* work) {
     wp2->bottomPosX = 0.0f;
     wp2->bottomPosY = -1000.0f;
     wp2->fadeAlpha = 0.0f;
-    wp2->debug = 0;
+    wp2->debug = -1; // AP: debug mode always on (was 0)
     if (seqGetPrevSeq() == SEQ_LOAD) {
         psndSFXAllOff();
     } else if (seqGetPrevSeq() != SEQ_LOGO) {

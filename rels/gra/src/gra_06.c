@@ -334,7 +334,7 @@ EVT_BEGIN(first_gra06jin)
     CALL(evt_party_run, 0)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_08_STEEPLE_DEMO_EXT)
+    SET_VALUE(GSW(1714), 6)
 #if VERSION >= VERSION_JP
     CALL(evt_bero_set_mario_bottomless_respawn_pos_to_current_mario_pos)
 #endif
@@ -474,20 +474,20 @@ EVT_BEGIN(gra_06_init_evt)
     ELSE
         SET_VALUE(LW(0), PTR(bero_entry_data))
         CALL(evt_bero_get_info)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG4_08_STEEPLE_DEMO_EXT)
-            CALL_CHILD(bero_case_entry)
+        IF_INT_LESS(GSW(1714), 6)
+        CALL_CHILD(bero_case_entry)
         ELSE
-            CALL_CHILD(evt_bero_info_run)
+        CALL_CHILD(evt_bero_info_run)
         END_IF
-    END_IF
-    CALL(evt_mobj_save_blk, STRING("mobj_save"), -125, 60, 235, 0, 0)
-    CALL(evt_mobj_recovery_blk, STRING("mobj_recover"), 10, -270, 60, 270, 0, 0)
-    CALL(evt_mobj_brick, STRING("mobj_hidden1"), 67, 90, -13, ITEM_COIN, MOBJ_BRICK_HIDDEN_ITEM, 0, GSWF_GRA_06_COIN_HIDDEN_BLOCK)
-    CALL_CHILD(evt_usu_kagemario_party_kill)
-    IF_INT_EQUAL(GSWF_GRA_06_GATE_OPENED, 0)
+        END_IF
+        CALL(evt_mobj_save_blk, STRING("mobj_save"), -125, 60, 235, 0, 0)
+        CALL(evt_mobj_recovery_blk, STRING("mobj_recover"), 10, -270, 60, 270, 0, 0)
+        CALL(evt_mobj_brick, STRING("mobj_hidden1"), 67, 90, -13, ITEM_COIN, MOBJ_BRICK_HIDDEN_ITEM, 0, GSWF_GRA_06_COIN_HIDDEN_BLOCK)
+        CALL_CHILD(evt_usu_kagemario_party_kill)
+        IF_INT_EQUAL(GSWF_GRA_06_GATE_OPENED, 0)
         CALL(evt_hitobj_onoff, STRING("A_Mon"), 1, 0)
         CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_saku01"), 0, PTR(gra_06_saku_open), 0)
-    ELSE
+        ELSE
         CALL(evt_hit_bind_mapobj, STRING("A_mon_L"), STRING("mon_L"))
         CALL(evt_hit_bind_mapobj, STRING("A_mon_R"), STRING("mon_R"))
         CALL(evt_mapobj_rotate, 0, STRING("mon_L"), 0, 90, 0)
@@ -496,8 +496,8 @@ EVT_BEGIN(gra_06_init_evt)
         CALL(evt_hit_bind_update, STRING("A_mon_R"))
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("kusari"), MAP_OBJ_FLAG_HIDDEN)
         CALL(evt_hitobj_onoff, STRING("a_saku01"), 1, 0)
-    END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG4_08_STEEPLE_DEMO_EXT)
+        END_IF
+        IF_INT_LESS(GSW(1714), 6)
         SPAWN_EVENT(first_gra06jin)
     ELSE
         CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG4_JIN1"))

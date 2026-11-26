@@ -9,6 +9,7 @@
 #include "battle/battle_stage.h"
 #include "battle/battle_stage_object.h"
 #include "driver/npcdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 extern BattleUnitKind unit_boss_kanbu1;
 extern BattleUnitKind unit_lecture_christine;
@@ -74,7 +75,7 @@ static BattleStageData gor_btlstage_data[] = {
 
 static BattleUnitSetup btlparty_gor_gor_00_01_off_1[] = {
     {
-        &unit_boss_kanbu1, // unitKindParams
+        AP_STUB_gor_unit_boss_kanbu1, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -143,7 +144,7 @@ static BattleGroupSetup btlgrp_gor_gor_02_sac_lecture = {
 
 static BattleUnitSetup btlparty_gor_gor_02_01_off_1[] = {
     {
-        &unit_monban, // unitKindParams
+        AP_STUB_gor_unit_monban, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -277,3 +278,20 @@ NpcTerritoryInfo btl_gor_setup_no_tbl[] = {
     {"BTLNO_GOR_02_01", 5},
     {0},
 };
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "gor_ap.h"
+
+static BattleGroupSetup* const ap_boss_groups[] = {
+    &btlgrp_gor_gor_00_01_off_1,
+    &btlgrp_gor_gor_02_01_off_1,
+};
+
+static NpcBattleSelect* const ap_boss_setups[] = {
+    btlgrpsel_gor_btlno_gor_00_01_off,
+    btlgrpsel_gor_btlno_gor_02_01_off,
+};
+
+const ApAreaGroups ap_gor_area_groups = {NULL, 0, -1, ap_boss_groups, ap_boss_setups, 2, 3};
+/* AP: end of battle groups */

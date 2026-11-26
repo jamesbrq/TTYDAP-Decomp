@@ -58,6 +58,7 @@
 #include "driver/seqdrv.h"
 #include "map/sharin.h"
 #include "map/sharin.h"
+#include "ap/mod.h"
 
 static USER_FUNC(img_flag);
 static USER_FUNC(ramp_r);
@@ -120,7 +121,7 @@ EvtWord talk_ekiin[146];
 #endif
 
 static EvtWord init_papa[8];
-static EvtWord talk_papa_taihou_kyoka[VERSION_PICK(403, 405)];
+static EvtWord talk_papa_taihou_kyoka[402];
 static EvtWord talk_papa[141];
 static EvtWord init_mama[8];
 static s32 iri_29_item_tbl[2];
@@ -139,7 +140,7 @@ static s32 item_tbl_madam[2];
 #if VERSION <= VERSION_DEMO_JP
 static EvtWord talk_madam_ring_return[52];
 #else
-static EvtWord talk_madam_ring_return[54];
+static EvtWord talk_madam_ring_return[44];
 #endif
 
 static s32 iri_23_item_tbl[2];
@@ -182,7 +183,7 @@ static EvtWord mobj_box00[34];
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord pik_00_init_evt[];
 #else
-EvtWord pik_00_init_evt[410];
+EvtWord pik_00_init_evt[403];
 #endif
 
 /** Return point of the hazard floor mod_1 of the station area. */
@@ -451,7 +452,7 @@ EVT_BEGIN(hom_10_evt_resha_start)
         CALL(evt_snd_sfxon, STRING("SFX_STG6_TRAIN_MOVE1"), 0)
     END_IF
     IF_STR_EQUAL(LW(0), STRING("hom_00"))
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG6_54_WELCOME_BACK)
+        IF_INT_LESS(GSW(1706), 43)
             CALL(evt_snd_sfxon, STRING("SFX_STG6_TRAIN_MOVE1_2"), 0)
         ELSE
             CALL(evt_snd_sfxon, STRING("SFX_STG6_TRAIN_MOVE1_2_2"), 0)
@@ -1136,7 +1137,7 @@ static EVT_BEGIN(evt_train)
     END_INLINE_EVENT
     SPAWN_EVENT(hom_10_evt_resha_start2)
     WAIT_MS(10000)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG6_56_ROGUEPORT_STATION)
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 49)
         SET_VALUE(GSWF_RSH_NEW_PASSENGERS_PENDING, 1)
     END_IF
     SET_VALUE(GSWF_HOM_TRAIN_BOUND_FOR_ROGUEPORT, 1)
@@ -1166,7 +1167,7 @@ EVT_END()
  * without it he says Mario needs one.
  */
 EVT_BEGIN(talk_ekiin)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_54_WELCOME_BACK)
+    IF_INT_LESS(GSW(1706), 43)
         CALL(evt_msg_print, 0, STRING("stg6_pik_00"), 0, 0)
         RETURN
     ELSE
@@ -1375,6 +1376,38 @@ static EVT_BEGIN(talk_papa_taihou_kyoka)
                 CALL(evt_msg_print, 0, STRING("stg7_pik_17"), 0, STRING("ナリキンパパ"))
 
                 // Goldbob gives Mario the Goldbob Guide and returns the coins.
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+                CALL(evt_item_entry, STRING("a"), ITEM_GOLDBOB_GUIDE, 0, -1000, 0, ITEM_TYPE_STILL, GSWF(6115), 0)
+                CALL(evt_item_get_item, STRING("a"))
+                CALL(evt_item_get_item_end_wait, STRING("a"))
+                WAIT_MS(500)
+                CALL(evt_msg_print, 0, STRING("stg7_pik_18"), 0, STRING("ナリキンパパ"))
+                MULTIPLY(LW(10), -1)
+                CALL(evt_pouch_add_coin, LW(10))
+                CALL(evt_sub_status_gauge_force_open)
+                LOOP(0)
+                CALL(evt_sub_status_gauge_check_update, LW(0))
+                IF_INT_EQUAL(LW(0), 0)
+                BREAK_LOOP
+                END_IF
+                WAIT_FRAMES(1)
+                END_LOOP
+                WAIT_MS(500)
+                CALL(evt_sub_status_gauge_force_close)
+#if VERSION >= VERSION_US
+                CALL(pik_00_statuswin_force_off)
+#endif
+                CALL(evt_msg_print, 0, STRING("stg7_pik_19"), 0, STRING("ナリキンパパ"))
+                SET_VALUE(GSWF_PIK_GOLDBOB_PERMISSION_GIVEN, 1)
+                SET_VALUE(LW(0), 0)
+                IF_INT_EQUAL(GSWF_PIK_GOLDBOB_PERMISSION_GIVEN, 1)
+                ADD(LW(0), 1)
+                END_IF
+                IF_INT_EQUAL(GSWF_BOM_GENERAL_WHITE_AGREED, 1)
+                ADD(LW(0), 1)
+                END_IF
+                IF_INT_EQUAL(LW(0), 2)
+#else
                 CALL(evt_item_entry, STRING("a"), ITEM_GOLDBOB_GUIDE, 0, -1000, 0, ITEM_TYPE_STILL, -1, 0)
                 CALL(evt_item_get_item, STRING("a"))
                 CALL(evt_item_get_item_end_wait, STRING("a"))
@@ -1409,6 +1442,7 @@ static EVT_BEGIN(talk_papa_taihou_kyoka)
                 IF_INT_EQUAL(LW(0), 2)
                     // If General White has also been woken, the story advances.
                     SET_VALUE(GSW_STORY_PROGRESS, STG7_03_GOLDBOB)
+#endif
                 END_IF
             END_IF
     END_SWITCH
@@ -1431,43 +1465,43 @@ EVT_END()
  * and stg7_pik_19_01 after, and stg7_pik_19_01_2 after the game.
  */
 static EVT_BEGIN(talk_papa)
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_DELIVERY_PLEASE)
-        IF_INT_EQUAL(GSWF_TROUBLE_WORK(0), 0)
-            CALL(evt_msg_print, 0, STRING("irai_25_00"), 0, 0)
-            CALL(evt_item_entry, STRING("butu"), ITEM_PACKAGE, 0, -1000, 0, ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
-            CALL(evt_item_get_item, STRING("butu"))
-            CALL(evt_item_get_item_end_wait, STRING("butu"))
-            CALL(evt_msg_print, 0, STRING("irai_25_01"), 0, 0)
-            SET_VALUE(GSWF_TROUBLE_WORK(0), 1)
-            RETURN
-        END_IF
-        IF_INT_EQUAL(GSWF_TROUBLE_WORK(3), 0)
-            CALL(evt_msg_print, 0, STRING("irai_25_02"), 0, 0)
-            RETURN
-        END_IF
-        IF_INT_EQUAL(GSWF_TROUBLE_WORK(6), 0)
-            CALL(evt_msg_print, 0, STRING("irai_25_03"), 0, 0)
-            SET_VALUE(GSWF_TROUBLE_WORK(4), 1)
-            RETURN
-        END_IF
-        CALL(evt_msg_print, 0, STRING("irai_25_04"), 0, 0)
-        CALL(evt_sub_get_coin, 64)
-        SET_VALUE(GSW_TROUBLE_ACCEPTED, TROUBLE_NONE)
-        SET_VALUE(GSWF_TROUBLE_DONE(TROUBLE_DELIVERY_PLEASE), 1)
-        CALL(evt_msg_print, 0, STRING("sys_request_finish"), 0, 0)
-        RETURN
+    IF_INT_EQUAL(GSW(1755), 1)
+    IF_INT_EQUAL(GSW(1785), 0)
+    CALL(evt_msg_print, 0, STRING("irai_25_00"), 0, 0)
+    CALL(evt_item_entry, STRING("butu"), ITEM_PACKAGE, 0, -1000, 0, ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_item_get_item, STRING("butu"))
+    CALL(evt_item_get_item_end_wait, STRING("butu"))
+    CALL(evt_msg_print, 0, STRING("irai_25_01"), 0, 0)
+    SET_VALUE(GSW(1785), 1)
+    RETURN
     END_IF
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_HELP_ME_MAKE_UP)
-        CALL(evt_msg_print, 0, STRING("irai_29_18_1"), 0, 0)
-        RETURN
+    IF_INT_LESS(GSW(1785), 4)
+    CALL(evt_msg_print, 0, STRING("irai_25_02"), 0, 0)
+    RETURN
     END_IF
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("stg6_pik_01"), 0, 0)
-        CASE_LESS(STG7_02_MAYOR_BOB)
-            CALL(evt_msg_print, 0, STRING("stg7_pik_19_01_1"), 0, 0)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            IF_INT_EQUAL(GSWF_PIK_GOLDBOB_PERMISSION_GIVEN, 0)
+    IF_INT_LESS(GSW(1785), 7)
+    CALL(evt_msg_print, 0, STRING("irai_25_03"), 0, 0)
+    SET_VALUE(GSW(1785), 5)
+    RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("irai_25_04"), 0, 0)
+    CALL(PTR(ap_irai_complete_item_get), 64)
+    SET_VALUE(GSW_TROUBLE_ACCEPTED, TROUBLE_NONE)
+    SET_VALUE(GSW(1755), 2)
+    CALL(evt_msg_print, 0, STRING("sys_request_finish"), 0, 0)
+    RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1759), 1)
+    CALL(evt_msg_print, 0, STRING("irai_29_18_1"), 0, 0)
+    RETURN
+    END_IF
+    SWITCH(GSW(1707))
+    CASE_LESS(1)
+    CALL(evt_msg_print, 0, STRING("stg6_pik_01"), 0, 0)
+    CASE_LESS(2)
+    CALL(evt_msg_print, 0, STRING("stg7_pik_19_01_1"), 0, 0)
+    CASE_GREATER_OR_EQUAL(3)
+    IF_INT_EQUAL(GSWF(6115), 0)
                 CALL_CHILD(talk_papa_taihou_kyoka)
             ELSE
                 CALL(evt_msg_print, 0, STRING("stg7_pik_19_01"), 0, 0)
@@ -1504,6 +1538,98 @@ static s32 iri_29_item_tbl[] = {
  * stg7_pik_20 until the cannon is approved and stg7_pik_21 after, and stg7_pik_21_2 after the game.
  */
 static EVT_BEGIN(talk_mama)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_EQUAL(GSW(1759), 1)
+    IF_INT_LESS(GSW(1789), 3)
+    CALL(evt_pouch_check_item, ITEM_PRESENT, LW(0))
+    IF_INT_GREATER(LW(0), 0)
+    CALL(evt_msg_print, 0, STRING("irai_29_14"), 0, 0)
+    CALL(evt_win_item_select, 0, PTR(iri_29_item_tbl), LW(0), 0)
+    IF_INT_NOT_EQUAL(LW(0), -1)
+    CALL(evt_pouch_remove_item, ITEM_PRESENT, LW(0))
+    CALL(evt_msg_print, 0, STRING("irai_29_15"), PTR(irai_29_15_cb), 0)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_npc_get_position, STRING("ナリキンママ"), LW(3), LW(4), LW(5))
+    SET_VALUE(LW(6), LW(5))
+    SUBTRACT(LW(6), 15)
+    SET_VALUE(LW(7), LW(5))
+    ADD(LW(7), 15)
+    SET_VALUE(LF(0), 0)
+    IF_INT_GREATER_OR_EQUAL(LW(0), LW(3))
+    IF_INT_GREATER_OR_EQUAL(LW(2), LW(6))
+    IF_INT_LESS_OR_EQUAL(LW(2), LW(7))
+    SET_VALUE(LF(0), 1)
+    END_IF
+    END_IF
+    END_IF
+    IF_INT_EQUAL(LF(0), 1)
+    IF_INT_LESS_OR_EQUAL(LW(2), LW(5))
+    SET_VALUE(LW(6), 0)
+    ELSE
+    SET_VALUE(LW(6), 180)
+    END_IF
+    SET_VALUE(LW(7), LW(0))
+    SET_VALUE(LW(8), LW(5))
+    CALL(evt_npc_add_dirdist, LW(7), LW(8), LW(6), 15)
+    BEGIN_INLINE_EVENT
+    CALL(evt_party_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_party_move_pos, 0, LW(0), LW(8), 150)
+    END_INLINE_EVENT
+    CALL(evt_mario_dispflag_onoff, 1, MARIO_DISP_FLAG_NO_MAKE_DISP_DIR)
+    CALL(evt_mario_dispflag_onoff, 1, MARIO_DISP_FLAG_NO_REAR_POSE)
+    CALL(evt_mario_mov_pos, LW(7), LW(8), 150)
+    CALL(evt_mario_adjust_dir)
+    CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_NO_REAR_POSE)
+    CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_NO_MAKE_DISP_DIR)
+    END_IF
+    BEGIN_INLINE_EVENT
+    WAIT_MS(500)
+    CALL(evt_mario_set_dir_npc, STRING("ナリキンママ"))
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(500)
+    CALL(evt_party_set_dir_npc, 0, STRING("ナリキンママ"))
+    END_INLINE_EVENT
+    CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_NO_HIT)
+    CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
+    CALL(evt_npc_move_position, STRING("me"), 115, 330, 0, 150, 0)
+    WAIT_MS(1000)
+    CALL(evt_msg_print, 0, STRING("irai_29_16"), 0, 0)
+    WAIT_MS(1500)
+    BEGIN_INLINE_EVENT
+    WAIT_MS(4000)
+    CALL(evt_mario_set_dir_npc, STRING("ナリキンママ"))
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(4000)
+    CALL(evt_party_set_dir_npc, 0, STRING("ナリキンママ"))
+    END_INLINE_EVENT
+    CALL(evt_npc_move_position, STRING("me"), -133, 330, 0, 60, 0)
+    CALL(evt_npc_status_onoff, 0, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
+    CALL(evt_npc_flag_onoff, 0, STRING("me"), NPC_FLAG_NO_HIT)
+    CALL(evt_set_dir_to_target, STRING("me"), STRING("mario"))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("irai_29_17"), 0, 0)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG6_PIK1"))
+    SET_VALUE(GSW(1789), 3)
+    END_IF
+    RETURN
+    ELSE
+    CALL(evt_msg_print, 0, STRING("irai_29_18_2"), 0, 0)
+    RETURN
+    END_IF
+    ELSE
+    CALL(evt_msg_print, 0, STRING("irai_29_18"), 0, 0)
+    RETURN
+    END_IF
+    END_IF
+    SWITCH(GSW(1707))
+    CASE_LESS(1)
+    CALL(evt_msg_print, 0, STRING("stg6_pik_02"), 0, 0)
+    CASE_LESS(2)
+    CALL(evt_msg_print, 0, STRING("stg7_pik_21_1"), 0, 0)
+    CASE_GREATER_OR_EQUAL(3)
+#else
     IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_HELP_ME_MAKE_UP)
         IF_INT_EQUAL(GSWF_TROUBLE_WORK(1), 0)
             CALL(evt_pouch_check_item, ITEM_PRESENT, LW(0))
@@ -1606,6 +1732,7 @@ static EVT_BEGIN(talk_mama)
         CASE_LESS(STG7_02_MAYOR_BOB)
             CALL(evt_msg_print, 0, STRING("stg7_pik_21_1"), 0, 0)
         CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
+#endif
             IF_INT_EQUAL(GSWF_PIK_GOLDBOB_PERMISSION_GIVEN, 0)
                 IF_INT_EQUAL(GSWF_PIK_GOLDBOB_CANNON_TALK_DONE, 0)
                     CALL(evt_msg_print, 0, STRING("stg7_pik_21_1"), 0, 0)
@@ -1626,7 +1753,7 @@ EVT_END()
  * when this init leaves his position unchanged.
  */
 static EVT_BEGIN(init_konari)
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_HELP_ME_MAKE_UP)
+    IF_INT_EQUAL(GSW(1759), 1)
         RETURN
     END_IF
     CALL(evt_npc_set_position, STRING("me"), -150, 0, 400)
@@ -1640,12 +1767,12 @@ EVT_END()
  * and stg7_pik_23_2 after the game.
  */
 static EVT_BEGIN(talk_konari)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("stg6_pik_03"), 0, 0)
-        CASE_LESS(STG7_02_MAYOR_BOB)
-            CALL(evt_msg_print, 0, STRING("stg7_pik_23_1"), 0, 0)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
+    SWITCH(GSW(1707))
+    CASE_LESS(1)
+    CALL(evt_msg_print, 0, STRING("stg6_pik_03"), 0, 0)
+    CASE_LESS(2)
+    CALL(evt_msg_print, 0, STRING("stg7_pik_23_1"), 0, 0)
+    CASE_GREATER_OR_EQUAL(3)
             IF_INT_EQUAL(GSWF_PIK_GOLDBOB_PERMISSION_GIVEN, 0)
                 IF_INT_EQUAL(GSWF_PIK_GOLDBOB_CANNON_TALK_DONE, 0)
                     CALL(evt_msg_print, 0, STRING("stg7_pik_23_1"), 0, 0)
@@ -1672,6 +1799,36 @@ static s32 item_tbl_madam[] = {
     ITEM_GOLD_RING, -1,
 };
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(pik_talk_madam_ring_item)
+    IF_INT_EQUAL(GSWF(6092), 0)
+        CALL(evt_msg_print, 0, STRING("stg6_pik_04_07"), 0, STRING("\x83\x7D\x83\x5F\x83\x80"))
+        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+        CALL(evt_item_entry, STRING("item01"), LW(3), LW(0), LW(1), LW(2), 16, GSWF(6092), 0)
+        CALL(evt_item_get_item, STRING("item01"))
+        WAIT_MS(800)
+        CALL(evt_msg_print, 0, STRING("stg6_pik_04_08"), 0, STRING("\x83\x7D\x83\x5F\x83\x80"))
+    ELSE
+        CALL(evt_msg_print, 0, STRING("madam_abort"), 0, STRING("\x83\x7D\x83\x5F\x83\x80"))
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(pik_00_init_evt_evt)
+    IF_INT_EQUAL(GSWF(3578), 1)
+        SET_VALUE(LW(0), STRING("n_bero"))
+        CALL_CHILD(&bero_case_switch_off)
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1706), 38)
+        SET_VALUE(LW(0), STRING("n_bero"))
+        CALL_CHILD(&bero_case_switch_off)
+        RETURN
+    END_IF
+    RETURN
+EVT_END()
+
 /**
  * Talk script for returning the Gold Ring to the madam: lowers the music and asks for the item (stg6_pik_04_06,
  * item window of item_tbl_madam). Unless Mario cancels she pays 30 coins (stg6_pik_04_07 and 08), takes the Gold
@@ -1686,9 +1843,8 @@ static EVT_BEGIN(talk_madam_ring_return)
     CALL(evt_win_item_select, 0, PTR(item_tbl_madam), LW(1), 0)
 #endif
     IF_INT_NOT_EQUAL(LW(1), -1)
-        CALL(evt_msg_print, 0, STRING("stg6_pik_04_07"), 0, STRING("マダム"))
-        CALL(evt_sub_get_coin, 30)
-        CALL(evt_msg_print, 0, STRING("stg6_pik_04_08"), 0, STRING("マダム"))
+        SET_VALUE(LW(3), 0)
+        CALL_CHILD(pik_talk_madam_ring_item)
         CALL(evt_pouch_remove_item, ITEM_GOLD_RING, LW(0))
         SET_VALUE(GSWF_PIK_MADAM_GOLD_RING_RETURNED, 1)
     ELSE
@@ -1714,6 +1870,60 @@ static s32 iri_23_item_tbl[] = {
  * STG8_END_AFTER_THE_BATTLE).
  */
 static EVT_BEGIN(talk_madam)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_EQUAL(GSW(1753), 1)
+    CALL(evt_pouch_check_item, ITEM_WRESTLING_MAG, LW(0))
+    IF_INT_GREATER(LW(0), 0)
+    CALL(evt_msg_print, 0, STRING("irai_23_01"), 0, 0)
+    CALL(evt_win_item_select, 0, PTR(iri_23_item_tbl), LW(0), 0)
+    IF_INT_NOT_EQUAL(LW(0), -1)
+    CALL(evt_pouch_remove_item, ITEM_WRESTLING_MAG, LW(0))
+    CALL(evt_msg_print, 0, STRING("irai_23_02"), 0, 0)
+    CALL(evt_item_entry, STRING("mg2"), ITEM_PLATINUM_CARD, 0, -1000, 0, ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_item_get_item, STRING("mg2"))
+    CALL(evt_item_get_item_end_wait, STRING("mg2"))
+    CALL(evt_msg_print, 0, STRING("irai_23_03"), 0, 0)
+    SET_VALUE(GSW_TROUBLE_ACCEPTED, TROUBLE_NONE)
+    SET_VALUE(GSW(1753), 2)
+    CALL(evt_msg_print, 0, STRING("sys_request_finish"), 0, 0)
+    END_IF
+    ELSE
+    CALL(evt_msg_print, 0, STRING("irai_23_00"), 0, 0)
+    END_IF
+    RETURN
+    END_IF
+    IF_INT_EQUAL(GSWF_RSH_MADAM_RING_REQUEST_ACCEPTED, 0)
+    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(4))
+    IF_INT_EQUAL(GSWF_RSH_MADAM_RING_REQUEST_HEARD, 0)
+    SET_VALUE(GSWF_RSH_MADAM_RING_REQUEST_HEARD, 1)
+    CALL(evt_msg_print, 0, STRING("stg6_pik_04_01"), 0, 0)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg6_pik_04_04"), 0, 0)
+    END_IF
+    CALL(evt_msg_select, 0, STRING("stg6_pik_04_05"))
+    IF_INT_EQUAL(LW(0), 0)
+    CALL(evt_msg_print_add, 0, STRING("stg6_pik_04_02"))
+    SET_VALUE(GSWF_RSH_MADAM_RING_REQUEST_ACCEPTED, 1)
+    ELSE
+    CALL(evt_msg_print_add, 0, STRING("stg6_pik_04_03"))
+    END_IF
+    CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_UNSILENT, 0)
+    RETURN
+    END_IF
+    CALL(evt_pouch_check_item, ITEM_GOLD_RING, LW(0))
+    IF_INT_GREATER_OR_EQUAL(LW(0), 1)
+    CALL_CHILD(talk_madam_ring_return)
+    RETURN
+    END_IF
+    SWITCH(GSW(1706))
+    CASE_LESS(51)
+    CALL(evt_msg_print, 0, STRING("stg6_pik_04"), 0, 0)
+    CASE_DEFAULT
+    IF_INT_EQUAL(GSWF_PIK_MADAM_GOLD_RING_RETURNED, 0)
+    CALL(evt_msg_print, 0, STRING("stg6_pik_04"), 0, 0)
+    ELSE
+    IF_INT_LESS_OR_EQUAL(GSW(1708), 18)
+#else
     IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_I_MUST_HAVE_THAT_BOOK)
         CALL(evt_pouch_check_item, ITEM_WRESTLING_MAG, LW(0))
         IF_INT_GREATER(LW(0), 0)
@@ -1770,6 +1980,7 @@ static EVT_BEGIN(talk_madam)
                 CALL(evt_msg_print, 0, STRING("stg6_pik_04"), 0, 0)
             ELSE
                 IF_INT_LESS_OR_EQUAL(GSW_STORY_PROGRESS, STG8_END_AFTER_THE_BATTLE)
+#endif
                     CALL(evt_msg_print, 0, STRING("stg7_pik_clear_01"), 0, 0)
                 ELSE
                     CALL(evt_msg_print, 0, STRING("stg7_pik_clear_01_1"), 0, 0)
@@ -1784,7 +1995,7 @@ EVT_END()
  * before STG6_56_ROGUEPORT_STATION it puts him at (85, -5, 35).
  */
 static EVT_BEGIN(init_sarary)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_56_ROGUEPORT_STATION)
+    IF_INT_LESS(GSW(1706), 49)
         CALL(evt_npc_set_position, STRING("me"), 85, -5, 35)
     END_IF
     RETURN
@@ -2129,11 +2340,11 @@ static EVT_BEGIN(evt_pik_00_arrival)
     WAIT_MS(10000)
     SET_VALUE(GSWF_HOM_TRAIN_AT_POSHLEY, 1)
     CALL(evt_snd_bgm_scope, 0, 0)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_49_POSHLEY_HEIGHTS)
-            SET_VALUE(GSWF_RSH_EVENT_ENTRY_PENDING, 1)
-            CALL(evt_bero_mapchange, STRING("rsh_02_a"), 0)
-        CASE_LESS(STG6_54_WELCOME_BACK)
+    SWITCH(GSW(1706))
+    CASE_LESS(38)
+    SET_VALUE(GSWF_RSH_EVENT_ENTRY_PENDING, 1)
+    CALL(evt_bero_mapchange, STRING("rsh_02_a"), 0)
+    CASE_LESS(43)
             CALL(evt_bero_mapchange, STRING("rsh_01_a"), STRING("w_bero"))
         CASE_DEFAULT
             CALL(evt_bero_mapchange, STRING("rsh_02_a"), STRING("pik_touchaku"))
@@ -2228,102 +2439,91 @@ EVT_BEGIN(pik_00_init_evt)
     SET_VALUE(GF(11), 0)
 #endif
     SET_VALUE(GSWF_HOM_TRAIN_AT_POSHLEY, 1)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_54_WELCOME_BACK)
-        SET_VALUE(GSWF_HOM_TRAIN_BOUND_FOR_ROGUEPORT, 0)
-        CALL_CHILD(hom_10_evt_resha_right)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_5"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_6"), MAP_OBJ_FLAG_HIDDEN)
+    IF_INT_LESS(GSW(1706), 43)
+    SET_VALUE(GSWF_HOM_TRAIN_BOUND_FOR_ROGUEPORT, 0)
+    CALL_CHILD(hom_10_evt_resha_right)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_5"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_6"), MAP_OBJ_FLAG_HIDDEN)
     ELSE
-        CALL(evt_bero_get_entername, LW(0))
-        IF_STR_EQUAL(LW(0), STRING("resha"))
-            SET_VALUE(GSWF_HOM_TRAIN_BOUND_FOR_ROGUEPORT, 0)
-            CALL_CHILD(hom_10_evt_resha_right)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_5"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_6"), MAP_OBJ_FLAG_HIDDEN)
-        END_IF
-        IF_STR_EQUAL(LW(0), STRING("n_bero"))
-            IF_INT_EQUAL(GSWF_HOM_TRAIN_BOUND_FOR_ROGUEPORT, 0)
-                CALL_CHILD(hom_10_evt_resha_right)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_5"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_6"), MAP_OBJ_FLAG_HIDDEN)
-            ELSE
-                CALL_CHILD(hom_10_evt_resha_left)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_5"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_6"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_7"), MAP_OBJ_FLAG_HIDDEN)
-            END_IF
-        END_IF
-        IF_STR_EQUAL(LW(0), STRING("se_bero"))
-            SET_VALUE(GSWF_HOM_TRAIN_BOUND_FOR_ROGUEPORT, 1)
-            CALL_CHILD(hom_10_evt_resha_left)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_5"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_6"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_7"), MAP_OBJ_FLAG_HIDDEN)
-        END_IF
-        CALL(evt_sub_get_system_flag, LW(0))
-        IF_BITS_SET(LW(0), GW_FLAG_SAVE_LOADED)
-            IF_INT_EQUAL(GSWF_HOM_TRAIN_BOUND_FOR_ROGUEPORT, 0)
-                CALL_CHILD(hom_10_evt_resha_right)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_5"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_6"), MAP_OBJ_FLAG_HIDDEN)
-            ELSE
-                CALL_CHILD(hom_10_evt_resha_left)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_5"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_6"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_7"), MAP_OBJ_FLAG_HIDDEN)
-            END_IF
-        END_IF
-        CALL(evt_sub_get_system_flag, LW(0))
-        IF_BITS_SET(LW(0), GW_FLAG_NO_ENTRANCE)
-            SET_VALUE(GSWF_HOM_TRAIN_BOUND_FOR_ROGUEPORT, 1)
-            CALL_CHILD(hom_10_evt_resha_left)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_5"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_6"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_7"), MAP_OBJ_FLAG_HIDDEN)
-        END_IF
+    CALL(evt_bero_get_entername, LW(0))
+    IF_STR_EQUAL(LW(0), STRING("resha"))
+    SET_VALUE(GSWF_HOM_TRAIN_BOUND_FOR_ROGUEPORT, 0)
+    CALL_CHILD(hom_10_evt_resha_right)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_5"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_6"), MAP_OBJ_FLAG_HIDDEN)
+    END_IF
+    IF_STR_EQUAL(LW(0), STRING("n_bero"))
+    IF_INT_EQUAL(GSWF_HOM_TRAIN_BOUND_FOR_ROGUEPORT, 0)
+    CALL_CHILD(hom_10_evt_resha_right)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_5"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_6"), MAP_OBJ_FLAG_HIDDEN)
+    ELSE
+    CALL_CHILD(hom_10_evt_resha_left)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_5"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_6"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_7"), MAP_OBJ_FLAG_HIDDEN)
+    END_IF
+    END_IF
+    IF_STR_EQUAL(LW(0), STRING("se_bero"))
+    SET_VALUE(GSWF_HOM_TRAIN_BOUND_FOR_ROGUEPORT, 1)
+    CALL_CHILD(hom_10_evt_resha_left)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_5"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_6"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_7"), MAP_OBJ_FLAG_HIDDEN)
+    END_IF
+    CALL(evt_sub_get_system_flag, LW(0))
+    IF_BITS_SET(LW(0), GW_FLAG_SAVE_LOADED)
+    IF_INT_EQUAL(GSWF_HOM_TRAIN_BOUND_FOR_ROGUEPORT, 0)
+    CALL_CHILD(hom_10_evt_resha_right)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_5"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_6"), MAP_OBJ_FLAG_HIDDEN)
+    ELSE
+    CALL_CHILD(hom_10_evt_resha_left)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_5"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_6"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_7"), MAP_OBJ_FLAG_HIDDEN)
+    END_IF
+    END_IF
+    CALL(evt_sub_get_system_flag, LW(0))
+    IF_BITS_SET(LW(0), GW_FLAG_NO_ENTRANCE)
+    SET_VALUE(GSWF_HOM_TRAIN_BOUND_FOR_ROGUEPORT, 1)
+    CALL_CHILD(hom_10_evt_resha_left)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_5"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_6"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("train_7"), MAP_OBJ_FLAG_HIDDEN)
+    END_IF
     END_IF
     SET_INT_READ_ADDR(PTR(&name_tbl))
     LOOP(6)
-        READ_INT(LW(9))
-
-        // Start the arrow signs and the background music.
-        SPAWN_EVENT(evt_pik_yajirushi)
+    READ_INT(LW(9))
+    SPAWN_EVENT(evt_pik_yajirushi)
     END_LOOP
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG6_PIK1"))
     CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_PIK1"))
     CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_UNSILENT, 0)
     CALL(evt_npc_setup, PTR(npc_data))
     CALL(evt_mobj_save_blk, STRING("mobj_save"), -100, 60, 25, 0, 0)
-
-    // Place the spinning platform, the HP Drain P chest and the two Star Pieces.
     CALL(evt_mobj_kururing_floor, STRING("kururin1"), 8, -5, 130, STRING("jimenn"), 125, GSWF_STARPIECE_88)
     CALL(evt_mobj_itembox, STRING("mobj_badge_gat"), -225, 15, -15, MOBJ_ITEMBOX_NORMAL, 0, PTR(mobj_box00), GSWF_PIK_00_HP_DRAIN_P_CHEST)
     CALL(evt_item_entry, STRING("item_00"), ITEM_STAR_PIECE, 488, 0, 15, ITEM_TYPE_STILL, GSWF_STARPIECE_87, 0)
     CALL(evt_item_entry, STRING("item_01"), ITEM_STAR_PIECE, -460, 0, 100, ITEM_TYPE_STILL, GSWF_STARPIECE_89, 0)
     SET_VALUE(LW(0), PTR(&door_1))
-
-    // Set up the two villa doors.
     CALL_CHILD(evt_door_entry)
     SET_VALUE(LW(0), PTR(&door_2))
     CALL_CHILD(evt_door_entry)
     CALL(evt_bero_get_entername, LW(0))
     IF_STR_EQUAL(LW(0), STRING("resha"))
-        CALL(evt_npc_set_position, STRING("サラリーマン"), 0, -1000, 0)
-
-        // Entering from the train plays the arrival scene.
-        SPAWN_EVENT(evt_pik_00_arrival)
-        CALL_CHILD(hom_10_evt_resha_stop)
-        RETURN
+    CALL(evt_npc_set_position, STRING("サラリーマン"), 0, -1000, 0)
+    SPAWN_EVENT(evt_pik_00_arrival)
+    CALL_CHILD(hom_10_evt_resha_stop)
+    RETURN
     ELSE
-        SET_VALUE(LW(0), PTR(bero_data))
-        CALL(evt_bero_get_info)
-        CALL_CHILD(evt_bero_info_run)
-        WAIT_FRAMES(1)
+    SET_VALUE(LW(0), PTR(bero_data))
+    CALL(evt_bero_get_info)
+    CALL_CHILD(evt_bero_info_run)
+    WAIT_FRAMES(1)
     END_IF
-    IF_INT_EQUAL(GSWF_HOM_TRAIN_BOUND_FOR_ROGUEPORT, 1)
-        SET_VALUE(LW(0), STRING("n_bero"))
-        CALL_CHILD(bero_case_switch_off)
-    END_IF
+    CALL_CHILD(pik_00_init_evt_evt)
     BEGIN_INLINE_EVENT
         SET_VALUE(LW(0), 0)
         LOOP(0)

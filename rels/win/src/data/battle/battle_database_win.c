@@ -8,6 +8,7 @@
 #include "battle/battle_stage.h"
 #include "battle/battle_stage_object.h"
 #include "driver/npcdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 extern BattleUnitKind unit_boss_vivian;
 
@@ -110,7 +111,7 @@ static BattleStageData win_btlstage_data[] = {
 /** Enemy lineup for the first win_00 encounter, default set (flag clear), variant 1: Dark Puff x2. */
 static BattleUnitSetup btlparty_win_win_00_01_off_1[] = {
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -120,7 +121,7 @@ static BattleUnitSetup btlparty_win_win_00_01_off_1[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -152,7 +153,7 @@ static BattleGroupSetup btlgrp_win_win_00_01_off_1 = {
  */
 static BattleUnitSetup btlparty_win_win_00_01_on_1[] = {
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -162,7 +163,7 @@ static BattleUnitSetup btlparty_win_win_00_01_on_1[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -194,7 +195,7 @@ static BattleGroupSetup btlgrp_win_win_00_01_on_1 = {
  */
 static BattleUnitSetup btlparty_win_win_00_01_on_2[] = {
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -204,7 +205,7 @@ static BattleUnitSetup btlparty_win_win_00_01_on_2[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -214,7 +215,7 @@ static BattleUnitSetup btlparty_win_win_00_01_on_2[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -246,7 +247,7 @@ static BattleGroupSetup btlgrp_win_win_00_01_on_2 = {
  */
 static BattleUnitSetup btlparty_win_win_00_01_on_3[] = {
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -256,7 +257,7 @@ static BattleUnitSetup btlparty_win_win_00_01_on_3[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -266,7 +267,7 @@ static BattleUnitSetup btlparty_win_win_00_01_on_3[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -276,7 +277,7 @@ static BattleUnitSetup btlparty_win_win_00_01_on_3[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -305,7 +306,7 @@ static BattleGroupSetup btlgrp_win_win_00_01_on_3 = {
 /** Enemy lineup for the second win_00 encounter, default set (flag clear), variant 1: Cleft, Dark Puff. */
 static BattleUnitSetup btlparty_win_win_00_02_off_1[] = {
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_win_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -315,7 +316,7 @@ static BattleUnitSetup btlparty_win_win_00_02_off_1[] = {
         battle_item_monochrome_sinemon, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -347,7 +348,7 @@ static BattleGroupSetup btlgrp_win_win_00_02_off_1 = {
  */
 static BattleUnitSetup btlparty_win_win_00_02_on_1[] = {
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_win_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -357,7 +358,7 @@ static BattleUnitSetup btlparty_win_win_00_02_on_1[] = {
         battle_item_monochrome_sinemon, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -389,7 +390,7 @@ static BattleGroupSetup btlgrp_win_win_00_02_on_1 = {
  */
 static BattleUnitSetup btlparty_win_win_00_02_on_2[] = {
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_win_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -399,7 +400,7 @@ static BattleUnitSetup btlparty_win_win_00_02_on_2[] = {
         battle_item_monochrome_sinemon, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -409,7 +410,7 @@ static BattleUnitSetup btlparty_win_win_00_02_on_2[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -438,7 +439,7 @@ static BattleGroupSetup btlgrp_win_win_00_02_on_2 = {
 /** Enemy lineup for the third win_00 encounter, default set (flag clear), variant 1: Dark Puff x2, Cleft. */
 static BattleUnitSetup btlparty_win_win_00_03_off_1[] = {
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -448,7 +449,7 @@ static BattleUnitSetup btlparty_win_win_00_03_off_1[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_win_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -458,7 +459,7 @@ static BattleUnitSetup btlparty_win_win_00_03_off_1[] = {
         battle_item_monochrome_sinemon, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -490,7 +491,7 @@ static BattleGroupSetup btlgrp_win_win_00_03_off_1 = {
  */
 static BattleUnitSetup btlparty_win_win_00_03_on_1[] = {
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -500,7 +501,7 @@ static BattleUnitSetup btlparty_win_win_00_03_on_1[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -532,7 +533,7 @@ static BattleGroupSetup btlgrp_win_win_00_03_on_1 = {
  */
 static BattleUnitSetup btlparty_win_win_00_03_on_2[] = {
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -542,7 +543,7 @@ static BattleUnitSetup btlparty_win_win_00_03_on_2[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_win_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -571,7 +572,7 @@ static BattleGroupSetup btlgrp_win_win_00_03_on_2 = {
 /** Enemy lineup for the Vivian boss fight in win_00, default set (flag clear), variant 1: Vivian. */
 static BattleUnitSetup btlparty_win_win_00_04_off_1[] = {
     {
-        &unit_boss_vivian, // unitKindParams
+        AP_STUB_win_unit_boss_vivian, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -599,7 +600,7 @@ static BattleGroupSetup btlgrp_win_win_00_04_off_1 = {
 /** Enemy lineup for the first win_02 encounter, default set (flag clear), variant 1: Cleft, Pale Piranha. */
 static BattleUnitSetup btlparty_win_win_02_01_off_1[] = {
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_win_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -609,7 +610,7 @@ static BattleUnitSetup btlparty_win_win_02_01_off_1[] = {
         battle_item_monochrome_sinemon, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -637,7 +638,7 @@ static BattleGroupSetup btlgrp_win_win_02_01_off_1 = {
 
 static BattleUnitSetup btlparty_win_win_02_01_on_1[] = {
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_win_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -647,7 +648,7 @@ static BattleUnitSetup btlparty_win_win_02_01_on_1[] = {
         battle_item_monochrome_sinemon, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -671,7 +672,7 @@ static BattleGroupSetup btlgrp_win_win_02_01_on_1 = {
 
 static BattleUnitSetup btlparty_win_win_02_01_on_2[] = {
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_win_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -681,7 +682,7 @@ static BattleUnitSetup btlparty_win_win_02_01_on_2[] = {
         battle_item_monochrome_sinemon, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -691,7 +692,7 @@ static BattleUnitSetup btlparty_win_win_02_01_on_2[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -715,7 +716,7 @@ static BattleGroupSetup btlgrp_win_win_02_01_on_2 = {
 
 static BattleUnitSetup btlparty_win_win_02_01_on_3[] = {
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_win_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -725,7 +726,7 @@ static BattleUnitSetup btlparty_win_win_02_01_on_3[] = {
         battle_item_monochrome_sinemon, // itemDropTable
     },
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_win_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -735,7 +736,7 @@ static BattleUnitSetup btlparty_win_win_02_01_on_3[] = {
         battle_item_monochrome_sinemon, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -760,7 +761,7 @@ static BattleGroupSetup btlgrp_win_win_02_01_on_3 = {
 /** Enemy lineup for the second win_02 encounter, default set (flag clear), variant 1: Pale Piranha, Cleft. */
 static BattleUnitSetup btlparty_win_win_02_02_off_1[] = {
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -770,7 +771,7 @@ static BattleUnitSetup btlparty_win_win_02_02_off_1[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_win_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -798,7 +799,7 @@ static BattleGroupSetup btlgrp_win_win_02_02_off_1 = {
 
 static BattleUnitSetup btlparty_win_win_02_02_on_1[] = {
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -808,7 +809,7 @@ static BattleUnitSetup btlparty_win_win_02_02_on_1[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_win_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -832,7 +833,7 @@ static BattleGroupSetup btlgrp_win_win_02_02_on_1 = {
 
 static BattleUnitSetup btlparty_win_win_02_02_on_2[] = {
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -842,7 +843,7 @@ static BattleUnitSetup btlparty_win_win_02_02_on_2[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -852,7 +853,7 @@ static BattleUnitSetup btlparty_win_win_02_02_on_2[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_win_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -876,7 +877,7 @@ static BattleGroupSetup btlgrp_win_win_02_02_on_2 = {
 
 static BattleUnitSetup btlparty_win_win_02_02_on_3[] = {
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -886,7 +887,7 @@ static BattleUnitSetup btlparty_win_win_02_02_on_3[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_win_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -896,7 +897,7 @@ static BattleUnitSetup btlparty_win_win_02_02_on_3[] = {
         battle_item_monochrome_sinemon, // itemDropTable
     },
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_win_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -921,7 +922,7 @@ static BattleGroupSetup btlgrp_win_win_02_02_on_3 = {
 /** Enemy lineup for the win_03 encounter, default set (flag clear), variant 1: Pale Piranha x4. */
 static BattleUnitSetup btlparty_win_win_03_01_off_1[] = {
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -931,7 +932,7 @@ static BattleUnitSetup btlparty_win_win_03_01_off_1[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -941,7 +942,7 @@ static BattleUnitSetup btlparty_win_win_03_01_off_1[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -951,7 +952,7 @@ static BattleUnitSetup btlparty_win_win_03_01_off_1[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -983,7 +984,7 @@ static BattleGroupSetup btlgrp_win_win_03_01_off_1 = {
  */
 static BattleUnitSetup btlparty_win_win_03_01_on_1[] = {
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -993,7 +994,7 @@ static BattleUnitSetup btlparty_win_win_03_01_on_1[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1025,7 +1026,7 @@ static BattleGroupSetup btlgrp_win_win_03_01_on_1 = {
  */
 static BattleUnitSetup btlparty_win_win_03_01_on_2[] = {
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1035,7 +1036,7 @@ static BattleUnitSetup btlparty_win_win_03_01_on_2[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1045,7 +1046,7 @@ static BattleUnitSetup btlparty_win_win_03_01_on_2[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1077,7 +1078,7 @@ static BattleGroupSetup btlgrp_win_win_03_01_on_2 = {
  */
 static BattleUnitSetup btlparty_win_win_03_01_on_3[] = {
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1087,7 +1088,7 @@ static BattleUnitSetup btlparty_win_win_03_01_on_3[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_win_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1097,7 +1098,7 @@ static BattleUnitSetup btlparty_win_win_03_01_on_3[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_win_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1130,7 +1131,7 @@ static BattleGroupSetup btlgrp_win_win_03_01_on_3 = {
  */
 static BattleUnitSetup btlparty_win_win_03_01_on_4[] = {
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1140,7 +1141,7 @@ static BattleUnitSetup btlparty_win_win_03_01_on_4[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1150,7 +1151,7 @@ static BattleUnitSetup btlparty_win_win_03_01_on_4[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1160,7 +1161,7 @@ static BattleUnitSetup btlparty_win_win_03_01_on_4[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_win_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1412,3 +1413,44 @@ NpcTerritoryInfo btl_win_setup_no_tbl[] = {
     {"BTLNO_WIN_03_01", 7},
     {0},
 };
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "win_ap.h"
+
+static BattleGroupSetup* const ap_groups[] = {
+    &btlgrp_win_win_00_01_off_1,
+    &btlgrp_win_win_00_01_on_1,
+    &btlgrp_win_win_00_01_on_2,
+    &btlgrp_win_win_00_01_on_3,
+    &btlgrp_win_win_00_02_off_1,
+    &btlgrp_win_win_00_02_on_1,
+    &btlgrp_win_win_00_02_on_2,
+    &btlgrp_win_win_00_03_off_1,
+    &btlgrp_win_win_00_03_on_1,
+    &btlgrp_win_win_00_03_on_2,
+    &btlgrp_win_win_02_01_off_1,
+    &btlgrp_win_win_02_01_on_1,
+    &btlgrp_win_win_02_01_on_2,
+    &btlgrp_win_win_02_01_on_3,
+    &btlgrp_win_win_02_02_off_1,
+    &btlgrp_win_win_02_02_on_1,
+    &btlgrp_win_win_02_02_on_2,
+    &btlgrp_win_win_02_02_on_3,
+    &btlgrp_win_win_03_01_off_1,
+    &btlgrp_win_win_03_01_on_1,
+    &btlgrp_win_win_03_01_on_2,
+    &btlgrp_win_win_03_01_on_3,
+    &btlgrp_win_win_03_01_on_4,
+};
+
+static BattleGroupSetup* const ap_boss_groups[] = {
+    &btlgrp_win_win_00_04_off_1,
+};
+
+static NpcBattleSelect* const ap_boss_setups[] = {
+    btlgrpsel_win_btlno_win_00_04_off,
+};
+
+const ApAreaGroups ap_win_area_groups = {ap_groups, 481, 503, ap_boss_groups, ap_boss_setups, 23, 23};
+/* AP: end of battle groups */

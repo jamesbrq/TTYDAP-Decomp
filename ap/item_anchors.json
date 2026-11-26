@@ -1,0 +1,5115 @@
+{
+ "Rogueport Docks: HP Drain (Badge)": [
+  {
+   "file": "gor",
+   "obj": "gor_00.c:mobj_box00",
+   "word": 12,
+   "value": "0x00000127"
+  }
+ ],
+ "Rogueport Docks: Star Piece": [
+  {
+   "file": "gor",
+   "obj": "gor_00_init_evt",
+   "word": 169,
+   "value": "0x0000007D",
+   "words": {
+    "G8MJ01": 166
+   }
+  }
+ ],
+ "Rogueport Docks: Star Piece 2": [
+  {
+   "file": "gor",
+   "obj": "gor_00_init_evt",
+   "word": 184,
+   "value": "0x0000007D",
+   "words": {
+    "G8MJ01": 181
+   }
+  }
+ ],
+ "Rogueport Center: Goombella": [
+  {
+   "file": "gor",
+   "obj": "gor_01.c:christine_nakama",
+   "word": 709,
+   "value": "0x0000001B"
+  }
+ ],
+ "Rogueport Center: Old Letter": [
+  {
+   "file": "gor",
+   "obj": "master_talk",
+   "word": 469,
+   "value": "0x00000045",
+   "words": {
+    "G8MP01": 475
+   }
+  }
+ ],
+ "Rogueport Center Shop: Fire Flower": [
+  {
+   "file": "gor",
+   "obj": "gor_01.c:goods_list",
+   "word": 6,
+   "value": "0x00000084"
+  },
+  {
+   "file": "gor",
+   "obj": "gor_01.c:goods_list2",
+   "word": 6,
+   "value": "0x00000084"
+  }
+ ],
+ "Rogueport Center Shop: Fright Mask": [
+  {
+   "file": "gor",
+   "obj": "gor_01.c:goods_list",
+   "word": 10,
+   "value": "0x000000A2"
+  },
+  {
+   "file": "gor",
+   "obj": "gor_01.c:goods_list2",
+   "word": 10,
+   "value": "0x000000A2"
+  }
+ ],
+ "Rogueport Center Shop: Honey Syrup": [
+  {
+   "file": "gor",
+   "obj": "gor_01.c:goods_list",
+   "word": 2,
+   "value": "0x0000009A"
+  },
+  {
+   "file": "gor",
+   "obj": "gor_01.c:goods_list2",
+   "word": 2,
+   "value": "0x0000009A"
+  }
+ ],
+ "Rogueport Center Shop: Mushroom": [
+  {
+   "file": "gor",
+   "obj": "gor_01.c:goods_list",
+   "word": 0,
+   "value": "0x00000094"
+  },
+  {
+   "file": "gor",
+   "obj": "gor_01.c:goods_list2",
+   "word": 0,
+   "value": "0x00000033"
+  }
+ ],
+ "Rogueport Center Shop: Sleepy Sheep": [
+  {
+   "file": "gor",
+   "obj": "gor_01.c:goods_list",
+   "word": 8,
+   "value": "0x0000008A"
+  },
+  {
+   "file": "gor",
+   "obj": "gor_01.c:goods_list2",
+   "word": 8,
+   "value": "0x0000008A"
+  }
+ ],
+ "Rogueport Center: Star Piece 1": [
+  {
+   "file": "gor",
+   "obj": "gor_01_init_evt",
+   "word": 213,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Center: Star Piece 2": [
+  {
+   "file": "gor",
+   "obj": "gor_01_init_evt",
+   "word": 222,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Center: Star Piece 3": [
+  {
+   "file": "gor",
+   "obj": "gor_01_init_evt",
+   "word": 227,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Center: Star Piece 4": [
+  {
+   "file": "gor",
+   "obj": "gor_01_init_evt",
+   "word": 237,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Center: Star Piece 5": [
+  {
+   "file": "gor",
+   "obj": "gor_01_init_evt",
+   "word": 247,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Center Shop: Tasty Tonic": [
+  {
+   "file": "gor",
+   "obj": "gor_01.c:goods_list",
+   "word": 4,
+   "value": "0x00000099"
+  },
+  {
+   "file": "gor",
+   "obj": "gor_01.c:goods_list2",
+   "word": 4,
+   "value": "0x00000099"
+  }
+ ],
+ "Rogueport Center: Ultra Hammer": [
+  {
+   "file": "gor",
+   "obj": "gor_01.c:ultrahammer_get",
+   "word": 15,
+   "value": "0x0000000B"
+  }
+ ],
+ "Rogueport Eastside: Power Smash": [
+  {
+   "file": "gor2",
+   "obj": "gor_02.c:kurihakase_lecture_badge",
+   "word": 75,
+   "value": "0x000000F7"
+  }
+ ],
+ "Rogueport Eastside: Double Dip": [
+  {
+   "file": "gor2",
+   "obj": "gor_02.c:mobj_box01",
+   "word": 12,
+   "value": "0x000000FE"
+  }
+ ],
+ "Rogueport Eastside: Shine Sprite 1": [
+  {
+   "file": "gor2",
+   "obj": "gor_02_init_evt",
+   "word": 98,
+   "value": "0x00000000"
+  }
+ ],
+ "Rogueport Eastside: Shine Sprite 2": [
+  {
+   "file": "gor2",
+   "obj": "gor_02_init_evt",
+   "word": 116,
+   "value": "0x00000000"
+  }
+ ],
+ "Rogueport Eastside: Shine Sprite 3": [
+  {
+   "file": "gor2",
+   "obj": "gor_02_init_evt",
+   "word": 107,
+   "value": "0x00000000"
+  }
+ ],
+ "Rogueport Eastside: Star Piece 1": [
+  {
+   "file": "gor2",
+   "obj": "gor_02_init_evt",
+   "word": 122,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Eastside: Star Piece 2": [
+  {
+   "file": "gor2",
+   "obj": "gor_02_init_evt",
+   "word": 71,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Eastside: Star Piece 3": [
+  {
+   "file": "gor2",
+   "obj": "gor_02_init_evt",
+   "word": 132,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Eastside: Star Piece 4": [
+  {
+   "file": "gor2",
+   "obj": "gor_02_init_evt",
+   "word": 142,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Eastside: Star Piece 5": [
+  {
+   "file": "gor2",
+   "obj": "gor_02_init_evt",
+   "word": 80,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Westside: Blimp Ticket": [
+  {
+   "file": "gor2",
+   "obj": "gor_03.c:maffiaboss_ticket_put",
+   "word": 3,
+   "value": "0x00000034"
+  }
+ ],
+ "Rogueport Westside: Train Ticket": [
+  {
+   "file": "gor2",
+   "obj": "maffiaboss_train_ticket",
+   "word": 516,
+   "value": "0x00000035"
+  }
+ ],
+ "Rogueport Westside Shop: Dizzy Dial": [
+  {
+   "file": "gor2",
+   "obj": "gor_03.c:goods_list",
+   "word": 8,
+   "value": "0x0000008D"
+  }
+ ],
+ "Rogueport Westside Shop: Dried Shroom": [
+  {
+   "file": "gor2",
+   "obj": "gor_03.c:goods_list",
+   "word": 4,
+   "value": "0x00000098"
+  }
+ ],
+ "Rogueport Westside Shop: Life Shroom": [
+  {
+   "file": "gor2",
+   "obj": "gor_03.c:goods_list",
+   "word": 6,
+   "value": "0x00000097"
+  }
+ ],
+ "Rogueport Westside: Lottery": [
+  {
+   "file": "gor2",
+   "obj": "gor_03.c:kuzi_kinoko_item_evt",
+   "word": 6,
+   "value": "0x00000094"
+  }
+ ],
+ "Rogueport Westside: Shine Sprite 1": [
+  {
+   "file": "gor2",
+   "obj": "gor_03_init_evt",
+   "word": 197,
+   "value": "0x00000000"
+  }
+ ],
+ "Rogueport Westside: Shine Sprite 2": [
+  {
+   "file": "gor2",
+   "obj": "gor_03_init_evt",
+   "word": 188,
+   "value": "0x00000000"
+  }
+ ],
+ "Rogueport Westside: Star Piece 1": [
+  {
+   "file": "gor2",
+   "obj": "gor_03_init_evt",
+   "word": 146,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Westside: Star Piece 2": [
+  {
+   "file": "gor2",
+   "obj": "gor_03_init_evt",
+   "word": 156,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Westside: Star Piece 3": [
+  {
+   "file": "gor2",
+   "obj": "gor_03_init_evt",
+   "word": 166,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Westside: Star Piece 4": [
+  {
+   "file": "gor2",
+   "obj": "gor_03_init_evt",
+   "word": 180,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Westside Shop: Super Shroom": [
+  {
+   "file": "gor2",
+   "obj": "gor_03.c:goods_list",
+   "word": 0,
+   "value": "0x00000095"
+  }
+ ],
+ "Rogueport Westside Shop: Thunder Bolt": [
+  {
+   "file": "gor2",
+   "obj": "gor_03.c:goods_list",
+   "word": 10,
+   "value": "0x00000080"
+  }
+ ],
+ "Rogueport Westside Shop: Volt Shroom": [
+  {
+   "file": "gor2",
+   "obj": "gor_03.c:goods_list",
+   "word": 2,
+   "value": "0x00000087"
+  }
+ ],
+ "Rogueport Blimp Room: Star Piece 1": [
+  {
+   "file": "gor",
+   "obj": "gor_04_init_evt",
+   "word": 72,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Blimp Room: Star Piece 2": [
+  {
+   "file": "gor",
+   "obj": "gor_04_init_evt",
+   "word": 67,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Sewers Town: Star Piece 1": [
+  {
+   "file": "tik",
+   "obj": "tik_00_init_evt",
+   "word": 158,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Sewers East Entrance: Star Piece": [
+  {
+   "file": "tik",
+   "obj": "tik_01_init_evt",
+   "word": 140,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Sewers East Entrance: Defend Plus P": [
+  {
+   "file": "tik",
+   "obj": "tik_01.c:mobj_box00",
+   "word": 12,
+   "value": "0x00000113"
+  }
+ ],
+ "Rogueport Sewers Petal Meadows Pipe: Shine Sprite": [
+  {
+   "file": "tik",
+   "obj": "tik_02_init_evt",
+   "word": 81,
+   "value": "0x00000000"
+  }
+ ],
+ "Rogueport Sewers Boggly Woods Pipe: Damage Dodge": [
+  {
+   "file": "tik",
+   "obj": "tik_03_init_evt",
+   "word": 80,
+   "value": "0x00000114"
+  }
+ ],
+ "Rogueport Sewers Boggly Woods Pipe: Star Piece": [
+  {
+   "file": "tik",
+   "obj": "tik_03_init_evt",
+   "word": 94,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Sewers Black Key Room: Black Key": [
+  {
+   "file": "tik",
+   "obj": "tik_04_init_evt",
+   "word": 136,
+   "value": "0x00000021"
+  }
+ ],
+ "Rogueport Sewers Black Key Room: Happy Heart P": [
+  {
+   "file": "tik",
+   "obj": "tik_04.c:mobj_box00",
+   "word": 12,
+   "value": "0x00000125"
+  }
+ ],
+ "Rogueport Sewers Black Key Room: Pretty Lucky": [
+  {
+   "file": "tik",
+   "obj": "tik_04_init_evt",
+   "word": 187,
+   "value": "0x0000012D"
+  }
+ ],
+ "Rogueport Sewers Black Key Room: Star Piece": [
+  {
+   "file": "tik",
+   "obj": "tik_04_init_evt",
+   "word": 194,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Sewers Thousand-Year Door: Shine Sprite": [
+  {
+   "file": "tik",
+   "obj": "tik_05_init_evt",
+   "word": 78,
+   "value": "0x00000000"
+  }
+ ],
+ "Rogueport Sewers Thousand-Year Door: Star Piece": [
+  {
+   "file": "tik",
+   "obj": "tik_05_init_evt",
+   "word": 116,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Sewers Star Piece House: Star Piece": [
+  {
+   "file": "tik",
+   "obj": "tik_13_init_evt",
+   "word": 51,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Sewers East Enemy Hall: Fire Flower": [
+  {
+   "file": "tik",
+   "obj": "tik_15_init_evt",
+   "word": 78,
+   "value": "0x00000094"
+  }
+ ],
+ "Rogueport Sewers East Enemy Hall: Mushroom": [
+  {
+   "file": "tik",
+   "obj": "tik_15_init_evt",
+   "word": 88,
+   "value": "0x00000084"
+  }
+ ],
+ "Rogueport Sewers East Pipe Room: Shine Sprite": [
+  {
+   "file": "tik",
+   "obj": "tik_16_init_evt",
+   "word": 118,
+   "value": "0x00000000"
+  }
+ ],
+ "Rogueport Sewers West Pipe Room: FP Plus": [
+  {
+   "file": "tik",
+   "obj": "tik_17.c:mobj_box01",
+   "word": 12,
+   "value": "0x00000118"
+  }
+ ],
+ "Rogueport Sewers Black Chest Room: Plane Mode": [
+  {
+   "file": "tik",
+   "obj": "tik_19.c:evt_majin2",
+   "word": 2,
+   "value": "0x00000000"
+  }
+ ],
+ "Rogueport Sewers Black Chest Room: Star Piece": [
+  {
+   "file": "tik",
+   "obj": "tik_19_init_evt",
+   "word": 48,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Sewers Spike Room: Spike Shield": [
+  {
+   "file": "tik",
+   "obj": "tik_21.c:mobj_box00",
+   "word": 12,
+   "value": "0x0000011C"
+  }
+ ],
+ "Rogueport Sewers Town Shop: Gold Bar": [
+  {
+   "file": "tik",
+   "obj": "tik_00.c:goods_list",
+   "word": 8,
+   "value": "0x0000007E"
+  }
+ ],
+ "Rogueport Sewers Town Shop: Gold Bar x3": [
+  {
+   "file": "tik",
+   "obj": "tik_00.c:goods_list",
+   "word": 10,
+   "value": "0x0000007F"
+  }
+ ],
+ "Rogueport Sewers Town Shop: Gradual Syrup": [
+  {
+   "file": "tik",
+   "obj": "tik_00.c:goods_list",
+   "word": 2,
+   "value": "0x0000009E"
+  }
+ ],
+ "Rogueport Sewers Town Shop: Jammin' Jelly": [
+  {
+   "file": "tik",
+   "obj": "tik_00.c:goods_list",
+   "word": 6,
+   "value": "0x0000009C"
+  }
+ ],
+ "Rogueport Sewers Town: Shine Sprite": [
+  {
+   "file": "tik",
+   "obj": "tik_00_init_evt",
+   "word": 123,
+   "value": "0x00000000"
+  }
+ ],
+ "Rogueport Sewers Town Shop: Slow Shroom": [
+  {
+   "file": "tik",
+   "obj": "tik_00.c:goods_list",
+   "word": 0,
+   "value": "0x0000009D"
+  }
+ ],
+ "Rogueport Sewers Town: Soft Stomp": [
+  {
+   "file": "tik",
+   "obj": "tik_00.c:mobj_box01",
+   "word": 12,
+   "value": "0x000000F6"
+  }
+ ],
+ "Rogueport Sewers Town: Star Piece 2": [
+  {
+   "file": "tik",
+   "obj": "tik_00_init_evt",
+   "word": 168,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Sewers Town: Star Piece 3": [
+  {
+   "file": "tik",
+   "obj": "tik_00_init_evt",
+   "word": 143,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Sewers Town: Star Piece 4": [
+  {
+   "file": "tik",
+   "obj": "tik_00_init_evt",
+   "word": 148,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Sewers Town Shop: Ultra Shroom": [
+  {
+   "file": "tik",
+   "obj": "tik_00.c:goods_list",
+   "word": 4,
+   "value": "0x00000096"
+  }
+ ],
+ "Rogueport Sewers West Entrance: Shine Sprite": [
+  {
+   "file": "tik",
+   "obj": "tik_07_init_evt",
+   "word": 63,
+   "value": "0x00000000"
+  }
+ ],
+ "Rogueport Sewers West Entrance: Star Piece 2": [
+  {
+   "file": "tik",
+   "obj": "tik_07_init_evt",
+   "word": 69,
+   "value": "0x0000007D"
+  }
+ ],
+ "Rogueport Sewers West Enemy Hall: Gradual Syrup": [
+  {
+   "file": "tik",
+   "obj": "tik_18_init_evt",
+   "word": 83,
+   "value": "0x0000009D"
+  }
+ ],
+ "Rogueport Sewers West Enemy Hall: Slow Shroom": [
+  {
+   "file": "tik",
+   "obj": "tik_18_init_evt",
+   "word": 93,
+   "value": "0x0000009E"
+  }
+ ],
+ "Rogueport Sewers Spania Room: Defend Plus": [
+  {
+   "file": "tik",
+   "obj": "tik_20_init_evt",
+   "word": 68,
+   "value": "0x00000112"
+  }
+ ],
+ "Rogueport Sewers Spania Room: Shine Sprite 1": [
+  {
+   "file": "tik",
+   "obj": "tik_20_init_evt",
+   "word": 81,
+   "value": "0x00000000"
+  }
+ ],
+ "Rogueport Sewers Spania Room: Shine Sprite 2": [
+  {
+   "file": "tik",
+   "obj": "tik_20_init_evt",
+   "word": 90,
+   "value": "0x00000000"
+  }
+ ],
+ "Rogueport Sewers Spania Room: Shine Sprite 3": [
+  {
+   "file": "tik",
+   "obj": "tik_20_init_evt",
+   "word": 99,
+   "value": "0x00000000"
+  }
+ ],
+ "Rogueport Sewers West Entrance: Flower Saver P": [
+  {
+   "file": "tik",
+   "obj": "tik_07.c:mobj_box00",
+   "word": 12,
+   "value": "0x0000011A"
+  }
+ ],
+ "Rogueport Sewers West Entrance: Star Piece 1": [
+  {
+   "file": "tik",
+   "obj": "tik_07_init_evt",
+   "word": 83,
+   "value": "0x0000007D"
+  }
+ ],
+ "Petal Meadows Bridge Room: Fire Flower": [
+  {
+   "file": "hei",
+   "obj": "hei_01_init_evt",
+   "word": 24,
+   "value": "0x00000084"
+  }
+ ],
+ "Petal Meadows Bridge Room: Mystery": [
+  {
+   "file": "hei",
+   "obj": "hei_01.c:evt_kusa_4",
+   "word": 10,
+   "value": "0x000000A3"
+  }
+ ],
+ "Petal Meadows Bridge Room: Koops": [
+  {
+   "file": "hei",
+   "obj": "hei_01.c:nokotaro_get",
+   "word": 39,
+   "value": "0x00000190",
+   "words": {
+    "G8MJ01": 26
+   }
+  }
+ ],
+ "Petal Meadows First Fort Exterior: Coin": [
+  {
+   "file": "hei",
+   "obj": "hei_02.c:evt_ki_6",
+   "word": 10,
+   "value": "0x00000079"
+  }
+ ],
+ "Petal Meadows First Fort Exterior: Star Piece": [
+  {
+   "file": "hei",
+   "obj": "hei_02.c:evt_kusa_1",
+   "word": 10,
+   "value": "0x0000007D"
+  }
+ ],
+ "Petal Meadows First Fort Exterior: POW Block": [
+  {
+   "file": "hei",
+   "obj": "hei_02_init_evt",
+   "word": 43,
+   "value": "0x0000008B"
+  }
+ ],
+ "Petal Meadows Second Fort Exterior: Coin 1": [
+  {
+   "file": "hei",
+   "obj": "hei_04.c:evt_ki_3",
+   "word": 10,
+   "value": "0x00000079"
+  }
+ ],
+ "Petal Meadows Second Fort Exterior: Coin 2": [
+  {
+   "file": "hei",
+   "obj": "hei_04.c:evt_kusa_11",
+   "word": 10,
+   "value": "0x00000079"
+  }
+ ],
+ "Petal Meadows Second Fort Exterior: POW Block": [
+  {
+   "file": "hei",
+   "obj": "hei_04.c:evt_kusa_12",
+   "word": 10,
+   "value": "0x0000008B"
+  }
+ ],
+ "Petal Meadows Third Fort Exterior: Coin": [
+  {
+   "file": "hei",
+   "obj": "hei_06.c:evt_kusa_8",
+   "word": 10,
+   "value": "0x00000079"
+  }
+ ],
+ "Petal Meadows Third Fort Exterior: Fire Flower": [
+  {
+   "file": "hei",
+   "obj": "hei_06_init_evt",
+   "word": 47,
+   "value": "0x00000084"
+  }
+ ],
+ "Petal Meadows Third Fort Exterior: Inn Coupon": [
+  {
+   "file": "hei",
+   "obj": "hei_06_init_evt",
+   "word": 54,
+   "value": "0x000000A4"
+  }
+ ],
+ "Petal Meadows Sewers West Key Room: Moon Stone": [
+  {
+   "file": "hei",
+   "obj": "hei_08_init_evt",
+   "word": 73,
+   "value": "0x0000003D"
+  }
+ ],
+ "Petal Meadows Sewers: Multibounce": [
+  {
+   "file": "hei",
+   "obj": "hei_10_init_evt",
+   "word": 24,
+   "value": "0x000000F1"
+  }
+ ],
+ "Petal Meadows Sewers East Key Room: Sun Stone": [
+  {
+   "file": "hei",
+   "obj": "hei_12_init_evt",
+   "word": 66,
+   "value": "0x0000003E"
+  }
+ ],
+ "Petalburg Westside Shop: Courage Shell": [
+  {
+   "file": "nok",
+   "obj": "nok_00.c:goods_list",
+   "word": 4,
+   "value": "0x0000008F"
+  }
+ ],
+ "Petalburg Westside Shop: Fire Flower": [
+  {
+   "file": "nok",
+   "obj": "nok_00.c:goods_list",
+   "word": 0,
+   "value": "0x00000084"
+  }
+ ],
+ "Petalburg Westside Shop: Honey Syrup": [
+  {
+   "file": "nok",
+   "obj": "nok_00.c:goods_list",
+   "word": 8,
+   "value": "0x0000009A"
+  }
+ ],
+ "Petalburg Westside Shop: Mr. Softener": [
+  {
+   "file": "nok",
+   "obj": "nok_00.c:goods_list",
+   "word": 6,
+   "value": "0x00000093"
+  }
+ ],
+ "Petalburg Westside Shop: Mushroom": [
+  {
+   "file": "nok",
+   "obj": "nok_00.c:goods_list",
+   "word": 10,
+   "value": "0x00000094"
+  }
+ ],
+ "Petalburg Westside Shop: POW Block": [
+  {
+   "file": "nok",
+   "obj": "nok_00.c:goods_list",
+   "word": 2,
+   "value": "0x0000008B"
+  }
+ ],
+ "Petalburg Westside: Star Piece": [
+  {
+   "file": "nok",
+   "obj": "nok_00_init_evt",
+   "word": 201,
+   "value": "0x0000007D"
+  }
+ ],
+ "Petalburg Eastside: Mega Rush P": [
+  {
+   "file": "nok",
+   "obj": "nok_01_init_evt",
+   "word": 156,
+   "value": "0x0000010B"
+  }
+ ],
+ "Petalburg Eastside: Star Piece": [
+  {
+   "file": "nok",
+   "obj": "nok_01_init_evt",
+   "word": 151,
+   "value": "0x0000007D"
+  }
+ ],
+ "Petalburg Eastside: Turtley Leaf": [
+  {
+   "file": "nok",
+   "obj": "nok_01.c:evt_kusa_4",
+   "word": 15,
+   "value": "0x000000AE"
+  },
+  {
+   "file": "nok",
+   "obj": "nok_01.c:evt_kusa_5",
+   "word": 15,
+   "value": "0x000000AE"
+  },
+  {
+   "file": "nok",
+   "obj": "nok_01.c:evt_kusa_6",
+   "word": 15,
+   "value": "0x000000AE"
+  },
+  {
+   "file": "nok",
+   "obj": "nok_01_init_evt",
+   "word": 169,
+   "value": "0x000000AE"
+  }
+ ],
+ "Petal Meadows Entrance: Mushroom 1": [
+  {
+   "file": "hei",
+   "obj": "hei_00_init_evt",
+   "word": 175,
+   "value": "0x00000094"
+  }
+ ],
+ "Petal Meadows Entrance: Mushroom 2": [
+  {
+   "file": "hei",
+   "obj": "hei_00.c:ki_data_evt_02",
+   "word": 10,
+   "value": "0x00000094"
+  }
+ ],
+ "Petal Meadows Entrance: Star Piece": [
+  {
+   "file": "hei",
+   "obj": "hei_00.c:ki_data_evt_01",
+   "word": 10,
+   "value": "0x0000007D"
+  }
+ ],
+ "Petal Meadows Bridge Room: Coin 1": [
+  {
+   "file": "hei",
+   "obj": "hei_01.c:evt_kusa_7",
+   "word": 10,
+   "value": "0x00000079"
+  }
+ ],
+ "Petal Meadows Bridge Room: Coin 2": [
+  {
+   "file": "hei",
+   "obj": "hei_01.c:evt_kusa_2",
+   "word": 10,
+   "value": "0x00000079"
+  }
+ ],
+ "Petal Meadows Bridge Room: Star Piece": [
+  {
+   "file": "hei",
+   "obj": "hei_01_init_evt",
+   "word": 31,
+   "value": "0x0000007D"
+  }
+ ],
+ "Petal Meadows Field: 10 Coins": [
+  {
+   "file": "hei",
+   "obj": "hei_13_init_evt",
+   "word": 71,
+   "value": "0x00000000"
+  }
+ ],
+ "Petal Meadows Field: Close Call": [
+  {
+   "file": "hei",
+   "obj": "hei_13_init_evt",
+   "word": 22,
+   "value": "0x0000012B"
+  }
+ ],
+ "Petal Meadows Field: Happy Heart": [
+  {
+   "file": "hei",
+   "obj": "hei_13_init_evt",
+   "word": 57,
+   "value": "0x00000124"
+  }
+ ],
+ "Petal Meadows Field: Horsetail": [
+  {
+   "file": "hei",
+   "obj": "hei_13.c:evt_anm_kan",
+   "word": 18,
+   "value": "0x000000AF"
+  },
+  {
+   "file": "hei",
+   "obj": "hei_13.c:evt_anm_kan",
+   "word": 40,
+   "value": "0x000000AF"
+  }
+ ],
+ "Hooktail's Castle Drawbridge: HP Plus": [
+  {
+   "file": "gon",
+   "obj": "gon_01_init_evt",
+   "word": 48,
+   "value": "0x00000116"
+  }
+ ],
+ "Hooktail's Castle Entrance: Power Bounce": [
+  {
+   "file": "gon",
+   "obj": "gon_02_init_evt",
+   "word": 242,
+   "value": "0x000000F2"
+  }
+ ],
+ "Hooktail's Castle Red Bones Room: Castle Key": [
+  {
+   "file": "gon",
+   "obj": "gon_03_init_evt",
+   "word": 56,
+   "value": "0x0000000C"
+  }
+ ],
+ "Hooktail's Castle Red Bones Room: Star Piece": [
+  {
+   "file": "gon",
+   "obj": "gon_03_init_evt",
+   "word": 252,
+   "value": "0x0000007D"
+  }
+ ],
+ "Hooktail's Castle Stair Switch Room: Castle Key": [
+  {
+   "file": "gon",
+   "obj": "gon_04_init_evt",
+   "word": 274,
+   "value": "0x0000000D"
+  }
+ ],
+ "Hooktail's Castle Stair Switch Room: Shine Sprite": [
+  {
+   "file": "gon",
+   "obj": "gon_04_init_evt",
+   "word": 366,
+   "value": "0x00000000"
+  }
+ ],
+ "Hooktail's Castle Stair Switch Room: Star Piece 1": [
+  {
+   "file": "gon",
+   "obj": "gon_04_init_evt",
+   "word": 285,
+   "value": "0x0000007D"
+  }
+ ],
+ "Hooktail's Castle Stair Switch Room: Star Piece 2": [
+  {
+   "file": "gon",
+   "obj": "gon_04_init_evt",
+   "word": 295,
+   "value": "0x0000007D"
+  }
+ ],
+ "Hooktail's Castle Stair Central Staircase: Castle Key": [
+  {
+   "file": "gon",
+   "obj": "gon_05_init_evt",
+   "word": 246,
+   "value": "0x0000000E"
+  }
+ ],
+ "Hooktail's Castle Stair Central Staircase: Last Stand P": [
+  {
+   "file": "gon",
+   "obj": "gon_05_init_evt",
+   "word": 267,
+   "value": "0x00000111"
+  }
+ ],
+ "Hooktail's Castle Stair Central Staircase: Shine Sprite": [
+  {
+   "file": "gon",
+   "obj": "gon_05_init_evt",
+   "word": 328,
+   "value": "0x00000000"
+  }
+ ],
+ "Hooktail's Castle Stair Central Staircase: Star Piece": [
+  {
+   "file": "gon",
+   "obj": "gon_05_init_evt",
+   "word": 257,
+   "value": "0x0000007D"
+  }
+ ],
+ "Hooktail's Castle Prison Entrance: Paper Mode": [
+  {
+   "file": "gon",
+   "obj": "gon_06.c:evt_majin2",
+   "word": 2,
+   "value": "0x00000007"
+  }
+ ],
+ "Hooktail's Castle Prison Entrance: Attack FX R": [
+  {
+   "file": "gon",
+   "obj": "gon_06_init_evt",
+   "word": 295,
+   "value": "0x0000013B"
+  }
+ ],
+ "Hooktail's Castle Spikes Room: Black Key (Paper)": [
+  {
+   "file": "gon",
+   "obj": "gon_07.c:item_evt",
+   "word": 26,
+   "value": "0x00000022"
+  }
+ ],
+ "Hooktail's Castle Life Shroom Room: Life Shroom": [
+  {
+   "file": "gon",
+   "obj": "gon_08_init_evt",
+   "word": 153,
+   "value": "0x00000097"
+  }
+ ],
+ "Hooktail's Castle Plane Rafters Room: Star Piece": [
+  {
+   "file": "gon",
+   "obj": "gon_09_init_evt",
+   "word": 192,
+   "value": "0x0000007D"
+  }
+ ],
+ "Hooktail's Castle Hooktail's Room: Diamond Star": [
+  {
+   "file": "gon",
+   "obj": "gonbaba_event",
+   "word": 1260,
+   "value": "0x00000072"
+  }
+ ],
+ "Hooktail's Castle Storeroom: Castle Key": [
+  {
+   "file": "gon",
+   "obj": "gon_12.c:item_get00",
+   "word": 12,
+   "value": "0x0000000F"
+  }
+ ],
+ "Hooktail's Castle Storeroom: Honey Syrup": [
+  {
+   "file": "gon",
+   "obj": "gon_12.c:item_get02",
+   "word": 12,
+   "value": "0x0000009A"
+  }
+ ],
+ "Hooktail's Castle Storeroom: Mushroom": [
+  {
+   "file": "gon",
+   "obj": "gon_12.c:item_get01",
+   "word": 12,
+   "value": "0x00000094"
+  }
+ ],
+ "Hooktail's Castle Storeroom: Shine Sprite": [
+  {
+   "file": "gon",
+   "obj": "gon_12_init_evt",
+   "word": 83,
+   "value": "0x00000000"
+  }
+ ],
+ "Hooktail's Castle Up Arrow Room: Up Arrow": [
+  {
+   "file": "gon",
+   "obj": "gon_13.c:item_get03",
+   "word": 12,
+   "value": "0x0000006C"
+  }
+ ],
+ "Boggly Woods Shadow Sirens Room: Necklace": [
+  {
+   "file": "win",
+   "obj": "win_00.c:witchtrio_momeru",
+   "word": 278,
+   "value": "0x0000003F"
+  },
+  {
+   "file": "win",
+   "obj": "win_00.c:witchtrio_lose",
+   "word": 122,
+   "value": "0x0000003F"
+  },
+  {
+   "file": "win",
+   "obj": "win_00_init_evt",
+   "word": 59,
+   "value": "0x0000003F"
+  }
+ ],
+ "Boggly Woods Shadow Sirens Room: Honey Syrup": [
+  {
+   "file": "win",
+   "obj": "win_00_init_evt",
+   "word": 70,
+   "value": "0x0000009A"
+  }
+ ],
+ "Boggly Woods Shadow Sirens Room: Sleepy Sheep": [
+  {
+   "file": "win",
+   "obj": "win_00.c:ki_data_evt_01",
+   "word": 10,
+   "value": "0x0000008A"
+  }
+ ],
+ "Boggly Woods Tree View: Coin": [
+  {
+   "file": "win",
+   "obj": "win_01.c:ki_data_evt_03",
+   "word": 10,
+   "value": "0x00000079"
+  }
+ ],
+ "Boggly Woods Tree View: Inn Coupon": [
+  {
+   "file": "win",
+   "obj": "win_01_init_evt",
+   "word": 37,
+   "value": "0x000000A4"
+  }
+ ],
+ "Boggly Woods Plane Panel Room: P-Down, D-Up P": [
+  {
+   "file": "win",
+   "obj": "win_02_init_evt",
+   "word": 40,
+   "value": "0x0000010F"
+  }
+ ],
+ "Boggly Woods Plane Panel Room: Quake Hammer": [
+  {
+   "file": "win",
+   "obj": "win_02_init_evt",
+   "word": 50,
+   "value": "0x000000F8"
+  }
+ ],
+ "Boggly Woods Plane Panel Room: Shine Sprite": [
+  {
+   "file": "win",
+   "obj": "win_02_init_evt",
+   "word": 31,
+   "value": "0x00000000"
+  }
+ ],
+ "Boggly Woods Plane Panel Room: Star Piece": [
+  {
+   "file": "win",
+   "obj": "win_02_init_evt",
+   "word": 57,
+   "value": "0x0000007D"
+  }
+ ],
+ "Boggly Woods Outside Flurrie's House: Star Piece 1": [
+  {
+   "file": "win",
+   "obj": "win_03.c:tree_evt_01",
+   "word": 10,
+   "value": "0x0000007D"
+  }
+ ],
+ "Boggly Woods Outside Flurrie's House: Star Piece 2": [
+  {
+   "file": "win",
+   "obj": "win_03_init_evt",
+   "word": 54,
+   "value": "0x0000007D"
+  }
+ ],
+ "Boggly Woods Outside Flurrie's House: Volt Shroom": [
+  {
+   "file": "win",
+   "obj": "win_03_init_evt",
+   "word": 44,
+   "value": "0x00000087"
+  }
+ ],
+ "Boggly Woods Flurrie's House: Flurrie": [
+  {
+   "file": "win",
+   "obj": "clouda_nakama",
+   "word": 1502,
+   "value": "0x00000005"
+  }
+ ],
+ "Boggly Woods Flurrie's House Backroom: Star Piece": [
+  {
+   "file": "win",
+   "obj": "win_05_init_evt",
+   "word": 24,
+   "value": "0x0000007D"
+  }
+ ],
+ "Boggly Woods Flurrie's House Backroom: Super Appeal P": [
+  {
+   "file": "win",
+   "obj": "win_05.c:item_get00",
+   "word": 12,
+   "value": "0x00000103"
+  }
+ ],
+ "Boggly Woods Outside Great Tree: FP Plus": [
+  {
+   "file": "mri2",
+   "obj": "mri_00_init_evt",
+   "word": 203,
+   "value": "0x00000118",
+   "words": {
+    "G8MJ01": 201
+   }
+  }
+ ],
+ "Great Tree Entrance: Coin": [
+  {
+   "file": "mri2",
+   "obj": "mri_01.c:evt_ueki_03",
+   "word": 38,
+   "value": "0x00000079"
+  }
+ ],
+ "Great Tree Entrance: Emerald Star": [
+  {
+   "file": "mri2",
+   "obj": "boss_battle_win",
+   "word": 709,
+   "value": "0x00000073"
+  },
+  {
+   "file": "mri2",
+   "obj": "boss_battle_win",
+   "word": 1468,
+   "value": "0x00000073"
+  },
+  {
+   "file": "mri",
+   "obj": "mri_14.c:time_bomb",
+   "word": 328,
+   "value": "0x00000073",
+   "words": {
+    "G8MJ01": 334
+   }
+  }
+ ],
+ "Great Tree Entrance: Mystic Egg": [
+  {
+   "file": "mri2",
+   "obj": "mri_01.c:sister_talk",
+   "word": 193,
+   "value": "0x000000A8"
+  }
+ ],
+ "Great Tree Entrance: Puni Orb": [
+  {
+   "file": "mri2",
+   "obj": "mri_01.c:rival_nakama",
+   "word": 912,
+   "value": "0x00000040"
+  }
+ ],
+ "Great Tree 10-Puni Pedestal: Star Piece": [
+  {
+   "file": "mri",
+   "obj": "mri_02_init_evt",
+   "word": 57,
+   "value": "0x0000007D"
+  }
+ ],
+ "Great Tree Red/Blue Cages: Star Piece": [
+  {
+   "file": "mri",
+   "obj": "mri_03_init_evt",
+   "word": 65,
+   "value": "0x0000007D"
+  }
+ ],
+ "Great Tree Red Key Room: Coin": [
+  {
+   "file": "mri",
+   "obj": "mri_04.c:evt_ueki_02",
+   "word": 10,
+   "value": "0x00000079"
+  }
+ ],
+ "Great Tree Red Key Room: Mushroom": [
+  {
+   "file": "mri",
+   "obj": "mri_04.c:chibitoge_talk",
+   "word": 68,
+   "value": "0x00000094"
+  }
+ ],
+ "Great Tree Red Key Room: Red Key": [
+  {
+   "file": "mri",
+   "obj": "mri_04_init_evt",
+   "word": 158,
+   "value": "0x00000010"
+  },
+  {
+   "file": "mri",
+   "obj": "mri_04.c:chuchurina_sogu",
+   "word": 790,
+   "value": "0x00000010"
+  }
+ ],
+ "Great Tree Red Key Room: Ultra Shroom": [
+  {
+   "file": "mri",
+   "obj": "mri_04.c:item_mri_04",
+   "word": 12,
+   "value": "0x00000096"
+  }
+ ],
+ "Great Tree Bubble Room: Shine Sprite": [
+  {
+   "file": "mri",
+   "obj": "mri_05_init_evt",
+   "word": 171,
+   "value": "0x00000000"
+  }
+ ],
+ "Great Tree Bubble Room: Thunder Rage": [
+  {
+   "file": "mri",
+   "obj": "mri_05.c:evt_ueki_04",
+   "word": 10,
+   "value": "0x00000081"
+  }
+ ],
+ "Great Tree Zigzag Room: Coin": [
+  {
+   "file": "mri",
+   "obj": "mri_06_init_evt",
+   "word": 166,
+   "value": "0x00000079"
+  }
+ ],
+ "Great Tree Zigzag Room: Damage Dodge P": [
+  {
+   "file": "mri",
+   "obj": "mri_06_init_evt",
+   "word": 156,
+   "value": "0x00000115"
+  }
+ ],
+ "Great Tree Zigzag Room: Star Piece": [
+  {
+   "file": "mri",
+   "obj": "mri_06.c:ueki_evt_02",
+   "word": 10,
+   "value": "0x0000007D"
+  }
+ ],
+ "Great Tree Shop: Honey Syrup": [
+  {
+   "file": "mri",
+   "obj": "mri_07.c:goods_list",
+   "word": 8,
+   "value": "0x0000009A"
+  }
+ ],
+ "Great Tree Shop: HP Drain": [
+  {
+   "file": "mri",
+   "obj": "mri_07.c:goods_list",
+   "word": 0,
+   "value": "0x00000090"
+  }
+ ],
+ "Great Tree Shop: Ice Storm": [
+  {
+   "file": "mri",
+   "obj": "mri_07.c:goods_list",
+   "word": 2,
+   "value": "0x00000083"
+  }
+ ],
+ "Great Tree Shop: Mini Mr. Mini": [
+  {
+   "file": "mri",
+   "obj": "mri_07.c:goods_list",
+   "word": 6,
+   "value": "0x00000092"
+  }
+ ],
+ "Great Tree Shop: Mushroom": [
+  {
+   "file": "mri",
+   "obj": "mri_07.c:goods_list",
+   "word": 10,
+   "value": "0x00000094"
+  }
+ ],
+ "Great Tree Shop: Mystery": [
+  {
+   "file": "mri",
+   "obj": "mri_07.c:goods_list",
+   "word": 4,
+   "value": "0x000000A3"
+  }
+ ],
+ "Great Tree Blue Key Room: Blue Key": [
+  {
+   "file": "mri2",
+   "obj": "mri_09.c:get_blue_jail_key",
+   "word": 12,
+   "value": "0x00000011"
+  }
+ ],
+ "Great Tree Blue Key Room: Charge": [
+  {
+   "file": "mri2",
+   "obj": "mri_09_init_evt",
+   "word": 111,
+   "value": "0x00000100"
+  }
+ ],
+ "Great Tree Blue Key Room: Shine Sprite": [
+  {
+   "file": "mri2",
+   "obj": "mri_09_init_evt",
+   "word": 124,
+   "value": "0x00000000"
+  }
+ ],
+ "Great Tree Super Boots Room: Super Boots": [
+  {
+   "file": "mri2",
+   "obj": "mri_10.c:item_evt",
+   "word": 24,
+   "value": "0x00000007"
+  }
+ ],
+ "Great Tree 100-Puni Pedestal: Coin": [
+  {
+   "file": "mri",
+   "obj": "mri_12.c:evt_f1_ueki_01",
+   "word": 10,
+   "value": "0x00000079"
+  }
+ ],
+ "Great Tree 100-Puni Pedestal: Star Piece": [
+  {
+   "file": "mri",
+   "obj": "mri_12_init_evt",
+   "word": 131,
+   "value": "0x0000007D"
+  }
+ ],
+ "Great Tree Elevator Pedestal: Mushroom": [
+  {
+   "file": "mri",
+   "obj": "mri_13.c:evt_f1_ueki_01",
+   "word": 10,
+   "value": "0x00000094"
+  }
+ ],
+ "Great Tree Escape Ambush Room: Star Piece": [
+  {
+   "file": "mri",
+   "obj": "mri_15.c:ueki_evt_01",
+   "word": 10,
+   "value": "0x0000007D"
+  }
+ ],
+ "Great Tree Pool Room: Dizzy Dial": [
+  {
+   "file": "mri",
+   "obj": "mri_16_init_evt",
+   "word": 254,
+   "value": "0x0000008D"
+  }
+ ],
+ "Great Tree Pool Room: Shine Sprite": [
+  {
+   "file": "mri",
+   "obj": "mri_16_init_evt",
+   "word": 277,
+   "value": "0x00000000"
+  }
+ ],
+ "Great Tree Pool Room: Shrink Stomp": [
+  {
+   "file": "mri",
+   "obj": "mri_16.c:mobj_box00",
+   "word": 12,
+   "value": "0x000000F4"
+  }
+ ],
+ "Great Tree Fake Pedestal: Star Piece": [
+  {
+   "file": "mri",
+   "obj": "mri_17_init_evt",
+   "word": 146,
+   "value": "0x0000007D"
+  }
+ ],
+ "Great Tree Lower Duplex: Coin": [
+  {
+   "file": "mri",
+   "obj": "mri_18.c:evt_ueki_04",
+   "word": 10,
+   "value": "0x00000079"
+  }
+ ],
+ "Great Tree Middle Duplex: Shine Sprite": [
+  {
+   "file": "mri",
+   "obj": "mri_19_init_evt",
+   "word": 74,
+   "value": "0x00000000"
+  }
+ ],
+ "Great Tree Upper Duplex: Power Punch": [
+  {
+   "file": "mri",
+   "obj": "mri_20.c:evt_ueki_08",
+   "word": 10,
+   "value": "0x0000008E"
+  }
+ ],
+ "Glitzville Main Square: Coin": [
+  {
+   "file": "tou3",
+   "obj": "tou_01_init_evt",
+   "word": 30,
+   "value": "0x00000079"
+  }
+ ],
+ "Glitzville Main Square Shop: Earth Quake": [
+  {
+   "file": "tou3",
+   "obj": "tou_01.c:goods_list",
+   "word": 0,
+   "value": "0x00000085"
+  }
+ ],
+ "Glitzville Main Square: Hot Dog": [
+  {
+   "file": "tou3",
+   "obj": "evt_hotdog",
+   "word": 53,
+   "value": "0x0000009F"
+  }
+ ],
+ "Glitzville Main Square: Inn Coupon": [
+  {
+   "file": "tou3",
+   "obj": "tou_01_init_evt",
+   "word": 96,
+   "value": "0x000000A4"
+  }
+ ],
+ "Glitzville Main Square Shop: Point Swap": [
+  {
+   "file": "tou3",
+   "obj": "tou_01.c:goods_list",
+   "word": 8,
+   "value": "0x000000A1"
+  }
+ ],
+ "Glitzville Main Square: Power Plus P": [
+  {
+   "file": "tou3",
+   "obj": "tou_01.c:mobj_box00",
+   "word": 14,
+   "value": "0x00000105"
+  }
+ ],
+ "Glitzville Main Square Shop: Power Punch": [
+  {
+   "file": "tou3",
+   "obj": "tou_01.c:goods_list",
+   "word": 4,
+   "value": "0x0000008E"
+  }
+ ],
+ "Glitzville Main Square Shop: Repel Cape": [
+  {
+   "file": "tou3",
+   "obj": "tou_01.c:goods_list",
+   "word": 6,
+   "value": "0x00000088"
+  }
+ ],
+ "Glitzville Main Square: Shine Sprite": [
+  {
+   "file": "tou3",
+   "obj": "tou_01_init_evt",
+   "word": 21,
+   "value": "0x00000000"
+  }
+ ],
+ "Glitzville Main Square: Star Piece 1": [
+  {
+   "file": "tou3",
+   "obj": "tou_01_init_evt",
+   "word": 56,
+   "value": "0x0000007D"
+  }
+ ],
+ "Glitzville Main Square: Star Piece 2": [
+  {
+   "file": "tou3",
+   "obj": "tou_01_init_evt",
+   "word": 66,
+   "value": "0x0000007D"
+  }
+ ],
+ "Glitzville Main Square: Star Piece 3": [
+  {
+   "file": "tou3",
+   "obj": "tou_01_init_evt",
+   "word": 76,
+   "value": "0x0000007D"
+  }
+ ],
+ "Glitzville Main Square: Star Piece 4": [
+  {
+   "file": "tou3",
+   "obj": "tou_01_init_evt",
+   "word": 51,
+   "value": "0x0000007D"
+  }
+ ],
+ "Glitzville Main Square: Star Piece 5": [
+  {
+   "file": "tou3",
+   "obj": "tou_01_init_evt",
+   "word": 86,
+   "value": "0x0000007D"
+  }
+ ],
+ "Glitzville Main Square: Storage Key 1": [
+  {
+   "file": "tou3",
+   "obj": "tou_01_init_evt",
+   "word": 216,
+   "value": "0x00000012"
+  }
+ ],
+ "Glitzville Main Square: Super Hammer": [
+  {
+   "file": "tou3",
+   "obj": "tou_01.c:talk_sakaba",
+   "word": 94,
+   "value": "0x0000000A"
+  }
+ ],
+ "Glitzville Main Square Shop: Super Shroom": [
+  {
+   "file": "tou3",
+   "obj": "tou_01.c:goods_list",
+   "word": 10,
+   "value": "0x00000095"
+  }
+ ],
+ "Glitzville Main Square Shop: Thunder Bolt": [
+  {
+   "file": "tou3",
+   "obj": "tou_01.c:goods_list",
+   "word": 2,
+   "value": "0x00000080"
+  }
+ ],
+ "Glitzville Lobby: Star Piece": [
+  {
+   "file": "tou",
+   "obj": "tou_02_init_evt",
+   "word": 76,
+   "value": "0x0000007D"
+  }
+ ],
+ "Glitzville Lobby: Storage Key 2": [
+  {
+   "file": "tou",
+   "obj": "tou_02_init_evt",
+   "word": 902,
+   "value": "0x00000013",
+   "words": {
+    "G8MJ01": 900
+   }
+  },
+  {
+   "file": "tou",
+   "obj": "tou_02.c:evt_poster_8",
+   "word": 29,
+   "value": "0x00000013",
+   "words": {
+    "G8MJ01": 15
+   }
+  }
+ ],
+ "Glitzville Arena: Gold Star": [
+  {
+   "file": "tou2",
+   "obj": "tou_03.c:evt_boss_stone",
+   "word": 6,
+   "value": "0x00000074"
+  }
+ ],
+ "Glitzville Hall: Last Stand": [
+  {
+   "file": "tou",
+   "obj": "tou_04_init_evt",
+   "word": 17,
+   "value": "0x00000110"
+  }
+ ],
+ "Glitzville Promoter's Office: Star Piece 1": [
+  {
+   "file": "tou",
+   "obj": "tou_05_init_evt",
+   "word": 15,
+   "value": "0x0000007D"
+  }
+ ],
+ "Glitzville Promoter's Office: Star Piece 2": [
+  {
+   "file": "tou",
+   "obj": "evt_hiki_open",
+   "word": 162,
+   "value": "0x0000007D"
+  }
+ ],
+ "Glitzville Storage Room: Charge P": [
+  {
+   "file": "tou",
+   "obj": "tou_06_init_evt",
+   "word": 386,
+   "value": "0x00000101"
+  }
+ ],
+ "Glitzville Storage Room: HP Plus P": [
+  {
+   "file": "tou",
+   "obj": "tou_06_init_evt",
+   "word": 376,
+   "value": "0x00000117"
+  }
+ ],
+ "Glitzville Storage Room: Shine Sprite": [
+  {
+   "file": "tou",
+   "obj": "tou_06_init_evt",
+   "word": 355,
+   "value": "0x00000000"
+  }
+ ],
+ "Glitzville Storage Room: Star Piece": [
+  {
+   "file": "tou",
+   "obj": "tou_06_init_evt",
+   "word": 365,
+   "value": "0x0000007D"
+  }
+ ],
+ "Glitzville Major-League Room: Champ's Belt": [
+  {
+   "file": "tou",
+   "obj": "evt_champion_re",
+   "word": 132,
+   "value": "0x00000041"
+  },
+  {
+   "file": "tou",
+   "obj": "tou_08.c:evt_champion_win",
+   "word": 178,
+   "value": "0x00000041",
+   "words": {
+    "G8MJ01": 159
+   }
+  }
+ ],
+ "Glitzville Major-League Room: Ice Storm": [
+  {
+   "file": "tou",
+   "obj": "tou_08_init_evt",
+   "word": 73,
+   "value": "0x00000083"
+  }
+ ],
+ "Glitzville Minor-League Room: Dubious Paper": [
+  {
+   "file": "tou",
+   "obj": "tou_10_init_evt",
+   "word": 228,
+   "value": "0x00000061"
+  }
+ ],
+ "Glitzville Minor-League Room: Yoshi": [
+  {
+   "file": "tou",
+   "obj": "evt_tou_chibi_yoshi",
+   "word": 339,
+   "value": "0xFFFFFFDD"
+  }
+ ],
+ "Glitzville Storage Back Room: Star Piece": [
+  {
+   "file": "tou",
+   "obj": "tou_12_init_evt",
+   "word": 63,
+   "value": "0x0000007D"
+  }
+ ],
+ "Twilight Town Leftside: Coin": [
+  {
+   "file": "usu",
+   "obj": "usu_00.c:evt_kusa_06",
+   "word": 15,
+   "value": "0x00000079"
+  }
+ ],
+ "Twilight Town Leftside: Peachy Peach": [
+  {
+   "file": "usu",
+   "obj": "usu_00.c:kino_dt",
+   "word": 0,
+   "value": "0x000000B0"
+  }
+ ],
+ "Twilight Town Leftside: Star Piece 1": [
+  {
+   "file": "usu",
+   "obj": "usu_00.c:evt_kusa_04",
+   "word": 15,
+   "value": "0x0000007D"
+  }
+ ],
+ "Twilight Town Leftside: Star Piece 2": [
+  {
+   "file": "usu",
+   "obj": "usu_00_init_evt",
+   "word": 298,
+   "value": "0x0000007D"
+  }
+ ],
+ "Twilight Town Leftside: Superbombomb": [
+  {
+   "file": "usu",
+   "obj": "usu_00.c:usu_00_touch_ichikorori_ball",
+   "word": 39,
+   "value": "0x00000043"
+  }
+ ],
+ "Twilight Town Leftside: Vivian": [
+  {
+   "file": "usu",
+   "obj": "usu_00.c:usu00_vivian_joinup_event",
+   "word": 566,
+   "value": "0x00000006"
+  }
+ ],
+ "Twilight Town Rightside: Boo's Sheet": [
+  {
+   "file": "usu",
+   "obj": "usu_01_init_evt",
+   "word": 265,
+   "value": "0x00000086"
+  }
+ ],
+ "Twilight Town Rightside: Defend Plus": [
+  {
+   "file": "usu",
+   "obj": "usu_01.c:mobj_box00",
+   "word": 12,
+   "value": "0x00000112"
+  }
+ ],
+ "Twilight Town Rightside: Inn Coupon": [
+  {
+   "file": "usu",
+   "obj": "usu_01_init_evt",
+   "word": 285,
+   "value": "0x000000A4"
+  }
+ ],
+ "Twilight Town Rightside: Jammin' Jelly": [
+  {
+   "file": "usu",
+   "obj": "usu_01_init_evt",
+   "word": 275,
+   "value": "0x0000009C"
+  }
+ ],
+ "Twilight Town Rightside Shop: Life Shroom": [
+  {
+   "file": "usu",
+   "obj": "usu_01.c:goods_list",
+   "word": 10,
+   "value": "0x00000097"
+  }
+ ],
+ "Twilight Town Rightside: Life Shroom": [
+  {
+   "file": "usu",
+   "obj": "usu_01_init_evt",
+   "word": 255,
+   "value": "0x00000097"
+  }
+ ],
+ "Twilight Town Rightside Shop: Maple Syrup": [
+  {
+   "file": "usu",
+   "obj": "usu_01.c:goods_list",
+   "word": 6,
+   "value": "0x0000009B"
+  }
+ ],
+ "Twilight Town Rightside Shop: Spite Pouch": [
+  {
+   "file": "usu",
+   "obj": "usu_01.c:goods_list",
+   "word": 2,
+   "value": "0x000000B1"
+  }
+ ],
+ "Twilight Town Rightside: Star Piece": [
+  {
+   "file": "usu",
+   "obj": "usu_01_init_evt",
+   "word": 245,
+   "value": "0x0000007D"
+  }
+ ],
+ "Twilight Town Rightside Shop: Stopwatch": [
+  {
+   "file": "usu",
+   "obj": "usu_01.c:goods_list",
+   "word": 4,
+   "value": "0x0000008C"
+  }
+ ],
+ "Twilight Town Rightside Shop: Super Shroom": [
+  {
+   "file": "usu",
+   "obj": "usu_01.c:goods_list",
+   "word": 8,
+   "value": "0x00000095"
+  }
+ ],
+ "Twilight Town Rightside Shop: Thunder Rage": [
+  {
+   "file": "usu",
+   "obj": "usu_01.c:goods_list",
+   "word": 0,
+   "value": "0x00000081"
+  }
+ ],
+ "Twilight Town Rightside: Tube Mode": [
+  {
+   "file": "usu",
+   "obj": "usu_01.c:evt_majin2",
+   "word": 2,
+   "value": "0x00000000"
+  }
+ ],
+ "Twilight Trail Entrance: 10 Coins": [
+  {
+   "file": "gra",
+   "obj": "gra_00_init_evt",
+   "word": 46,
+   "value": "0x00000000"
+  }
+ ],
+ "Twilight Trail Entrance: Black Key (Tube)": [
+  {
+   "file": "gra",
+   "obj": "gra_00_init_evt",
+   "word": 56,
+   "value": "0x00000023"
+  }
+ ],
+ "Twilight Trail Hyper Goomba Room: 10 Coins": [
+  {
+   "file": "gra",
+   "obj": "gra_01_init_evt",
+   "word": 76,
+   "value": "0x00000000"
+  }
+ ],
+ "Twilight Trail Hyper Goomba Room: Coin": [
+  {
+   "file": "gra",
+   "obj": "gra_01_init_evt",
+   "word": 26,
+   "value": "0x00000079"
+  }
+ ],
+ "Twilight Trail Hyper Goomba Room: Super Shroom": [
+  {
+   "file": "gra",
+   "obj": "gra_01_init_evt",
+   "word": 66,
+   "value": "0x00000095"
+  }
+ ],
+ "Twilight Trail Fallen Tree: Shop Key": [
+  {
+   "file": "gra",
+   "obj": "gra_02_init_evt",
+   "word": 48,
+   "value": "0x00000015"
+  }
+ ],
+ "Twilight Trail Fallen Tree: Star Piece 1": [
+  {
+   "file": "gra",
+   "obj": "gra_02_init_evt",
+   "word": 20,
+   "value": "0x0000007D"
+  }
+ ],
+ "Twilight Trail Fallen Tree: Star Piece 2": [
+  {
+   "file": "gra",
+   "obj": "gra_02_init_evt",
+   "word": 30,
+   "value": "0x0000007D"
+  }
+ ],
+ "Twilight Trail Dark Woods First Room: 10 Coins": [
+  {
+   "file": "gra",
+   "obj": "gra_03_init_evt",
+   "word": 14,
+   "value": "0x00000000"
+  }
+ ],
+ "Twilight Trail Dark Woods First Room: Earth Quake": [
+  {
+   "file": "gra",
+   "obj": "gra_03_init_evt",
+   "word": 24,
+   "value": "0x00000085"
+  }
+ ],
+ "Twilight Trail Dark Woods Second Room: Hammer Throw": [
+  {
+   "file": "gra",
+   "obj": "gra_04_init_evt",
+   "word": 58,
+   "value": "0x000000F9"
+  }
+ ],
+ "Twilight Trail Dark Woods Third Room: 10 Coins": [
+  {
+   "file": "gra",
+   "obj": "gra_05_init_evt",
+   "word": 14,
+   "value": "0x00000000"
+  }
+ ],
+ "Twilight Trail Dark Woods Third Room: Shine Sprite": [
+  {
+   "file": "gra",
+   "obj": "gra_05_init_evt",
+   "word": 24,
+   "value": "0x00000000"
+  }
+ ],
+ "Twilight Trail Steeple Exterior: Coin": [
+  {
+   "file": "gra",
+   "obj": "gra_06_init_evt",
+   "word": 68,
+   "value": "0x00000079"
+  }
+ ],
+ "Twilight Trail Steeple Exterior: Star Piece": [
+  {
+   "file": "gra",
+   "obj": "gra_06_init_evt",
+   "word": 3,
+   "value": "0x0000007D"
+  }
+ ],
+ "Creepy Steeple Main Hall: Lucky Start": [
+  {
+   "file": "jin",
+   "obj": "senteresa_evt",
+   "word": 1199,
+   "value": "0x00000146"
+  }
+ ],
+ "Creepy Steeple Main Hall: Steeple Key": [
+  {
+   "file": "jin",
+   "obj": "jin_00_init_evt",
+   "word": 51,
+   "value": "0x00000016"
+  }
+ ],
+ "Creepy Steeple North Hall: Golden Leaf": [
+  {
+   "file": "jin",
+   "obj": "jin_01.c:ki_data_evt_01",
+   "word": 10,
+   "value": "0x000000A9"
+  }
+ ],
+ "Creepy Steeple Upper Room: Ruby Star": [
+  {
+   "file": "jin",
+   "obj": "irekawatta_mario",
+   "word": 92,
+   "value": "0x00000075"
+  },
+  {
+   "file": "jin",
+   "obj": "hontonosugata_mario",
+   "word": 5,
+   "value": "0x00000075"
+  }
+ ],
+ "Creepy Steeple Back Stairs: Star Piece": [
+  {
+   "file": "jin",
+   "obj": "jin_03_init_evt",
+   "word": 51,
+   "value": "0x0000007D"
+  }
+ ],
+ "Creepy Steeple Cookbook Room: Cookbook": [
+  {
+   "file": "jin",
+   "obj": "jin_05.c:item_box_00",
+   "word": 12,
+   "value": "0x0000003C"
+  }
+ ],
+ "Creepy Steeple Cookbook Room: Ice Smash": [
+  {
+   "file": "jin",
+   "obj": "jin_05.c:mobj_box01",
+   "word": 12,
+   "value": "0x000000FD"
+  }
+ ],
+ "Creepy Steeple Cookbook Room: Shine Sprite": [
+  {
+   "file": "jin",
+   "obj": "jin_05_init_evt",
+   "word": 28,
+   "value": "0x00000000"
+  }
+ ],
+ "Creepy Steeple Cookbook Room: Star Piece": [
+  {
+   "file": "jin",
+   "obj": "jin_05_init_evt",
+   "word": 54,
+   "value": "0x0000007D"
+  }
+ ],
+ "Creepy Steeple Under Statue: Flower Saver": [
+  {
+   "file": "jin",
+   "obj": "jin_06.c:mobj_box00",
+   "word": 12,
+   "value": "0x00000119"
+  }
+ ],
+ "Creepy Steeple Boo Chest Room: Star Piece": [
+  {
+   "file": "jin",
+   "obj": "jin_07_init_evt",
+   "word": 30,
+   "value": "0x0000007D"
+  }
+ ],
+ "Creepy Steeple Boo Chest Room: Ultra Shroom": [
+  {
+   "file": "jin",
+   "obj": "jin_07.c:evt_teresa_box_open",
+   "word": 460,
+   "value": "0x00000079"
+  },
+  {
+   "file": "jin",
+   "obj": "jin_07.c:evt_teresa_box_open",
+   "word": 469,
+   "value": "0x00000079"
+  },
+  {
+   "file": "jin",
+   "obj": "jin_07.c:evt_teresa_box_open",
+   "word": 478,
+   "value": "0x00000096"
+  }
+ ],
+ "Creepy Steeple Parrot Room: Mr. Softener": [
+  {
+   "file": "jin",
+   "obj": "jin_08.c:mobj_box02",
+   "word": 12,
+   "value": "0x00000093"
+  }
+ ],
+ "Creepy Steeple Parrot Room: Power Plus": [
+  {
+   "file": "jin",
+   "obj": "jin_08.c:mobj_box01",
+   "word": 12,
+   "value": "0x00000104"
+  }
+ ],
+ "Creepy Steeple Parrot Room: Star Piece": [
+  {
+   "file": "jin",
+   "obj": "jin_08_init_evt",
+   "word": 111,
+   "value": "0x0000007D"
+  }
+ ],
+ "Creepy Steeple Parrot Room: Steeple Key 2": [
+  {
+   "file": "jin",
+   "obj": "jin_08.c:evt_open_kagi",
+   "word": 53,
+   "value": "0x00000017"
+  }
+ ],
+ "Creepy Steeple Parrot Room: The Letter \"p\"": [
+  {
+   "file": "jin",
+   "obj": "jin_08.c:evt_open",
+   "word": 53,
+   "value": "0x00000044"
+  }
+ ],
+ "Creepy Steeple Well Entrance: Shine Sprite": [
+  {
+   "file": "jin",
+   "obj": "jin_09_init_evt",
+   "word": 28,
+   "value": "0x00000000"
+  }
+ ],
+ "Creepy Steeple Buzzy Room: Tornado Jump": [
+  {
+   "file": "jin",
+   "obj": "jin_10_init_evt",
+   "word": 31,
+   "value": "0x000000F3"
+  }
+ ],
+ "Creepy Steeple Underground Tube Passage: Shine Sprite": [
+  {
+   "file": "jin",
+   "obj": "jin_11_init_evt",
+   "word": 36,
+   "value": "0x00000000"
+  }
+ ],
+ "Keelhaul Key Landing Site: Star Piece": [
+  {
+   "file": "muj",
+   "obj": "muj_00_init_evt",
+   "word": 137,
+   "value": "0x0000007D"
+  }
+ ],
+ "Keelhaul Key Landing Site: Whacka Bump 1": [
+  {
+   "file": "muj",
+   "obj": "ap_muj_whacka_items",
+   "word": 0,
+   "value": "0x000000A5"
+  }
+ ],
+ "Keelhaul Key Landing Site: Whacka Bump 2": [
+  {
+   "file": "muj",
+   "obj": "ap_muj_whacka_items",
+   "word": 1,
+   "value": "0x000000A5"
+  }
+ ],
+ "Keelhaul Key Landing Site: Whacka Bump 3": [
+  {
+   "file": "muj",
+   "obj": "ap_muj_whacka_items",
+   "word": 2,
+   "value": "0x000000A5"
+  }
+ ],
+ "Keelhaul Key Landing Site: Whacka Bump 4": [
+  {
+   "file": "muj",
+   "obj": "ap_muj_whacka_items",
+   "word": 3,
+   "value": "0x000000A5"
+  }
+ ],
+ "Keelhaul Key Landing Site: Whacka Bump 5": [
+  {
+   "file": "muj",
+   "obj": "ap_muj_whacka_items",
+   "word": 4,
+   "value": "0x000000A5"
+  }
+ ],
+ "Keelhaul Key Landing Site: Whacka Bump 6": [
+  {
+   "file": "muj",
+   "obj": "ap_muj_whacka_items",
+   "word": 5,
+   "value": "0x000000A5"
+  }
+ ],
+ "Keelhaul Key Landing Site: Whacka Bump 7": [
+  {
+   "file": "muj",
+   "obj": "ap_muj_whacka_items",
+   "word": 6,
+   "value": "0x000000A5"
+  }
+ ],
+ "Keelhaul Key Landing Site: Whacka Bump 8": [
+  {
+   "file": "muj",
+   "obj": "ap_muj_whacka_items",
+   "word": 7,
+   "value": "0x000000A5"
+  }
+ ],
+ "Keelhaul Key Town: Chuckola Cola": [
+  {
+   "file": "muj",
+   "obj": "muj_01.c:marco_talk",
+   "word": 336,
+   "value": "0x00000046"
+  }
+ ],
+ "Keelhaul Key Town Shop: Fire Flower": [
+  {
+   "file": "muj",
+   "obj": "muj_01.c:goods_list",
+   "word": 2,
+   "value": "0x00000084"
+  }
+ ],
+ "Keelhaul Key Town Shop: Fright Mask": [
+  {
+   "file": "muj",
+   "obj": "muj_01.c:goods_list",
+   "word": 6,
+   "value": "0x000000A2"
+  }
+ ],
+ "Keelhaul Key Town Shop: Honey Syrup": [
+  {
+   "file": "muj",
+   "obj": "muj_01.c:goods_list",
+   "word": 8,
+   "value": "0x0000009A"
+  }
+ ],
+ "Keelhaul Key Town Shop: Ice Storm": [
+  {
+   "file": "muj",
+   "obj": "muj_01.c:goods_list",
+   "word": 0,
+   "value": "0x00000083"
+  }
+ ],
+ "Keelhaul Key Town Shop: Sleepy Sheep": [
+  {
+   "file": "muj",
+   "obj": "muj_01.c:goods_list",
+   "word": 4,
+   "value": "0x0000008A"
+  }
+ ],
+ "Keelhaul Key Town: Star Piece 1": [
+  {
+   "file": "muj",
+   "obj": "muj_01_init_evt",
+   "word": 112,
+   "value": "0x0000007D"
+  }
+ ],
+ "Keelhaul Key Town: Star Piece 2": [
+  {
+   "file": "muj",
+   "obj": "muj_01_init_evt",
+   "word": 122,
+   "value": "0x0000007D"
+  }
+ ],
+ "Keelhaul Key Town Shop: Super Shroom": [
+  {
+   "file": "muj",
+   "obj": "muj_01.c:goods_list",
+   "word": 10,
+   "value": "0x00000095"
+  }
+ ],
+ "Keelhaul Key Jungle Entrance: Coin": [
+  {
+   "file": "muj",
+   "obj": "muj_02.c:evt_kusa_2",
+   "word": 10,
+   "value": "0x00000079"
+  }
+ ],
+ "Keelhaul Key Jungle Entrance: Courage Shell": [
+  {
+   "file": "muj",
+   "obj": "muj_02_init_evt",
+   "word": 79,
+   "value": "0x0000008F"
+  }
+ ],
+ "Keelhaul Key Jungle Entrance: Head Rattle": [
+  {
+   "file": "muj",
+   "obj": "muj_02_init_evt",
+   "word": 69,
+   "value": "0x000000FB"
+  }
+ ],
+ "Keelhaul Key Jungle Entrance: Keel Mango": [
+  {
+   "file": "muj",
+   "obj": "muj_02.c:evt_treeb_01",
+   "word": 10,
+   "value": "0x000000AA"
+  }
+ ],
+ "Keelhaul Key Jungle Entrance: Star Piece": [
+  {
+   "file": "muj",
+   "obj": "muj_02.c:evt_kusa_6",
+   "word": 10,
+   "value": "0x0000007D"
+  }
+ ],
+ "Keelhaul Key Jungle Winding Climb: 10 Coins": [
+  {
+   "file": "muj",
+   "obj": "muj_03_init_evt",
+   "word": 31,
+   "value": "0x00000000"
+  }
+ ],
+ "Keelhaul Key Jungle Winding Climb: Coin 1": [
+  {
+   "file": "muj",
+   "obj": "muj_03_init_evt",
+   "word": 21,
+   "value": "0x00000079"
+  }
+ ],
+ "Keelhaul Key Jungle Winding Climb: Coin 2": [
+  {
+   "file": "muj",
+   "obj": "muj_03.c:evt_kusa_7",
+   "word": 10,
+   "value": "0x00000079"
+  }
+ ],
+ "Keelhaul Key Jungle Winding Climb: Jammin' Jelly": [
+  {
+   "file": "muj",
+   "obj": "muj_03_init_evt",
+   "word": 70,
+   "value": "0x0000009C"
+  }
+ ],
+ "Keelhaul Key Jungle Winding Climb: Mini Mr. Mini": [
+  {
+   "file": "muj",
+   "obj": "muj_03.c:evt_kusa_5",
+   "word": 10,
+   "value": "0x00000092"
+  }
+ ],
+ "Keelhaul Key Jungle Winding Climb: Shine Sprite": [
+  {
+   "file": "muj",
+   "obj": "muj_03_init_evt",
+   "word": 51,
+   "value": "0x00000000"
+  }
+ ],
+ "Keelhaul Key Jungle Winding Climb: Star Piece": [
+  {
+   "file": "muj",
+   "obj": "muj_03_init_evt",
+   "word": 77,
+   "value": "0x0000007D"
+  }
+ ],
+ "Keelhaul Key Jungle Winding Climb: Thunder Rage": [
+  {
+   "file": "muj",
+   "obj": "muj_03_init_evt",
+   "word": 60,
+   "value": "0x00000081"
+  }
+ ],
+ "Keelhaul Key Jungle Bridge: Coconut 1": [
+  {
+   "file": "muj",
+   "obj": "muj_04.c:yashi_yure",
+   "word": 105,
+   "value": "0x000000A6"
+  }
+ ],
+ "Keelhaul Key Jungle Bridge: Coconut 2": [
+  {
+   "file": "muj",
+   "obj": "muj_04.c:yashi_yure",
+   "word": 227,
+   "value": "0x000000A6"
+  }
+ ],
+ "Keelhaul Key Jungle Bridge: Ice Power": [
+  {
+   "file": "muj",
+   "obj": "muj_04_init_evt",
+   "word": 18,
+   "value": "0x0000011B"
+  }
+ ],
+ "Keelhaul Key Jungle Bridge: Inn Coupon": [
+  {
+   "file": "muj",
+   "obj": "muj_04_init_evt",
+   "word": 28,
+   "value": "0x000000A4"
+  }
+ ],
+ "Keelhaul Key Jungle Bridge: Shine Sprite": [
+  {
+   "file": "muj",
+   "obj": "muj_04_init_evt",
+   "word": 41,
+   "value": "0x00000000"
+  }
+ ],
+ "Keelhaul Key Grotto Entrance: Bobbery": [
+  {
+   "file": "muj",
+   "obj": "sanders_nakama",
+   "word": 152,
+   "value": "0x0003005B"
+  }
+ ],
+ "Keelhaul Key Grotto Entrance: Skull Gem": [
+  {
+   "file": "muj",
+   "obj": "muj_05.c:marco_talk",
+   "word": 90,
+   "value": "0x00000047"
+  }
+ ],
+ "Keelhaul Key Grotto Entrance: Spite Pouch": [
+  {
+   "file": "muj",
+   "obj": "muj_05.c:evt_kusa_1",
+   "word": 10,
+   "value": "0x000000B1"
+  }
+ ],
+ "Keelhaul Key Grotto Entrance: Star Piece": [
+  {
+   "file": "muj",
+   "obj": "muj_05_init_evt",
+   "word": 127,
+   "value": "0x0000007D"
+  }
+ ],
+ "Keelhaul Key Grotto Entrance: Wedding Ring": [
+  {
+   "file": "muj",
+   "obj": "muj_05_init_evt",
+   "word": 91,
+   "value": "0x00000049"
+  }
+ ],
+ "Pirate's Grotto Entrance: Ruin Powder": [
+  {
+   "file": "dou",
+   "obj": "dou_00_init_evt",
+   "word": 36,
+   "value": "0x00000089"
+  }
+ ],
+ "Pirate's Grotto Gate Handle Room: Gate Handle": [
+  {
+   "file": "dou",
+   "obj": "dou_02_init_evt",
+   "word": 101,
+   "value": "0x00000048"
+  }
+ ],
+ "Pirate's Grotto Gate Handle Room: Shine Sprite": [
+  {
+   "file": "dou",
+   "obj": "dou_02_init_evt",
+   "word": 124,
+   "value": "0x00000000"
+  }
+ ],
+ "Pirate's Grotto Gate Handle Room: Star Piece": [
+  {
+   "file": "dou",
+   "obj": "dou_02_init_evt",
+   "word": 111,
+   "value": "0x0000007D"
+  }
+ ],
+ "Pirate's Grotto Sluice Gate: Star Piece": [
+  {
+   "file": "dou",
+   "obj": "dou_03_init_evt",
+   "word": 40,
+   "value": "0x0000007D"
+  }
+ ],
+ "Pirate's Grotto Storeroom: Grotto Key": [
+  {
+   "file": "dou",
+   "obj": "dou_04_init_evt",
+   "word": 49,
+   "value": "0x00000014"
+  }
+ ],
+ "Pirate's Grotto Storeroom: Shine Sprite": [
+  {
+   "file": "dou",
+   "obj": "dou_04_init_evt",
+   "word": 77,
+   "value": "0x00000000"
+  }
+ ],
+ "Pirate's Grotto Storeroom: Star Piece": [
+  {
+   "file": "dou",
+   "obj": "dou_04_init_evt",
+   "word": 59,
+   "value": "0x0000007D"
+  }
+ ],
+ "Pirate's Grotto Staircase: Coin": [
+  {
+   "file": "dou",
+   "obj": "dou_05_init_evt",
+   "word": 100,
+   "value": "0x00000079"
+  }
+ ],
+ "Pirate's Grotto Staircase: Defend Plus P": [
+  {
+   "file": "dou",
+   "obj": "dou_05.c:mobj_box00",
+   "word": 6,
+   "value": "0x00000113",
+   "values": {
+    "G8MJ01": "0x00000115"
+   }
+  }
+ ],
+ "Pirate's Grotto Staircase: Shine Sprite": [
+  {
+   "file": "dou",
+   "obj": "dou_05_init_evt",
+   "word": 91,
+   "value": "0x00000000"
+  }
+ ],
+ "Pirate's Grotto Parabuzzy Room: Star Piece": [
+  {
+   "file": "dou",
+   "obj": "dou_06_init_evt",
+   "word": 37,
+   "value": "0x0000007D"
+  }
+ ],
+ "Pirate's Grotto Chest Boat: Black Key (Boat)": [
+  {
+   "file": "dou",
+   "obj": "dou_07_init_evt",
+   "word": 79,
+   "value": "0x00000024"
+  },
+  {
+   "file": "dou",
+   "obj": "dou_07.c:erumosu_dead",
+   "word": 19,
+   "value": "0x00000024",
+   "words": {
+    "G8MJ01": 16
+   }
+  }
+ ],
+ "Pirate's Grotto Chest Boat: Boat Mode": [
+  {
+   "file": "dou",
+   "obj": "peramajin_after",
+   "word": 2,
+   "value": "0x00000000"
+  }
+ ],
+ "Pirate's Grotto Chest Boat: P-Down, D-Up": [
+  {
+   "file": "dou",
+   "obj": "dou_07_init_evt",
+   "word": 56,
+   "value": "0x0000010E"
+  }
+ ],
+ "Pirate's Grotto Barrel Room: 10 Coins": [
+  {
+   "file": "dou",
+   "obj": "dou_09_init_evt",
+   "word": 203,
+   "value": "0x00000000"
+  }
+ ],
+ "Pirate's Grotto Barrel Room: Shine Sprite": [
+  {
+   "file": "dou",
+   "obj": "dou_09_init_evt",
+   "word": 194,
+   "value": "0x00000000"
+  }
+ ],
+ "Pirate's Grotto Spike Wall Room: Shine Sprite": [
+  {
+   "file": "dou",
+   "obj": "dou_10_init_evt",
+   "word": 59,
+   "value": "0x00000000"
+  }
+ ],
+ "Pirate's Grotto Cortez' Hoard: Sapphire Star": [
+  {
+   "file": "muj",
+   "obj": "muj_12_init_evt",
+   "word": 35,
+   "value": "0x00000076"
+  }
+ ],
+ "Excess Express Locomotive: Autograph": [
+  {
+   "file": "rsh",
+   "obj": "rsh_00.c:talk_unten",
+   "word": 77,
+   "value": "0x0000004D"
+  }
+ ],
+ "Excess Express Locomotive: Star Piece": [
+  {
+   "file": "rsh",
+   "obj": "rsh_00.c:rsh_00_init_evt",
+   "word": 30,
+   "value": "0x0000007D"
+  },
+  {
+   "file": "rsh",
+   "obj": "rsh_00.c:rsh_00_init_evt",
+   "word": 40,
+   "value": "0x0000007D"
+  }
+ ],
+ "Excess Express Front Passenger Car: Vital Paper": [
+  {
+   "file": "rsh",
+   "obj": "rsh_01.c:evt_daiji_kami",
+   "word": 21,
+   "value": "0x00000050"
+  }
+ ],
+ "Excess Express Front Passenger Car: 30 Coins": [
+  {
+   "file": "rsh",
+   "obj": "rsh_01.c:talk_madam_ring_return",
+   "word": 20,
+   "value": "0x00000000"
+  },
+  {
+   "file": "pik",
+   "obj": "pik_00.c:talk_madam_ring_return",
+   "word": 20,
+   "value": "0x00000000"
+  }
+ ],
+ "Excess Express Middle Passenger Car: Blanket": [
+  {
+   "file": "rsh",
+   "obj": "talk_yuurei",
+   "word": 102,
+   "value": "0x0000004F"
+  }
+ ],
+ "Excess Express Middle Passenger Car: Briefcase": [
+  {
+   "file": "rsh",
+   "obj": "evt_toron_catch2",
+   "word": 153,
+   "value": "0x00000051"
+  }
+ ],
+ "Excess Express Middle Passenger Car: Dried Shroom": [
+  {
+   "file": "rsh",
+   "obj": "rsh_02.c:evt_access2",
+   "word": 18,
+   "value": "0x00000098"
+  }
+ ],
+ "Excess Express Middle Passenger Car: Galley Pot": [
+  {
+   "file": "rsh",
+   "obj": "rsh_02.c:evt_nabe",
+   "word": 46,
+   "value": "0x0000004A"
+  }
+ ],
+ "Excess Express Middle Passenger Car: Gold Ring": [
+  {
+   "file": "rsh",
+   "obj": "evt_toron_catch2",
+   "word": 171,
+   "value": "0x0000004B"
+  }
+ ],
+ "Excess Express Middle Passenger Car: Shell Earrings": [
+  {
+   "file": "rsh",
+   "obj": "evt_toron_catch2",
+   "word": 189,
+   "value": "0x0000004C"
+  }
+ ],
+ "Excess Express Middle Passenger Car: Shine Sprite": [
+  {
+   "file": "rsh",
+   "obj": "rsh_02.c:rsh_02_init_evt",
+   "word": 63,
+   "value": "0x00000000"
+  }
+ ],
+ "Excess Express Middle Passenger Car: Star Piece": [
+  {
+   "file": "rsh",
+   "obj": "rsh_02.c:rsh_02_init_evt",
+   "word": 55,
+   "value": "0x0000007D"
+  }
+ ],
+ "Excess Express Dining Car Shop: Boo's Sheet": [
+  {
+   "file": "rsh",
+   "obj": "rsh_03.c:goods_list",
+   "word": 4,
+   "value": "0x00000086"
+  }
+ ],
+ "Excess Express Dining Car Shop: Maple Syrup": [
+  {
+   "file": "rsh",
+   "obj": "rsh_03.c:goods_list",
+   "word": 8,
+   "value": "0x0000009B"
+  }
+ ],
+ "Excess Express Dining Car Shop: Mystery": [
+  {
+   "file": "rsh",
+   "obj": "rsh_03.c:goods_list",
+   "word": 2,
+   "value": "0x000000A3"
+  }
+ ],
+ "Excess Express Dining Car: Star Piece 1": [
+  {
+   "file": "rsh",
+   "obj": "talk_cook_nabe_return",
+   "word": 24,
+   "value": "0x0000007D"
+  }
+ ],
+ "Excess Express Dining Car: Star Piece 2": [
+  {
+   "file": "rsh",
+   "obj": "rsh_03.c:talk_waitless_pias_return",
+   "word": 95,
+   "value": "0x0000007D",
+   "words": {
+    "G8MJ01": 43
+   }
+  }
+ ],
+ "Excess Express Dining Car Shop: Super Shroom": [
+  {
+   "file": "rsh",
+   "obj": "rsh_03.c:goods_list",
+   "word": 10,
+   "value": "0x00000095"
+  }
+ ],
+ "Excess Express Dining Car Shop: Tasty Tonic": [
+  {
+   "file": "rsh",
+   "obj": "rsh_03.c:goods_list",
+   "word": 6,
+   "value": "0x00000099"
+  }
+ ],
+ "Excess Express Dining Car Shop: Thunder Rage": [
+  {
+   "file": "rsh",
+   "obj": "rsh_03.c:goods_list",
+   "word": 0,
+   "value": "0x00000081"
+  }
+ ],
+ "Excess Express Back Passenger Car: Mushroom": [
+  {
+   "file": "rsh",
+   "obj": "rsh_04.c:talk_syashou",
+   "word": 257,
+   "value": "0x00000094",
+   "words": {
+    "G8MJ01": 211
+   }
+  }
+ ],
+ "Excess Express Back Passenger Car: Shine Sprite": [
+  {
+   "file": "rsh",
+   "obj": "rsh_04.c:talk_konari",
+   "word": 198,
+   "value": "0x00000057",
+   "words": {
+    "G8MJ01": 152
+   }
+  }
+ ],
+ "Excess Express Back Passenger Car: Star Piece": [
+  {
+   "file": "rsh",
+   "obj": "evt_tana_5",
+   "word": 28,
+   "value": "0x0000007D"
+  }
+ ],
+ "Excess Express Storage Car: Ragged Diary": [
+  {
+   "file": "rsh",
+   "obj": "rsh_05_a_init_evt",
+   "word": 93,
+   "value": "0x0000004E"
+  }
+ ],
+ "Riverside Station Drawbridge: Station Key 1": [
+  {
+   "file": "hom",
+   "obj": "hom_00.c:evt_carry_up_bridge",
+   "word": 62,
+   "value": "0x00000018"
+  }
+ ],
+ "Riverside Station Entrance: Close Call P": [
+  {
+   "file": "eki",
+   "obj": "eki_00_init_evt",
+   "word": 57,
+   "value": "0x0000012C"
+  },
+  {
+   "file": "eki",
+   "obj": "eki_00.c:evt_head",
+   "word": 6,
+   "value": "0x0000012C"
+  }
+ ],
+ "Riverside Station Clockwork Room: Star Piece": [
+  {
+   "file": "eki",
+   "obj": "eki_02_init_evt",
+   "word": 45,
+   "value": "0x0000007D"
+  }
+ ],
+ "Riverside Station Clockwork Room: Station Key 2": [
+  {
+   "file": "eki",
+   "obj": "eki_02_init_evt",
+   "word": 30,
+   "value": "0x00000019"
+  }
+ ],
+ "Riverside Station Back Exterior: HP Plus": [
+  {
+   "file": "eki",
+   "obj": "eki_03_init_evt",
+   "word": 23,
+   "value": "0x00000116"
+  }
+ ],
+ "Riverside Station Back Exterior: Shine Sprite": [
+  {
+   "file": "eki",
+   "obj": "eki_03_init_evt",
+   "word": 36,
+   "value": "0x00000000"
+  }
+ ],
+ "Riverside Station Back Exterior: Thunder Rage": [
+  {
+   "file": "eki",
+   "obj": "eki_03_init_evt",
+   "word": 54,
+   "value": "0x00000081",
+   "words": {
+    "G8MJ01": 55
+   }
+  }
+ ],
+ "Riverside Station Tube Mode Maze: Dried Shroom": [
+  {
+   "file": "eki",
+   "obj": "eki_04_init_evt",
+   "word": 28,
+   "value": "0x00000098"
+  }
+ ],
+ "Riverside Station Tube Mode Maze: P-Up, D-Down": [
+  {
+   "file": "eki",
+   "obj": "eki_04_init_evt",
+   "word": 38,
+   "value": "0x00000106"
+  }
+ ],
+ "Riverside Station Ultra Boots Room: Elevator Key (Station)": [
+  {
+   "file": "eki",
+   "obj": "eki_05_init_evt",
+   "word": 53,
+   "value": "0x0000001A"
+  },
+  {
+   "file": "eki",
+   "obj": "eki_05.c:evt_head",
+   "word": 6,
+   "value": "0x0000001A"
+  }
+ ],
+ "Riverside Station Ultra Boots Room: Ultra Boots": [
+  {
+   "file": "eki",
+   "obj": "eki_05.c:evt_boots",
+   "word": 15,
+   "value": "0x00000008"
+  }
+ ],
+ "Riverside Station Goomba Room: Shine Sprite": [
+  {
+   "file": "eki",
+   "obj": "eki_06_init_evt",
+   "word": 127,
+   "value": "0x00000000"
+  }
+ ],
+ "Poshley Heights Station: Goldbob Guide": [
+  {
+   "file": "pik",
+   "obj": "pik_00.c:talk_papa_taihou_kyoka",
+   "word": 316,
+   "value": "0x00000052"
+  }
+ ],
+ "Poshley Heights Station: HP Drain P": [
+  {
+   "file": "pik",
+   "obj": "pik_00.c:mobj_box00",
+   "word": 12,
+   "value": "0x00000128"
+  }
+ ],
+ "Poshley Heights Station: Star Piece 1": [
+  {
+   "file": "pik",
+   "obj": "pik_00_init_evt",
+   "word": 252,
+   "value": "0x0000007D"
+  }
+ ],
+ "Poshley Heights Station: Star Piece 2": [
+  {
+   "file": "pik",
+   "obj": "pik_00_init_evt",
+   "word": 262,
+   "value": "0x0000007D"
+  }
+ ],
+ "Poshley Heights Station: Star Piece 3": [
+  {
+   "file": "pik",
+   "obj": "pik_00_init_evt",
+   "word": 237,
+   "value": "0x0000007D"
+  }
+ ],
+ "Poshley Heights Sanctum Exterior: Shine Sprite": [
+  {
+   "file": "pik",
+   "obj": "pik_01_init_evt",
+   "word": 32,
+   "value": "0x00000000"
+  }
+ ],
+ "Poshley Heights Sanctum Altar: Garnet Star": [
+  {
+   "file": "pik",
+   "obj": "pik_03_init_evt",
+   "word": 24,
+   "value": "0x00000077"
+  }
+ ],
+ "Poshley Heights Sanctum Altar: L Emblem": [
+  {
+   "file": "pik",
+   "obj": "pik_03_init_evt",
+   "word": 47,
+   "value": "0x00000147"
+  }
+ ],
+ "Poshley Heights Sanctum Altar: Shine Sprite": [
+  {
+   "file": "pik",
+   "obj": "pik_03_init_evt",
+   "word": 60,
+   "value": "0x00000000"
+  }
+ ],
+ "Poshley Heights Downtown: Fresh Pasta": [
+  {
+   "file": "pik",
+   "obj": "evt_roten",
+   "word": 66,
+   "value": "0x000000AB"
+  }
+ ],
+ "Poshley Heights Downtown: Inn Coupon": [
+  {
+   "file": "pik",
+   "obj": "pik_04_init_evt",
+   "word": 121,
+   "value": "0x000000A4"
+  }
+ ],
+ "Poshley Heights Downtown: Omelette Meal": [
+  {
+   "file": "pik",
+   "obj": "pik_04.c:kino_dt",
+   "word": 0,
+   "value": "0x000000DD"
+  }
+ ],
+ "Poshley Heights Downtown: Star Piece": [
+  {
+   "file": "pik",
+   "obj": "pik_04_init_evt",
+   "word": 111,
+   "value": "0x0000007D"
+  }
+ ],
+ "Fahr Outpost Entrance: Double Dip P": [
+  {
+   "file": "bom",
+   "obj": "bom_00_init_evt",
+   "word": 25,
+   "value": "0x000000FF"
+  }
+ ],
+ "Fahr Outpost Entrance: Star Piece": [
+  {
+   "file": "bom",
+   "obj": "bom_00_init_evt",
+   "word": 36,
+   "value": "0x0000007D"
+  }
+ ],
+ "Fahr Outpost Town Outskirts: Star Piece": [
+  {
+   "file": "bom",
+   "obj": "bom_01_init_evt",
+   "word": 149,
+   "value": "0x0000007D"
+  }
+ ],
+ "Fahr Outpost Town Shop: Ice Storm": [
+  {
+   "file": "bom",
+   "obj": "bom_02.c:goods_list",
+   "word": 2,
+   "value": "0x00000083"
+  }
+ ],
+ "Fahr Outpost Town: Inn Coupon": [
+  {
+   "file": "bom",
+   "obj": "bom_02_init_evt",
+   "word": 139,
+   "value": "0x000000A4"
+  }
+ ],
+ "Fahr Outpost Town Shop: Maple Syrup": [
+  {
+   "file": "bom",
+   "obj": "bom_02.c:goods_list",
+   "word": 8,
+   "value": "0x0000009B"
+  }
+ ],
+ "Fahr Outpost Town Shop: Ruin Powder": [
+  {
+   "file": "bom",
+   "obj": "bom_02.c:goods_list",
+   "word": 4,
+   "value": "0x00000089"
+  }
+ ],
+ "Fahr Outpost Town: Shine Sprite": [
+  {
+   "file": "bom",
+   "obj": "bom_02_init_evt",
+   "word": 114,
+   "value": "0x00000000"
+  }
+ ],
+ "Fahr Outpost Town Shop: Shooting Star": [
+  {
+   "file": "bom",
+   "obj": "bom_02.c:goods_list",
+   "word": 0,
+   "value": "0x00000082"
+  }
+ ],
+ "Fahr Outpost Town: Space Food": [
+  {
+   "file": "bom",
+   "obj": "bom_02.c:kino_dt",
+   "word": 0,
+   "value": "0x000000C6"
+  }
+ ],
+ "Fahr Outpost Town: Star Piece 1": [
+  {
+   "file": "bom",
+   "obj": "bom_02_init_evt",
+   "word": 124,
+   "value": "0x0000007D"
+  }
+ ],
+ "Fahr Outpost Town: Star Piece 2": [
+  {
+   "file": "bom",
+   "obj": "bom_02_init_evt",
+   "word": 129,
+   "value": "0x0000007D"
+  }
+ ],
+ "Fahr Outpost Town Shop: Stopwatch": [
+  {
+   "file": "bom",
+   "obj": "bom_02.c:goods_list",
+   "word": 6,
+   "value": "0x0000008C"
+  }
+ ],
+ "Fahr Outpost Town Shop: Super Shroom": [
+  {
+   "file": "bom",
+   "obj": "bom_02.c:goods_list",
+   "word": 10,
+   "value": "0x00000095"
+  }
+ ],
+ "Fahr Outpost West Enemy Room: Shine Sprite": [
+  {
+   "file": "bom",
+   "obj": "bom_03_init_evt",
+   "word": 25,
+   "value": "0x00000000"
+  }
+ ],
+ "Fahr Outpost West Enemy Room: Star Piece": [
+  {
+   "file": "bom",
+   "obj": "bom_03_init_evt",
+   "word": 31,
+   "value": "0x0000007D"
+  }
+ ],
+ "Fahr Outpost East Enemy Room: HP Plus P": [
+  {
+   "file": "bom",
+   "obj": "bom_04_init_evt",
+   "word": 35,
+   "value": "0x00000117"
+  }
+ ],
+ "Fahr Outpost East Enemy Room: Star Piece": [
+  {
+   "file": "bom",
+   "obj": "bom_04_init_evt",
+   "word": 22,
+   "value": "0x0000007D"
+  }
+ ],
+ "Moon Landing Site: Stopwatch": [
+  {
+   "file": "moo",
+   "obj": "moo_00_init_evt",
+   "word": 124,
+   "value": "0x0000008C"
+  }
+ ],
+ "Moon East Room 1: Volt Shroom": [
+  {
+   "file": "moo",
+   "obj": "moo_01_init_evt",
+   "word": 84,
+   "value": "0x00000087"
+  }
+ ],
+ "Moon Fortress View: Power Punch": [
+  {
+   "file": "moo",
+   "obj": "moo_02_init_evt",
+   "word": 123,
+   "value": "0x0000008E"
+  }
+ ],
+ "Moon Fortress View: Star Piece": [
+  {
+   "file": "moo",
+   "obj": "moo_02_init_evt",
+   "word": 38,
+   "value": "0x0000007D"
+  }
+ ],
+ "Moon West Room 2: Ruin Powder": [
+  {
+   "file": "moo",
+   "obj": "moo_06_init_evt",
+   "word": 84,
+   "value": "0x00000089"
+  }
+ ],
+ "Moon West Room 1: Courage Shell": [
+  {
+   "file": "moo",
+   "obj": "moo_07_init_evt",
+   "word": 60,
+   "value": "0x0000008F"
+  }
+ ],
+ "X-Naut Fortress Elevator Key Room: Elevator Key 1": [
+  {
+   "file": "aji",
+   "obj": "aji_02.c:evt_box",
+   "word": 12,
+   "value": "0x0000001B"
+  }
+ ],
+ "X-Naut Fortress Elevator Key Room: Super Shroom": [
+  {
+   "file": "aji",
+   "obj": "aji_02_init_evt",
+   "word": 117,
+   "value": "0x00000095"
+  }
+ ],
+ "X-Naut Fortress Crane Room: Coin 1": [
+  {
+   "file": "aji",
+   "obj": "aji_03_init_evt",
+   "word": 422,
+   "value": "0x00000079"
+  }
+ ],
+ "X-Naut Fortress Crane Room: Coin 2": [
+  {
+   "file": "aji",
+   "obj": "aji_03_init_evt",
+   "word": 432,
+   "value": "0x00000079"
+  }
+ ],
+ "X-Naut Fortress Crane Room: Coin 3": [
+  {
+   "file": "aji",
+   "obj": "aji_03_init_evt",
+   "word": 442,
+   "value": "0x00000079"
+  }
+ ],
+ "X-Naut Fortress Crane Room: Coin 4": [
+  {
+   "file": "aji",
+   "obj": "aji_03_init_evt",
+   "word": 452,
+   "value": "0x00000079"
+  }
+ ],
+ "X-Naut Fortress Crane Room: Coin 5": [
+  {
+   "file": "aji",
+   "obj": "aji_03_init_evt",
+   "word": 476,
+   "value": "0x00000079"
+  }
+ ],
+ "X-Naut Fortress Crane Room: Coin 6": [
+  {
+   "file": "aji",
+   "obj": "aji_03_init_evt",
+   "word": 500,
+   "value": "0x00000079"
+  }
+ ],
+ "X-Naut Fortress Crane Room: Feeling Fine": [
+  {
+   "file": "aji",
+   "obj": "aji_03_init_evt",
+   "word": 465,
+   "value": "0x0000011D"
+  }
+ ],
+ "X-Naut Fortress Crane Room: Feeling Fine P": [
+  {
+   "file": "aji",
+   "obj": "aji_03_init_evt",
+   "word": 489,
+   "value": "0x0000011E"
+  }
+ ],
+ "X-Naut Fortress Crane Room: Star Piece": [
+  {
+   "file": "aji",
+   "obj": "aji_03_init_evt",
+   "word": 513,
+   "value": "0x0000007D"
+  }
+ ],
+ "X-Naut Fortress Quiz Room: Elevator Key 2": [
+  {
+   "file": "aji",
+   "obj": "aji_04_init_evt",
+   "word": 43,
+   "value": "0x0000001C"
+  },
+  {
+   "file": "aji",
+   "obj": "aji_04.c:kuizu_sekizou",
+   "word": 922,
+   "value": "0x0000001C",
+   "words": {
+    "G8MJ01": 862
+   }
+  }
+ ],
+ "X-Naut Fortress Card Key Room A: Card Key 1": [
+  {
+   "file": "aji",
+   "obj": "aji_05.c:evt_box",
+   "word": 12,
+   "value": "0x0000001D"
+  }
+ ],
+ "X-Naut Fortress Card Key Room A: Sleepy Sheep": [
+  {
+   "file": "aji",
+   "obj": "aji_05_init_evt",
+   "word": 69,
+   "value": "0x0000008A"
+  }
+ ],
+ "X-Naut Fortress Teleporter Room: Cog": [
+  {
+   "file": "aji",
+   "obj": "aji_07_init_evt",
+   "word": 41,
+   "value": "0x00000055"
+  }
+ ],
+ "X-Naut Fortress Ceiling Grate Room: Star Piece": [
+  {
+   "file": "aji",
+   "obj": "aji_08_init_evt",
+   "word": 45,
+   "value": "0x0000007D"
+  }
+ ],
+ "X-Naut Fortress Office: Card Key 2": [
+  {
+   "file": "aji",
+   "obj": "aji_11_init_evt",
+   "word": 68,
+   "value": "0x0000001F"
+  }
+ ],
+ "X-Naut Fortress Card Key Room B: Card Key 3": [
+  {
+   "file": "aji",
+   "obj": "aji_12.c:evt_box",
+   "word": 12,
+   "value": "0x0000001E"
+  }
+ ],
+ "X-Naut Fortress Card Key Room B: HP Drain": [
+  {
+   "file": "aji",
+   "obj": "aji_12_init_evt",
+   "word": 63,
+   "value": "0x00000090"
+  }
+ ],
+ "X-Naut Fortress Factory: Card Key 4": [
+  {
+   "file": "aji",
+   "obj": "aji_13_init_evt",
+   "word": 172,
+   "value": "0x00000020"
+  }
+ ],
+ "X-Naut Fortress Factory: Ultra Shroom": [
+  {
+   "file": "aji",
+   "obj": "aji_13_init_evt",
+   "word": 266,
+   "value": "0x00000096"
+  }
+ ],
+ "X-Naut Fortress Boss Room: Crystal Star": [
+  {
+   "file": "aji",
+   "obj": "aji_14.c:evt_boss2",
+   "word": 25,
+   "value": "0x00000078"
+  }
+ ],
+ "Palace of Shadow Swoopula Staircase: Stopwatch": [
+  {
+   "file": "las",
+   "obj": "las_01_init_evt",
+   "word": 26,
+   "value": "0x0000008C"
+  }
+ ],
+ "Palace of Shadow Bullet Bill Hallway: Shooting Star": [
+  {
+   "file": "las",
+   "obj": "las_02_init_evt",
+   "word": 24,
+   "value": "0x00000082"
+  }
+ ],
+ "Palace of Shadow Spike Trap Room: All or Nothing": [
+  {
+   "file": "las",
+   "obj": "las_03_init_evt",
+   "word": 24,
+   "value": "0x00000108"
+  }
+ ],
+ "Palace of Shadow Fire Trap Room: Boo's Sheet": [
+  {
+   "file": "las",
+   "obj": "las_04_init_evt",
+   "word": 41,
+   "value": "0x00000086"
+  }
+ ],
+ "Palace of Shadow Dark Bones Room: Palace Key": [
+  {
+   "file": "las",
+   "obj": "las_05.c:senkaron_event",
+   "word": 872,
+   "value": "0x0000002E"
+  },
+  {
+   "file": "las",
+   "obj": "las_05.c:las_05_init_evt_evt",
+   "word": 3,
+   "value": "0x0000002E"
+  }
+ ],
+ "Palace of Shadow Second Bullet Bill Hallway: Ultra Shroom": [
+  {
+   "file": "las",
+   "obj": "las_06_init_evt",
+   "word": 24,
+   "value": "0x00000096"
+  }
+ ],
+ "Palace of Shadow Large Open Room: Coin": [
+  {
+   "file": "las",
+   "obj": "las_07_init_evt",
+   "word": 31,
+   "value": "0x00000079"
+  }
+ ],
+ "Palace of Shadow Large Open Room: Jammin' Jelly": [
+  {
+   "file": "las",
+   "obj": "las_07_init_evt",
+   "word": 41,
+   "value": "0x0000009C"
+  }
+ ],
+ "Palace of Shadow Large Open Room: P-Up, D-Down P": [
+  {
+   "file": "las",
+   "obj": "las_07_init_evt",
+   "word": 51,
+   "value": "0x00000107"
+  }
+ ],
+ "Riddle Tower Floor 1 NW: Palace Key (Tower)": [
+  {
+   "file": "las",
+   "obj": "las_11.c:box_evt",
+   "word": 12,
+   "value": "0x00000026"
+  }
+ ],
+ "Riddle Tower Floor 1 NE: Palace Key (Tower)": [
+  {
+   "file": "las",
+   "obj": "las_12.c:box_evt",
+   "word": 12,
+   "value": "0x00000027"
+  }
+ ],
+ "Riddle Tower Floor 1 SW: Palace Key (Tower)": [
+  {
+   "file": "las",
+   "obj": "las_13.c:box_evt",
+   "word": 12,
+   "value": "0x00000028"
+  }
+ ],
+ "Riddle Tower Floor 1 SE: Palace Key (Tower)": [
+  {
+   "file": "las",
+   "obj": "las_14.c:box_evt",
+   "word": 12,
+   "value": "0x00000029"
+  }
+ ],
+ "Riddle Tower Floor 2 NW: Palace Key (Tower)": [
+  {
+   "file": "las",
+   "obj": "las_15.c:box_evt",
+   "word": 12,
+   "value": "0x0000002A"
+  }
+ ],
+ "Riddle Tower Floor 2 NE: Palace Key (Tower)": [
+  {
+   "file": "las",
+   "obj": "las_16.c:box_evt",
+   "word": 12,
+   "value": "0x0000002B"
+  }
+ ],
+ "Riddle Tower Floor 2 SW: Palace Key (Tower)": [
+  {
+   "file": "las",
+   "obj": "las_17.c:box_evt",
+   "word": 12,
+   "value": "0x0000002C"
+  }
+ ],
+ "Riddle Tower Floor 2 SE: Palace Key (Tower)": [
+  {
+   "file": "las",
+   "obj": "las_18.c:box_evt",
+   "word": 12,
+   "value": "0x0000002D"
+  }
+ ],
+ "Palace of Shadow Far Hallway 1: Thunder Rage": [
+  {
+   "file": "las",
+   "obj": "las_19_init_evt",
+   "word": 199,
+   "value": "0x00000081"
+  }
+ ],
+ "Palace of Shadow Far Backroom 1: Life Shroom": [
+  {
+   "file": "las",
+   "obj": "las_20_init_evt",
+   "word": 97,
+   "value": "0x00000097"
+  }
+ ],
+ "Palace of Shadow Far Backroom 1: Repel Cape": [
+  {
+   "file": "las",
+   "obj": "las_20_init_evt",
+   "word": 87,
+   "value": "0x00000088"
+  }
+ ],
+ "Palace of Shadow Far Backroom 2: Life Shroom": [
+  {
+   "file": "las",
+   "obj": "las_22_init_evt",
+   "word": 102,
+   "value": "0x00000097"
+  }
+ ],
+ "Palace of Shadow Far Backroom 2: Palace Key": [
+  {
+   "file": "las",
+   "obj": "las_22_init_evt",
+   "word": 120,
+   "value": "0x0000002F"
+  }
+ ],
+ "Palace of Shadow Far Backroom 2: Shooting Star": [
+  {
+   "file": "las",
+   "obj": "las_22.c:mobj_box00",
+   "word": 12,
+   "value": "0x00000082"
+  }
+ ],
+ "Palace of Shadow Far Backroom 3: Coin": [
+  {
+   "file": "las",
+   "obj": "las_24_init_evt",
+   "word": 164,
+   "value": "0x00000079"
+  }
+ ],
+ "Palace of Shadow Far Backroom 3: Palace Key": [
+  {
+   "file": "las",
+   "obj": "las_24.c:box_evt",
+   "word": 12,
+   "value": "0x00000030"
+  }
+ ],
+ "Palace of Shadow Far Backroom 3: Point Swap": [
+  {
+   "file": "las",
+   "obj": "las_24_init_evt",
+   "word": 174,
+   "value": "0x000000A1"
+  }
+ ],
+ "Palace of Shadow Far Hallway 4: Life Shroom": [
+  {
+   "file": "las",
+   "obj": "las_25_init_evt",
+   "word": 147,
+   "value": "0x00000097"
+  }
+ ],
+ "Palace of Shadow Far Hallway 4: Shooting Star": [
+  {
+   "file": "las",
+   "obj": "las_25_init_evt",
+   "word": 157,
+   "value": "0x00000082"
+  }
+ ],
+ "Palace of Shadow Gloomtail Room: Jammin' Jelly": [
+  {
+   "file": "las",
+   "obj": "las_26_init_evt",
+   "word": 188,
+   "value": "0x0000009C"
+  }
+ ],
+ "Palace of Shadow Gloomtail Room: Star Key": [
+  {
+   "file": "las",
+   "obj": "las_26.c:box_evt",
+   "word": 12,
+   "value": "0x00000025"
+  }
+ ],
+ "Palace of Shadow Gloomtail Room: Ultra Shroom": [
+  {
+   "file": "las",
+   "obj": "las_26_init_evt",
+   "word": 178,
+   "value": "0x00000096"
+  }
+ ],
+ "Palace of Shadow Final Staircase: Jammin' Jelly": [
+  {
+   "file": "las",
+   "obj": "las_30.c:mobj_box02",
+   "word": 12,
+   "value": "0x0000009C"
+  }
+ ],
+ "Palace of Shadow Final Staircase: Ultra Shroom": [
+  {
+   "file": "las",
+   "obj": "las_30.c:mobj_box01",
+   "word": 12,
+   "value": "0x00000096"
+  }
+ ],
+ "Rogueport Sewers Pit Entrance: Star Piece": [
+  {
+   "file": "tik",
+   "obj": "tik_06_init_evt",
+   "word": 38,
+   "value": "0x0000007D"
+  }
+ ],
+ "Pit of 100 Trials Floor 10: Sleepy Stomp": [
+  {
+   "file": "jon",
+   "obj": "jon.c:treasure_tbl",
+   "word": 0,
+   "value": "0x000000F5"
+  }
+ ],
+ "Pit of 100 Trials Floor 20: Fire Drive": [
+  {
+   "file": "jon",
+   "obj": "jon.c:treasure_tbl",
+   "word": 1,
+   "value": "0x000000FC"
+  }
+ ],
+ "Pit of 100 Trials Floor 30: Zap Tap": [
+  {
+   "file": "jon",
+   "obj": "jon.c:treasure_tbl",
+   "word": 2,
+   "value": "0x0000011F"
+  }
+ ],
+ "Pit of 100 Trials Floor 40: Pity Flower": [
+  {
+   "file": "jon",
+   "obj": "jon.c:treasure_tbl",
+   "word": 3,
+   "value": "0x00000132"
+  }
+ ],
+ "Pit of 100 Trials Floor 50: Strange Sack": [
+  {
+   "file": "jon",
+   "obj": "jon.c:treasure_tbl",
+   "word": 4,
+   "value": "0x00000001"
+  }
+ ],
+ "Pit of 100 Trials Floor 60: Double Dip": [
+  {
+   "file": "jon",
+   "obj": "jon.c:treasure_tbl",
+   "word": 5,
+   "value": "0x000000FE"
+  }
+ ],
+ "Pit of 100 Trials Floor 70: Double Dip P": [
+  {
+   "file": "jon",
+   "obj": "jon.c:treasure_tbl",
+   "word": 6,
+   "value": "0x000000FF"
+  }
+ ],
+ "Pit of 100 Trials Floor 80: Bump Attack": [
+  {
+   "file": "jon",
+   "obj": "jon.c:treasure_tbl",
+   "word": 7,
+   "value": "0x00000142"
+  }
+ ],
+ "Pit of 100 Trials Floor 90: Lucky Day": [
+  {
+   "file": "jon",
+   "obj": "jon.c:treasure_tbl",
+   "word": 8,
+   "value": "0x0000012F"
+  }
+ ],
+ "Pit of 100 Trials Floor 100: Return Postage": [
+  {
+   "file": "jon",
+   "obj": "jon.c:treasure_tbl",
+   "word": 9,
+   "value": "0x00000123"
+  }
+ ],
+ "Rogueport Sewers Town: Dazzle Item 1": [
+  {
+   "file": "dol",
+   "fixed": "0x400",
+   "size": 4
+  }
+ ],
+ "Rogueport Sewers Town: Dazzle Item 2": [
+  {
+   "file": "dol",
+   "fixed": "0x402",
+   "size": 2
+  }
+ ],
+ "Rogueport Sewers Town: Dazzle Item 3": [
+  {
+   "file": "dol",
+   "fixed": "0x404",
+   "size": 4
+  }
+ ],
+ "Rogueport Sewers Town: Dazzle Item 4": [
+  {
+   "file": "dol",
+   "fixed": "0x406",
+   "size": 2
+  }
+ ],
+ "Rogueport Sewers Town: Dazzle Item 5": [
+  {
+   "file": "dol",
+   "fixed": "0x408",
+   "size": 4
+  }
+ ],
+ "Rogueport Sewers Town: Dazzle Item 6": [
+  {
+   "file": "dol",
+   "fixed": "0x40A",
+   "size": 2
+  }
+ ],
+ "Rogueport Sewers Town: Dazzle Item 7": [
+  {
+   "file": "dol",
+   "fixed": "0x40C",
+   "size": 4
+  }
+ ],
+ "Rogueport Sewers Town: Dazzle Item 8": [
+  {
+   "file": "dol",
+   "fixed": "0x40E",
+   "size": 2
+  }
+ ],
+ "Rogueport Sewers Town: Dazzle Item 9": [
+  {
+   "file": "dol",
+   "fixed": "0x410",
+   "size": 4
+  }
+ ],
+ "Rogueport Sewers Town: Dazzle Item 10": [
+  {
+   "file": "dol",
+   "fixed": "0x412",
+   "size": 2
+  }
+ ],
+ "Rogueport Sewers Town: Dazzle Item 11": [
+  {
+   "file": "dol",
+   "fixed": "0x414",
+   "size": 4
+  }
+ ],
+ "Rogueport Sewers Town: Dazzle Item 12": [
+  {
+   "file": "dol",
+   "fixed": "0x416",
+   "size": 2
+  }
+ ],
+ "Rogueport Sewers Town: Dazzle Item 13": [
+  {
+   "file": "dol",
+   "fixed": "0x418",
+   "size": 4
+  }
+ ],
+ "Rogueport Sewers Town: Dazzle Item 14": [
+  {
+   "file": "dol",
+   "fixed": "0x41A",
+   "size": 2
+  }
+ ],
+ "Rogueport Sewers Town: Dazzle Item 15": [
+  {
+   "file": "dol",
+   "fixed": "0x41C",
+   "size": 4
+  }
+ ],
+ "Rogueport Eastside: Garf's Trouble Reward": [
+  {
+   "file": "gor2",
+   "obj": "gor_02.c:evt_unlock_mario",
+   "word": 16,
+   "value": "0x00000014"
+  },
+  {
+   "file": "gor2",
+   "obj": "gor_02.c:evt_unlock_npc",
+   "word": 13,
+   "value": "0x00000014"
+  }
+ ],
+ "Rogueport Center: Garf's House Key": [
+  {
+   "file": "gor",
+   "obj": "gor_01_init_evt",
+   "word": 380,
+   "value": "0x00000031"
+  }
+ ],
+ "Rogueport Center: McGoomba's Trouble Reward": [
+  {
+   "file": "gor",
+   "obj": "gor_01.c:kuribo3_talk",
+   "word": 52,
+   "value": "0x00000014"
+  }
+ ],
+ "Rogueport Center: McGoomba's Box": [
+  {
+   "file": "gor",
+   "obj": "gor_01.c:kuribo3_talk",
+   "word": 18,
+   "value": "0x0000005F"
+  }
+ ],
+ "Rogueport Westside: Arfur's Trouble Reward": [
+  {
+   "file": "gor2",
+   "obj": "gor_02.c:roten3_talk",
+   "word": 83,
+   "value": "0x00000014"
+  }
+ ],
+ "Rogueport Westside: Goomther's Trouble Reward": [
+  {
+   "file": "gor",
+   "obj": "gor_01.c:borodo2_talk",
+   "word": 60,
+   "value": "0x00000014"
+  }
+ ],
+ "Rogueport Center: Mousimilian's Trouble Reward": [
+  {
+   "file": "gor",
+   "obj": "gor_01.c:chusan1_naguru",
+   "word": 48,
+   "value": "0x00000000"
+  }
+ ],
+ "Rogueport Docks: Bomberto's Trouble Reward": [
+  {
+   "file": "gor",
+   "obj": "gor_00.c:suifubomb_a_talk",
+   "word": 69,
+   "value": "0x0000000B"
+  }
+ ],
+ "Hooktail's Castle Life Shroom Room: Koopook's Trouble Reward": [
+  {
+   "file": "gon",
+   "obj": "gon_08.c:nokkosu_talk",
+   "word": 166,
+   "value": "0x0000005B",
+   "words": {
+    "G8MJ01": 106
+   }
+  }
+ ],
+ "Petalburg Eastside: Kroop's Trouble Reward": [
+  {
+   "file": "nok",
+   "obj": "boss_noko_talk",
+   "word": 107,
+   "value": "0x000000AE"
+  },
+  {
+   "file": "nok",
+   "obj": "boss_noko_talk",
+   "word": 154,
+   "value": "0x000000AE"
+  },
+  {
+   "file": "nok",
+   "obj": "nok_01_init_evt",
+   "word": 169,
+   "value": "0x000000AE"
+  }
+ ],
+ "Rogueport Center: Plenn T's Trouble Reward": [
+  {
+   "file": "gor",
+   "obj": "iri_09_tentyo_talk",
+   "word": 124,
+   "value": "0x00000096"
+  }
+ ],
+ "Great Tree Entrance: Puni Elder's Trouble Reward": [
+  {
+   "file": "mri2",
+   "obj": "mri_01.c:elder_talk",
+   "word": 33,
+   "value": "0x0000003C"
+  }
+ ],
+ "Rogueport Westside: Lahla's Trouble Reward": [
+  {
+   "file": "gor2",
+   "obj": "bteresa_table_talk",
+   "word": 59,
+   "value": "0x00000000"
+  }
+ ],
+ "Rogueport Sewers Pit Entrance: Pine T. Jr's Trouble Reward": [
+  {
+   "file": "tik",
+   "obj": "tik_06.c:iri_12_kino_makkino_talk",
+   "word": 149,
+   "value": "0x0000005E"
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 1": [
+  {
+   "file": "dol",
+   "fixed": "0xD00",
+   "size": 4
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 2": [
+  {
+   "file": "dol",
+   "fixed": "0xD02",
+   "size": 2
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 3": [
+  {
+   "file": "dol",
+   "fixed": "0xD04",
+   "size": 4
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 4": [
+  {
+   "file": "dol",
+   "fixed": "0xD06",
+   "size": 2
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 5": [
+  {
+   "file": "dol",
+   "fixed": "0xD08",
+   "size": 4
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 6": [
+  {
+   "file": "dol",
+   "fixed": "0xD0A",
+   "size": 2
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 7": [
+  {
+   "file": "dol",
+   "fixed": "0xD0C",
+   "size": 4
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 8": [
+  {
+   "file": "dol",
+   "fixed": "0xD0E",
+   "size": 2
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 9": [
+  {
+   "file": "dol",
+   "fixed": "0xD10",
+   "size": 4
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 10": [
+  {
+   "file": "dol",
+   "fixed": "0xD12",
+   "size": 2
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 11": [
+  {
+   "file": "dol",
+   "fixed": "0xD14",
+   "size": 4
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 12": [
+  {
+   "file": "dol",
+   "fixed": "0xD16",
+   "size": 2
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 13": [
+  {
+   "file": "dol",
+   "fixed": "0xD18",
+   "size": 4
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 14": [
+  {
+   "file": "dol",
+   "fixed": "0xD1A",
+   "size": 2
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 15": [
+  {
+   "file": "dol",
+   "fixed": "0xD1C",
+   "size": 4
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 16": [
+  {
+   "file": "dol",
+   "fixed": "0xD1E",
+   "size": 2
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 17": [
+  {
+   "file": "dol",
+   "fixed": "0xD20",
+   "size": 4
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 18": [
+  {
+   "file": "dol",
+   "fixed": "0xD22",
+   "size": 2
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 19": [
+  {
+   "file": "dol",
+   "fixed": "0xD24",
+   "size": 4
+  }
+ ],
+ "Glitzville Storage Room: Battle Trunks 20": [
+  {
+   "file": "dol",
+   "fixed": "0xD26",
+   "size": 2
+  }
+ ],
+ "Glitzville Promoter's Office: Jolene's Trouble Reward": [
+  {
+   "file": "tou",
+   "obj": "tou_05.c:talk_kinoshikowa",
+   "word": 99,
+   "value": "0x0000001E"
+  }
+ ],
+ "Rogueport Sewers Merlee's House: Merlee's Trouble Reward": [
+  {
+   "file": "tik",
+   "obj": "majinaisi_direct_talk",
+   "word": 74,
+   "value": "0x0000001E"
+  }
+ ],
+ "Petalburg Westside: Bub-ulber's Trouble Reward": [
+  {
+   "file": "nok",
+   "obj": "nokonoko_F_talk",
+   "word": 114,
+   "value": "0x000000A7"
+  }
+ ],
+ "Rogueport Center: Ms. Mowz's Trouble Reward": [
+  {
+   "file": "gor",
+   "obj": "gor_01.c:iri_16_tyutyu_talk",
+   "word": 138,
+   "value": "0x0000013C"
+  },
+  {
+   "file": "gor",
+   "obj": "gor_01.c:iri_16_tyutyu_talk",
+   "word": 283,
+   "value": "0x0000013C"
+  }
+ ],
+ "Rogueport Center: Ms. Mowz": [
+  {
+   "file": "gor",
+   "obj": "gor_01.c:iri_16_tyutyu_talk",
+   "word": 406,
+   "value": "0x00000007"
+  }
+ ],
+ "Hooktail's Castle Hooktail's Room: Elusive Badge Chest": [
+  {
+   "file": "gon",
+   "obj": "gon_11.c:iri_16_box_evt",
+   "word": 12,
+   "value": "0x0000006E"
+  }
+ ],
+ "Twilight Town Leftside: Routing Slip": [
+  {
+   "file": "usu",
+   "obj": "village_chief_talk",
+   "word": 15,
+   "value": "0x00000062"
+  }
+ ],
+ "Twilight Town Leftside: Mayor Dour's Trouble Reward": [
+  {
+   "file": "usu",
+   "obj": "village_chief_talk",
+   "word": 79,
+   "value": "0x0000001E"
+  }
+ ],
+ "Rogueport Center: Zess T.'s Trouble Reward": [
+  {
+   "file": "gor",
+   "obj": "cooking_evt",
+   "word": 281,
+   "value": "0x000000B7"
+  },
+  {
+   "file": "gor",
+   "obj": "cooking_evt",
+   "word": 316,
+   "value": "0x000000B7"
+  }
+ ],
+ "Rogueport Eastside: Wedding Ring": [
+  {
+   "file": "gor2",
+   "obj": "gor_02.c:iri_19_init",
+   "word": 9,
+   "value": "0x00000049"
+  }
+ ],
+ "Rogueport Westside: Frankie's Trouble Reward": [
+  {
+   "file": "gor2",
+   "obj": "peton_talk_common",
+   "word": 61,
+   "value": "0x0000005D"
+  }
+ ],
+ "Twilight Town Rightside: Eve's Trouble Reward": [
+  {
+   "file": "usu",
+   "obj": "aunt_talk",
+   "word": 282,
+   "value": "0x000000D9"
+  },
+  {
+   "file": "usu",
+   "obj": "aunt_talk",
+   "word": 327,
+   "value": "0x000000D9"
+  },
+  {
+   "file": "usu",
+   "obj": "usu_01_init_evt",
+   "word": 338,
+   "value": "0x000000D9"
+  }
+ ],
+ "Pirate's Grotto Storeroom: Goom Goom's Trouble Reward": [
+  {
+   "file": "dou",
+   "obj": "dou_04.c:kuribo_talk",
+   "word": 221,
+   "value": "0x000000DB"
+  },
+  {
+   "file": "dou",
+   "obj": "dou_04_init_evt",
+   "word": 86,
+   "value": "0x000000DB"
+  }
+ ],
+ "Excess Express Dining Car: Chef Shimi's Trouble Reward": [
+  {
+   "file": "rsh",
+   "obj": "talk_cook",
+   "word": 175,
+   "value": "0x00000028"
+  }
+ ],
+ "Poshley Heights Downtown: Toodles' Trouble Reward": [
+  {
+   "file": "pik",
+   "obj": "pik_00.c:talk_madam",
+   "word": 38,
+   "value": "0x0000005C"
+  }
+ ],
+ "Glitzville Main Square: Wrestling Mag": [
+  {
+   "file": "tou",
+   "obj": "tou_05.c:talk_kinoshikowa",
+   "word": 381,
+   "value": "0x00000063"
+  }
+ ],
+ "Glitzville Main Square: Businessman's Trouble Reward": [
+  {
+   "file": "tou3",
+   "obj": "tou_01.c:talk_sarary",
+   "word": 279,
+   "value": "0x000000AD"
+  },
+  {
+   "file": "tou3",
+   "obj": "tou_01.c:talk_sarary",
+   "word": 303,
+   "value": "0x000000AD"
+  },
+  {
+   "file": "tou3",
+   "obj": "tou_01_init_evt",
+   "word": 147,
+   "value": "0x000000AD"
+  }
+ ],
+ "Poshley Heights Downtown: Package": [
+  {
+   "file": "pik",
+   "obj": "pik_00.c:talk_papa",
+   "word": 15,
+   "value": "0x0000006D"
+  }
+ ],
+ "Poshley Heights Downtown: Goldbob's Trouble Reward": [
+  {
+   "file": "pik",
+   "obj": "pik_00.c:talk_papa",
+   "word": 72,
+   "value": "0x00000040"
+  }
+ ],
+ "Fahr Outpost Town: Gob's Trouble Reward": [
+  {
+   "file": "bom",
+   "obj": "bom_02.c:talk_murabito_h",
+   "word": 80,
+   "value": "0x00000014"
+  }
+ ],
+ "Poshley Heights Station: Toadia's Trouble Reward": [
+  {
+   "file": "pik",
+   "obj": "pik_01.c:miyageya_talk",
+   "word": 208,
+   "value": "0x000000D6"
+  },
+  {
+   "file": "pik",
+   "obj": "pik_01.c:miyageya_talk",
+   "word": 264,
+   "value": "0x000000D6"
+  },
+  {
+   "file": "pik",
+   "obj": "pik_01_init_evt",
+   "word": 304,
+   "value": "0x000000D6"
+  }
+ ],
+ "Boggly Woods Shadow Sirens Room: Doe T.'s Trouble Reward": [
+  {
+   "file": "win",
+   "obj": "win_00.c:iri_28_enemy_all_dead",
+   "word": 56,
+   "value": "0x00000014"
+  }
+ ],
+ "Poshley Heights Station: Present": [
+  {
+   "file": "pik",
+   "obj": "konarikin_talk",
+   "word": 91,
+   "value": "0x00000064"
+  },
+  {
+   "file": "pik",
+   "obj": "konarikin_talk",
+   "word": 150,
+   "value": "0x00000064"
+  },
+  {
+   "file": "pik",
+   "obj": "konarikin_talk",
+   "word": 209,
+   "value": "0x00000064"
+  }
+ ],
+ "Poshley Heights Station: Bub's Trouble Reward": [
+  {
+   "file": "pik",
+   "obj": "konarikin_talk",
+   "word": 256,
+   "value": "0x00000003"
+  }
+ ],
+ "Fahr Outpost Town: Swob's Trouble Reward": [
+  {
+   "file": "bom",
+   "obj": "bom_02.c:talk_murabito_e",
+   "word": 150,
+   "value": "0x000000C9"
+  },
+  {
+   "file": "bom",
+   "obj": "bom_02.c:talk_murabito_e",
+   "word": 193,
+   "value": "0x000000C9"
+  },
+  {
+   "file": "bom",
+   "obj": "bom_02_init_evt",
+   "word": 283,
+   "value": "0x000000C9"
+  }
+ ],
+ "Rogueport Center: Cook Shroom Fry": [
+  {
+   "file": "dol",
+   "fixed": "0x500",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Shroom Roast": [
+  {
+   "file": "dol",
+   "fixed": "0x502",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Shroom Steak": [
+  {
+   "file": "dol",
+   "fixed": "0x504",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Mistake": [
+  {
+   "file": "dol",
+   "fixed": "0x506",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Honey Shroom": [
+  {
+   "file": "dol",
+   "fixed": "0x508",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Maple Shroom": [
+  {
+   "file": "dol",
+   "fixed": "0x50A",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Jelly Shroom": [
+  {
+   "file": "dol",
+   "fixed": "0x50C",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Honey Super": [
+  {
+   "file": "dol",
+   "fixed": "0x50E",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Maple Super": [
+  {
+   "file": "dol",
+   "fixed": "0x510",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Jelly Super": [
+  {
+   "file": "dol",
+   "fixed": "0x512",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Honey Ultra": [
+  {
+   "file": "dol",
+   "fixed": "0x514",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Maple Ultra": [
+  {
+   "file": "dol",
+   "fixed": "0x516",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Jelly Ultra": [
+  {
+   "file": "dol",
+   "fixed": "0x518",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Spicy Soup": [
+  {
+   "file": "dol",
+   "fixed": "0x51A",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Zess Dinner": [
+  {
+   "file": "dol",
+   "fixed": "0x51C",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Zess Special": [
+  {
+   "file": "dol",
+   "fixed": "0x51E",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Zess Deluxe": [
+  {
+   "file": "dol",
+   "fixed": "0x520",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Zess Dynamite": [
+  {
+   "file": "dol",
+   "fixed": "0x522",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Zess Tea": [
+  {
+   "file": "dol",
+   "fixed": "0x524",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Space Food": [
+  {
+   "file": "dol",
+   "fixed": "0x526",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Icicle Pop": [
+  {
+   "file": "dol",
+   "fixed": "0x528",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Zess Frappe": [
+  {
+   "file": "dol",
+   "fixed": "0x52A",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Snow Bunny": [
+  {
+   "file": "dol",
+   "fixed": "0x52C",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Coconut Bomb": [
+  {
+   "file": "dol",
+   "fixed": "0x52E",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Courage Meal": [
+  {
+   "file": "dol",
+   "fixed": "0x530",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Shroom Cake": [
+  {
+   "file": "dol",
+   "fixed": "0x532",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Shroom Crepe": [
+  {
+   "file": "dol",
+   "fixed": "0x534",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Mousse Cake": [
+  {
+   "file": "dol",
+   "fixed": "0x536",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Fried Egg": [
+  {
+   "file": "dol",
+   "fixed": "0x538",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Fruit Parfait": [
+  {
+   "file": "dol",
+   "fixed": "0x53A",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Egg Bomb": [
+  {
+   "file": "dol",
+   "fixed": "0x53C",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Ink Pasta": [
+  {
+   "file": "dol",
+   "fixed": "0x53E",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Spaghetti": [
+  {
+   "file": "dol",
+   "fixed": "0x540",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Shroom Broth": [
+  {
+   "file": "dol",
+   "fixed": "0x542",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Poison Shroom": [
+  {
+   "file": "dol",
+   "fixed": "0x544",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Choco Cake": [
+  {
+   "file": "dol",
+   "fixed": "0x546",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Mango Delight": [
+  {
+   "file": "dol",
+   "fixed": "0x548",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Love Pudding": [
+  {
+   "file": "dol",
+   "fixed": "0x54A",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Meteor Meal": [
+  {
+   "file": "dol",
+   "fixed": "0x54C",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Trial Stew": [
+  {
+   "file": "dol",
+   "fixed": "0x54E",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Couple's Cake": [
+  {
+   "file": "dol",
+   "fixed": "0x550",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Inky Sauce": [
+  {
+   "file": "dol",
+   "fixed": "0x552",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Omelette Meal": [
+  {
+   "file": "dol",
+   "fixed": "0x554",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Koopa Tea": [
+  {
+   "file": "dol",
+   "fixed": "0x556",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Koopasta": [
+  {
+   "file": "dol",
+   "fixed": "0x558",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Spicy Pasta": [
+  {
+   "file": "dol",
+   "fixed": "0x55A",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Heartful Cake": [
+  {
+   "file": "dol",
+   "fixed": "0x55C",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Peach Tart": [
+  {
+   "file": "dol",
+   "fixed": "0x55E",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Electro Pop": [
+  {
+   "file": "dol",
+   "fixed": "0x560",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Fire Pop": [
+  {
+   "file": "dol",
+   "fixed": "0x562",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Honey Candy": [
+  {
+   "file": "dol",
+   "fixed": "0x564",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Coco Candy": [
+  {
+   "file": "dol",
+   "fixed": "0x566",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Jelly Candy": [
+  {
+   "file": "dol",
+   "fixed": "0x568",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Zess Cookie": [
+  {
+   "file": "dol",
+   "fixed": "0x56A",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Healthy Salad": [
+  {
+   "file": "dol",
+   "fixed": "0x56C",
+   "size": 4
+  }
+ ],
+ "Rogueport Center: Cook Koopa Bun": [
+  {
+   "file": "dol",
+   "fixed": "0x56E",
+   "size": 2
+  }
+ ],
+ "Rogueport Center: Cook Fresh Juice": [
+  {
+   "file": "dol",
+   "fixed": "0x570",
+   "size": 4
+  }
+ ]
+}

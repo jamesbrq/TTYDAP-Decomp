@@ -525,40 +525,40 @@ static EVT_BEGIN(peach_evt_kou_in)
     CALL_CHILD(peach_evt_ka_close)
     IF_INT_EQUAL(GSWF_AJI_09_UNIFORM_TAKEN, 1)
         CALL(evt_snd_bgmoff, PSND_PAUSE)
-        IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG3_33_02_PEACH_INCOGNITO)
-            IF_STR_EQUAL(LW(9), STRING("S_kou1_ka"))
-                IF_INT_EQUAL(GSWF_AJI_09_CHANGED_IN_BOOTH_1, 0)
-                    CALL(evt_msg_print, 0, STRING("peach_aji_137_02"), 0, STRING("mario"))
-                    SET_VALUE(LW(15), 1)
-                    RETURN
-                END_IF
-            ELSE
-                IF_INT_EQUAL(GSWF_AJI_09_CHANGED_IN_BOOTH_1, 1)
-                    CALL(evt_msg_print, 0, STRING("peach_aji_137_02"), 0, STRING("mario"))
-                    SET_VALUE(LW(15), 1)
-                    RETURN
-                END_IF
-            END_IF
+        IF_INT_GREATER_OR_EQUAL(GSW(1703), 23)
+        IF_STR_EQUAL(LW(9), STRING("S_kou1_ka"))
+        IF_INT_EQUAL(GSWF_AJI_09_CHANGED_IN_BOOTH_1, 0)
+        CALL(evt_msg_print, 0, STRING("peach_aji_137_02"), 0, STRING("mario"))
+        SET_VALUE(LW(15), 1)
+        RETURN
         END_IF
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_03_PEACH_GRODUS)
-            IF_INT_EQUAL(GSWF_AJI_09_PEACH_DRESS_BACK_ON, 0)
-                CALL(evt_msg_print, 0, STRING("peach_aji_154"), 0, STRING("mario"))
-            END_IF
+        ELSE
+        IF_INT_EQUAL(GSWF_AJI_09_CHANGED_IN_BOOTH_1, 1)
+        CALL(evt_msg_print, 0, STRING("peach_aji_137_02"), 0, STRING("mario"))
+        SET_VALUE(LW(15), 1)
+        RETURN
+        END_IF
+        END_IF
+        END_IF
+        IF_INT_EQUAL(GSW(1703), 24)
+        IF_INT_EQUAL(GSWF_AJI_09_PEACH_DRESS_BACK_ON, 0)
+        CALL(evt_msg_print, 0, STRING("peach_aji_154"), 0, STRING("mario"))
+        END_IF
         END_IF
         WAIT_MS(1000)
         CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
         CALL(evt_snd_sfxon_3d, STRING("SFX_PEACH_CHANGE_CLOTH1"), LW(0), LW(1), LW(2), LW(3))
         CALL(evt_snd_sfx_dist, LW(3), 0)
         WAIT_MS(1000)
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_01_PEACH_TECS_REQUEST)
-            WAIT_MS(1000)
-            CALL(evt_msg_print, 0, STRING("peach_aji_136"), 0, STRING("mario"))
-            CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-            CALL(evt_snd_sfxon_3d, STRING("SFX_PEACH_CHANGE_CLOTH1"), LW(0), LW(1), LW(2), LW(3))
-            CALL(evt_snd_sfx_dist, LW(3), 0)
-            WAIT_MS(2500)
+        IF_INT_EQUAL(GSW(1703), 22)
+        WAIT_MS(1000)
+        CALL(evt_msg_print, 0, STRING("peach_aji_136"), 0, STRING("mario"))
+        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+        CALL(evt_snd_sfxon_3d, STRING("SFX_PEACH_CHANGE_CLOTH1"), LW(0), LW(1), LW(2), LW(3))
+        CALL(evt_snd_sfx_dist, LW(3), 0)
+        WAIT_MS(2500)
         END_IF
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_01_PEACH_TECS_REQUEST)
+        IF_INT_EQUAL(GSW(1703), 22)
             CALL(evt_msg_print, 0, STRING("peach_aji_137"), 0, STRING("mario"))
             IF_STR_EQUAL(LW(9), STRING("S_kou1_ka"))
                 SET_VALUE(GSWF_AJI_09_CHANGED_IN_BOOTH_1, 1)
@@ -595,10 +595,10 @@ static EVT_BEGIN(peach_evt_kou_out)
     SET_VALUE(LW(0), LW(9))
     CALL_CHILD(peach_evt_ka_close)
     IF_INT_EQUAL(GSWF_AJI_09_UNIFORM_TAKEN, 1)
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_01_PEACH_TECS_REQUEST)
-            CALL(evt_msg_print, 0, STRING("peach_aji_137_01"), 0, STRING("mario"))
+        IF_INT_EQUAL(GSW(1703), 22)
+        CALL(evt_msg_print, 0, STRING("peach_aji_137_01"), 0, STRING("mario"))
         END_IF
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_03_PEACH_GRODUS)
+        IF_INT_EQUAL(GSW(1703), 24)
             IF_STR_EQUAL(LW(9), STRING("S_kou1_ka"))
                 IF_INT_EQUAL(GSWF_AJI_09_CHANGED_IN_BOOTH_1, 0)
                     RETURN
@@ -668,8 +668,8 @@ static EVT_BEGIN(peach_evt_kou1_out)
     IF_INT_EQUAL(LF(0), 0)
         CALL(evt_cam_letter_box_disable, 0)
     ELSE
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_01_PEACH_TECS_REQUEST)
-            SET_VALUE(GSW_STORY_PROGRESS, STG3_33_02_PEACH_INCOGNITO)
+        IF_INT_EQUAL(GSW(1703), 22)
+        SET_VALUE(GSW(1703), 23)
         END_IF
     END_IF
     CALL(evt_mario_key_onoff, 1)
@@ -717,8 +717,8 @@ static EVT_BEGIN(peach_evt_kou2_out)
     IF_INT_EQUAL(LF(0), 0)
         CALL(evt_cam_letter_box_disable, 0)
     ELSE
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_01_PEACH_TECS_REQUEST)
-            SET_VALUE(GSW_STORY_PROGRESS, STG3_33_02_PEACH_INCOGNITO)
+        IF_INT_EQUAL(GSW(1703), 22)
+        SET_VALUE(GSW(1703), 23)
         END_IF
     END_IF
     CALL(evt_mario_key_onoff, 1)
@@ -783,36 +783,36 @@ EVT_END()
  */
 static EVT_BEGIN(peach_evt_stg3)
     CALL(evt_mario_key_onoff, 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_33_02_PEACH_INCOGNITO)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku1"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku2"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 0, STRING("R_fuku_g"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_hitobj_onoff, STRING("A_R_fuku_g"), 1, 1)
-        CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_R_fuku_g"), 0, PTR(peach_evt_fuku_g), 0)
+    IF_INT_LESS(GSW(1703), 23)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku1"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku2"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 0, STRING("R_fuku_g"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_R_fuku_g"), 1, 1)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_R_fuku_g"), 0, PTR(peach_evt_fuku_g), 0)
     ELSE
-        IF_INT_EQUAL(GSWF_AJI_PEACH_IN_UNIFORM, 0)
-            IF_INT_EQUAL(GSWF_AJI_09_CHANGED_IN_BOOTH_1, 0)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_fuku2_g"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku2_p"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku1"), MAP_OBJ_FLAG_HIDDEN)
-            ELSE
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_fuku1_g"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku1_p"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku2"), MAP_OBJ_FLAG_HIDDEN)
-            END_IF
-        ELSE
-            CALL(evt_peach_transform_gundan_on)
-            IF_INT_EQUAL(GSWF_AJI_09_CHANGED_IN_BOOTH_1, 0)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku2_g"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_fuku2_p"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku1"), MAP_OBJ_FLAG_HIDDEN)
-            ELSE
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku1_g"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_fuku1_p"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku2"), MAP_OBJ_FLAG_HIDDEN)
-            END_IF
-        END_IF
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("R_fuku_g"), MAP_OBJ_FLAG_HIDDEN)
+    IF_INT_EQUAL(GSWF_AJI_PEACH_IN_UNIFORM, 0)
+    IF_INT_EQUAL(GSWF_AJI_09_CHANGED_IN_BOOTH_1, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_fuku2_g"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku2_p"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku1"), MAP_OBJ_FLAG_HIDDEN)
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_fuku1_g"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku1_p"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku2"), MAP_OBJ_FLAG_HIDDEN)
+    END_IF
+    ELSE
+    CALL(evt_peach_transform_gundan_on)
+    IF_INT_EQUAL(GSWF_AJI_09_CHANGED_IN_BOOTH_1, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku2_g"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_fuku2_p"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku1"), MAP_OBJ_FLAG_HIDDEN)
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku1_g"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_fuku1_p"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fuku2"), MAP_OBJ_FLAG_HIDDEN)
+    END_IF
+    END_IF
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("R_fuku_g"), MAP_OBJ_FLAG_HIDDEN)
     END_IF
     CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_kou1_ka_omo"), 0, PTR(peach_evt_kou1_in), 0)
     CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_kou1_ka_ura"), 0, PTR(peach_evt_kou1_out), 0)
@@ -820,22 +820,22 @@ static EVT_BEGIN(peach_evt_stg3)
     CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_kou2_ka_ura"), 0, PTR(peach_evt_kou2_out), 0)
     CALL(evt_seq_wait, SEQ_GAME)
     CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_33_03_PEACH_GRODUS)
-        SET_VALUE(LW(0), STRING("s_bero"))
-        CALL_CHILD(bero_case_switch_off)
-        CALL(evt_bero_overwrite, STRING("s_bero"), PTR(bero_data_peach1))
-        SET_VALUE(LW(0), STRING("s_bero"))
-        CALL_CHILD(bero_case_switch_on)
+    IF_INT_LESS(GSW(1703), 24)
+    SET_VALUE(LW(0), STRING("s_bero"))
+    CALL_CHILD(bero_case_switch_off)
+    CALL(evt_bero_overwrite, STRING("s_bero"), PTR(bero_data_peach1))
+    SET_VALUE(LW(0), STRING("s_bero"))
+    CALL_CHILD(bero_case_switch_on)
     ELSE
-        SET_VALUE(LW(0), 0)
-        CALL_CHILD(bero_case_switch_off)
-        CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("s_bero"), 0, PTR(s_bero_out), 0)
+    SET_VALUE(LW(0), 0)
+    CALL_CHILD(bero_case_switch_off)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("s_bero"), 0, PTR(s_bero_out), 0)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_01_PEACH_TECS_REQUEST)
-        WAIT_MS(600)
-        CALL(evt_msg_print, 0, STRING("peach_aji_132"), 0, 0)
+    IF_INT_EQUAL(GSW(1703), 22)
+    WAIT_MS(600)
+    CALL(evt_msg_print, 0, STRING("peach_aji_132"), 0, 0)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_03_PEACH_GRODUS)
+    IF_INT_EQUAL(GSW(1703), 24)
         WAIT_MS(500)
         CALL(evt_mario_set_dir, 90, 300, 0)
         CALL(evt_msg_print, 0, STRING("peach_aji_152"), 0, STRING("mario"))
@@ -857,8 +857,8 @@ static EVT_BEGIN(evt_memo1)
     CALL(evt_mario_key_onoff, 0)
     CALL(evt_msg_print, 0, STRING("stg7_aji_33"), 0, 0)
     CALL(evt_mario_key_onoff, 1)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG7_11_PASSWORD_FOR_TODAY)
-        SET_VALUE(GSW_STORY_PROGRESS, STG7_11_PASSWORD_FOR_TODAY)
+    IF_INT_LESS(GSWF(6067), 1)
+    SET_VALUE(GSWF(6067), 1)
     END_IF
     RETURN
 EVT_END()
@@ -892,8 +892,8 @@ EVT_BEGIN(aji_09_init_evt)
     SET_VALUE(LF(0), 0)
 
     // During Peach's disguise scenes (chapter 3) she takes over and her scene starts.
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG3_33_01_PEACH_TECS_REQUEST)
-        IF_INT_LESS_OR_EQUAL(GSW_STORY_PROGRESS, STG3_33_03_PEACH_GRODUS)
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 22)
+    IF_INT_LESS_OR_EQUAL(GSW(1703), 24)
             SET_VALUE(LF(0), 1)
         END_IF
     END_IF
@@ -1013,10 +1013,12 @@ static USER_FUNC(check_kou_evt) {
     evtGetValue(event, args[0]);
     value = evtGetValue(event, args[1]);
     result = 0;
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) == STG3_33_01_PEACH_TECS_REQUEST && evtGetValue(NULL, GSWF_AJI_09_UNIFORM_TAKEN) == 1) {
+    // AP: the mod's chapter-3 progress byte GSW(1703): 22 / 24 (vanilla: GSW_STORY_PROGRESS
+    // STG3_33_01_PEACH_TECS_REQUEST / STG3_33_03_PEACH_GRODUS)
+    if (evtGetValue(NULL, GSW(1703)) == 22 && evtGetValue(NULL, GSWF_AJI_09_UNIFORM_TAKEN) == 1) {
         result = 1;
     }
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) == STG3_33_03_PEACH_GRODUS && evtGetValue(NULL, GSWF_AJI_09_PEACH_DRESS_BACK_ON) == 0 &&
+    if (evtGetValue(NULL, GSW(1703)) == 24 && evtGetValue(NULL, GSWF_AJI_09_PEACH_DRESS_BACK_ON) == 0 &&
         value == evtGetValue(NULL, GSWF_AJI_09_CHANGED_IN_BOOTH_1)) {
         result = 1;
     }

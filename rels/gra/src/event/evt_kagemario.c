@@ -93,9 +93,11 @@ static USER_FUNC(check) {
  * 4) and off otherwise.
  */
 USER_FUNC(evt_kagemario_init) {
-    s32 sequence = swByteGet(GSW_ID(GSW_STORY_PROGRESS));
+    // AP: the mod's chapter-4 progress byte GSW(1715), 3..6 (vanilla: GSW_STORY_PROGRESS,
+    // STG4_10_02_TRADING_PLACES..STG4_15_02_BACK_TO_NORMAL)
+    s32 sequence = swByteGet(1715);
 
-    if (sequence >= STG4_10_02_TRADING_PLACES && sequence < STG4_15_02_BACK_TO_NORMAL) {
+    if (sequence >= 3 && sequence < 7) {
         color_change_evt(1);
         evtEntry(evt_check, 0, 0);
     } else {
@@ -132,7 +134,7 @@ EVT_END()
  * disables their control and clears them from the party.
  */
 EVT_BEGIN(evt_usu_kagemario_party_kill)
-    SWITCH(GSW_STORY_PROGRESS)
+    SWITCH(GSW(1714))
         CASE_BETWEEN(STG4_10_02_TRADING_PLACES, STG4_12_01_SUPERBOMBBOMB_FOUND)
             CALL(evt_party_stop, 0)
             CALL(evt_party_set_pos, 0, 0, -1000, 0)

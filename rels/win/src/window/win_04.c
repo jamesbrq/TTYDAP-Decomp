@@ -104,7 +104,7 @@ static s32 item_list[2];
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord clouda_nakama[];
 #else
-EvtWord clouda_nakama[1556];
+EvtWord clouda_nakama[1507];
 #endif
 
 static EvtWord touch_door[39];
@@ -266,7 +266,7 @@ static EVT_BEGIN(meet_clouda)
     CALL(evt_party_run, 0)
     CALL(evt_party_run, 1)
     CALL(evt_mario_key_onoff, 1)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_05_A_SHY_FLURRIE)
+    SET_VALUE(GSW(1702), 10)
     SPAWN_EVENT(meet_clouda2)
     RETURN
 EVT_END()
@@ -348,7 +348,7 @@ EVT_BEGIN(meet_clouda2)
 #endif
     CALL(evt_party_run, 1)
     CALL(evt_mario_key_onoff, 1)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_05_01_FLURRIE_LIVING_ROOM)
+    SET_VALUE(GSW(1702), 11)
     RETURN
 EVT_END()
 
@@ -490,7 +490,7 @@ EVT_BEGIN(clouda_irai)
     WAIT_MS(300)
     CALL(evt_msg_toge, MSG_TOGE_AT_POS, 350, 100, 0)
     CALL(evt_msg_print, 0, STRING("stg2_win_e05_00_15"), 0, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_05_02_FLURRIE_REQUEST)
+    SET_VALUE(GSW(1702), 12)
     SET_VALUE(GSWF_WIN_FLURRIE_REQUEST_ACCEPTED, 1)
     CALL(evt_party_run, 0)
     CALL(evt_party_run, 1)
@@ -655,6 +655,27 @@ static USER_FUNC(fade_alpha) {
 static s32 item_list[] = {
     ITEM_NECKLACE, -1,
 };
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(win_party_evt)
+    IF_INT_EQUAL(GSWF(6078), 0) // skip the spawn once collected (get_item would hang); tail always runs
+        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+        CALL(evt_item_entry, STRING("item01"), LW(3), LW(0), LW(1), LW(2), 16, GSWF(6078), 0)
+        CALL(evt_item_get_item, STRING("item01"))
+        WAIT_MS(800)
+    END_IF
+    SET_VALUE(GSW(1702), 14)
+    SET_VALUE(GSWF(2682), 1)
+    CALL(evt_npc_set_position, STRING("\x83\x4E\x83\x89\x83\x45\x83\x5F"), 0, -1000, 0)
+    CALL(evt_cam3d_evt_off, 300, 11)
+    CALL(evt_mario_key_onoff, 1)
+    CALL(evt_party_run, 0)
+    CALL(evt_snd_bgmon, 512, STRING("BGM_STG2_WIN1"))
+    CALL(evt_snd_bgmoff, 22528)
+    CALL(evt_snd_envon, 272, STRING("ENV_STG2_WIN2"))
+    CALL(evt_snd_env_lpf, 0, 800)
+    RETURN
+EVT_END()
 
 /**
  * Flurrie joins the party (front-door case at STG2_08_SHADOW_SIRENS_LOSE with the necklace): Mario picks the
@@ -1103,21 +1124,8 @@ EVT_BEGIN(clouda_nakama)
 
     // Flurrie joins with the partner lecture, Punio cheers, the story advances and the woods music returns.
     SET_VALUE(LW(8), STRING("クラウダ"))
-    SET_VALUE(LW(9), 5)
-    CALL_CHILD(all_party_lecture)
-    CALL(evt_party_move_pos2, 1, 148, 30, FLOAT(120.0f))
-    CALL(evt_msg_print, 0, STRING("stg2_win_e09_09"), 0, STRING("extparty"))
-    CALL(evt_cam3d_evt_off, 300, EASING_SINE_IN_OUT)
-    SET_VALUE(GSWF_WIN_FLURRIE_JOINED, 1)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_09_FLURRIE_JOINS)
-    CALL(evt_party_run, 0)
-    CALL(evt_party_run, 1)
-    CALL(evt_mario_key_onoff, 1)
-    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_WIN1"))
-    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(5))
-    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_WIN2"))
-    CALL(evt_snd_env_lpf, 0, 800)
-    SET_VALUE(LW(0), 1)
+    SET_VALUE(LW(3), 5)
+    CALL_CHILD(win_party_evt)
     RETURN
 EVT_END()
 
@@ -1126,14 +1134,14 @@ EVT_END()
  * or (after the Sirens' defeat) either asks for the necklace or starts the joining scene clouda_nakama.
  */
 static EVT_BEGIN(touch_door)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG2_05_01_FLURRIE_LIVING_ROOM)
-            CALL_CHILD(clouda_inai)
-        CASE_EQUAL(STG2_05_01_FLURRIE_LIVING_ROOM)
-            CALL_CHILD(clouda_irai)
-        CASE_BETWEEN(STG2_05_02_FLURRIE_REQUEST, STG2_07_MARIO_VS_SHADOW_SIRENS)
-            CALL_CHILD(clouda_irai_ato)
-        CASE_EQUAL(STG2_08_SHADOW_SIRENS_LOSE)
+    SWITCH(GSW(1702))
+    CASE_LESS(11)
+    CALL_CHILD(clouda_inai)
+    CASE_EQUAL(11)
+    CALL_CHILD(clouda_irai)
+    CASE_BETWEEN(12, 12)
+    CALL_CHILD(clouda_irai_ato)
+    CASE_EQUAL(13)
             CALL(evt_mario_check_key_item, ITEM_NECKLACE, LW(0))
             IF_INT_EQUAL(LW(0), 0)
                 CALL_CHILD(clouda_irai_ato)
@@ -1551,25 +1559,25 @@ EVT_BEGIN(win_04_init_evt)
     CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(5))
     CALL(evt_snd_env_lpf, 0, 800)
     CALL(evt_mobj_save_blk, STRING("mobj_save"), -125, 60, -95, 0, 0)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_04_EXTENDING_PLANE_PANEL)
-        SPAWN_EVENT(meet_clouda)
+    IF_INT_EQUAL(GSW(1702), 9)
+    SPAWN_EVENT(meet_clouda)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_05_A_SHY_FLURRIE)
-        SPAWN_EVENT(meet_clouda2)
+    IF_INT_EQUAL(GSW(1702), 10)
+    SPAWN_EVENT(meet_clouda2)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_05_02_FLURRIE_REQUEST)
-        SET_VALUE(LW(0), STRING("w_bero"))
-        CALL_CHILD(bero_case_switch_off)
-        CALL(evt_bero_overwrite, STRING("w_bero"), PTR(bero_witchtrio))
-        SET_VALUE(LW(0), STRING("w_bero"))
-        CALL_CHILD(bero_case_switch_on)
+    IF_INT_EQUAL(GSW(1702), 12)
+    SET_VALUE(LW(0), STRING("w_bero"))
+    CALL_CHILD(bero_case_switch_off)
+    CALL(evt_bero_overwrite, STRING("w_bero"), PTR(bero_witchtrio))
+    SET_VALUE(LW(0), STRING("w_bero"))
+    CALL_CHILD(bero_case_switch_on)
     END_IF
-    IF_INT_LESS_OR_EQUAL(GSW_STORY_PROGRESS, STG2_08_SHADOW_SIRENS_LOSE)
-        SET_VALUE(LW(0), STRING("e_bero"))
-        CALL_CHILD(bero_case_switch_off)
-        CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero"), 0, PTR(touch_door), 0)
+    IF_INT_LESS_OR_EQUAL(GSW(1702), 13)
+    SET_VALUE(LW(0), STRING("e_bero"))
+    CALL_CHILD(bero_case_switch_off)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero"), 0, PTR(touch_door), 0)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_03_02_SEALED_ENTRANCE_2)
+    IF_INT_EQUAL(GSW(1702), 5)
         SPAWN_EVENT(cloud_toujou)
     END_IF
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("hika_"), MAP_OBJ_FLAG_HIDDEN)

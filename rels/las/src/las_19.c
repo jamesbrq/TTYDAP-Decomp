@@ -360,7 +360,7 @@ EVT_END()
 
 /** Event script: the cloud of las_19 was reached; sets the story progress to STG8_08_THE_NEW_PATH. */
 static EVT_BEGIN(cloud_evt)
-    SET_VALUE(GSW_STORY_PROGRESS, STG8_08_THE_NEW_PATH)
+    SET_VALUE(GSW(1708), 10)
     RETURN
 EVT_END()
 
@@ -376,6 +376,49 @@ EVT_BEGIN(las_19_init_evt)
     IF_STR_EQUAL(LW(0), STRING("chgmap_evt"))
         CALL(evt_snd_bgmoff, PSND_FADEOUT)
     ELSE
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+        IF_INT_LESS(GSW(1708), 8)
+        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG8_LST1"))
+        ELSE
+        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG8_LST3"))
+        END_IF
+        END_IF
+        CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG8_LAS1"))
+        CALL(evt_snd_set_rev_mode, 2)
+        SET_VALUE(LW(0), PTR(bero_entry_data))
+        CALL(evt_bero_get_info)
+        IF_INT_LESS(GSW(1708), 10)
+        CALL(evt_cloud_init)
+        CALL(evt_cloud_ent, 0, STRING("S_futa"), STRING("A_futa"), PTR(cloud_evt))
+        ELSE
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_futa"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_hitobj_onoff, STRING("A_futa"), 0, 0)
+        END_IF
+        CALL(evt_bero_get_entername, LW(0))
+        IF_STR_EQUAL(LW(0), STRING("chgmap_evt"))
+        CALL(evt_npc_check_delete, STRING("マホーン１"))
+        SPAWN_EVENT(change_map_evt)
+        ELSE
+        CALL_CHILD(evt_bero_info_run)
+        END_IF
+        IF_INT_LESS(GSWF(6112), 1)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_under"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_hitobj_onoff, STRING("A_under"), 1, 0)
+        CALL(evt_npc_check_delete, STRING("マホーン２"))
+        CALL(evt_npc_check_delete, STRING("マホーン３"))
+        ELSE
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_yuka"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_hitobj_onoff, STRING("A_be"), 1, 0)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_kai_20"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_kai_21"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_kai_22"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_kai_23"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_kai_24"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_npc_check_delete, STRING("マホーン１"))
+        SPAWN_EVENT(hikari_evt)
+        END_IF
+        IF_INT_GREATER_OR_EQUAL(GSWF(6112), 1)
+#else
         IF_INT_LESS(GSW_STORY_PROGRESS, STG8_06_MOVING_PLANETS)
             CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG8_LST1"))
         ELSE
@@ -419,6 +462,7 @@ EVT_BEGIN(las_19_init_evt)
         SPAWN_EVENT(hikari_evt)
     END_IF
     IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG8_06_MOVING_PLANETS)
+#endif
         CALL(evt_mobj_switch_float_blk, STRING("switch1"), 375, -320, -45, STRING(""), 2, PTR(switch1_evt), 0)
         CALL(evt_mobj_switch_float_blk, STRING("switch2"), 450, -320, -45, STRING(""), 0, PTR(switch2_evt), 0)
         IF_INT_EQUAL(GSWF_LAS_19_SWITCH_1_ON, 0)

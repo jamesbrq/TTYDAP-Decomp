@@ -239,7 +239,7 @@ EVT_END()
  * sets the story to STG7_14_ELEVATOR_KEY_B.
  */
 static EVT_BEGIN(evt_item)
-    SET_VALUE(GSW_STORY_PROGRESS, STG7_14_ELEVATOR_KEY_B)
+    SET_VALUE(GSWF(6070), 1)
     RETURN
 EVT_END()
 
@@ -990,7 +990,7 @@ static EVT_BEGIN(kuizu_sekizou)
     CALL_CHILD(sekizou_kaiten2)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("me_mae"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("me_ato"), MAP_OBJ_FLAG_HIDDEN)
-    SET_VALUE(GSW_STORY_PROGRESS, STG7_13_QUIZ_CLEARED)
+    SET_VALUE(GSWF(6069), 1)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_exit_case_evt)
@@ -1027,13 +1027,13 @@ EVT_BEGIN(aji_04_init_evt)
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
     CALL_CHILD(evt_bero_info_run)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG7_13_QUIZ_CLEARED)
-        CALL_CHILD(sekizou_init)
+    IF_INT_LESS(GSWF(6069), 1)
+    CALL_CHILD(sekizou_init)
     ELSE
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("me_mae"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("me_ato"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("me_mae"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("me_ato"), MAP_OBJ_FLAG_HIDDEN)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG7_13_QUIZ_CLEARED)
+    IF_INT_EQUAL(GSWF(6069), 1)
         CALL(evt_item_entry, STRING("dummy"), ITEM_ELEVATOR_KEY_0x1C, 50, 0, 0, ITEM_TYPE_STILL, -1, PTR(evt_item))
     END_IF
     SPAWN_EVENT(evt_emergency)

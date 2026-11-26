@@ -776,8 +776,8 @@ EVT_END()
  * The collision watcher is started only when entering from w_bero_1 or e_bero.
  */
 static EVT_BEGIN(namiyoke_check)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_22_FLOODGATE_HANDLE)
-        SET_VALUE(GSW_STORY_PROGRESS, STG5_29_WAVE_DODGING)
+    IF_INT_EQUAL(GSW(1717), 5)
+    SET_VALUE(GSW(1717), 6)
     END_IF
     CALL(evt_sub_entrymgr_init, LW(9), 15)
     SPAWN_EVENT(namiyoke_init)

@@ -15,6 +15,7 @@
 #include "string.h"
 #include "system.h"
 #include "bom.h"
+#include "bom_ap.h"
 
 typedef void (*voidfunctionptr)(void);
 extern voidfunctionptr _ctors[];
@@ -121,6 +122,7 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
+    ap_apply_area_groups(&ap_bom_area_groups); // AP: the randomizers' battle groups
     relSetEvtAddr("bom_00", bom_00_init_evt);
     relSetEvtAddr("bom_01", bom_01_init_evt);
     relSetEvtAddr("bom_02", bom_02_init_evt);

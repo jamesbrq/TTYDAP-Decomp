@@ -219,7 +219,7 @@ EVT_END()
  * and the door slab (tetu) is down; afterwards the door is already open.
  */
 EVT_BEGIN(bigdoor_event_init)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG5_20_THE_BLUE_BLOCK)
+    IF_INT_LESS(GSWF(6113), 1)
 #if VERSION >= VERSION_JP
         DEBUG_PUT_MSG(STRING("dou_05：扉が開く前の処理"))
 #endif
@@ -285,7 +285,7 @@ EVT_BEGIN(bigdoor_event)
     SET_VALUE(LW(0), STRING("w_bero_3"))
     CALL_CHILD(bero_case_switch_on)
     CALL(evt_hitobj_attr_onoff, 1, 1, STRING("w_bero_3"), HIT_ATTR_NPC_ONLY)
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_20_THE_BLUE_BLOCK)
+    SET_VALUE(GSWF(6113), 1)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     CALL(evt_mario_key_onoff, 1)
     RETURN

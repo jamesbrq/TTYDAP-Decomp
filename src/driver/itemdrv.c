@@ -45,6 +45,8 @@
 #include "party/party_nokonoko.h"
 #include "mario/mario_cam.h"
 #include "eff/n64/eff_hagetaka_flush_n64.h"
+#include "ap/ap.h"
+#include "ap/mod.h"
 
 static void winNameDisp(WinMgrEntry* win);
 static void winNameDisp2(WinMgrEntry* win);
@@ -525,7 +527,10 @@ void itemMain(void) {
 #endif
                 break;
             case ITEM_MODE_GET:
-                itemseq_GetItem(entry);
+                // AP: a Crystal Star's get runs the mod's sequence instead (TTYDAP itemHandleStarstone)
+                if (ap_itemHandleStarstone(entry) != 1) {
+                    itemseq_GetItem(entry);
+                }
                 break;
             case ITEM_MODE_CARRIED:
                 party = partyGetPtr(marioGetPartyId());
@@ -1260,9 +1265,8 @@ static void itemseq_GetItem(ItemEntry* entry) {
             mario->baseSpeed = 0.0f;
             mario->moveDist = 0.0f;
 #endif
-            if (entry->itemId == ITEM_SUPER_BOOTS || entry->itemId == ITEM_ULTRA_BOOTS || entry->itemId == ITEM_SUPER_HAMMER || entry->itemId == ITEM_ULTRA_HAMMER) {
-                entry->flags2 |= ITEM_FLAG2_UPGRADE_GET;
-            }
+            // AP: no upgrade cutscene: the boots and hammers are got like other items (their cutscenes'
+            // data is only in the maps they come from in the vanilla game)
         case 1:
             if (!(entry->flags & ITEM_FLAG_FORCE_GET) || entry->flags & ITEM_FLAG_NOKO_GET) {
                 if (!marioChkItemGetMotion()) {
@@ -1522,7 +1526,7 @@ static void itemseq_GetItem(ItemEntry* entry) {
                 }
             } else {
 #endif
-                pouchRemoveItem(select);
+                ap_pouchRemoveDiscardedItem(select); // AP: the mod's discard handling
                 itemGetItem(entry);
                 entry->flags2 &= ~ITEM_FLAG2_IN_POUCH;
                 entry->itemId = select;

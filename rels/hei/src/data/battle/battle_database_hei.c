@@ -9,6 +9,7 @@
 #include "battle/battle_stage.h"
 #include "battle/battle_stage_object.h"
 #include "driver/npcdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 extern BattleUnitKind unit_gold_chorobon;
 
@@ -319,7 +320,7 @@ static BattleStageData hei_btlstage_data[] = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_01_01, in Petal Meadows: Goomba x2, Spiky Goomba, Paragoomba. */
 static BattleUnitSetup btlparty_hei_hei_01_01_off_1[] = {
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_hei_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -329,7 +330,7 @@ static BattleUnitSetup btlparty_hei_hei_01_01_off_1[] = {
         battle_item_kuriboo, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_hei_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -339,7 +340,7 @@ static BattleUnitSetup btlparty_hei_hei_01_01_off_1[] = {
         battle_item_kuriboo, // itemDropTable
     },
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_hei_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -349,7 +350,7 @@ static BattleUnitSetup btlparty_hei_hei_01_01_off_1[] = {
         battle_item_togekuri, // itemDropTable
     },
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_hei_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -378,7 +379,7 @@ static BattleGroupSetup btlgrp_hei_hei_01_01_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_02_02, in Petal Meadows: Paragoomba, Koopa Troopa. */
 static BattleUnitSetup btlparty_hei_hei_02_02_off_1[] = {
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_hei_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -388,7 +389,7 @@ static BattleUnitSetup btlparty_hei_hei_02_02_off_1[] = {
         battle_item_patakuri, // itemDropTable
     },
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_hei_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -417,7 +418,7 @@ static BattleGroupSetup btlgrp_hei_hei_02_02_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_02_03, in Petal Meadows: Koopa Troopa, Goomba. */
 static BattleUnitSetup btlparty_hei_hei_02_03_off_1[] = {
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_hei_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -427,7 +428,7 @@ static BattleUnitSetup btlparty_hei_hei_02_03_off_1[] = {
         battle_item_nokonoko, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_hei_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -456,7 +457,7 @@ static BattleGroupSetup btlgrp_hei_hei_02_03_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_02_04, in Petal Meadows: Spiky Goomba, Koopa Troopa. */
 static BattleUnitSetup btlparty_hei_hei_02_04_off_1[] = {
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_hei_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -466,7 +467,7 @@ static BattleUnitSetup btlparty_hei_hei_02_04_off_1[] = {
         battle_item_togekuri, // itemDropTable
     },
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_hei_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -495,7 +496,7 @@ static BattleGroupSetup btlgrp_hei_hei_02_04_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_03_01, in Petal Meadows: Bald Cleft x2. */
 static BattleUnitSetup btlparty_hei_hei_03_01_off_1[] = {
     {
-        &unit_sinnosuke, // unitKindParams
+        AP_STUB_hei_unit_sinnosuke, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -505,7 +506,7 @@ static BattleUnitSetup btlparty_hei_hei_03_01_off_1[] = {
         battle_item_sinnosuke, // itemDropTable
     },
     {
-        &unit_sinnosuke, // unitKindParams
+        AP_STUB_hei_unit_sinnosuke, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -533,7 +534,7 @@ static BattleGroupSetup btlgrp_hei_hei_03_01_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_04_01, in Petal Meadows: Paragoomba x3. */
 static BattleUnitSetup btlparty_hei_hei_04_01_off_1[] = {
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_hei_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -543,7 +544,7 @@ static BattleUnitSetup btlparty_hei_hei_04_01_off_1[] = {
         battle_item_patakuri, // itemDropTable
     },
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_hei_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -553,7 +554,7 @@ static BattleUnitSetup btlparty_hei_hei_04_01_off_1[] = {
         battle_item_patakuri, // itemDropTable
     },
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_hei_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -582,7 +583,7 @@ static BattleGroupSetup btlgrp_hei_hei_04_01_off_1 = {
 /** Enemy lineup of formation 2 of BTLNO_HEI_04_01, in Petal Meadows: Paragoomba, Koopa Troopa. */
 static BattleUnitSetup btlparty_hei_hei_04_01_off_2[] = {
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_hei_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -592,7 +593,7 @@ static BattleUnitSetup btlparty_hei_hei_04_01_off_2[] = {
         battle_item_patakuri, // itemDropTable
     },
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_hei_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -621,7 +622,7 @@ static BattleGroupSetup btlgrp_hei_hei_04_01_off_2 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_04_02, in Petal Meadows: Koopa Troopa x2. */
 static BattleUnitSetup btlparty_hei_hei_04_02_off_1[] = {
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_hei_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -631,7 +632,7 @@ static BattleUnitSetup btlparty_hei_hei_04_02_off_1[] = {
         battle_item_nokonoko, // itemDropTable
     },
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_hei_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -660,7 +661,7 @@ static BattleGroupSetup btlgrp_hei_hei_04_02_off_1 = {
 /** Enemy lineup of formation 2 of BTLNO_HEI_04_02, in Petal Meadows: Koopa Troopa x3. */
 static BattleUnitSetup btlparty_hei_hei_04_02_off_2[] = {
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_hei_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -670,7 +671,7 @@ static BattleUnitSetup btlparty_hei_hei_04_02_off_2[] = {
         battle_item_nokonoko, // itemDropTable
     },
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_hei_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -680,7 +681,7 @@ static BattleUnitSetup btlparty_hei_hei_04_02_off_2[] = {
         battle_item_nokonoko, // itemDropTable
     },
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_hei_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -709,7 +710,7 @@ static BattleGroupSetup btlgrp_hei_hei_04_02_off_2 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_05_01, in Petal Meadows: Bristle x2. */
 static BattleUnitSetup btlparty_hei_hei_05_01_off_1[] = {
     {
-        &unit_togedaruma, // unitKindParams
+        AP_STUB_hei_unit_togedaruma, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -719,7 +720,7 @@ static BattleUnitSetup btlparty_hei_hei_05_01_off_1[] = {
         battle_item_togedaruma, // itemDropTable
     },
     {
-        &unit_togedaruma, // unitKindParams
+        AP_STUB_hei_unit_togedaruma, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -747,7 +748,7 @@ static BattleGroupSetup btlgrp_hei_hei_05_01_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_06_02, in Petal Meadows: Koopa Troopa, Spiky Goomba. */
 static BattleUnitSetup btlparty_hei_hei_06_02_off_1[] = {
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_hei_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -757,7 +758,7 @@ static BattleUnitSetup btlparty_hei_hei_06_02_off_1[] = {
         battle_item_nokonoko, // itemDropTable
     },
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_hei_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -786,7 +787,7 @@ static BattleGroupSetup btlgrp_hei_hei_06_02_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_06_03, in Petal Meadows: Paragoomba, Koopa Troopa x2. */
 static BattleUnitSetup btlparty_hei_hei_06_03_off_1[] = {
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_hei_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -796,7 +797,7 @@ static BattleUnitSetup btlparty_hei_hei_06_03_off_1[] = {
         battle_item_patakuri, // itemDropTable
     },
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_hei_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -806,7 +807,7 @@ static BattleUnitSetup btlparty_hei_hei_06_03_off_1[] = {
         battle_item_nokonoko, // itemDropTable
     },
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_hei_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -835,7 +836,7 @@ static BattleGroupSetup btlgrp_hei_hei_06_03_off_1 = {
 /** Enemy lineup of formation 2 of BTLNO_HEI_06_03, in Petal Meadows: Paragoomba x2, Koopa Troopa. */
 static BattleUnitSetup btlparty_hei_hei_06_03_off_2[] = {
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_hei_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -845,7 +846,7 @@ static BattleUnitSetup btlparty_hei_hei_06_03_off_2[] = {
         battle_item_patakuri, // itemDropTable
     },
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_hei_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -855,7 +856,7 @@ static BattleUnitSetup btlparty_hei_hei_06_03_off_2[] = {
         battle_item_patakuri, // itemDropTable
     },
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_hei_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -884,7 +885,7 @@ static BattleGroupSetup btlgrp_hei_hei_06_03_off_2 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_07_01, in Petal Meadows: Cleft x4. */
 static BattleUnitSetup btlparty_hei_hei_07_01_off_1[] = {
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_hei_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -894,7 +895,7 @@ static BattleUnitSetup btlparty_hei_hei_07_01_off_1[] = {
         battle_item_monochrome_sinemon, // itemDropTable
     },
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_hei_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -904,7 +905,7 @@ static BattleUnitSetup btlparty_hei_hei_07_01_off_1[] = {
         battle_item_monochrome_sinemon, // itemDropTable
     },
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_hei_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -914,7 +915,7 @@ static BattleUnitSetup btlparty_hei_hei_07_01_off_1[] = {
         battle_item_monochrome_sinemon, // itemDropTable
     },
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_hei_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -942,7 +943,7 @@ static BattleGroupSetup btlgrp_hei_hei_07_01_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_08_01 and BTLNO_HEI_08_02, in Petal Meadows: Fuzzy x4. */
 static BattleUnitSetup btlparty_hei_hei_08_01_off_1[] = {
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -952,7 +953,7 @@ static BattleUnitSetup btlparty_hei_hei_08_01_off_1[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -962,7 +963,7 @@ static BattleUnitSetup btlparty_hei_hei_08_01_off_1[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -972,7 +973,7 @@ static BattleUnitSetup btlparty_hei_hei_08_01_off_1[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1000,7 +1001,7 @@ static BattleGroupSetup btlgrp_hei_hei_08_01_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_09_01, in Petal Meadows: Fuzzy x2. */
 static BattleUnitSetup btlparty_hei_hei_09_01_off_1[] = {
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1010,7 +1011,7 @@ static BattleUnitSetup btlparty_hei_hei_09_01_off_1[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1039,7 +1040,7 @@ static BattleGroupSetup btlgrp_hei_hei_09_01_off_1 = {
 /** Enemy lineup of formation 2 of BTLNO_HEI_09_01, in Petal Meadows: Fuzzy x3. */
 static BattleUnitSetup btlparty_hei_hei_09_01_off_2[] = {
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1049,7 +1050,7 @@ static BattleUnitSetup btlparty_hei_hei_09_01_off_2[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1059,7 +1060,7 @@ static BattleUnitSetup btlparty_hei_hei_09_01_off_2[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1088,7 +1089,7 @@ static BattleGroupSetup btlgrp_hei_hei_09_01_off_2 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_09_03, in Petal Meadows: Fuzzy x2. */
 static BattleUnitSetup btlparty_hei_hei_09_03_off_1[] = {
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1098,7 +1099,7 @@ static BattleUnitSetup btlparty_hei_hei_09_03_off_1[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1127,7 +1128,7 @@ static BattleGroupSetup btlgrp_hei_hei_09_03_off_1 = {
 /** Enemy lineup of formation 2 of BTLNO_HEI_09_03, in Petal Meadows: Fuzzy x3. */
 static BattleUnitSetup btlparty_hei_hei_09_03_off_2[] = {
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1137,7 +1138,7 @@ static BattleUnitSetup btlparty_hei_hei_09_03_off_2[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1147,7 +1148,7 @@ static BattleUnitSetup btlparty_hei_hei_09_03_off_2[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1176,7 +1177,7 @@ static BattleGroupSetup btlgrp_hei_hei_09_03_off_2 = {
 // The initial group contains only Gold Fuzzy; its damage event summons the horde later.
 static BattleUnitSetup btlparty_hei_hei_10_01_off_1[] = {
     {
-        &unit_gold_chorobon, // unitKindParams
+        AP_STUB_hei_unit_gold_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1204,7 +1205,7 @@ static BattleGroupSetup btlgrp_hei_hei_10_01_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_11_01, in Petal Meadows: Fuzzy x2. */
 static BattleUnitSetup btlparty_hei_hei_11_01_off_1[] = {
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1214,7 +1215,7 @@ static BattleUnitSetup btlparty_hei_hei_11_01_off_1[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1243,7 +1244,7 @@ static BattleGroupSetup btlgrp_hei_hei_11_01_off_1 = {
 /** Enemy lineup of formation 2 of BTLNO_HEI_11_01, in Petal Meadows: Fuzzy x3. */
 static BattleUnitSetup btlparty_hei_hei_11_01_off_2[] = {
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1253,7 +1254,7 @@ static BattleUnitSetup btlparty_hei_hei_11_01_off_2[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1263,7 +1264,7 @@ static BattleUnitSetup btlparty_hei_hei_11_01_off_2[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1292,7 +1293,7 @@ static BattleGroupSetup btlgrp_hei_hei_11_01_off_2 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_11_03, in Petal Meadows: Fuzzy x2. */
 static BattleUnitSetup btlparty_hei_hei_11_03_off_1[] = {
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1302,7 +1303,7 @@ static BattleUnitSetup btlparty_hei_hei_11_03_off_1[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1331,7 +1332,7 @@ static BattleGroupSetup btlgrp_hei_hei_11_03_off_1 = {
 /** Enemy lineup of formation 2 of BTLNO_HEI_11_03, in Petal Meadows: Fuzzy x3. */
 static BattleUnitSetup btlparty_hei_hei_11_03_off_2[] = {
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1341,7 +1342,7 @@ static BattleUnitSetup btlparty_hei_hei_11_03_off_2[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1351,7 +1352,7 @@ static BattleUnitSetup btlparty_hei_hei_11_03_off_2[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1380,7 +1381,7 @@ static BattleGroupSetup btlgrp_hei_hei_11_03_off_2 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_12_01 and BTLNO_HEI_12_02, in Petal Meadows: Fuzzy x4. */
 static BattleUnitSetup btlparty_hei_hei_12_01_off_1[] = {
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1390,7 +1391,7 @@ static BattleUnitSetup btlparty_hei_hei_12_01_off_1[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1400,7 +1401,7 @@ static BattleUnitSetup btlparty_hei_hei_12_01_off_1[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1410,7 +1411,7 @@ static BattleUnitSetup btlparty_hei_hei_12_01_off_1[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_hei_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1438,7 +1439,7 @@ static BattleGroupSetup btlgrp_hei_hei_12_01_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_13_02, in Petal Meadows: Goomba, Spiky Goomba. */
 static BattleUnitSetup btlparty_hei_hei_13_02_off_1[] = {
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_hei_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1448,7 +1449,7 @@ static BattleUnitSetup btlparty_hei_hei_13_02_off_1[] = {
         battle_item_kuriboo, // itemDropTable
     },
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_hei_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1477,7 +1478,7 @@ static BattleGroupSetup btlgrp_hei_hei_13_02_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_13_02, in Petal Meadows: Goomba x3. */
 static BattleUnitSetup btlparty_hei_hei_13_02_on_1[] = {
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_hei_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1487,7 +1488,7 @@ static BattleUnitSetup btlparty_hei_hei_13_02_on_1[] = {
         battle_item_kuriboo, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_hei_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1497,7 +1498,7 @@ static BattleUnitSetup btlparty_hei_hei_13_02_on_1[] = {
         battle_item_kuriboo, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_hei_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1526,7 +1527,7 @@ static BattleGroupSetup btlgrp_hei_hei_13_02_on_1 = {
 /** Enemy lineup of formation 2 of BTLNO_HEI_13_02, in Petal Meadows: Goomba x4. */
 static BattleUnitSetup btlparty_hei_hei_13_02_on_2[] = {
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_hei_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1536,7 +1537,7 @@ static BattleUnitSetup btlparty_hei_hei_13_02_on_2[] = {
         battle_item_kuriboo, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_hei_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1546,7 +1547,7 @@ static BattleUnitSetup btlparty_hei_hei_13_02_on_2[] = {
         battle_item_kuriboo, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_hei_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1556,7 +1557,7 @@ static BattleUnitSetup btlparty_hei_hei_13_02_on_2[] = {
         battle_item_kuriboo, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_hei_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1585,7 +1586,7 @@ static BattleGroupSetup btlgrp_hei_hei_13_02_on_2 = {
 /** Enemy lineup of formation 3 of BTLNO_HEI_13_02, in Petal Meadows: Goomba x5. */
 static BattleUnitSetup btlparty_hei_hei_13_02_on_3[] = {
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_hei_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1595,7 +1596,7 @@ static BattleUnitSetup btlparty_hei_hei_13_02_on_3[] = {
         battle_item_kuriboo, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_hei_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1605,7 +1606,7 @@ static BattleUnitSetup btlparty_hei_hei_13_02_on_3[] = {
         battle_item_kuriboo, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_hei_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1615,7 +1616,7 @@ static BattleUnitSetup btlparty_hei_hei_13_02_on_3[] = {
         battle_item_kuriboo, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_hei_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1625,7 +1626,7 @@ static BattleUnitSetup btlparty_hei_hei_13_02_on_3[] = {
         battle_item_kuriboo, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_hei_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1654,7 +1655,7 @@ static BattleGroupSetup btlgrp_hei_hei_13_02_on_3 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_13_03, in Petal Meadows: Spiky Goomba x2. */
 static BattleUnitSetup btlparty_hei_hei_13_03_off_1[] = {
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_hei_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1664,7 +1665,7 @@ static BattleUnitSetup btlparty_hei_hei_13_03_off_1[] = {
         battle_item_togekuri, // itemDropTable
     },
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_hei_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1693,7 +1694,7 @@ static BattleGroupSetup btlgrp_hei_hei_13_03_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_13_03, in Petal Meadows: Spiky Goomba x2. */
 static BattleUnitSetup btlparty_hei_hei_13_03_on_1[] = {
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_hei_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1703,7 +1704,7 @@ static BattleUnitSetup btlparty_hei_hei_13_03_on_1[] = {
         battle_item_togekuri, // itemDropTable
     },
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_hei_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1732,7 +1733,7 @@ static BattleGroupSetup btlgrp_hei_hei_13_03_on_1 = {
 /** Enemy lineup of formation 2 of BTLNO_HEI_13_03, in Petal Meadows: Spiky Goomba x3. */
 static BattleUnitSetup btlparty_hei_hei_13_03_on_2[] = {
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_hei_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1742,7 +1743,7 @@ static BattleUnitSetup btlparty_hei_hei_13_03_on_2[] = {
         battle_item_togekuri, // itemDropTable
     },
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_hei_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1752,7 +1753,7 @@ static BattleUnitSetup btlparty_hei_hei_13_03_on_2[] = {
         battle_item_togekuri, // itemDropTable
     },
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_hei_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1781,7 +1782,7 @@ static BattleGroupSetup btlgrp_hei_hei_13_03_on_2 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_13_04, in Petal Meadows: Paragoomba x2. */
 static BattleUnitSetup btlparty_hei_hei_13_04_off_1[] = {
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_hei_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1791,7 +1792,7 @@ static BattleUnitSetup btlparty_hei_hei_13_04_off_1[] = {
         battle_item_patakuri, // itemDropTable
     },
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_hei_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1820,7 +1821,7 @@ static BattleGroupSetup btlgrp_hei_hei_13_04_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_HEI_13_04, in Petal Meadows: Paragoomba x2. */
 static BattleUnitSetup btlparty_hei_hei_13_04_on_1[] = {
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_hei_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1830,7 +1831,7 @@ static BattleUnitSetup btlparty_hei_hei_13_04_on_1[] = {
         battle_item_patakuri, // itemDropTable
     },
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_hei_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1859,7 +1860,7 @@ static BattleGroupSetup btlgrp_hei_hei_13_04_on_1 = {
 /** Enemy lineup of formation 2 of BTLNO_HEI_13_04, in Petal Meadows: Paragoomba x4. */
 static BattleUnitSetup btlparty_hei_hei_13_04_on_2[] = {
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_hei_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1869,7 +1870,7 @@ static BattleUnitSetup btlparty_hei_hei_13_04_on_2[] = {
         battle_item_patakuri, // itemDropTable
     },
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_hei_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1879,7 +1880,7 @@ static BattleUnitSetup btlparty_hei_hei_13_04_on_2[] = {
         battle_item_patakuri, // itemDropTable
     },
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_hei_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1889,7 +1890,7 @@ static BattleUnitSetup btlparty_hei_hei_13_04_on_2[] = {
         battle_item_patakuri, // itemDropTable
     },
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_hei_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2433,3 +2434,55 @@ NpcTerritoryInfo btl_hei_setup_no_tbl[] = {
 #endif
     {0},
 };
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "hei_ap.h"
+
+static BattleGroupSetup* const ap_groups[] = {
+    &btlgrp_hei_hei_01_01_off_1,
+    &btlgrp_hei_hei_02_02_off_1,
+    &btlgrp_hei_hei_02_03_off_1,
+    &btlgrp_hei_hei_02_04_off_1,
+    &btlgrp_hei_hei_03_01_off_1,
+    &btlgrp_hei_hei_04_01_off_1,
+    &btlgrp_hei_hei_04_01_off_2,
+    &btlgrp_hei_hei_04_02_off_1,
+    &btlgrp_hei_hei_04_02_off_2,
+    &btlgrp_hei_hei_05_01_off_1,
+    &btlgrp_hei_hei_06_02_off_1,
+    &btlgrp_hei_hei_06_03_off_1,
+    &btlgrp_hei_hei_06_03_off_2,
+    &btlgrp_hei_hei_07_01_off_1,
+    &btlgrp_hei_hei_08_01_off_1,
+    &btlgrp_hei_hei_09_01_off_1,
+    &btlgrp_hei_hei_09_01_off_2,
+    &btlgrp_hei_hei_09_03_off_1,
+    &btlgrp_hei_hei_09_03_off_2,
+    &btlgrp_hei_hei_11_01_off_1,
+    &btlgrp_hei_hei_11_01_off_2,
+    &btlgrp_hei_hei_11_03_off_1,
+    &btlgrp_hei_hei_11_03_off_2,
+    &btlgrp_hei_hei_12_01_off_1,
+    &btlgrp_hei_hei_13_02_off_1,
+    &btlgrp_hei_hei_13_02_on_1,
+    &btlgrp_hei_hei_13_02_on_2,
+    &btlgrp_hei_hei_13_02_on_3,
+    &btlgrp_hei_hei_13_03_off_1,
+    &btlgrp_hei_hei_13_03_on_1,
+    &btlgrp_hei_hei_13_03_on_2,
+    &btlgrp_hei_hei_13_04_off_1,
+    &btlgrp_hei_hei_13_04_on_1,
+    &btlgrp_hei_hei_13_04_on_2,
+};
+
+static BattleGroupSetup* const ap_boss_groups[] = {
+    &btlgrp_hei_hei_10_01_off_1,
+};
+
+static NpcBattleSelect* const ap_boss_setups[] = {
+    btlgrpsel_hei_btlno_hei_10_01_off,
+};
+
+const ApAreaGroups ap_hei_area_groups = {ap_groups, 107, 140, ap_boss_groups, ap_boss_setups, 4, 4};
+/* AP: end of battle groups */

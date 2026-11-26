@@ -82,7 +82,7 @@ static EvtWord fmario_entry_event[24];
 static EvtWord dead_event_fmario_down[53];
 static EvtWord dead_event_fmario[198];
 static EvtWord damage_event_fmario[22];
-static EvtWord phase_event_fmario[VERSION_PICK(400, 403)];
+static EvtWord phase_event_fmario[403];
 static EvtWord attack_event_fmario[60];
 static EvtWord jump_attack_voice[36];
 static EvtWord marioAttackEvent_NormalJump[344];
@@ -825,7 +825,7 @@ static EVT_BEGIN(phase_event_fmario)
     CALL(btlevtcmd_CheckPhase, LW(0), BATTLE_PHASE_BEFORE_PLAYER)
     IF_INT_NOT_EQUAL(LW(0), 0)
         CALL(btlevtcmd_get_turn, LW(0))
-        IF_INT_EQUAL(LW(0), 3)
+        IF_INT_EQUAL(0, 1)
             CALL(btlevtcmd_StatusWindowOnOff, STATUS_WINDOW_EVENT_OFF)
 
             // Vivian says she is sorry to her sister but Mario has been the only one kind to her.

@@ -70,7 +70,8 @@ void pouchInit(void) {
 
     // BUG: allocates a new PouchData without checking for or freeing the old one. pouchInit runs at boot
     // (marioInit) and again when a new file starts (stg0_00_init), so the first block is leaked.
-    mpp = __memAlloc(HEAP_DEFAULT, sizeof(PouchData));
+    // AP: the fix: reuse the block when there is one
+    mpp = mpp != NULL ? mpp : __memAlloc(HEAP_DEFAULT, sizeof(PouchData));
     memset(mpp, 0, sizeof(PouchData));
     for (i = 0; i < MAX_KEY_ITEMS; i++) {
         mpp->keyItems[i] = ITEM_NULL;
@@ -361,7 +362,7 @@ BOOL addTail(ItemType type) {
  * Boots and hammers set the jump/hammer level, badges set their found flag (GSWF id - 0x70),
  * and both join a list. Returns FALSE when the list is full or the id is not a pouch item.
  */
-BOOL pouchGetItem(ItemType type) {
+BOOL ap_vanilla_pouchGetItem(ItemType type) {
     s32 party;
 
     if (type == ITEM_COIN) {
@@ -439,6 +440,17 @@ BOOL pouchGetItem(ItemType type) {
     return addHead(type);
 }
 
+/** AP: the mod's hook on pouchGetItem (ap/dol_hooks.txt; set by the mod, NULL before). */
+BOOL (*ap_hook_pouchGetItem)(ItemType type) = NULL;
+
+/** AP: the mod's hook when it is set (pouchGetItemHook), else the game's pouchGetItem (ap_vanilla_pouchGetItem). */
+BOOL pouchGetItem(ItemType type) {
+    if (ap_hook_pouchGetItem != NULL) {
+        return ap_hook_pouchGetItem(type);
+    }
+    return ap_vanilla_pouchGetItem(type);
+}
+
 /** Whether pouchGetItem would accept type: counter items always, list items when their list has room. */
 // Original name, place and size from the JP demo's link map (UNUSED there, 0x158 bytes): nothing calls it, so
 // the linker strips it; this body (NWPlayer123's) compiles to that size.
@@ -465,7 +477,7 @@ BOOL pouchGetItemCheck(ItemType type) {
 }
 
 /** How many copies of an item, key item or badge Mario carries (stored items do not count); 0 for other ids. */
-s32 pouchCheckItem(u32 itemId) {
+s32 ap_vanilla_pouchCheckItem(u32 itemId) {
     s32 id = itemId;
     s32 i;
     u32 itemCnt;
@@ -500,6 +512,17 @@ s32 pouchCheckItem(u32 itemId) {
     return 0;
 }
 
+/** AP: the mod's hook on pouchCheckItem (ap/dol_hooks.txt; set by the mod, NULL before). */
+s32 (*ap_hook_pouchCheckItem)(u32 itemId) = NULL;
+
+/** AP: the mod's hook when it is set (pouchCheckItemHook), else the game's pouchCheckItem (ap_vanilla_pouchCheckItem). */
+s32 pouchCheckItem(u32 itemId) {
+    if (ap_hook_pouchCheckItem != NULL) {
+        return ap_hook_pouchCheckItem(itemId);
+    }
+    return ap_vanilla_pouchCheckItem(itemId);
+}
+
 /** Clears slot i of a list (and of its parallel worn-badge list, if any) and moves the later slots up one. */
 static inline void pouchShift(s16* table1, s16* table2, int i, s32 maximum) {
     table1[i] = ITEM_NULL;
@@ -517,7 +540,7 @@ static inline void pouchShift(s16* table1, s16* table2, int i, s32 maximum) {
 }
 
 /** Removes the first copy of an item, key item or badge from its list and closes the gap; FALSE if Mario lacks it. */
-BOOL pouchRemoveItem(ItemType type) {
+BOOL ap_vanilla_pouchRemoveItem(ItemType type) {
     s16* table1;
     s16* table2;
     s32 maximum;
@@ -537,6 +560,17 @@ BOOL pouchRemoveItem(ItemType type) {
     }
 
     return 0;
+}
+
+/** AP: the mod's hook on pouchRemoveItem (ap/dol_hooks.txt; set by the mod, NULL before). */
+BOOL (*ap_hook_pouchRemoveItem)(ItemType type) = NULL;
+
+/** AP: the mod's hook when it is set (pouchRemoveItemHook), else the game's pouchRemoveItem (ap_vanilla_pouchRemoveItem). */
+BOOL pouchRemoveItem(ItemType type) {
+    if (ap_hook_pouchRemoveItem != NULL) {
+        return ap_hook_pouchRemoveItem(type);
+    }
+    return ap_vanilla_pouchRemoveItem(type);
 }
 
 /**
@@ -1598,7 +1632,7 @@ void pouchSetKpaScore(u32 score) {
  * sets its bit in starPowersObtained and raises the Star Power maximum to 100 per star (capped at 800).
  * The first star also sets the saved audience size to 2.
  */
-void pouchGetStarStone(u32 id) {
+void ap_vanilla_pouchGetStarStone(u32 id) {
     if (!mpp->starPowersObtained) {
         mpp->audienceCount = 2.0f;
     }
@@ -1610,6 +1644,18 @@ void pouchGetStarStone(u32 id) {
     if (mpp->maximumSP > 800) {
         mpp->maximumSP = 800;
     }
+}
+
+/** AP: the mod's hook on pouchGetStarStone (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_pouchGetStarStone)(u32 id) = NULL;
+
+/** AP: the mod's hook when it is set (SetMaxSP), else the game's pouchGetStarStone (ap_vanilla_pouchGetStarStone). */
+void pouchGetStarStone(u32 id) {
+    if (ap_hook_pouchGetStarStone != NULL) {
+        ap_hook_pouchGetStarStone(id);
+        return;
+    }
+    ap_vanilla_pouchGetStarStone(id);
 }
 
 /** Number of mails received so far (bits set among the first 99 of emailReceivedFlags). */

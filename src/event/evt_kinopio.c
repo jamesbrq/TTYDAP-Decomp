@@ -20,6 +20,7 @@
 #include "pmario_sound.h"
 #include <string.h>
 #include "evt/evt_kinopio.h"
+#include "seq/seq_mapchange.h"
 #include "data_tables.h"
 #include "eff/eff_magic1_n64.h"
 #include "libc_decls.h"
@@ -239,7 +240,10 @@ static USER_FUNC(breakfast) {
     if (item == NULL || !(item->flags & ITEM_FLAG_ACTIVE)) {
         KinopioData* w = *wp;
         if (w->breakfastItem != 0) {
-            itemEntry(w->breakfastPos.x, w->breakfastPos.y, w->breakfastPos.z, "breakfast", w->breakfastItem, ITEM_TYPE_STILL, -1, NULL);
+            // AP: each inn's breakfast is a check: taking it sets its flag (Poshley Heights GSWF(6110),
+            // Fahr Outpost GSWF(6111), else Twilight Town's GSWF(6106))
+            s32 flag = !strcmp(_next_map, "pik_04") ? GSWF(6110) : !strcmp(_next_map, "bom_02") ? GSWF(6111) : GSWF(6106);
+            itemEntry(w->breakfastPos.x, w->breakfastPos.y, w->breakfastPos.z, "breakfast", w->breakfastItem, ITEM_TYPE_STILL, flag, NULL);
         }
     }
     return EVT_RETURN_DONE;

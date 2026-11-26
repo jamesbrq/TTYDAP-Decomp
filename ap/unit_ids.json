@@ -1,0 +1,704 @@
+{
+ "_comment": [
+  "Unit ids of the AP mod's enemy/boss randomizer (TTYDAP include/ttyd/battle_unit.h GetUnitKindById) and the",
+  "area whose decomp object each unit pack is built from (ap/tools/unit_packs.py). The chosen copies were checked",
+  "against custom.rel/custom2.rel, which they replace (2026-11-25): every unit symbol matched.",
+  "extras: other symbols the mod patches (boss_script.cpp). The decomp keeps them static, so each is named by its unit and local symbol; packs holding that unit list it as id 0x100 + index, as the unit's address plus the local's offset in the same section (TTYDAP include/unit_packs.h Extra). Checked against custom2.rel's copies."
+ ],
+ "units": {
+  "0x01": {
+   "symbol": "unit_kuriboo",
+   "area": "gon"
+  },
+  "0x02": {
+   "symbol": "unit_patakuri",
+   "area": "gon"
+  },
+  "0x03": {
+   "symbol": "unit_togekuri",
+   "area": "hei"
+  },
+  "0x04": {
+   "symbol": "unit_hinnya",
+   "area": "jon"
+  },
+  "0x05": {
+   "symbol": "unit_hannya",
+   "area": "jon"
+  },
+  "0x06": {
+   "symbol": "unit_boss_kanbu1",
+   "area": "gor"
+  },
+  "0x07": {
+   "symbol": "unit_monban",
+   "area": "gor"
+  },
+  "0x08": {
+   "symbol": "unit_boss_gesso",
+   "area": "tik"
+  },
+  "0x09": {
+   "symbol": "unit_boss_gesso_left_arm",
+   "area": "tik"
+  },
+  "0x0A": {
+   "symbol": "unit_boss_gesso_right_arm",
+   "area": "tik"
+  },
+  "0x0B": {
+   "symbol": "unit_togenoko",
+   "area": "tik"
+  },
+  "0x0C": {
+   "symbol": "unit_kamec",
+   "area": "tik"
+  },
+  "0x0D": {
+   "symbol": "unit_kamec_bunsin",
+   "area": "tik"
+  },
+  "0x0E": {
+   "symbol": "unit_nokonoko",
+   "area": "gon"
+  },
+  "0x0F": {
+   "symbol": "unit_patapata",
+   "area": "gon"
+  },
+  "0x10": {
+   "symbol": "unit_chorobon",
+   "area": "hei"
+  },
+  "0x11": {
+   "symbol": "unit_honenoko",
+   "area": "gon"
+  },
+  "0x12": {
+   "symbol": "unit_sinnosuke",
+   "area": "hei"
+  },
+  "0x13": {
+   "symbol": "unit_togedaruma",
+   "area": "hei"
+  },
+  "0x14": {
+   "symbol": "unit_gold_chorobon",
+   "area": "hei"
+  },
+  "0x15": {
+   "symbol": "unit_chorobon_gundan",
+   "area": "hei"
+  },
+  "0x16": {
+   "symbol": "unit_red_honenoko",
+   "area": "gon"
+  },
+  "0x17": {
+   "symbol": "unit_boss_gonbaba",
+   "area": "gon"
+  },
+  "0x18": {
+   "symbol": "unit_monochrome_kurokumorn",
+   "area": "jon"
+  },
+  "0x19": {
+   "symbol": "unit_monochrome_pakkun",
+   "area": "mri"
+  },
+  "0x1A": {
+   "symbol": "unit_monochrome_sinemon",
+   "area": "hei"
+  },
+  "0x1B": {
+   "symbol": "unit_piders",
+   "area": "mri"
+  },
+  "0x1C": {
+   "symbol": "unit_gundan_zako",
+   "area": "aji"
+  },
+  "0x1D": {
+   "symbol": "unit_barriern",
+   "area": "mri"
+  },
+  "0x1E": {
+   "symbol": "unit_barriern_satellite",
+   "area": "aji"
+  },
+  "0x1F": {
+   "symbol": "unit_boss_majolyne",
+   "area": "win"
+  },
+  "0x20": {
+   "symbol": "unit_boss_marilyn",
+   "area": "win"
+  },
+  "0x21": {
+   "symbol": "unit_boss_vivian",
+   "area": "win"
+  },
+  "0x22": {
+   "symbol": "unit_boss_magnum_battender",
+   "area": "mri"
+  },
+  "0x23": {
+   "symbol": "unit_boss_rocket_punch",
+   "area": "mri"
+  },
+  "0x24": {
+   "symbol": "unit_kurikuri",
+   "area": "tou2"
+  },
+  "0x25": {
+   "symbol": "unit_nokonoko_fighter",
+   "area": "tou2"
+  },
+  "0x26": {
+   "symbol": "unit_patapata_fighter",
+   "area": "tou2"
+  },
+  "0x27": {
+   "symbol": "unit_sambo",
+   "area": "eki"
+  },
+  "0x28": {
+   "symbol": "unit_jyugem",
+   "area": "jon"
+  },
+  "0x29": {
+   "symbol": "unit_togezo",
+   "area": "jon"
+  },
+  "0x2A": {
+   "symbol": "unit_hyper_sinnosuke",
+   "area": "tou2"
+  },
+  "0x2B": {
+   "symbol": "unit_bomhei",
+   "area": "jon"
+  },
+  "0x2C": {
+   "symbol": "unit_borodo",
+   "area": "jon"
+  },
+  "0x2D": {
+   "symbol": "unit_borodo_king",
+   "area": "tou2"
+  },
+  "0x2E": {
+   "symbol": "unit_crimson_togemet",
+   "area": "tou2"
+  },
+  "0x2F": {
+   "symbol": "unit_ura_noko",
+   "area": "jon"
+  },
+  "0x30": {
+   "symbol": "unit_ura_pata",
+   "area": "tou2"
+  },
+  "0x31": {
+   "symbol": "unit_kamec_red",
+   "area": "tou2"
+  },
+  "0x32": {
+   "symbol": "unit_kamec_red_bunsin",
+   "area": "tou2"
+  },
+  "0x33": {
+   "symbol": "unit_kamec_white",
+   "area": "tou2"
+  },
+  "0x34": {
+   "symbol": "unit_kamec_white_bunsin",
+   "area": "tou2"
+  },
+  "0x35": {
+   "symbol": "unit_kamec_green",
+   "area": "tou2"
+  },
+  "0x36": {
+   "symbol": "unit_kamec_green_bunsin",
+   "area": "tou2"
+  },
+  "0x37": {
+   "symbol": "unit_dark_keeper",
+   "area": "jon"
+  },
+  "0x38": {
+   "symbol": "unit_hammer_bros",
+   "area": "tou2"
+  },
+  "0x39": {
+   "symbol": "unit_boomerang_bros",
+   "area": "tou2"
+  },
+  "0x3A": {
+   "symbol": "unit_fire_bros",
+   "area": "tou2"
+  },
+  "0x3B": {
+   "symbol": "unit_burst_wanwan",
+   "area": "jon"
+  },
+  "0x3C": {
+   "symbol": "unit_togenoko_ace",
+   "area": "jon"
+  },
+  "0x3D": {
+   "symbol": "unit_iron_sinemon",
+   "area": "tou2"
+  },
+  "0x3E": {
+   "symbol": "unit_iron_sinemon2",
+   "area": "tou2"
+  },
+  "0x3F": {
+   "symbol": "unit_boss_koopa_tou",
+   "area": "tou2"
+  },
+  "0x40": {
+   "symbol": "unit_boss_champion",
+   "area": "tou2"
+  },
+  "0x41": {
+   "symbol": "unit_boss_macho_gance",
+   "area": "tou2"
+  },
+  "0x42": {
+   "symbol": "unit_hyper_kuriboo",
+   "area": "gra"
+  },
+  "0x43": {
+   "symbol": "unit_hyper_patakuri",
+   "area": "gra"
+  },
+  "0x44": {
+   "symbol": "unit_hyper_togekuri",
+   "area": "gra"
+  },
+  "0x45": {
+   "symbol": "unit_pansy",
+   "area": "gra"
+  },
+  "0x46": {
+   "symbol": "unit_twinkling_pansy",
+   "area": "gra"
+  },
+  "0x47": {
+   "symbol": "unit_hyper_sinemon",
+   "area": "gra"
+  },
+  "0x48": {
+   "symbol": "unit_met",
+   "area": "jin"
+  },
+  "0x49": {
+   "symbol": "unit_togemet",
+   "area": "jin"
+  },
+  "0x4A": {
+   "symbol": "unit_basabasa",
+   "area": "jin"
+  },
+  "0x4B": {
+   "symbol": "unit_teresa",
+   "area": "jin"
+  },
+  "0x4C": {
+   "symbol": "unit_atmic_teresa",
+   "area": "jin"
+  },
+  "0x4D": {
+   "symbol": "unit_boss_rampell",
+   "area": "jin"
+  },
+  "0x4E": {
+   "symbol": "unit_faker_mario_gra",
+   "area": "gra"
+  },
+  "0x4F": {
+   "symbol": "unit_faker_mario",
+   "area": "jin"
+  },
+  "0x50": {
+   "symbol": "unit_gullible_christine",
+   "area": "jin"
+  },
+  "0x51": {
+   "symbol": "unit_gullible_nokotarou",
+   "area": "jin"
+  },
+  "0x52": {
+   "symbol": "unit_gullible_yoshi",
+   "area": "jin"
+  },
+  "0x53": {
+   "symbol": "unit_gullible_clauda",
+   "area": "jin"
+  },
+  "0x54": {
+   "symbol": "unit_hermos",
+   "area": "dou"
+  },
+  "0x55": {
+   "symbol": "unit_bubble",
+   "area": "dou"
+  },
+  "0x56": {
+   "symbol": "unit_green_chorobon",
+   "area": "muj"
+  },
+  "0x57": {
+   "symbol": "unit_flower_chorobon",
+   "area": "jon"
+  },
+  "0x58": {
+   "symbol": "unit_poison_pakkun",
+   "area": "muj"
+  },
+  "0x59": {
+   "symbol": "unit_patamet",
+   "area": "dou"
+  },
+  "0x5A": {
+   "symbol": "unit_killer_cannon",
+   "area": "dou"
+  },
+  "0x5B": {
+   "symbol": "unit_killer",
+   "area": "dou"
+  },
+  "0x5C": {
+   "symbol": "unit_heavy_bom",
+   "area": "dou"
+  },
+  "0x5D": {
+   "symbol": "unit_boss_cortez",
+   "area": "muj"
+  },
+  "0x5E": {
+   "symbol": "unit_boss_honeduka",
+   "area": "muj"
+  },
+  "0x5F": {
+   "symbol": "unit_boss_cortez_claw",
+   "area": "muj"
+  },
+  "0x60": {
+   "symbol": "unit_boss_cortez_rapier",
+   "area": "muj"
+  },
+  "0x61": {
+   "symbol": "unit_boss_cortez_sword",
+   "area": "muj"
+  },
+  "0x62": {
+   "symbol": "unit_boss_cortez_saber",
+   "area": "muj"
+  },
+  "0x63": {
+   "symbol": "unit_boss_kanbu3",
+   "area": "muj"
+  },
+  "0x64": {
+   "symbol": "unit_boss_gundan_zako_group1",
+   "area": "muj"
+  },
+  "0x65": {
+   "symbol": "unit_boss_gundan_zako_group2",
+   "area": "muj"
+  },
+  "0x66": {
+   "symbol": "unit_boss_gundan_zako_group3",
+   "area": "muj"
+  },
+  "0x67": {
+   "symbol": "unit_kurokumorn",
+   "area": "eki"
+  },
+  "0x68": {
+   "symbol": "unit_sambo_mummy",
+   "area": "eki"
+  },
+  "0x69": {
+   "symbol": "unit_patatogemet",
+   "area": "eki"
+  },
+  "0x6A": {
+   "symbol": "unit_purple_teresa",
+   "area": "jon"
+  },
+  "0x6B": {
+   "symbol": "unit_boss_moamoa",
+   "area": "rsh"
+  },
+  "0x6C": {
+   "symbol": "unit_boss_moamoa_tentacle_c",
+   "area": "rsh"
+  },
+  "0x6D": {
+   "symbol": "unit_boss_moamoa_tentacle_b",
+   "area": "rsh"
+  },
+  "0x6E": {
+   "symbol": "unit_boss_moamoa_tentacle_a",
+   "area": "rsh"
+  },
+  "0x6F": {
+   "symbol": "unit_boss_moamoa_mouth",
+   "area": "rsh"
+  },
+  "0x70": {
+   "symbol": "unit_bllizard",
+   "area": "bom"
+  },
+  "0x71": {
+   "symbol": "unit_ice_pakkun",
+   "area": "bom"
+  },
+  "0x72": {
+   "symbol": "unit_sinemon",
+   "area": "hei"
+  },
+  "0x73": {
+   "symbol": "unit_barriern_z",
+   "area": "aji"
+  },
+  "0x74": {
+   "symbol": "unit_barriern_z_satellite",
+   "area": "aji"
+  },
+  "0x75": {
+   "symbol": "unit_barriern_custom",
+   "area": "aji"
+  },
+  "0x76": {
+   "symbol": "unit_barriern_custom_satellite",
+   "area": "aji"
+  },
+  "0x77": {
+   "symbol": "unit_gundan_zako_magician",
+   "area": "aji"
+  },
+  "0x78": {
+   "symbol": "unit_gundan_zako_elite",
+   "area": "aji"
+  },
+  "0x79": {
+   "symbol": "unit_boss_magnum_battender_mkII",
+   "area": "aji"
+  },
+  "0x7A": {
+   "symbol": "unit_boss_rocket_punch_mkII",
+   "area": "aji"
+  },
+  "0x7B": {
+   "symbol": "unit_basabasa_chururu",
+   "area": "jon"
+  },
+  "0x7C": {
+   "symbol": "unit_phantom",
+   "area": "jon"
+  },
+  "0x7D": {
+   "symbol": "unit_super_killer_cannon",
+   "area": "las"
+  },
+  "0x7E": {
+   "symbol": "unit_super_killer",
+   "area": "las"
+  },
+  "0x7F": {
+   "symbol": "unit_wanwan",
+   "area": "jon"
+  },
+  "0x80": {
+   "symbol": "unit_super_mahorn",
+   "area": "jon"
+  },
+  "0x81": {
+   "symbol": "unit_super_mahorn_bunsin",
+   "area": "jon"
+  },
+  "0x82": {
+   "symbol": "unit_karon",
+   "area": "jon"
+  },
+  "0x83": {
+   "symbol": "unit_black_karon",
+   "area": "las"
+  },
+  "0x84": {
+   "symbol": "unit_boss_bunbaba",
+   "area": "las"
+  },
+  "0x85": {
+   "symbol": "unit_boss_majolyne_las",
+   "area": "las"
+  },
+  "0x86": {
+   "symbol": "unit_boss_marilyn_las",
+   "area": "las"
+  },
+  "0x87": {
+   "symbol": "unit_boss_rampell_las",
+   "area": "las"
+  },
+  "0x90": {
+   "symbol": "unit_boss_koopa",
+   "area": "las"
+  },
+  "0x91": {
+   "symbol": "unit_boss_kamec_obaba",
+   "area": "las"
+  },
+  "0x92": {
+   "symbol": "unit_boss_batten_leader",
+   "area": "las"
+  },
+  "0x93": {
+   "symbol": "unit_boss_batten_satellite",
+   "area": "las"
+  },
+  "0x94": {
+   "symbol": "unit_boss_black_peach",
+   "area": "las"
+  },
+  "0x95": {
+   "symbol": "unit_boss_shadow_queen",
+   "area": "las"
+  },
+  "0x96": {
+   "symbol": "unit_boss_shadow_hand_1",
+   "area": "las"
+  },
+  "0x97": {
+   "symbol": "unit_boss_shadow_hand_2",
+   "area": "las"
+  },
+  "0x98": {
+   "symbol": "unit_boss_shadow_hand_small",
+   "area": "las"
+  },
+  "0x99": {
+   "symbol": "unit_yami_kuriboo",
+   "area": "jon"
+  },
+  "0x9A": {
+   "symbol": "unit_yami_patakuri",
+   "area": "jon"
+  },
+  "0x9B": {
+   "symbol": "unit_yami_togekuri",
+   "area": "jon"
+  },
+  "0x9C": {
+   "symbol": "unit_yami_noko",
+   "area": "jon"
+  },
+  "0x9D": {
+   "symbol": "unit_yami_pata",
+   "area": "jon"
+  },
+  "0x9E": {
+   "symbol": "unit_badge_borodo",
+   "area": "jon"
+  },
+  "0x9F": {
+   "symbol": "unit_hyper_jyugem",
+   "area": "jon"
+  },
+  "0xA0": {
+   "symbol": "unit_hyper_togezo",
+   "area": "jon"
+  },
+  "0xA1": {
+   "symbol": "unit_mahorn",
+   "area": "jon"
+  },
+  "0xA2": {
+   "symbol": "unit_pakkun_flower",
+   "area": "mri"
+  },
+  "0xA3": {
+   "symbol": "unit_hennya",
+   "area": "jon"
+  },
+  "0xA4": {
+   "symbol": "unit_churantalar",
+   "area": "jon"
+  },
+  "0xA5": {
+   "symbol": "unit_yamitogedaruma",
+   "area": "jon"
+  },
+  "0xA6": {
+   "symbol": "unit_dokugassun",
+   "area": "mri"
+  },
+  "0xA7": {
+   "symbol": "unit_basabasa_green",
+   "area": "jon"
+  },
+  "0xA8": {
+   "symbol": "unit_giant_bomb",
+   "area": "jon"
+  },
+  "0xA9": {
+   "symbol": "unit_mahorn_custom",
+   "area": "jon"
+  },
+  "0xAA": {
+   "symbol": "unit_mahorn_custom_bunsin",
+   "area": "jon"
+  },
+  "0xAB": {
+   "symbol": "unit_boss_zonbaba",
+   "area": "jon"
+  }
+ },
+ "extras": [
+  {
+   "name": "unit_boss_gold_chorobon_damage_event",
+   "unit": "unit_gold_chorobon",
+   "local": "damage_event"
+  },
+  {
+   "name": "unit_chorobon_gundan_damage_event",
+   "unit": "unit_chorobon_gundan",
+   "local": "damage_event"
+  },
+  {
+   "name": "unit_boss_gonbaba_negotiation_event",
+   "unit": "unit_boss_gonbaba",
+   "local": "negotiation_event"
+  },
+  {
+   "name": "unit_boss_magnum_battender_damage_event",
+   "unit": "unit_boss_magnum_battender",
+   "local": "damage_event"
+  },
+  {
+   "name": "unit_faker_mario_phase_event_fmario",
+   "unit": "unit_faker_mario",
+   "local": "phase_event_fmario"
+  },
+  {
+   "name": "unit_boss_kanbu3_damage_event",
+   "unit": "unit_boss_kanbu3",
+   "local": "damage_event"
+  },
+  {
+   "name": "unit_boss_kanbu3_dead_event",
+   "unit": "unit_boss_kanbu3",
+   "local": "dead_event"
+  },
+  {
+   "name": "unit_boss_magnum_battender_mkII_damage_event",
+   "unit": "unit_boss_magnum_battender_mkII",
+   "local": "damage_event"
+  }
+ ]
+}

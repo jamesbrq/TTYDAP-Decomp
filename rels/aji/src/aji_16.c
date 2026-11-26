@@ -28,6 +28,7 @@
 #include "evt/evt_sub.h"
 #include "aji.h"
 #include "driver/seqdrv.h"
+#include "aji_ap.h"
 
 static USER_FUNC(peach_set_pose);
 
@@ -52,7 +53,7 @@ static EvtWord peach_evt_door_stop[18];
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord aji_16_init_evt[];
 #else
-EvtWord aji_16_init_evt[167];
+EvtWord aji_16_init_evt[151];
 #endif
 
 /**
@@ -273,7 +274,7 @@ static EVT_BEGIN(peach_evt_stg1)
     WAIT_MS(1000)
     CALL(evt_msg_print, 0, STRING("peach_aji_34_01"), 0, STRING("mario"))
     CALL(evt_peach_set_condition, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_18_PEACH_CAUGHT)
+    SET_VALUE(GSW(1711), 9)
     WAIT_MS(300)
     CALL(evt_cam3d_evt_off, 600, EASING_SINE_IN_OUT)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_PEACH1"))
@@ -306,7 +307,7 @@ static EVT_BEGIN(peach_evt_stg1_1)
 
     // Remove the blocked-door interaction after installing the replacement exit.
     CALL(evt_del_case_evt, 0, GW(15))
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_18_01_PEACH_AN_OPEN_DOOR)
+    SET_VALUE(GSW(1711), 10)
     CALL(evt_cam3d_evt_off, 0, EASING_SINE_IN_OUT)
     WAIT_FRAMES(1)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_PEACH1"))
@@ -345,7 +346,7 @@ static EVT_BEGIN(peach_evt_stg2_1)
     CALL(evt_msg_print, 0, STRING("peach_aji_75"), 0, STRING("mario"))
     CALL(evt_cam3d_evt_off, 1000, EASING_SINE_IN_OUT)
     WAIT_MS(1000)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_25_01_PEACH_CRUMP_X_NAUTS)
+    SET_VALUE(GSW(1713), 12)
     CALL(evt_mario_key_onoff, 1)
     SET_VALUE(LW(0), STRING("e_bero"))
     CALL_CHILD(bero_case_switch_off)
@@ -426,7 +427,7 @@ static EVT_BEGIN(peach_evt_stg3)
     CALL(evt_cam3d_evt_set, -75, 80, 184, -75, 40, -63, 0, EASING_SINE_IN_OUT)
     WAIT_MS(500)
     CALL(evt_msg_print, 0, STRING("peach_aji_114"), 0, STRING("mario"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_33_PEACH_THE_SECRET_WEAPON)
+    SET_VALUE(GSW(1703), 21)
     CALL(evt_cam3d_evt_off, 1000, EASING_SINE_IN_OUT)
     WAIT_MS(1000)
     CALL(peach_set_pose, STRING("P_S_1"))
@@ -472,7 +473,7 @@ static EVT_BEGIN(peach_evt_stg6)
     CALL(evt_bero_overwrite, STRING("e_bero"), PTR(bero_peach_data))
     SET_VALUE(LW(0), STRING("e_bero"))
     CALL_CHILD(bero_case_switch_on)
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_55_PEACH_GRODUS_X_NAUT)
+    SET_VALUE(GSW(1706), 44)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     CALL(evt_mario_key_onoff, 1)
     RETURN
@@ -488,6 +489,19 @@ static EVT_BEGIN(peach_evt_door_stop)
     CALL(evt_msg_print, 0, STRING("peach_aji_38_01"), 0, STRING("mario"))
     RESUME_TYPES_OTHER(239)
     CALL(evt_mario_key_onoff, 1)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(aji_16_init_evt_evt)
+    CALL(ap_aji_checkIntermission, LW(0))
+    IF_INT_GREATER_OR_EQUAL(LW(0), 1)
+        CALL(evt_mario_kill_party, 0)
+        CALL(evt_mario_set_mode, 1)
+    ELSE
+        CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_PEACH1"))
+        CALL(evt_snd_envoff, 512)
+    END_IF
     RETURN
 EVT_END()
 
@@ -509,52 +523,46 @@ EVT_BEGIN(aji_16_init_evt)
         CALL(evt_cam3d_evt_set, 78, 152, 528, 78, 57, -13, 0, EASING_SINE_IN_OUT)
         SPAWN_EVENT(peach_evt_stg1)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG1_18_PEACH_CAUGHT)
-        IF_INT_EQUAL(GSWF_AJI_15_VISITED, 1)
-            SPAWN_EVENT(peach_evt_stg1_1)
-        END_IF
+    IF_INT_EQUAL(GSW(1711), 9)
+    IF_INT_EQUAL(GSWF_AJI_15_VISITED, 1)
+    SPAWN_EVENT(peach_evt_stg1_1)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_25_AFTER_THE_BOSS_BATTLE)
-        IF_INT_EQUAL(GSWF_AJI_16_PEACH_STG2_SCENE_SEEN, 0)
-            SPAWN_EVENT(peach_evt_stg2)
-        ELSE
-            SPAWN_EVENT(peach_evt_stg2_1)
-        END_IF
+    END_IF
+    IF_INT_EQUAL(GSW(1713), 11)
+    IF_INT_EQUAL(GSWF_AJI_16_PEACH_STG2_SCENE_SEEN, 0)
+    SPAWN_EVENT(peach_evt_stg2)
+    ELSE
+    SPAWN_EVENT(peach_evt_stg2_1)
+    END_IF
     END_IF
     IF_STR_EQUAL(LW(0), STRING("peach_evt_stg3"))
-        SPAWN_EVENT(peach_evt_stg3)
+    SPAWN_EVENT(peach_evt_stg3)
     END_IF
     IF_STR_EQUAL(LW(0), STRING("peach_evt_stg6"))
-        SPAWN_EVENT(peach_evt_stg6)
+    SPAWN_EVENT(peach_evt_stg6)
     END_IF
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
     CALL_CHILD(evt_bero_info_run)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG1_18_PEACH_CAUGHT)
-        CALL(evt_bero_get_entername, LW(0))
-        IF_STR_EQUAL(LW(0), STRING(""))
-            CALL(evt_mario_set_pos, 100, 0, 0)
-            WAIT_FRAMES(1)
-            CALL(evt_cam_road_reset)
-        END_IF
+    IF_INT_EQUAL(GSW(1711), 9)
+    CALL(evt_bero_get_entername, LW(0))
+    IF_STR_EQUAL(LW(0), STRING(""))
+    CALL(evt_mario_set_pos, 100, 0, 0)
+    WAIT_FRAMES(1)
+    CALL(evt_cam_road_reset)
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_18_01_PEACH_AN_OPEN_DOOR)
-        SET_VALUE(LW(0), STRING("e_bero"))
-        CALL_CHILD(bero_case_switch_off)
-        CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero"), 0, PTR(peach_evt_door_stop), GW(15))
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_25_AFTER_THE_BOSS_BATTLE)
-        SET_VALUE(LW(0), STRING("e_bero"))
-        CALL_CHILD(bero_case_switch_off)
-        CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero"), 0, PTR(peach_evt_door_stop), GW(15))
+    IF_INT_EQUAL(GSW(1711), 9)
+    SET_VALUE(LW(0), STRING("e_bero"))
+    CALL_CHILD(bero_case_switch_off)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero"), 0, PTR(peach_evt_door_stop), GW(15))
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG7_00_START)
-        CALL(evt_mario_kill_party, 0)
-        CALL(evt_mario_set_mode, 1)
-    ELSE
-        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_PEACH1"))
-        CALL(evt_snd_envoff, PSND_FADEOUT)
+    IF_INT_EQUAL(GSW(1713), 11)
+    SET_VALUE(LW(0), STRING("e_bero"))
+    CALL_CHILD(bero_case_switch_off)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero"), 0, PTR(peach_evt_door_stop), GW(15))
     END_IF
+    CALL_CHILD(aji_16_init_evt_evt)
 #if VERSION >= VERSION_JP
     CALL(evt_snd_set_rev_mode, 1)
 #endif

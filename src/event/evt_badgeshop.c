@@ -16,6 +16,7 @@
 #include "mario/mario_pouch.h"
 #include "system.h"
 #include <string.h>
+#include "ap/ap.h"
 
 //.data
 #if VERSION >= VERSION_JP
@@ -345,53 +346,54 @@ void badgeShop_bargainGeneration(void) {
     s32 stockedCount;
     s32 flag2Count;
 
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG1_16_HOOKTAIL && !evtGetValue(NULL, GSWF_BADGESHOP_STAGE_1_STOCK_ADDED)) {
+    if (apStarsOwned() >= 1 && /* AP: was story >= STG1_16_HOOKTAIL */ !evtGetValue(NULL, GSWF_BADGESHOP_STAGE_1_STOCK_ADDED)) {
         evtSetValue(NULL, GSWF_BADGESHOP_STAGE_1_STOCK_ADDED, 1);
         for (ptr = badge_special_table_stage_1_clear; *ptr; ptr++) {
             badgeShop_add(bdsw->special_table, (s16)*ptr, 1);
         }
     }
 
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG2_25_AFTER_THE_BOSS_BATTLE && !evtGetValue(NULL, GSWF_BADGESHOP_STAGE_2_STOCK_ADDED)) {
+    if (apStarsOwned() >= 2 && /* AP: was story >= STG2_25_AFTER_THE_BOSS_BATTLE */ !evtGetValue(NULL, GSWF_BADGESHOP_STAGE_2_STOCK_ADDED)) {
         evtSetValue(NULL, GSWF_BADGESHOP_STAGE_2_STOCK_ADDED, 1);
         for (ptr = badge_special_table_stage_2_clear; *ptr; ptr++) {
             badgeShop_add(bdsw->special_table, (s16)*ptr, 1);
         }
     }
 
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG3_32_BOSS_BATTLE && !evtGetValue(NULL, GSWF_BADGESHOP_STAGE_3_STOCK_ADDED)) {
+    if (apStarsOwned() >= 3 && /* AP: was story >= STG3_32_BOSS_BATTLE */ !evtGetValue(NULL, GSWF_BADGESHOP_STAGE_3_STOCK_ADDED)) {
         evtSetValue(NULL, GSWF_BADGESHOP_STAGE_3_STOCK_ADDED, 1);
         for (ptr = badge_special_table_stage_3_clear; *ptr; ptr++) {
             badgeShop_add(bdsw->special_table, (s16)*ptr, 1);
         }
     }
 
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG4_15_02_BACK_TO_NORMAL && !evtGetValue(NULL, GSWF_BADGESHOP_STAGE_4_STOCK_ADDED)) {
+    if (apStarsOwned() >= 4 && /* AP: was story >= STG4_15_02_BACK_TO_NORMAL */ !evtGetValue(NULL, GSWF_BADGESHOP_STAGE_4_STOCK_ADDED)) {
         evtSetValue(NULL, GSWF_BADGESHOP_STAGE_4_STOCK_ADDED, 1);
         for (ptr = badge_special_table_stage_4_clear; *ptr; ptr++) {
             badgeShop_add(bdsw->special_table, (s16)*ptr, 1);
         }
     }
 
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG5_33_CORTEZ_AND_THE_TREASURE && !evtGetValue(NULL, GSWF_BADGESHOP_STAGE_5_STOCK_ADDED)) {
+    if (apStarsOwned() >= 5 && /* AP: was story >= STG5_33_CORTEZ_AND_THE_TREASURE */ !evtGetValue(NULL, GSWF_BADGESHOP_STAGE_5_STOCK_ADDED)) {
         evtSetValue(NULL, GSWF_BADGESHOP_STAGE_5_STOCK_ADDED, 1);
         for (ptr = badge_special_table_stage_5_clear; *ptr; ptr++) {
             badgeShop_add(bdsw->special_table, (s16)*ptr, 1);
         }
     }
 
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG6_53_THE_REAL_GARNET_STAR && !evtGetValue(NULL, GSWF_BADGESHOP_STAGE_6_STOCK_ADDED)) {
+    if (apStarsOwned() >= 6 && /* AP: was story >= STG6_53_THE_REAL_GARNET_STAR */ !evtGetValue(NULL, GSWF_BADGESHOP_STAGE_6_STOCK_ADDED)) {
         evtSetValue(NULL, GSWF_BADGESHOP_STAGE_6_STOCK_ADDED, 1);
         for (ptr = badge_special_table_stage_6_clear; *ptr; ptr++) {
             badgeShop_add(bdsw->special_table, (s16)*ptr, 1);
         }
     }
 
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG7_20_LORD_CRUMP_DEFEATED && !evtGetValue(NULL, GSWF_BADGESHOP_STAGE_7_STOCK_CHECK_DONE)) {
+    if (apStarsOwned() >= 7 && /* AP: was story >= STG7_20_LORD_CRUMP_DEFEATED */ !evtGetValue(NULL, GSWF_BADGESHOP_STAGE_7_STOCK_CHECK_DONE)) {
         evtSetValue(NULL, GSWF_BADGESHOP_STAGE_7_STOCK_CHECK_DONE, 1);
     }
 
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG8_16_THE_RETURN_OF_THE_QUEEN && !evtGetValue(NULL, GSWF_BADGESHOP_STAGE_8_STOCK_CHECK_DONE)) {
+    // AP: chapter 8's progress byte, GSW(1708) (was story >= STG8_16_THE_RETURN_OF_THE_QUEEN)
+    if (evtGetValue(NULL, GSW(AP_GSW(8))) >= 17 && !evtGetValue(NULL, GSWF_BADGESHOP_STAGE_8_STOCK_CHECK_DONE)) {
         evtSetValue(NULL, GSWF_BADGESHOP_STAGE_8_STOCK_CHECK_DONE, 1);
     }
 

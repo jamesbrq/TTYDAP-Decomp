@@ -212,7 +212,7 @@ EVT_END()
 static EVT_BEGIN(ki_data_evt_01)
     CALL(evt_item_delete_check, STRING("item_ki01"), LW(0))
     IF_INT_EQUAL(LW(0), 1)
-        CALL(evt_item_entry, STRING("item_ki01"), ITEM_GOLDEN_LEAF, 798, 188, -40, ITEM_TYPE_FALL_NO_PICKUP, LSWF_JIN_01_GOLDEN_LEAF_TREE, 0)
+        CALL(evt_item_entry, STRING("item_ki01"), ITEM_GOLDEN_LEAF, 798, 188, -40, ITEM_TYPE_FALL_NO_PICKUP, GSWF(6107), 0)
     END_IF
     RETURN
 EVT_END()

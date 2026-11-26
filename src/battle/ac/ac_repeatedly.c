@@ -13,6 +13,7 @@
 #include <string.h>
 #include "icon_ids.h"
 #include "dolphin/si.h"
+#include "ap/ap.h"
 
 typedef struct RepeatWork {
     u32 btn0;         // 0x0
@@ -101,7 +102,8 @@ static void _init_param(BattleWork* work) {
     if (r->vel) {
         r->pos = irand(100);
     }
-    r->gauge = work->actionCommands.params[7];
+    // AP (run fill): the Run gauge (mode 1) starts at 103.5
+    r->gauge = (AP_SETTINGS->runFill && work->actionCommands.params[0] == 1) ? 103.5f : work->actionCommands.params[7];
     d->gaugeRatio = 0.01f * r->gauge;
     r->count = 0;
     r->power = work->actionCommands.params[5];

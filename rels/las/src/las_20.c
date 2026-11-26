@@ -380,7 +380,7 @@ static EVT_BEGIN(hosi_sw_check)
         CALL(evt_mobj_delete, STRING("hosi_08_sw"))
 
         // The story advances to the solved star puzzle and Mario regains control.
-        SET_VALUE(GSW_STORY_PROGRESS, STG8_11_STAR_PUZZLE)
+        SET_VALUE(GSW(1708), 12)
         CALL(evt_cam3d_evt_off, 800, EASING_SINE_IN_OUT)
         CALL(evt_mario_key_onoff, 1)
     END_IF
@@ -488,7 +488,7 @@ EVT_END()
  * from then hides the S_hosi_02b to 08b groups instead.
  */
 static EVT_BEGIN(hosi_init)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG8_11_STAR_PUZZLE)
+    IF_INT_LESS(GSW(1708), 12)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_hosi_02a"), MAP_OBJ_FLAG_HIDDEN)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_hosi_03a"), MAP_OBJ_FLAG_HIDDEN)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_hosi_04a"), MAP_OBJ_FLAG_HIDDEN)

@@ -3,6 +3,7 @@
 #include "battle/battle_unit.h"
 #include "gor.h"
 #include "evt/evt_cmd.h"
+#include "driver/swdrv.h"
 #include "manager/evtmgr_cmd.h"
 
 #include "driver/msgdrv.h"
@@ -34,11 +35,22 @@ KeijibanData _kjdt[1];
  * and counts its entries; with fill (bit 0) it stores those entries (event number and message index) in
  * the table, or returns 0 at once when none was found. Returns the number of entries.
  */
+/** AP: the Johoya board's progress: the mod's chapter bytes GSW(1700..1720) summed (its bJohoyaSeqAddition). */
+static s32 ap_gor_johoya_progress(void) {
+    s32 sum = 0;
+    s32 i;
+
+    for (i = 1700; i <= 1720; i++) {
+        sum += swByteGet(i);
+    }
+    return sum;
+}
+
 s32 keijiban_data_make(const char* prefix, BOOL fill) {
     char name[64];
     char buf[64];
     KeijibanData* kj = _kjdt;
-    s32 gsw = evtGetValue(NULL, GSW_STORY_PROGRESS);
+    s32 gsw = ap_gor_johoya_progress(); // AP: the mod's chapter bytes summed (vanilla: GSW_STORY_PROGRESS)
     s32 i;
     s32 len;
     s32 field;

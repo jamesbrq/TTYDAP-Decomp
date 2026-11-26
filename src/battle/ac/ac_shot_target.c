@@ -47,7 +47,7 @@ static void _ac_rumble_param_set(u32 difficulty, s16* period, s16* count, f32* a
  * if the cursor is within 28 units of the hit point of unit params[0], part params[1].
  * Auto Command steers it onto the target at 3 units a frame.
  */
-s32 battleAcMain_ShotTarget(BattleWork* work) {
+s32 ap_vanilla_battleAcMain_ShotTarget(BattleWork* work) {
     const char* sfxName;
     BattleActions* ac;
     ShotTargetWork* cw;
@@ -188,6 +188,17 @@ s32 battleAcMain_ShotTarget(BattleWork* work) {
         }
     } while (repeat);
     return 1;
+}
+
+/** AP: the mod's hook on battleAcMain_ShotTarget (ap/dol_hooks.txt; set by the mod, NULL before). */
+s32 (*ap_hook_battleAcMain_ShotTarget)(BattleWork* work) = NULL;
+
+/** AP: the mod's hook when it is set (shotTargetHook), else the game's battleAcMain_ShotTarget (ap_vanilla_battleAcMain_ShotTarget). */
+s32 battleAcMain_ShotTarget(BattleWork* work) {
+    if (ap_hook_battleAcMain_ShotTarget != NULL) {
+        return ap_hook_battleAcMain_ShotTarget(work);
+    }
+    return ap_vanilla_battleAcMain_ShotTarget(work);
 }
 
 /**

@@ -39,6 +39,7 @@
 #include "driver/hitdrv.h"
 #include "data_tables.h"
 #include "manager/evtmgr_cmd.h"
+#include "hei_ap.h"
 
 static USER_FUNC(set_dir);
 
@@ -54,7 +55,7 @@ static EvtWord bridge_evt_02[192];
 static EvtWord bridge_evt[30];
 
 #if VERSION >= VERSION_US
-static EvtWord nokotaro_get[73];
+static EvtWord nokotaro_get[44];
 #else
 static EvtWord nokotaro_get[55];
 #endif
@@ -346,9 +347,22 @@ static EVT_BEGIN(bridge_evt)
     END_INLINE_EVENT
     CALL_CHILD(bridge_evt_02)
     CALL(evt_hitobj_onoff, STRING("a_hasi"), 1, 1)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_01_THE_FLIP_BRIDGE)
+    SET_VALUE(GSWF(6001), 1)
     CALL(evt_npc_change_fbat_mode, FBAT_MODE_FIELD)
     CALL(evt_npc_start_for_event)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(hei_party_evt)
+    IF_INT_EQUAL(GSWF(6077), 0) // skip the spawn once collected (get_item would hang); tail always runs
+        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+        CALL(evt_item_entry, STRING("item01"), LW(3), LW(0), LW(1), LW(2), 16, GSWF(6077), 0)
+        CALL(evt_item_get_item, STRING("item01"))
+        WAIT_MS(800)
+    END_IF
+    SET_VALUE(GSW(1701), 10)
+    CALL(evt_npc_set_position, STRING("\x83\x6D\x83\x52\x83\x5E\x83\x8D\x83\x45"), 0, -1000, 0)
     RETURN
 EVT_END()
 
@@ -370,6 +384,11 @@ static EVT_BEGIN(nokotaro_get)
         CALL(evt_party_move_behind_mario, 0)
     END_INLINE_EVENT
 #endif
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SET_VALUE(LW(3), 400)
+    CALL_CHILD(hei_party_evt)
+    RETURN
+#else
     CALL(evt_cam3d_evt_set, 400, 85, 255, 400, 40, -10, 800, EASING_SINE_IN_OUT)
     WAIT_MS(800)
     SET_VALUE(LW(8), STRING("ノコタロウ"))
@@ -381,6 +400,7 @@ static EVT_BEGIN(nokotaro_get)
     CALL(evt_msg_print, 0, STRING("stg1_hei_09"), 0, STRING("party"))
     SET_VALUE(GSW_STORY_PROGRESS, STG1_07_KOOPS_JOINS)
     RETURN
+#endif
 EVT_END()
 
 /**
@@ -417,16 +437,16 @@ static EVT_BEGIN(nokotaro_nakama)
     IF_INT_EQUAL(GSWF_HEI_MOON_STONE_TAKEN, 0)
         RETURN
     END_IF
-    IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG1_06_01_GOLD_FUZZY)
-        RETURN
+    IF_INT_NOT_EQUAL(GSW(1701), 9)
+    RETURN
     END_IF
     IF_INT_NOT_EQUAL(GSWF_HEI_01_KOOPS_JOIN_REQUEST_SEEN, 0)
-        CALL(evt_npc_set_position, STRING("ノコタロウ"), 400, 0, 0)
-        CALL(evt_npc_set_ry, STRING("ノコタロウ"), 90)
-        RETURN
+    CALL(evt_npc_set_position, STRING("ノコタロウ"), 400, 0, 0)
+    CALL(evt_npc_set_ry, STRING("ノコタロウ"), 90)
+    RETURN
     END_IF
     LOOP(0)
-        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(PTR(ap_hei_KoopsJoinMarioPos), 0, LW(0), LW(1), LW(2))
         IF_INT_LESS_OR_EQUAL(LW(0), 500)
             BREAK_LOOP
         END_IF
@@ -513,7 +533,7 @@ static EVT_BEGIN(nokotarou_talk_2)
     CALL(evt_msg_print, 0, STRING("stg1_hei_12"), 0, STRING("ノコタロウ"))
     CALL_CHILD(nokotaro_kanyu)
     CALL(evt_npc_start_for_event)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG1_07_KOOPS_JOINS)
+    IF_INT_GREATER_OR_EQUAL(GSW(1701), 10)
         CALL(evt_npc_change_fbat_mode, FBAT_MODE_FIELD)
     ELSE
         CALL(evt_party_run, 0)
@@ -569,7 +589,7 @@ static EVT_BEGIN(evt_nokorin)
     // Waits until Koops has joined the party.
     LABEL(0)
     WAIT_FRAMES(1)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_07_KOOPS_JOINS)
+    IF_INT_LESS(GSW(1701), 10)
         GOTO(0)
     END_IF
 
@@ -967,7 +987,7 @@ static EVT_BEGIN(peach_mail)
     CALL(evt_party_run, 0)
     CALL(evt_cam_shift_reset)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_21_A_MAIL_FROM_PEACH)
+    SET_VALUE(GSW(1711), 15)
     CALL(evt_pouch_receive_mail, 0)
     CALL(evt_pouch_open_mail, 0)
     RETURN
@@ -1030,7 +1050,7 @@ EVT_BEGIN(hei_01_init_evt)
         CALL_CHILD(bero_case_switch_on)
     END_IF
     CALL(evt_map_playanim, STRING("anm_mizu"), MAP_ANIM_PLAY_LOOP, 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_01_THE_FLIP_BRIDGE)
+    IF_INT_LESS(GSWF(6001), 1) // AP: the mod's bridge flag (vanilla: GSW_STORY_PROGRESS < STG1_01_THE_FLIP_BRIDGE)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("hasi"), MAP_OBJ_FLAG_HIDDEN)
         CALL(evt_hitobj_onoff, STRING("a_hasi"), 1, 0)
         SET_VALUE(GW(0), 0)
@@ -1040,7 +1060,7 @@ EVT_BEGIN(hei_01_init_evt)
     SPAWN_EVENT(evt_nokorin)
     CALL(evt_hit_damage_return_set, PTR(hitDmgRetPoints))
     CALL_CHILD(evt_gazigazi_entry)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG1_20_KOOPS_LEAVES)
+    IF_INT_EQUAL(GSW(1711), 14) // AP: the mod's progress byte (vanilla: GSW_STORY_PROGRESS == STG1_20_KOOPS_LEAVES)
         SPAWN_EVENT(peach_mail)
     END_IF
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG1_HEI1"))
@@ -1055,7 +1075,7 @@ EVT_BEGIN(hei_01_init_evt)
     END_IF
 #endif
 #else
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_01_THE_FLIP_BRIDGE)
+    IF_INT_LESS(GSWF(6001), 1) // AP: the mod's bridge flag (vanilla: GSW_STORY_PROGRESS < STG1_01_THE_FLIP_BRIDGE)
         IF_INT_EQUAL(GSWF_HEI_01_GOOMBELLA_TATTLE_TIP_SEEN, 0)
             SPAWN_EVENT(christine_hei_01)
         END_IF

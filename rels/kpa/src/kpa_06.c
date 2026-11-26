@@ -64,7 +64,7 @@ EVT_END()
  */
 static EVT_BEGIN(kpa_goal)
     CALL(evt_mario_key_onoff, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_55_03_BOWSER_ACTION_STAGE)
+    SET_VALUE(GSW(1706), 47)
     BEGIN_INLINE_EVENT
         WAIT_MS(300)
         CALL(evt_cam_letter_box_disable, 0)

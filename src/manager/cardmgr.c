@@ -14,6 +14,7 @@
 #include "evt/evt_johoya.h"
 #include "mario/mariost.h"
 #include "libc_decls.h"
+#include "ap/mod.h"
 
 #define CARD_FILE_BYTES ((s32)(sizeof(CardData) + sizeof(CardSaveSlot) * 4))
 
@@ -284,7 +285,7 @@ void cardCopy2Buffer(s32 slot) {
     gp->softResetWait = gp->resetButtonDown = 0;
 #endif
     gp->dvdError = 0;
-    memcpy(&save->data.global, gp, sizeof(GlobalWork));
+    ap_copySaveWork(&save->data.global, gp, sizeof(GlobalWork)); // AP: the mod's save block
     memcpy(&save->data.pouch, pouchGetPtr(), sizeof(PouchData));
     memcpy(save->data.deadInfo, fbatGetPointer()->deadInfo, sizeof(save->data.deadInfo));
     memcpy(&save->data.badgeShop, bdsw, sizeof(BadgeShopWork));

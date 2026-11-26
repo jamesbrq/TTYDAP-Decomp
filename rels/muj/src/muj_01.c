@@ -51,6 +51,7 @@
 #include "evt/evt_shop.h"
 #include "data_tables.h"
 #include "driver/seqdrv.h"
+#include "muj_ap.h"
 
 static s32* itemsel_table_ram;
 
@@ -68,38 +69,38 @@ static USER_FUNC(yami_view);
 
 static EvtWord custom_door_dark2[34];
 static EvtWord custom_door_light2[30];
-static EvtWord garawaru_init[39];
-static EvtWord garawaru_talk[270];
-static EvtWord marco_init[31];
+static EvtWord garawaru_init[4];
+static EvtWord garawaru_talk[4];
+static EvtWord marco_init[4];
 static EvtWord marco_kyorokyoro[28];
 
 #if VERSION >= VERSION_US
-static EvtWord marco_talk[848];
+static EvtWord marco_talk[845];
 #elif VERSION == VERSION_DEMO_JP
 static EvtWord marco_talk[788];
 #else
 static EvtWord marco_talk[831];
 #endif
 
-static EvtWord megane_init[14];
-static EvtWord megane_talk[54];
-static EvtWord odoodo_init[14];
-static EvtWord odoodo_talk[54];
-static EvtWord suifu_a_init[14];
-static EvtWord suifu_a_talk[48];
-static EvtWord suifu_bomb_init[14];
-static EvtWord suifu_bomb_talk[48];
+static EvtWord megane_init[4];
+static EvtWord megane_talk[52];
+static EvtWord odoodo_init[4];
+static EvtWord odoodo_talk[52];
+static EvtWord suifu_a_init[4];
+static EvtWord suifu_a_talk[4];
+static EvtWord suifu_bomb_init[4];
+static EvtWord suifu_bomb_talk[4];
 static EvtWord suifu_d_init[13];
 static EvtWord suifu_d_regl[24];
-static EvtWord suifu_d_talk[56];
+static EvtWord suifu_d_talk[4];
 static EvtWord borosuifu_a_init[13];
-static EvtWord borosuifu_a_talk[56];
+static EvtWord borosuifu_a_talk[4];
 static EvtWord borosuifu_b_init[22];
 static EvtWord borosuifu_b_regl[30];
-static EvtWord borosuifu_b_talk[56];
-static EvtWord mony_init[14];
+static EvtWord borosuifu_b_talk[4];
+static EvtWord mony_init[4];
 static EvtWord mony_talk[8];
-static EvtWord peton_init[14];
+static EvtWord peton_init[4];
 static EvtWord peton_talk[8];
 static EvtWord musume_talk[20];
 static EvtWord musume_a_entry[30];
@@ -147,7 +148,7 @@ static EvtWord epilogue_npc_entry[60];
 static EvtWord epilogue_evt_sub[117];
 static EvtWord epilogue_evt[88];
 static EvtWord yakan_anime[17];
-EvtWord muj_01_init_evt[225];
+EvtWord muj_01_init_evt[212];
 
 /**
  * Fades the white map blend layer 1 from opaque to clear over 300 ms;
@@ -183,122 +184,390 @@ static EVT_BEGIN(custom_door_light2)
     RETURN
 EVT_END()
 
-/**
- * Init event of the rough sailor (NPC ガラの悪い水夫) in the camp: placed at (-155, 0, 170) from
- * STG5_11_DESERTED_ISLAND to STG5_34_KICKED_OFF and from STG5_59_ROGUEPORT_DOCK on,
- * except at STG5_18_01_BOBBERY_JOINS, when he stands at (-110, 0, 225).
- */
-static EVT_BEGIN(garawaru_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_11_DESERTED_ISLAND, STG5_18_BOBBERY_RESCUE_2)
+// Archipelago (from the subrel)
+static EVT_BEGIN(garawaru_init_muj_01_evt)
+    IF_INT_LESS_OR_EQUAL(GSW(1719), 5)
+        CALL(evt_npc_set_position, STRING("me"), -155, 0, 170)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1719), 6)
+        CALL(evt_npc_set_position, STRING("me"), -110, 0, 225)
+        RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1719), 7)
+        IF_INT_LESS_OR_EQUAL(GSW(1717), 11)
             CALL(evt_npc_set_position, STRING("me"), -155, 0, 170)
-        CASE_EQUAL(STG5_18_01_BOBBERY_JOINS)
-            CALL(evt_npc_set_position, STRING("me"), -110, 0, 225)
-        CASE_BETWEEN(STG5_18_02_FLAVIOS_FAVOR_2, STG5_34_KICKED_OFF)
-            CALL(evt_npc_set_position, STRING("me"), -155, 0, 170)
-        CASE_GREATER_OR_EQUAL(STG5_59_ROGUEPORT_DOCK)
-            CALL(evt_npc_set_position, STRING("me"), -155, 0, 170)
-    END_SWITCH
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 26)
+        CALL(evt_npc_set_position, STRING("me"), -110, 0, 225)
+        RETURN
+    END_IF
     RETURN
 EVT_END()
 
-/** Talk event of the rude sailor: a different line for each story stage (stg5_muj_22_1, stg5_muj_32_02 and others). */
-static EVT_BEGIN(garawaru_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG5_12_FLAVIO_PA_PATCH)
-
-            // Early on, the rough sailor muses about the mysterious eastern end of the island.
-            CALL(evt_msg_print, 0, STRING("stg5_muj_22_1"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_13_BOBBERY_THE_BRIDGE, STG5_18_BOBBERY_RESCUE_2)
-
-            // While Bobbery is being rescued, he comments on the admiral's plight.
-            CALL(evt_msg_print, 0, STRING("stg5_muj_32_02"), 0, STRING("me"))
-        CASE_EQUAL(STG5_18_01_BOBBERY_JOINS)
-            CALL(evt_mario_get_party, LW(0))
-            IF_INT_NOT_EQUAL(LW(0), 3)
-                // With Bobbery in the party but not active, he greets the captain and asks whether Bobbery will be found.
-                CALL(evt_msg_print, 0, STRING("stg5_muj_71_05"), 0, STRING("me"))
-            ELSE
-                CALL(evt_msg_print, 0, STRING("stg5_muj_71_04"), 0, STRING("me"))
-            END_IF
-        CASE_BETWEEN(STG5_18_02_FLAVIOS_FAVOR_2, STG5_18_03_MARCOS_JEWEL)
-            CALL(evt_mario_get_party, LW(0))
-            IF_INT_NOT_EQUAL(LW(0), 3)
-                // He grows suspicious of the skull rock.
-                CALL(evt_msg_print, 0, STRING("stg5_muj_90_02"), 0, STRING("me"))
-            ELSE
-                CALL(evt_msg_print, 0, STRING("stg5_muj_90_02_01"), 0, STRING("me"))
-            END_IF
-        CASE_BETWEEN(STG5_19_GEMS_AND_JINGLES, STG5_34_KICKED_OFF)
-            CALL(evt_mario_get_party, LW(0))
-            IF_INT_NOT_EQUAL(LW(0), 3)
-                CALL(evt_msg_print, 0, STRING("stg5_muj_90_13"), 0, STRING("me"))
-            ELSE
-                CALL(evt_msg_print, 0, STRING("stg5_muj_90_132_01"), 0, STRING("me"))
-            END_IF
-        CASE_BETWEEN(STG5_58_FAIR_WINDS, STG5_61_FRANKLYS_HOUSE_STG_5)
-            CALL(evt_mario_get_party, LW(0))
-            IF_INT_NOT_EQUAL(LW(0), 3)
-                // After the departure, he reacts to the Piantas' commotion.
-                CALL(evt_msg_print, 0, STRING("stg5_muj_149"), 0, STRING("me"))
-            ELSE
-                CALL(evt_msg_print, 0, STRING("stg5_muj_1492_01"), 0, STRING("me"))
-            END_IF
-        CASE_BETWEEN(STG5_62_AN_ILL_DON_PIANTA, STG5_64_LOST_WEDDING_RING)
-            CALL(evt_mario_get_party, LW(0))
-            IF_INT_NOT_EQUAL(LW(0), 3)
-                CALL(evt_msg_print, 0, STRING("stg5_muj_150"), 0, STRING("me"))
-            ELSE
-                CALL(evt_msg_print, 0, STRING("stg5_muj_1502_01"), 0, STRING("me"))
-            END_IF
-        CASE_EQUAL(STG5_64_01_WEDDING_RING_DELIVERY)
-            CALL(evt_mario_get_party, LW(0))
-            IF_INT_NOT_EQUAL(LW(0), 3)
-                CALL(evt_msg_print, 0, STRING("stg5_muj_151"), 0, STRING("me"))
-            ELSE
-                CALL(evt_msg_print, 0, STRING("stg5_muj_1512_01"), 0, STRING("me"))
-            END_IF
-        CASE_BETWEEN(STG5_65_TRAIN_TICKET, STG7_20_LORD_CRUMP_DEFEATED)
+// Archipelago (from the subrel)
+static EVT_BEGIN(garawaru_talk_muj_01_evt)
+    IF_INT_EQUAL(GSW(1705), 11)
+        CALL(evt_msg_print, 0, STRING("stg5_muj_22_1"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS_OR_EQUAL(GSW(1707), 16)
+        IF_INT_EQUAL(GSWF(3878), 0)
             SET_VALUE(LF(0), 0)
-            IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG7_02_MAYOR_BOB)
-                IF_INT_LESS_OR_EQUAL(GSW_STORY_PROGRESS, STG7_02_MAYOR_BOB)
-                    IF_INT_EQUAL(GSWF_NOK_GENERAL_WHITE_HINT_HEARD, 1)
-                        SET_VALUE(GSWF_MUJ_01_WHITE_HINT_HEARD_UNUSED, 1)
+            IF_INT_GREATER_OR_EQUAL(GSW(1707), 3)
+                IF_INT_LESS_OR_EQUAL(GSW(1707), 3)
+                    IF_INT_EQUAL(GSWF(3877), 1)
+                        SET_VALUE(GSWF(3878), 1)
                         SET_VALUE(LF(0), 1)
                     END_IF
                 END_IF
             END_IF
             IF_INT_EQUAL(LF(0), 0)
                 CALL(evt_mario_get_party, LW(0))
-                IF_INT_NOT_EQUAL(LW(0), 3)
+                IF_INT_EQUAL(LW(0), 3)
                     CALL(evt_msg_print, 0, STRING("stg5_muj_152"), 0, STRING("me"))
                 ELSE
                     CALL(evt_msg_print, 0, STRING("stg5_muj_1522_01"), 0, STRING("me"))
                 END_IF
             ELSE
                 CALL(evt_mario_get_party, LW(0))
-                IF_INT_NOT_EQUAL(LW(0), 3)
-                    CALL(evt_msg_print, 0, STRING("stg7_muj_01"), 0, 0)
+                IF_INT_EQUAL(LW(0), 3)
+                    CALL(evt_msg_print, 0, STRING("stg7_muj_01"), 0, STRING("me"))
                 ELSE
-                    CALL(evt_msg_print, 0, STRING("stg7_muj_012_01"), 0, 0)
+                    CALL(evt_msg_print, 0, STRING("stg7_muj_012_01"), 0, STRING("me"))
                 END_IF
             END_IF
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
+            RETURN
+        END_IF
+    END_IF
+    SWITCH(GSW(1719))
+        CASE_BETWEEN(0, 5)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_32_02"), 0, STRING("me"))
+            RETURN
+        CASE_END
+        CASE_EQUAL(6)
             CALL(evt_mario_get_party, LW(0))
-            IF_INT_NOT_EQUAL(LW(0), 3)
-                // Late in the game, he remarks that the camp is quiet but dull.
-                CALL(evt_msg_print, 0, STRING("stg5_muj_153"), 0, STRING("me"))
+            IF_INT_EQUAL(LW(0), 3)
+                CALL(evt_msg_print, 0, STRING("stg5_muj_71_05"), 0, STRING("me"))
             ELSE
-                CALL(evt_msg_print, 0, STRING("stg5_muj_1532_01"), 0, STRING("me"))
+                CALL(evt_msg_print, 0, STRING("stg5_muj_71_04"), 0, STRING("me"))
             END_IF
-        CASE_DEFAULT
+            RETURN
+        CASE_END
+        CASE_BETWEEN(7, 8)
             CALL(evt_mario_get_party, LW(0))
-            IF_INT_NOT_EQUAL(LW(0), 3)
-                CALL(evt_msg_print, 0, STRING("stg5_muj_153_01"), 0, STRING("me"))
+            IF_INT_EQUAL(LW(0), 3)
+                CALL(evt_msg_print, 0, STRING("stg5_muj_90_02"), 0, STRING("me"))
             ELSE
-                CALL(evt_msg_print, 0, STRING("stg5_muj_153_01_san"), 0, STRING("me"))
+                CALL(evt_msg_print, 0, STRING("stg5_muj_90_02_01"), 0, STRING("me"))
             END_IF
+            RETURN
+        CASE_END
     END_SWITCH
+    SWITCH(GSW(1717))
+        CASE_BETWEEN(1, 11)
+            CALL(evt_mario_get_party, LW(0))
+            IF_INT_EQUAL(LW(0), 3)
+                CALL(evt_msg_print, 0, STRING("stg5_muj_90_13"), 0, STRING("me"))
+            ELSE
+                CALL(evt_msg_print, 0, STRING("stg5_muj_90_132_01"), 0, STRING("me"))
+            END_IF
+            RETURN
+        CASE_END
+        CASE_BETWEEN(25, 29)
+            CALL(evt_mario_get_party, LW(0))
+            IF_INT_EQUAL(LW(0), 3)
+                CALL(evt_msg_print, 0, STRING("stg5_muj_149"), 0, STRING("me"))
+            ELSE
+                CALL(evt_msg_print, 0, STRING("stg5_muj_1492_01"), 0, STRING("me"))
+            END_IF
+            RETURN
+        CASE_END
+    END_SWITCH
+    SWITCH(GSW(1709))
+        CASE_BETWEEN(4, 6)
+            CALL(evt_mario_get_party, LW(0))
+            IF_INT_EQUAL(LW(0), 3)
+                CALL(evt_msg_print, 0, STRING("stg5_muj_150"), 0, STRING("me"))
+            ELSE
+                CALL(evt_msg_print, 0, STRING("stg5_muj_1502_01"), 0, STRING("me"))
+            END_IF
+            RETURN
+        CASE_END
+        CASE_EQUAL(7)
+            CALL(evt_mario_get_party, LW(0))
+            IF_INT_EQUAL(LW(0), 3)
+                CALL(evt_msg_print, 0, STRING("stg5_muj_151"), 0, STRING("me"))
+            ELSE
+                CALL(evt_msg_print, 0, STRING("stg5_muj_1512_01"), 0, STRING("me"))
+            END_IF
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_LESS(GSW(1708), 17)
+        CALL(evt_mario_get_party, LW(0))
+        IF_INT_EQUAL(LW(0), 3)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_153"), 0, STRING("me"))
+        ELSE
+            CALL(evt_msg_print, 0, STRING("stg5_muj_1532_01"), 0, STRING("me"))
+        END_IF
+        RETURN
+    END_IF
+    CALL(evt_mario_get_party, LW(0))
+    IF_INT_EQUAL(LW(0), 3)
+        CALL(evt_msg_print, 0, STRING("stg5_muj_153_01"), 0, STRING("me"))
+    ELSE
+        CALL(evt_msg_print, 0, STRING("stg5_muj_153_01_san"), 0, STRING("me"))
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(marco_init_muj_01_evt)
+    IF_INT_LESS_OR_EQUAL(GSW(1719), 6)
+        CALL(evt_npc_set_position, STRING("me"), -64, 0, 170)
+        CALL(evt_npc_set_ry, STRING("me"), 90)
+        RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 2)
+        IF_INT_LESS_OR_EQUAL(GSW(1717), 11)
+            CALL(evt_npc_set_position, STRING("me"), -64, 0, 170)
+            CALL(evt_npc_set_ry, STRING("me"), 90)
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(megane_init_muj_01_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1719), 1)
+        IF_INT_LESS_OR_EQUAL(GSW(1717), 7)
+            CALL(evt_npc_set_position, STRING("me"), 115, 0, 247)
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(odoodo_init_muj_01_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1719), 1)
+        IF_INT_LESS_OR_EQUAL(GSW(1717), 11)
+            CALL(evt_npc_set_position, STRING("me"), 95, 0, 82)
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(suifu_a_init_muj_01_evt)
+    IF_INT_LESS_OR_EQUAL(GSW(1717), 18)
+        CALL(evt_npc_set_position, STRING("me"), -193, 0, 77)
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(suifu_a_talk_muj_01_evt)
+    IF_INT_EQUAL(GSW(1705), 11)
+        CALL(evt_msg_print, 0, STRING("stg5_muj_22_2"), 0, STRING("me"))
+        RETURN
+    END_IF
+    SWITCH(GSW(1719))
+        CASE_BETWEEN(0, 5)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_32_03"), 0, STRING("me"))
+            RETURN
+        CASE_END
+        CASE_BETWEEN(6, 8)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_71_06"), 0, STRING("me"))
+            RETURN
+        CASE_END
+    END_SWITCH
+    SWITCH(GSW(1717))
+        CASE_BETWEEN(1, 11)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_90_14"), 0, STRING("me"))
+            RETURN
+        CASE_END
+        CASE_GREATER_OR_EQUAL(12)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_90_16"), 0, STRING("me"))
+        CASE_END
+    END_SWITCH
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(suifu_bomb_init_evt)
+    CALL(evt_npc_set_position, STRING("me"), -33, 0, 74)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(suifu_bomb_talk_evt)
+    IF_INT_EQUAL(GSW(1705), 11)
+        CALL(evt_msg_print, 0, STRING("stg5_muj_22_3"), 0, STRING("me"))
+        RETURN
+    END_IF
+    SWITCH(GSW(1705))
+        CASE_BETWEEN(0, 5)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_32_04"), 0, STRING("me"))
+            RETURN
+        CASE_END
+        CASE_BETWEEN(6, 8)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_71_07"), 0, STRING("me"))
+            RETURN
+        CASE_END
+    END_SWITCH
+    SWITCH(GSW(1717))
+        CASE_BETWEEN(1, 11)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_90_15"), 0, STRING("me"))
+            RETURN
+        CASE_END
+        CASE_GREATER_OR_EQUAL(12)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_90_17"), 0, STRING("me"))
+        CASE_END
+    END_SWITCH
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(suifu_d_talk_muj_01_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 25)
+        IF_INT_LESS_OR_EQUAL(GSW(1717), 29)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_159"), 0, STRING("me"))
+            RETURN
+        END_IF
+    END_IF
+    SWITCH(GSW(1709))
+        CASE_BETWEEN(4, 6)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_160"), 0, STRING("me"))
+            RETURN
+        CASE_END
+        CASE_EQUAL(7)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_161"), 0, STRING("me"))
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_GREATER_OR_EQUAL(GSW(1707), 20)
+        IF_INT_LESS_OR_EQUAL(GSW(1708), 18)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_163"), 0, STRING("me"))
+            RETURN
+        END_IF
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg5_muj_163_1"), 0, STRING("me"))
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(borosuifu_a_talk_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 25)
+        IF_INT_LESS_OR_EQUAL(GSW(1717), 29)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_154"), 0, STRING("me"))
+            RETURN
+        END_IF
+    END_IF
+    SWITCH(GSW(1709))
+        CASE_BETWEEN(4, 6)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_155"), 0, STRING("me"))
+            RETURN
+        CASE_END
+        CASE_EQUAL(7)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_156"), 0, STRING("me"))
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_GREATER_OR_EQUAL(GSW(1707), 20)
+        IF_INT_LESS_OR_EQUAL(GSW(1708), 18)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_158"), 0, STRING("me"))
+            RETURN
+        END_IF
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg5_muj_158_1"), 0, STRING("me"))
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(borosuifu_b_talk_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 25)
+        IF_INT_LESS_OR_EQUAL(GSW(1717), 29)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_164"), 0, STRING("me"))
+            RETURN
+        END_IF
+    END_IF
+    SWITCH(GSW(1709))
+        CASE_BETWEEN(4, 6)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_165"), 0, STRING("me"))
+            RETURN
+        CASE_END
+        CASE_EQUAL(7)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_166"), 0, STRING("me"))
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_GREATER_OR_EQUAL(GSW(1707), 20)
+        IF_INT_LESS_OR_EQUAL(GSW(1708), 18)
+            CALL(evt_msg_print, 0, STRING("stg5_muj_168"), 0, STRING("me"))
+            RETURN
+        END_IF
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg5_muj_168_1"), 0, STRING("me"))
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(mony_init_muj_01_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1709), 4)
+        RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 26)
+        IF_INT_LESS_OR_EQUAL(GSW(1717), 29)
+            CALL(evt_npc_set_position, STRING("me"), 105, 0, 274)
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(peton_init_muj_01_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1709), 4)
+        RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 26)
+        IF_INT_LESS_OR_EQUAL(GSW(1717), 29)
+            CALL(evt_npc_set_position, STRING("me"), 45, 0, 274)
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(muj_01_init_evt_evt)
+    IF_INT_EQUAL(GSW(1705), 10)
+        SPAWN_EVENT(nakamaware_event)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1719), 1)
+        IF_INT_EQUAL(GSWF(3129), 0)
+            SPAWN_EVENT(settoku_event)
+            RETURN
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+/**
+ * Init event of the rough sailor (NPC ガラの悪い水夫) in the camp: placed at (-155, 0, 170) from
+ * STG5_11_DESERTED_ISLAND to STG5_34_KICKED_OFF and from STG5_59_ROGUEPORT_DOCK on,
+ * except at STG5_18_01_BOBBERY_JOINS, when he stands at (-110, 0, 225).
+ */
+static EVT_BEGIN(garawaru_init)
+    CALL_CHILD(garawaru_init_muj_01_evt)
+    RETURN
+EVT_END()
+
+/** Talk event of the rude sailor: a different line for each story stage (stg5_muj_22_1, stg5_muj_32_02 and others). */
+static EVT_BEGIN(garawaru_talk)
+    CALL_CHILD(garawaru_talk_muj_01_evt)
     RETURN
 EVT_END()
 
@@ -307,14 +576,7 @@ EVT_END()
  * and STG5_19_01 to 34.
  */
 static EVT_BEGIN(marco_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_11_DESERTED_ISLAND, STG5_18_01_BOBBERY_JOINS)
-            CALL(evt_npc_set_position, STRING("me"), -64, 0, 170)
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-        CASE_BETWEEN(STG5_19_01_ENTERING_THE_GROTTO, STG5_34_KICKED_OFF)
-            CALL(evt_npc_set_position, STRING("me"), -64, 0, 170)
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-    END_SWITCH
+    CALL_CHILD(marco_init_muj_01_evt)
     RETURN
 EVT_END()
 
@@ -349,10 +611,11 @@ static USER_FUNC(make_itemsel_table) {
     itemsel_table_ram = _mapAlloc(0x54);
     p = itemsel_table_ram;
     count = 0;
-    for (i = 0; i < 20; i++) {
-        s32 item = pouch->heldItems[i];
+    // AP: only the Coconut, and from the important items (vanilla: every held item)
+    for (i = 0; i < MAX_KEY_ITEMS; i++) {
+        s32 item = pouch->keyItems[i];
 
-        if (item > 0) {
+        if (item == ITEM_COCONUT) {
             *p++ = item;
             count++;
         }
@@ -382,6 +645,266 @@ static USER_FUNC(evt_mario_get_reqdir) {
  * if the missing-sailor conversation has not yet run, then he talks according to the story stage.
  */
 static EVT_BEGIN(marco_talk)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SWITCH(GSW(1719))
+    CASE_BETWEEN(1, 4)
+    IF_INT_EQUAL(GSWF_MUJ_01_BOBBERY_MISSING_SCENE_SEEN, 0)
+    CALL_CHILD(settoku_event_main)
+    END_IF
+    END_SWITCH
+    SWITCH(GSW(1719))
+    CASE_EQUAL(0)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_22_0"), 0, STRING("me"))
+    CASE_BETWEEN(1, 1)
+    IF_INT_EQUAL(GSWF_MUJ_01_FLAVIO_RESCUE_ORDER_HEARD, 0)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_31"), 0, STRING("me"))
+    SET_VALUE(GSWF_MUJ_01_FLAVIO_RESCUE_ORDER_HEARD, 1)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg5_muj_32"), 0, STRING("me"))
+    END_IF
+    CASE_EQUAL(2)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_31_01"), 0, STRING("me"))
+    CALL(evt_mario_set_pose, STRING("M_I_2"))
+    WAIT_MS(500)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_31_02"), 0, STRING("me"))
+    CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
+    CALL(evt_cam3d_evt_set, LW(0), 97, 459, LW(0), 45, 163, 500, EASING_SINE_IN_OUT)
+    WAIT_MS(1000)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_31_02_01"), 0, STRING("me"))
+    SET_VALUE(GSW(1719), 3)
+    CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
+    WAIT_MS(500)
+    CASE_EQUAL(3)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_npc_get_position, STRING("マルコ"), LW(10), LW(11), LW(12))
+    CALL(evt_npc_flag_onoff, 1, STRING("マルコ"), NPC_FLAG_NO_HIT)
+    IF_INT_LESS_OR_EQUAL(LW(0), LW(10))
+    ADD(LW(10), -30)
+    CALL(evt_mario_mov_pos2, LW(10), LW(12), FLOAT(120.0f))
+    CALL(evt_mario_set_dir, 90, 200, 0)
+    CALL(evt_party_move_behind_mario, 0)
+    ELSE
+    ADD(LW(10), 30)
+    CALL(evt_mario_mov_pos2, LW(10), LW(12), FLOAT(120.0f))
+    CALL(evt_mario_set_dir, 270, 200, 0)
+    CALL(evt_party_move_behind_mario, 0)
+    END_IF
+    CALL(evt_npc_flag_onoff, 0, STRING("マルコ"), NPC_FLAG_NO_HIT)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_31_02_02"), 0, STRING("me"))
+    CALL(make_itemsel_table, LW(11))
+    IF_INT_EQUAL(LW(11), 0)
+    CALL(delete_itemsel_table)
+    RETURN
+    END_IF
+    CALL(evt_win_item_select, 0, LW(10), LW(0), 0)
+    CALL(delete_itemsel_table)
+    IF_INT_EQUAL(LW(0), -1)
+    RETURN
+    END_IF
+    CALL(evt_mario_set_pose, STRING("M_C_3"))
+    CALL(evt_mario_get_pos, 0, LW(3), LW(4), LW(5))
+    ADD(LW(4), 20)
+    ADD(LW(5), 10)
+    CALL(evt_mario_get_reqdir, LW(6))
+    IF_FLOAT_EQUAL(LW(6), FLOAT(0.0f))
+    ADD(LW(3), -20)
+    ELSE
+    ADD(LW(3), 20)
+    END_IF
+    CALL(evt_item_entry, STRING("watasu"), LW(0), LW(3), LW(4), LW(5), ITEM_TYPE_STILL, -1, 0)
+    CALL(evt_item_flag_on, STRING("watasu"), ITEM_FLAG_NO_TOUCH_GET)
+    WAIT_MS(500)
+    CALL(evt_npc_set_anim, STRING("me"), STRING("I_1"))
+    WAIT_MS(500)
+    CALL(evt_item_delete, STRING("watasu"))
+    BEGIN_INLINE_EVENT
+    WAIT_MS(500)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    END_INLINE_EVENT
+    CALL(evt_npc_set_anim, STRING("me"), STRING("I_2"))
+    WAIT_MS(500)
+    SET_VALUE(LF(1), 0)
+    IF_INT_GREATER_OR_EQUAL(LW(0), 165)
+    IF_INT_LESS(LW(0), 177)
+    SET_VALUE(LF(0), 1)
+    END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(LW(0), 148)
+    IF_INT_LESS(LW(0), 161)
+    SET_VALUE(LF(0), 1)
+    END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(LW(0), 179)
+    IF_INT_LESS(LW(0), 236)
+    SET_VALUE(LF(0), 1)
+    END_IF
+    END_IF
+    CALL(ap_muj_coconut_remove, 0)
+    IF_INT_EQUAL(LF(0), 0)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_31_02_03"), 0, STRING("me"))
+    RETURN
+    END_IF
+    IF_INT_NOT_EQUAL(LW(0), ITEM_COCONUT)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_31_02_04"), 0, STRING("me"))
+    RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg5_muj_31_02_05"), 0, STRING("me"))
+    CALL(evt_npc_set_anim, STRING("me"), STRING("I_1"))
+    WAIT_MS(500)
+    CALL(evt_npc_set_anim, STRING("me"), STRING("I_2"))
+    WAIT_MS(500)
+    CALL(evt_item_entry, STRING("itemwine"), ITEM_CHUCKOLA_COLA, 0, -1000, 0, ITEM_TYPE_STILL, -1, 0)
+    CALL(evt_item_flag_on, STRING("itemwine"), ITEM_FLAG_NO_TOUCH_GET)
+    CALL(evt_item_get_item, STRING("itemwine"))
+    CALL(evt_msg_print, 0, STRING("stg5_muj_31_03"), 0, STRING("me"))
+    SET_VALUE(GSW(1719), 4)
+    CASE_EQUAL(99)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_31_03"), 0, STRING("me"))
+    CASE_EQUAL(99)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_32"), 0, STRING("me"))
+    CASE_EQUAL(4)
+    LOOP(0)
+    CALL(evt_mario_party_use_check, LW(0))
+    IF_INT_EQUAL(LW(0), 0)
+    BREAK_LOOP
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    CALL(evt_cam3d_evt_set, -60, 95, 491, -60, 35, 146, 500, EASING_SINE_IN_OUT)
+    CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_NO_HIT)
+    CALL(evt_mario_mov_pos2, -34, 162, FLOAT(120.0f))
+    CALL(evt_mario_set_dir, 270, 200, 0)
+    CALL(evt_npc_set_ry_lr, STRING("me"), 1)
+    CALL(evt_npc_flag_onoff, 0, STRING("me"), NPC_FLAG_NO_HIT)
+    CALL(evt_mario_get_party, LW(0))
+    SET_VALUE(LF(10), 0)
+    IF_INT_NOT_EQUAL(LW(0), 3)
+    SET_VALUE(LF(10), 1)
+    CALL(evt_mario_hello_exparty_pos, 15, -25, 0, 210)
+    END_IF
+    CALL(evt_party_stop, 0)
+    CALL(evt_party_stop, 1)
+    SET_VALUE(GF(0), 1)
+    BEGIN_INLINE_EVENT
+    IF_INT_EQUAL(LW(0), 3)
+    CALL(evt_party_move_pos2, 0, 0, 170, FLOAT(120.0f))
+    ELSE
+    CALL(evt_party_move_pos2, 0, 20, 170, FLOAT(120.0f))
+    END_IF
+    CALL(evt_party_set_dir, 0, 270, -1)
+    SET_VALUE(GF(0), 0)
+    END_INLINE_EVENT
+    CALL(evt_msg_print, 0, STRING("stg5_muj_71"), 0, STRING("me"))
+    WAIT_WHILE(GF(0))
+    IF_INT_EQUAL(LF(10), 0)
+    CALL(evt_msg_print_party, STRING("stg5_muj_72"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg5_muj_72_bom"), 0, STRING("extparty"))
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg5_muj_79"), 0, STRING("me"))
+    IF_INT_EQUAL(LF(10), 0)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_80"), 0, STRING("party"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg5_muj_80"), 0, STRING("extparty"))
+    END_IF
+    CALL(evt_set_dir_to_target, STRING("ガラの悪い水夫"), STRING("me"))
+    CALL(evt_msg_print, 0, STRING("stg5_muj_81"), 0, STRING("ガラの悪い水夫"))
+    CALL(evt_npc_get_position, STRING("ガラの悪い水夫"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG5_SAILER_FART1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_81_01"), 0, STRING("ガラの悪い水夫"))
+    CALL(evt_msg_print, 0, STRING("stg5_muj_81_02"), 0, STRING("ガラの悪い水夫"))
+    CALL(evt_msg_print, 0, STRING("stg5_muj_82"), 0, STRING("me"))
+    IF_INT_EQUAL(LF(10), 0)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_83"), 0, STRING("party"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg5_muj_83"), 0, STRING("extparty"))
+    END_IF
+    CALL(evt_party_run, 1)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_84"), 0, STRING("me"))
+    LOOP(3)
+    SET_VALUE(LW(0), 0)
+    SET_VALUE(LW(1), 180)
+    CALL_CHILD(marco_kyorokyoro)
+    WAIT_MS(160)
+    SET_VALUE(LW(0), 180)
+    SET_VALUE(LW(1), 0)
+    CALL_CHILD(marco_kyorokyoro)
+    WAIT_MS(160)
+    END_LOOP
+    WAIT_MS(1000)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_85"), 0, STRING("me"))
+    CALL(evt_cam3d_evt_set, -60, 144, 753, -60, 40, 162, 500, EASING_SINE_IN_OUT)
+    WAIT_MS(500)
+    BEGIN_INLINE_EVENT
+    CALL(evt_msg_print, 0, STRING("stg5_muj_86"), 0, STRING("ガラの悪い水夫"))
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    CALL(evt_set_dir_to_target, STRING("水夫A"), STRING("me"))
+    WAIT_MS(500)
+    CALL(evt_npc_get_position, STRING("水夫A"), LW(0), LW(1), LW(2))
+    ADD(LW(0), 20)
+    ADD(LW(1), 40)
+    CALL(evt_msg_toge, MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+    CALL(evt_msg_print, 0, STRING("stg5_muj_87"), 0, 0)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    CALL(evt_set_dir_to_target, STRING("水夫ボム兵"), STRING("me"))
+    WAIT_MS(1000)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_88"), 0, STRING("水夫ボム兵"))
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    CALL(evt_set_dir_to_target, STRING("オドオド水夫"), STRING("me"))
+    WAIT_MS(1500)
+    CALL(evt_npc_get_position, STRING("オドオド水夫"), LW(0), LW(1), LW(2))
+    ADD(LW(0), -30)
+    ADD(LW(1), 40)
+    CALL(evt_msg_toge, MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+    CALL(evt_msg_togelr, 0)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_88_01"), 0, 0)
+    END_INLINE_EVENT
+    WAIT_MS(3000)
+#if VERSION >= VERSION_US
+    IF_INT_EQUAL(LF(10), 0)
+        CALL(evt_msg_print, 0, STRING("stg5_muj_89"), 0, STRING("party"))
+    ELSE
+        CALL(evt_party_stop, 1)
+        CALL(evt_msg_print, 0, STRING("stg5_muj_89"), 0, STRING("extparty"))
+        CALL(evt_party_run, 1)
+    END_IF
+#else
+
+    // BUG (JP and the JP demo): Bobbery's line to Flavio is printed with speaker "me", the running talk
+    // event's NPC, so the balloon comes from Flavio. US and later print it from the partner or follower.
+    CALL(evt_msg_print, 0, STRING("stg5_muj_89"), 0, STRING("me"))
+#endif
+    LOOP(3)
+    SET_VALUE(LW(0), 0)
+    SET_VALUE(LW(1), 180)
+    CALL_CHILD(marco_kyorokyoro)
+    WAIT_MS(160)
+    SET_VALUE(LW(0), 180)
+    SET_VALUE(LW(1), 0)
+    CALL_CHILD(marco_kyorokyoro)
+    WAIT_MS(160)
+    END_LOOP
+    WAIT_MS(1000)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_90"), 0, STRING("me"))
+    CALL(evt_msg_toge, MSG_TOGE_NONE, 0, 0, 0)
+    CALL(evt_msg_print, 0, STRING("stg5_sys_00"), 0, 0)
+    IF_INT_EQUAL(LF(10), 1)
+    CALL(evt_mario_goodbye_party, 1)
+    END_IF
+    CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
+    CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
+    CALL(evt_party_stop, 1)
+    CALL(evt_mario_set_party_pos, 1, 9, LW(0), LW(1), LW(2))
+    WAIT_MS(1000)
+    CALL(evt_party_run, 1)
+    CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
+    SET_VALUE(GSW(1719), 7)
+    CALL(evt_party_run, 0)
+    CASE_DEFAULT
+#else
     SWITCH(GSW_STORY_PROGRESS)
         CASE_BETWEEN(STG5_13_BOBBERY_THE_BRIDGE, STG5_17_WINE_OBTAINED)
             IF_INT_EQUAL(GSWF_MUJ_01_BOBBERY_MISSING_SCENE_SEEN, 0)
@@ -676,6 +1199,7 @@ static EVT_BEGIN(marco_talk)
             SET_VALUE(GSW_STORY_PROGRESS, STG5_18_02_FLAVIOS_FAVOR_2)
             CALL(evt_party_run, 0)
         CASE_BETWEEN(STG5_19_GEMS_AND_JINGLES, STG5_34_KICKED_OFF)
+#endif
             CALL(evt_msg_print, 0, STRING("stg5_muj_90_10"), 0, STRING("me"))
     END_SWITCH
     RETURN
@@ -686,10 +1210,7 @@ EVT_END()
  * and STG5_30_SHIPWRECKED_SAILORS.
  */
 static EVT_BEGIN(megane_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_13_BOBBERY_THE_BRIDGE, STG5_30_SHIPWRECKED_SAILORS)
-            CALL(evt_npc_set_position, STRING("me"), 115, 0, 247)
-    END_SWITCH
+    CALL_CHILD(megane_init_muj_01_evt)
     RETURN
 EVT_END()
 
@@ -700,19 +1221,19 @@ EVT_END()
  * the partner out; later stage lines.
  */
 static EVT_BEGIN(megane_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_13_BOBBERY_THE_BRIDGE, STG5_18_BOBBERY_RESCUE_2)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_32_01"), 0, STRING("me"))
-        CASE_EQUAL(STG5_18_01_BOBBERY_JOINS)
-            CALL(evt_mario_get_party, LW(0))
-            IF_INT_EQUAL(LW(0), 3)
-                CALL(evt_msg_print, 0, STRING("stg5_muj_71_02"), 0, STRING("me"))
-            ELSE
-                CALL(evt_msg_print, 0, STRING("stg5_muj_71_03"), 0, STRING("me"))
-            END_IF
-        CASE_BETWEEN(STG5_18_02_FLAVIOS_FAVOR_2, STG5_18_03_MARCOS_JEWEL)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_90_01"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_19_GEMS_AND_JINGLES, STG5_34_KICKED_OFF)
+    SWITCH(GSW(1719))
+    CASE_BETWEEN(1, 5)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_32_01"), 0, STRING("me"))
+    CASE_EQUAL(6)
+    CALL(evt_mario_get_party, LW(0))
+    IF_INT_EQUAL(LW(0), 3)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_71_02"), 0, STRING("me"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg5_muj_71_03"), 0, STRING("me"))
+    END_IF
+    CASE_BETWEEN(7, 8)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_90_01"), 0, STRING("me"))
+    CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg5_muj_90_12"), 0, STRING("me"))
     END_SWITCH
     RETURN
@@ -723,10 +1244,7 @@ EVT_END()
  * and STG5_34_KICKED_OFF.
  */
 static EVT_BEGIN(odoodo_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_13_BOBBERY_THE_BRIDGE, STG5_34_KICKED_OFF)
-            CALL(evt_npc_set_position, STRING("me"), 95, 0, 82)
-    END_SWITCH
+    CALL_CHILD(odoodo_init_muj_01_evt)
     RETURN
 EVT_END()
 
@@ -736,19 +1254,19 @@ EVT_END()
  * later stage lines.
  */
 static EVT_BEGIN(odoodo_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_13_BOBBERY_THE_BRIDGE, STG5_18_BOBBERY_RESCUE_2)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_32_00"), 0, STRING("me"))
-        CASE_EQUAL(STG5_18_01_BOBBERY_JOINS)
-            CALL(evt_mario_get_party, LW(0))
-            IF_INT_EQUAL(LW(0), 3)
-                CALL(evt_msg_print, 0, STRING("stg5_muj_71_00"), 0, STRING("me"))
-            ELSE
-                CALL(evt_msg_print, 0, STRING("stg5_muj_71_01"), 0, STRING("me"))
-            END_IF
-        CASE_BETWEEN(STG5_18_02_FLAVIOS_FAVOR_2, STG5_18_03_MARCOS_JEWEL)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_90_00"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_19_GEMS_AND_JINGLES, STG5_34_KICKED_OFF)
+    SWITCH(GSW(1719))
+    CASE_BETWEEN(1, 5)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_32_00"), 0, STRING("me"))
+    CASE_EQUAL(6)
+    CALL(evt_mario_get_party, LW(0))
+    IF_INT_EQUAL(LW(0), 3)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_71_00"), 0, STRING("me"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg5_muj_71_01"), 0, STRING("me"))
+    END_IF
+    CASE_BETWEEN(7, 8)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_90_00"), 0, STRING("me"))
+    CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg5_muj_90_11"), 0, STRING("me"))
     END_SWITCH
     RETURN
@@ -759,27 +1277,13 @@ EVT_END()
  * and STG5_43_X_NAUTS_RETREAT.
  */
 static EVT_BEGIN(suifu_a_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_11_DESERTED_ISLAND, STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_npc_set_position, STRING("me"), -193, 0, 77)
-    END_SWITCH
+    CALL_CHILD(suifu_a_init_muj_01_evt)
     RETURN
 EVT_END()
 
 /** Talk event of sailor A: a different line for each story stage (stg5_muj_22_2, stg5_muj_32_03 and others). */
 static EVT_BEGIN(suifu_a_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG5_12_FLAVIO_PA_PATCH)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_22_2"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_13_BOBBERY_THE_BRIDGE, STG5_18_BOBBERY_RESCUE_2)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_32_03"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_18_01_BOBBERY_JOINS, STG5_18_03_MARCOS_JEWEL)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_71_06"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_19_GEMS_AND_JINGLES, STG5_34_KICKED_OFF)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_90_14"), 0, STRING("me"))
-        CASE_GREATER_OR_EQUAL(STG5_35_ESCAPE_ROUTE)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_90_16"), 0, STRING("me"))
-    END_SWITCH
+    CALL_CHILD(suifu_a_talk_muj_01_evt)
     RETURN
 EVT_END()
 
@@ -788,34 +1292,20 @@ EVT_END()
  * and STG5_43_X_NAUTS_RETREAT.
  */
 static EVT_BEGIN(suifu_bomb_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_11_DESERTED_ISLAND, STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_npc_set_position, STRING("me"), -33, 0, 74)
-    END_SWITCH
+    CALL_CHILD(suifu_bomb_init_evt)
     RETURN
 EVT_END()
 
 /** Talk event of the bomb sailor: a different line for each story stage (stg5_muj_22_3, stg5_muj_32_04 and others). */
 static EVT_BEGIN(suifu_bomb_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG5_12_FLAVIO_PA_PATCH)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_22_3"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_13_BOBBERY_THE_BRIDGE, STG5_18_BOBBERY_RESCUE_2)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_32_04"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_18_01_BOBBERY_JOINS, STG5_18_03_MARCOS_JEWEL)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_71_07"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_19_GEMS_AND_JINGLES, STG5_34_KICKED_OFF)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_90_15"), 0, STRING("me"))
-        CASE_GREATER_OR_EQUAL(STG5_35_ESCAPE_ROUTE)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_90_17"), 0, STRING("me"))
-    END_SWITCH
+    CALL_CHILD(suifu_bomb_talk_evt)
     RETURN
 EVT_END()
 
 /** Init event of sailor D: from STG5_59_ROGUEPORT_DOCK on he is set up to wander (suifu_d_regl). */
 static EVT_BEGIN(suifu_d_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG5_59_ROGUEPORT_DOCK)
+    SWITCH(GSW(1717))
+    CASE_GREATER_OR_EQUAL(26)
             CALL(evt_npc_set_position, STRING("me"), 25, 0, 150)
     END_SWITCH
     RETURN
@@ -826,8 +1316,8 @@ EVT_END()
  * point (urouro) with a radius of 100 units and a movement speed of 30.
  */
 static EVT_BEGIN(suifu_d_regl)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG5_59_ROGUEPORT_DOCK)
+    SWITCH(GSW(1717))
+    CASE_GREATER_OR_EQUAL(26)
             CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
             CALL(urouro_init_func, STRING("me"), LW(0), LW(2), FLOAT(100.0f), FLOAT(30.0f), 0)
             CALL(urouro_main_func, STRING("me"))
@@ -840,27 +1330,14 @@ EVT_END()
  * STG8_END_AFTER_THE_BATTLE, stg5_muj_163_1 otherwise.
  */
 static EVT_BEGIN(suifu_d_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_58_FAIR_WINDS, STG5_61_FRANKLYS_HOUSE_STG_5)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_159"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_62_AN_ILL_DON_PIANTA, STG5_64_LOST_WEDDING_RING)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_160"), 0, STRING("me"))
-        CASE_EQUAL(STG5_64_01_WEDDING_RING_DELIVERY)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_161"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_65_TRAIN_TICKET, STG7_26_THE_HIDEOUT_EXPLODES)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_162"), 0, STRING("me"))
-        CASE_BETWEEN(STG7_50_A_WAITING_PROF_FRANKLY, STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_163"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg5_muj_163_1"), 0, STRING("me"))
-    END_SWITCH
+    CALL_CHILD(suifu_d_talk_muj_01_evt)
     RETURN
 EVT_END()
 
 /** Init event of the shabby sailor A: from STG5_59_ROGUEPORT_DOCK on he is placed at (95, 0, 82). */
 static EVT_BEGIN(borosuifu_a_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG5_59_ROGUEPORT_DOCK)
+    SWITCH(GSW(1717))
+    CASE_GREATER_OR_EQUAL(26)
             CALL(evt_npc_set_position, STRING("me"), 95, 0, 82)
     END_SWITCH
     RETURN
@@ -871,20 +1348,7 @@ EVT_END()
  * Fair Winds to STG8_END_AFTER_THE_BATTLE, stg5_muj_158_1 otherwise.
  */
 static EVT_BEGIN(borosuifu_a_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_58_FAIR_WINDS, STG5_61_FRANKLYS_HOUSE_STG_5)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_154"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_62_AN_ILL_DON_PIANTA, STG5_64_LOST_WEDDING_RING)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_155"), 0, STRING("me"))
-        CASE_EQUAL(STG5_64_01_WEDDING_RING_DELIVERY)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_156"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_65_TRAIN_TICKET, STG7_26_THE_HIDEOUT_EXPLODES)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_157"), 0, STRING("me"))
-        CASE_BETWEEN(STG7_50_A_WAITING_PROF_FRANKLY, STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_158"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg5_muj_158_1"), 0, STRING("me"))
-    END_SWITCH
+    CALL_CHILD(borosuifu_a_talk_evt)
     RETURN
 EVT_END()
 
@@ -894,8 +1358,8 @@ EVT_END()
  */
 static EVT_BEGIN(borosuifu_b_init)
     CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG5_59_ROGUEPORT_DOCK)
+    SWITCH(GSW(1717))
+    CASE_GREATER_OR_EQUAL(26)
             CALL(evt_npc_set_position, STRING("me"), -350, 0, 0)
             CALL(evt_npc_set_ry, STRING("me"), 90)
     END_SWITCH
@@ -907,8 +1371,8 @@ EVT_END()
  * x = 350 and x = -350 (speed 40), pausing 1 s at each end.
  */
 static EVT_BEGIN(borosuifu_b_regl)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG5_59_ROGUEPORT_DOCK)
+    SWITCH(GSW(1717))
+    CASE_GREATER_OR_EQUAL(26)
             LOOP(0)
                 CALL(evt_npc_move_position, STRING("me"), 350, 0, 0, FLOAT(40.0f), 0)
                 WAIT_MS(1000)
@@ -924,29 +1388,13 @@ EVT_END()
  * as for sailor A.
  */
 static EVT_BEGIN(borosuifu_b_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_58_FAIR_WINDS, STG5_61_FRANKLYS_HOUSE_STG_5)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_164"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_62_AN_ILL_DON_PIANTA, STG5_64_LOST_WEDDING_RING)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_165"), 0, STRING("me"))
-        CASE_EQUAL(STG5_64_01_WEDDING_RING_DELIVERY)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_166"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_65_TRAIN_TICKET, STG7_26_THE_HIDEOUT_EXPLODES)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_167"), 0, STRING("me"))
-        CASE_BETWEEN(STG7_50_A_WAITING_PROF_FRANKLY, STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_168"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg5_muj_168_1"), 0, STRING("me"))
-    END_SWITCH
+    CALL_CHILD(borosuifu_b_talk_evt)
     RETURN
 EVT_END()
 
 /** Init event of Francesca in the camp: placed between STG5_59_ROGUEPORT_DOCK and STG5_61_FRANKLYS_HOUSE_STG_5. */
 static EVT_BEGIN(mony_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_59_ROGUEPORT_DOCK, STG5_61_FRANKLYS_HOUSE_STG_5)
-            CALL(evt_npc_set_position, STRING("me"), 105, 0, 274)
-    END_SWITCH
+    CALL_CHILD(mony_init_muj_01_evt)
     RETURN
 EVT_END()
 
@@ -958,10 +1406,7 @@ EVT_END()
 
 /** Init event of Frankie in the camp: placed between STG5_59_ROGUEPORT_DOCK and STG5_61_FRANKLYS_HOUSE_STG_5. */
 static EVT_BEGIN(peton_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_59_ROGUEPORT_DOCK, STG5_61_FRANKLYS_HOUSE_STG_5)
-            CALL(evt_npc_set_position, STRING("me"), 45, 0, 274)
-    END_SWITCH
+    CALL_CHILD(peton_init_muj_01_evt)
     RETURN
 EVT_END()
 
@@ -1638,7 +2083,7 @@ static EVT_BEGIN(kyoshu_event)
     END_IF
     CALL(evt_party_run, 0)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_12_FLAVIO_PA_PATCH)
+    SET_VALUE(GSW(1705), 11)
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG5_MUJ1"))
@@ -1918,7 +2363,7 @@ static EVT_BEGIN(settoku_event_main)
     CALL(evt_msg_print, 0, STRING("stg5_muj_30"), 0, STRING("オドオド水夫"))
     CALL(evt_npc_flag_onoff, 0, STRING("オドオド水夫"), NPC_FLAG_NO_HIT)
     SET_VALUE(GSWF_MUJ_01_BOBBERY_MISSING_SCENE_SEEN, 1)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_15_RUNAWAY_SAILORS)
+    IF_INT_EQUAL(GSW(1719), 2)
         CALL(evt_mario_set_pose, STRING("M_I_2"))
         WAIT_MS(1000)
         CALL(evt_mario_set_pose, STRING("M_S_1"))
@@ -2390,22 +2835,22 @@ EVT_END()
  */
 EVT_BEGIN(muj_01_init_evt)
     SET_VALUE(LF(0), 0)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_15_GRODUS)
-        CALL(evt_bero_get_entername, LW(0))
-        IF_STR_EQUAL(LW(0), STRING("sekai_yami2"))
-            CALL(evt_snd_bgmoff, PSND_FADEOUT)
-            CALL(evt_snd_envoff, PSND_FADEOUT)
-            SET_VALUE(LF(0), 1)
-        END_IF
-        IF_STR_EQUAL(LW(0), STRING("minnnanokoe"))
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_STG8_VOICE1"))
-            CALL(evt_snd_envoff, PSND_FADEOUT)
-            SET_VALUE(LF(0), 1)
-        END_IF
+    IF_INT_EQUAL(GSW(1708), 16)
+    CALL(evt_bero_get_entername, LW(0))
+    IF_STR_EQUAL(LW(0), STRING("sekai_yami2"))
+    CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    CALL(evt_snd_envoff, PSND_FADEOUT)
+    SET_VALUE(LF(0), 1)
+    END_IF
+    IF_STR_EQUAL(LW(0), STRING("minnnanokoe"))
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_STG8_VOICE1"))
+    CALL(evt_snd_envoff, PSND_FADEOUT)
+    SET_VALUE(LF(0), 1)
+    END_IF
     END_IF
     IF_INT_EQUAL(LF(0), 0)
-        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG5_MUJ1"))
-        CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG5_MUJ3"))
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG5_MUJ1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG5_MUJ3"))
     END_IF
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
@@ -2414,12 +2859,12 @@ EVT_BEGIN(muj_01_init_evt)
     CALL(evt_npc_set_tribe, STRING("モニー"), STRING("モニー（指輪）"))
     CALL(evt_npc_set_tribe, STRING("ピートン"), STRING("ピートン（指輪）"))
     CALL(evt_npc_sound_data_set, STRING("マルコ"), STRING("SFX_STG5_MARCO_MOVE1L"), STRING("SFX_STG5_MARCO_MOVE1R"), EVT_NULLPTR, EVT_NULLPTR, EVT_NULLPTR)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG8_00_START)
-        IF_INT_EQUAL(LF(0), 0)
-            CALL_CHILD(musume_a_entry)
-            CALL_CHILD(musume_b_entry)
-            CALL_CHILD(musume_c_entry)
-        END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1708), 2)
+    IF_INT_EQUAL(LF(0), 0)
+    CALL_CHILD(musume_a_entry)
+    CALL_CHILD(musume_b_entry)
+    CALL_CHILD(musume_c_entry)
+    END_IF
     END_IF
     CALL(evt_map_playanim, STRING("mizu"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("fuku_hata"), MAP_ANIM_PLAY_LOOP, 0)
@@ -2433,26 +2878,19 @@ EVT_BEGIN(muj_01_init_evt)
     SPAWN_EVENT(evt_door_entry_custom01)
     CALL(evt_shop_setup, PTR(obj_list), PTR(goods_list), PTR(&shopper_data), PTR(trade_list))
     CALL(evt_kinopio_setup, PTR(&kino_dt))
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG5_11_DESERTED_ISLAND)
-            SPAWN_EVENT(nakamaware_event)
-        CASE_GREATER_OR_EQUAL(STG5_13_BOBBERY_THE_BRIDGE)
-            IF_INT_EQUAL(GSWF_MUJ_01_BOBBERY_MISSING_SCENE_SEEN, 0)
-                SPAWN_EVENT(settoku_event)
-            END_IF
-    END_SWITCH
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_15_GRODUS)
-        CALL(evt_bero_get_entername, LW(1))
-        IF_STR_EQUAL(LW(1), STRING("sekai_yami2"))
-            CALL_CHILD(delete_npc_regl_evt)
-            SPAWN_EVENT(sekai_yami_evt)
-        END_IF
-        IF_STR_EQUAL(LW(1), STRING("minnnanokoe"))
-            CALL_CHILD(delete_npc_regl_evt)
-            SPAWN_EVENT(minnnanokoe_evt)
-        END_IF
+    CALL_CHILD(muj_01_init_evt_evt)
+    IF_INT_EQUAL(GSW(1708), 16)
+    CALL(evt_bero_get_entername, LW(1))
+    IF_STR_EQUAL(LW(1), STRING("sekai_yami2"))
+    CALL_CHILD(delete_npc_regl_evt)
+    SPAWN_EVENT(sekai_yami_evt)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_END_AFTER_THE_BATTLE)
+    IF_STR_EQUAL(LW(1), STRING("minnnanokoe"))
+    CALL_CHILD(delete_npc_regl_evt)
+    SPAWN_EVENT(minnnanokoe_evt)
+    END_IF
+    END_IF
+    IF_INT_EQUAL(GSW(1708), 18)
         CALL(evt_mario_kill_party, 0)
         CALL_CHILD(epilogue_npc_entry)
         SPAWN_EVENT(epilogue_evt)

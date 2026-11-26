@@ -13,6 +13,7 @@
 #include "dou.h"
 #include "battle/battle_stage.h"
 #include "driver/npcdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 static USER_FUNC(_wave_offset);
 extern BattleUnitKind unit_killer_cannon;
@@ -243,7 +244,7 @@ static BattleStageData dou_btlstage_data[] = {
 
 static BattleUnitSetup btlparty_dou_dou_00_01_off_1[] = {
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_dou_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -253,7 +254,7 @@ static BattleUnitSetup btlparty_dou_dou_00_01_off_1[] = {
         NULL, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_dou_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -263,7 +264,7 @@ static BattleUnitSetup btlparty_dou_dou_00_01_off_1[] = {
         NULL, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_dou_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -287,7 +288,7 @@ static BattleGroupSetup btlgrp_dou_dou_00_01_off_1 = {
 
 static BattleUnitSetup btlparty_dou_dou_01_01_off_01[] = {
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_dou_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -297,7 +298,7 @@ static BattleUnitSetup btlparty_dou_dou_01_01_off_01[] = {
         battle_item_hermos, // itemDropTable
     },
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_dou_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -307,7 +308,7 @@ static BattleUnitSetup btlparty_dou_dou_01_01_off_01[] = {
         battle_item_hermos, // itemDropTable
     },
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_dou_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -331,7 +332,7 @@ static BattleGroupSetup btlgrp_dou_dou_01_01_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_02_01_off_01[] = {
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_dou_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -341,7 +342,7 @@ static BattleUnitSetup btlparty_dou_dou_02_01_off_01[] = {
         battle_item_bubble, // itemDropTable
     },
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_dou_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -365,7 +366,7 @@ static BattleGroupSetup btlgrp_dou_dou_02_01_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_02_02_off_01[] = {
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_dou_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -375,7 +376,7 @@ static BattleUnitSetup btlparty_dou_dou_02_02_off_01[] = {
         battle_item_bubble, // itemDropTable
     },
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_dou_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -385,7 +386,7 @@ static BattleUnitSetup btlparty_dou_dou_02_02_off_01[] = {
         battle_item_bubble, // itemDropTable
     },
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_dou_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -395,7 +396,7 @@ static BattleUnitSetup btlparty_dou_dou_02_02_off_01[] = {
         battle_item_bubble, // itemDropTable
     },
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_dou_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -419,7 +420,7 @@ static BattleGroupSetup btlgrp_dou_dou_02_02_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_03_01_off_01[] = {
     {
-        &unit_killer_cannon, // unitKindParams
+        AP_STUB_dou_unit_killer_cannon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -429,7 +430,7 @@ static BattleUnitSetup btlparty_dou_dou_03_01_off_01[] = {
         battle_item_killer_cannon, // itemDropTable
     },
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_dou_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -453,7 +454,7 @@ static BattleGroupSetup btlgrp_dou_dou_03_01_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_03_99_off_01[] = {
     {
-        &unit_killer, // unitKindParams
+        AP_STUB_dou_unit_killer, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -463,7 +464,7 @@ static BattleUnitSetup btlparty_dou_dou_03_99_off_01[] = {
         battle_item_killer, // itemDropTable
     },
     {
-        &unit_killer, // unitKindParams
+        AP_STUB_dou_unit_killer, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -487,7 +488,7 @@ static BattleGroupSetup btlgrp_dou_dou_03_99_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_03_02_off_01[] = {
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_dou_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -497,7 +498,7 @@ static BattleUnitSetup btlparty_dou_dou_03_02_off_01[] = {
         battle_item_heavy_bom, // itemDropTable
     },
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_dou_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -521,7 +522,7 @@ static BattleGroupSetup btlgrp_dou_dou_03_02_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_03_03_off_01[] = {
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_dou_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -531,7 +532,7 @@ static BattleUnitSetup btlparty_dou_dou_03_03_off_01[] = {
         battle_item_heavy_bom, // itemDropTable
     },
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_dou_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -541,7 +542,7 @@ static BattleUnitSetup btlparty_dou_dou_03_03_off_01[] = {
         battle_item_heavy_bom, // itemDropTable
     },
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_dou_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -565,7 +566,7 @@ static BattleGroupSetup btlgrp_dou_dou_03_03_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_05_01_off_01[] = {
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_dou_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -575,7 +576,7 @@ static BattleUnitSetup btlparty_dou_dou_05_01_off_01[] = {
         battle_item_hermos, // itemDropTable
     },
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_dou_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -599,7 +600,7 @@ static BattleGroupSetup btlgrp_dou_dou_05_01_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_05_02_off_01[] = {
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_dou_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -609,7 +610,7 @@ static BattleUnitSetup btlparty_dou_dou_05_02_off_01[] = {
         battle_item_patamet, // itemDropTable
     },
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_dou_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -633,7 +634,7 @@ static BattleGroupSetup btlgrp_dou_dou_05_02_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_06_01_off_01[] = {
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_dou_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -643,7 +644,7 @@ static BattleUnitSetup btlparty_dou_dou_06_01_off_01[] = {
         battle_item_patamet, // itemDropTable
     },
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_dou_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -653,7 +654,7 @@ static BattleUnitSetup btlparty_dou_dou_06_01_off_01[] = {
         battle_item_patamet, // itemDropTable
     },
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_dou_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -677,7 +678,7 @@ static BattleGroupSetup btlgrp_dou_dou_06_01_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_06_02_off_01[] = {
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_dou_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -687,7 +688,7 @@ static BattleUnitSetup btlparty_dou_dou_06_02_off_01[] = {
         battle_item_patamet, // itemDropTable
     },
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_dou_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -697,7 +698,7 @@ static BattleUnitSetup btlparty_dou_dou_06_02_off_01[] = {
         battle_item_patamet, // itemDropTable
     },
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_dou_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -707,7 +708,7 @@ static BattleUnitSetup btlparty_dou_dou_06_02_off_01[] = {
         NULL, // itemDropTable
     },
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_dou_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -731,7 +732,7 @@ static BattleGroupSetup btlgrp_dou_dou_06_02_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_06_03_off_01[] = {
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_dou_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -755,7 +756,7 @@ static BattleGroupSetup btlgrp_dou_dou_06_03_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_07_01_off_01[] = {
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_dou_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -765,7 +766,7 @@ static BattleUnitSetup btlparty_dou_dou_07_01_off_01[] = {
         battle_item_hermos, // itemDropTable
     },
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_dou_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -775,7 +776,7 @@ static BattleUnitSetup btlparty_dou_dou_07_01_off_01[] = {
         battle_item_hermos, // itemDropTable
     },
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_dou_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -799,7 +800,7 @@ static BattleGroupSetup btlgrp_dou_dou_07_01_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_08_01_off_01[] = {
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_dou_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -809,7 +810,7 @@ static BattleUnitSetup btlparty_dou_dou_08_01_off_01[] = {
         battle_item_heavy_bom, // itemDropTable
     },
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_dou_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -819,7 +820,7 @@ static BattleUnitSetup btlparty_dou_dou_08_01_off_01[] = {
         battle_item_heavy_bom, // itemDropTable
     },
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_dou_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -829,7 +830,7 @@ static BattleUnitSetup btlparty_dou_dou_08_01_off_01[] = {
         battle_item_heavy_bom, // itemDropTable
     },
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_dou_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -853,7 +854,7 @@ static BattleGroupSetup btlgrp_dou_dou_08_01_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_09_01_off_01[] = {
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_dou_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -863,7 +864,7 @@ static BattleUnitSetup btlparty_dou_dou_09_01_off_01[] = {
         battle_item_bubble, // itemDropTable
     },
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_dou_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -873,7 +874,7 @@ static BattleUnitSetup btlparty_dou_dou_09_01_off_01[] = {
         battle_item_bubble, // itemDropTable
     },
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_dou_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -897,7 +898,7 @@ static BattleGroupSetup btlgrp_dou_dou_09_01_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_09_02_off_01[] = {
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_dou_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -907,7 +908,7 @@ static BattleUnitSetup btlparty_dou_dou_09_02_off_01[] = {
         battle_item_hermos, // itemDropTable
     },
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_dou_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -917,7 +918,7 @@ static BattleUnitSetup btlparty_dou_dou_09_02_off_01[] = {
         battle_item_hermos, // itemDropTable
     },
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_dou_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -941,7 +942,7 @@ static BattleGroupSetup btlgrp_dou_dou_09_02_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_12_01_off_01[] = {
     {
-        &unit_killer_cannon, // unitKindParams
+        AP_STUB_dou_unit_killer_cannon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -951,7 +952,7 @@ static BattleUnitSetup btlparty_dou_dou_12_01_off_01[] = {
         battle_item_killer_cannon, // itemDropTable
     },
     {
-        &unit_killer_cannon, // unitKindParams
+        AP_STUB_dou_unit_killer_cannon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -975,7 +976,7 @@ static BattleGroupSetup btlgrp_dou_dou_12_01_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_12_99_off_01[] = {
     {
-        &unit_killer, // unitKindParams
+        AP_STUB_dou_unit_killer, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -985,7 +986,7 @@ static BattleUnitSetup btlparty_dou_dou_12_99_off_01[] = {
         battle_item_killer, // itemDropTable
     },
     {
-        &unit_killer, // unitKindParams
+        AP_STUB_dou_unit_killer, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1009,7 +1010,7 @@ static BattleGroupSetup btlgrp_dou_dou_12_99_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_13_01_off_01[] = {
     {
-        &unit_killer_cannon, // unitKindParams
+        AP_STUB_dou_unit_killer_cannon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1019,7 +1020,7 @@ static BattleUnitSetup btlparty_dou_dou_13_01_off_01[] = {
         battle_item_killer_cannon, // itemDropTable
     },
     {
-        &unit_killer_cannon, // unitKindParams
+        AP_STUB_dou_unit_killer_cannon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1043,7 +1044,7 @@ static BattleGroupSetup btlgrp_dou_dou_13_01_off_01 = {
 
 static BattleUnitSetup btlparty_dou_dou_13_99_off_01[] = {
     {
-        &unit_killer, // unitKindParams
+        AP_STUB_dou_unit_killer, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1053,7 +1054,7 @@ static BattleUnitSetup btlparty_dou_dou_13_99_off_01[] = {
         battle_item_killer, // itemDropTable
     },
     {
-        &unit_killer, // unitKindParams
+        AP_STUB_dou_unit_killer, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1579,3 +1580,33 @@ static EVT_BEGIN(bgset_dou_wave_event)
     GOTO(0)
     RETURN
 EVT_END()
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "dou_ap.h"
+
+static BattleGroupSetup* const ap_groups[] = {
+    &btlgrp_dou_dou_01_01_off_01,
+    &btlgrp_dou_dou_02_01_off_01,
+    &btlgrp_dou_dou_02_02_off_01,
+    &btlgrp_dou_dou_03_01_off_01,
+    &btlgrp_dou_dou_03_99_off_01,
+    &btlgrp_dou_dou_03_02_off_01,
+    &btlgrp_dou_dou_03_03_off_01,
+    &btlgrp_dou_dou_05_01_off_01,
+    &btlgrp_dou_dou_05_02_off_01,
+    &btlgrp_dou_dou_06_01_off_01,
+    &btlgrp_dou_dou_06_02_off_01,
+    &btlgrp_dou_dou_06_03_off_01,
+    &btlgrp_dou_dou_07_01_off_01,
+    &btlgrp_dou_dou_08_01_off_01,
+    &btlgrp_dou_dou_09_01_off_01,
+    &btlgrp_dou_dou_09_02_off_01,
+    &btlgrp_dou_dou_12_01_off_01,
+    &btlgrp_dou_dou_12_99_off_01,
+    &btlgrp_dou_dou_13_01_off_01,
+    &btlgrp_dou_dou_13_99_off_01,
+};
+
+const ApAreaGroups ap_dou_area_groups = {ap_groups, 26, 45, NULL, NULL, 0, -1};
+/* AP: end of battle groups */

@@ -49,6 +49,7 @@
 #include "data_tables.h"
 #include "mario/mario_pouch.h"
 #include "driver/seqdrv.h"
+#include "ap/mod.h"
 
 typedef struct Teresa {
     Vec vel;
@@ -410,27 +411,27 @@ EVT_END()
  * Returns 1 in LW(0) when it blocked him.
  */
 static EVT_BEGIN(door_teresa_n)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG4_09_03_1000_BOOS)
-        SET_VALUE(LW(0), 0)
-        RETURN
+    IF_INT_GREATER_OR_EQUAL(GSW(1716), 2)
+    SET_VALUE(LW(0), 0)
+    RETURN
     END_IF
     CALL(evt_mario_key_onoff, 0)
     CALL(evt_npc_start_for_event)
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_npc_get_position, STRING("奥扉テレサ"), LW(3), LW(4), LW(5))
     IF_INT_LESS(LW(0), LW(3))
-        CALL(evt_npc_set_ry, STRING("奥扉テレサ"), 270)
-        CALL(evt_mario_set_dir, 90, 0, 0)
-        SET_VALUE(LW(6), -20)
-        SET_VALUE(LW(7), 90)
+    CALL(evt_npc_set_ry, STRING("奥扉テレサ"), 270)
+    CALL(evt_mario_set_dir, 90, 0, 0)
+    SET_VALUE(LW(6), -20)
+    SET_VALUE(LW(7), 90)
     ELSE
-        CALL(evt_npc_set_ry, STRING("奥扉テレサ"), 90)
-        CALL(evt_mario_set_dir, 270, 0, 0)
-        SET_VALUE(LW(6), 20)
-        SET_VALUE(LW(7), 270)
+    CALL(evt_npc_set_ry, STRING("奥扉テレサ"), 90)
+    CALL(evt_mario_set_dir, 270, 0, 0)
+    SET_VALUE(LW(6), 20)
+    SET_VALUE(LW(7), 270)
     END_IF
     CALL_CHILD(teresa_n_fadein)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG4_09_02_BOO_BOX)
+    IF_INT_LESS(GSW(1716), 1)
         CALL(evt_msg_print, 0, STRING("stg4_jin_49"), 0, STRING("奥扉テレサ"))
     ELSE
         CALL(evt_msg_print, 0, STRING("stg4_jin_51"), 0, STRING("奥扉テレサ"))
@@ -485,27 +486,27 @@ EVT_END()
  * same as door_teresa_n for the south door's Boo.
  */
 static EVT_BEGIN(door_teresa_s)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG4_09_03_1000_BOOS)
-        SET_VALUE(LW(0), 0)
-        RETURN
+    IF_INT_GREATER_OR_EQUAL(GSW(1716), 2)
+    SET_VALUE(LW(0), 0)
+    RETURN
     END_IF
     CALL(evt_mario_key_onoff, 0)
     CALL(evt_npc_start_for_event)
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_npc_get_position, STRING("手前扉テレサ"), LW(3), LW(4), LW(5))
     IF_INT_LESS(LW(0), LW(3))
-        CALL(evt_npc_set_ry, STRING("手前扉テレサ"), 270)
-        CALL(evt_mario_set_dir, 90, 0, 0)
-        SET_VALUE(LW(6), -30)
-        SET_VALUE(LW(7), 90)
+    CALL(evt_npc_set_ry, STRING("手前扉テレサ"), 270)
+    CALL(evt_mario_set_dir, 90, 0, 0)
+    SET_VALUE(LW(6), -30)
+    SET_VALUE(LW(7), 90)
     ELSE
-        CALL(evt_npc_set_ry, STRING("手前扉テレサ"), 90)
-        CALL(evt_mario_set_dir, 270, 0, 0)
-        SET_VALUE(LW(6), 20)
-        SET_VALUE(LW(7), 270)
+    CALL(evt_npc_set_ry, STRING("手前扉テレサ"), 90)
+    CALL(evt_mario_set_dir, 270, 0, 0)
+    SET_VALUE(LW(6), 20)
+    SET_VALUE(LW(7), 270)
     END_IF
     CALL_CHILD(teresa_s_fadein)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG4_09_02_BOO_BOX)
+    IF_INT_LESS(GSW(1716), 1)
         CALL(evt_msg_print, 0, STRING("stg4_jin_50"), 0, STRING("手前扉テレサ"))
     ELSE
         CALL(evt_msg_print, 0, STRING("stg4_jin_52"), 0, STRING("手前扉テレサ"))
@@ -727,7 +728,7 @@ static EVT_BEGIN(first_jin00)
     WAIT_MS(5000)
     CALL(evt_cam3d_evt_off, 1000, EASING_SINE_IN_OUT)
     WAIT_MS(1000)
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_09_STEEPLE_DEMO_INT)
+    SET_VALUE(GSW(1715), 1)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_snd_bgm_scope, 0, 0)
     RETURN
@@ -821,7 +822,7 @@ static EVT_BEGIN(push_evt)
         CALL(evt_mario_key_onoff, 1)
         CALL(evt_mario_set_pose, STRING("M_S_1"))
         CALL(evt_hitobj_onoff, STRING("a_futa"), 0, 0)
-        SET_VALUE(GSW_STORY_PROGRESS, STG4_09_01_PUSH_THE_STATUE)
+        SET_VALUE(GSWF(6045), 1)
         CALL(evt_exit_case_evt)
     END_IF
     RETURN
@@ -838,7 +839,7 @@ EVT_END()
  * sets story progress to STG4_09_04_KEY when Mario takes it.
  */
 static EVT_BEGIN(evt_key)
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_09_04_KEY)
+    SET_VALUE(GSWF(6046), 1)
     RETURN
 EVT_END()
 
@@ -871,7 +872,7 @@ EVT_END()
  * sets story progress to STG4_09_05_LOCK and switches the n_bero_2 door entry on.
  */
 static EVT_BEGIN(evt_unlock)
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_09_05_LOCK)
+    SET_VALUE(GSWF(6047), 1)
     SET_VALUE(LW(0), STRING("n_bero_2"))
     CALL_CHILD(bero_case_switch_on)
     RETURN
@@ -911,10 +912,10 @@ EVT_END()
  */
 static EVT_BEGIN(tyuou_teresa_init)
     SPAWN_EVENT(npc_init_evt)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_09_02_BOO_BOX)
-        CALL(evt_npc_set_position, STRING("me"), 70, 0, 0)
+    IF_INT_EQUAL(GSW(1716), 1)
+    CALL(evt_npc_set_position, STRING("me"), 70, 0, 0)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_09_03_1000_BOOS)
+    IF_INT_EQUAL(GSW(1716), 2)
         CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_NO_HIT)
         CALL(evt_npc_set_color, STRING("me"), 255, 255, 255, 0)
         CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
@@ -1045,7 +1046,7 @@ static EVT_BEGIN(tyuou_teresa_talk)
     WAIT_MS(3500)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     CALL(evt_party_run, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_09_03_1000_BOOS)
+    SET_VALUE(GSW(1716), 2)
     RETURN
 EVT_END()
 
@@ -1056,7 +1057,7 @@ EVT_END()
  */
 static EVT_BEGIN(oku_teresa_init)
     SPAWN_EVENT(npc_init_evt)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG4_09_03_1000_BOOS)
+    IF_INT_LESS(GSW(1716), 2)
         CALL(evt_npc_set_position, STRING("me"), -60, 45, -238)
         CALL(evt_npc_set_color, STRING("me"), 255, 255, 255, 0)
     END_IF
@@ -1070,7 +1071,7 @@ EVT_END()
  */
 static EVT_BEGIN(temae_teresa_init)
     SPAWN_EVENT(npc_init_evt)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG4_09_03_1000_BOOS)
+    IF_INT_LESS(GSW(1716), 2)
         CALL(evt_npc_set_position, STRING("me"), -60, 45, 238)
         CALL(evt_npc_set_color, STRING("me"), 255, 255, 255, 0)
     END_IF
@@ -2164,88 +2165,82 @@ EVT_BEGIN(senteresa_evt)
             END_LOOP
             SET_VALUE(GSWF_JIN_BOOS_THREW_MARIO_OUT, 1)
             CALL(evt_mario_normalize)
-            IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_10_02_TRADING_PLACES)
-                CALL(evt_bero_mapchange, STRING("usu_00"), STRING("evt_majo3"))
+            IF_INT_EQUAL(GSWF(1715), 3)
+            CALL(evt_bero_mapchange, STRING("usu_00"), STRING("evt_majo3"))
             ELSE
-                CALL(evt_bero_mapchange, STRING("gra_06"), STRING("n_bero"))
+            CALL(evt_bero_mapchange, STRING("gra_06"), STRING("n_bero"))
             END_IF
-        END_IF
-        WAIT_FRAMES(1)
-    END_LOOP
-
-    // The swarm stops closing in and the central Boo reappears, fading back in.
-    CALL(senteresa_tikaduku_stop)
-    CALL(evt_mario_key_onoff, 0)
-    WAIT_MS(2500)
-    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-    ADD(LW(1), 60)
-    CALL(evt_npc_set_position, STRING("中央テレサ"), LW(0), LW(1), LW(2))
-    CALL(evt_npc_set_scale, STRING("中央テレサ"), 1, 1, 1)
-    CALL(evt_npc_flag_onoff, 1, STRING("中央テレサ"), NPC_FLAG_NO_TALK_BALLOON)
-    BEGIN_INLINE_EVENT
-        WAIT_MS(300)
-        CALL(evt_npc_get_position, STRING("中央テレサ"), LW(0), LW(1), LW(2))
-        SUBTRACT(LW(1), 20)
-        CALL(evt_cam3d_event_from_road, LW(0), LW(1), LW(2), 0, LW(4), LW(5), LW(6), LW(7), LW(8), LW(9))
-        CALL(evt_cam3d_evt_set, LW(4), LW(5), LW(6), LW(7), LW(8), LW(9), 1000, EASING_SINE_IN_OUT)
-    END_INLINE_EVENT
-    SET_VALUE(LW(0), 0)
-    LOOP(25)
-        ADD(LW(0), 10)
-        CALL(evt_npc_set_color, STRING("中央テレサ"), 255, 255, 255, LW(0))
-        WAIT_FRAMES(1)
-    END_LOOP
-    CALL(evt_npc_set_color, STRING("中央テレサ"), 255, 255, 255, 255)
-    WAIT_MS(800)
-    CALL(evt_msg_print, 0, STRING("stg4_jin_61"), 0, STRING("中央テレサ"))
-    WAIT_MS(500)
-    CALL(evt_npc_get_position, STRING("中央テレサ"), LW(0), LW(1), LW(2))
-    SUBTRACT(LW(1), 20)
-    CALL(evt_cam3d_event_from_road, LW(0), LW(1), LW(2), 0, LW(4), LW(5), LW(6), LW(7), LW(8), LW(9))
-    ADD(LW(5), 160)
-    ADD(LW(8), 160)
-    BEGIN_INLINE_EVENT
-        CALL(evt_cam3d_evt_set, LW(4), LW(5), LW(6), LW(7), LW(8), LW(9), 2000, EASING_SINE_IN_OUT)
-        WAIT_MS(1000)
-    END_INLINE_EVENT
-    CALL(evt_npc_get_position, STRING("中央テレサ"), LW(2), LW(3), LW(4))
-    SET_VALUE(LW(5), LW(3))
-    ADD(LW(5), 200)
-    CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, LW(3), LW(5), 2000)
-    LABEL(0)
-    CALL(evt_sub_intpl_msec_get_value)
-    CALL(evt_npc_set_position, STRING("中央テレサ"), LW(2), LW(0), LW(4))
-    WAIT_FRAMES(1)
-    IF_INT_EQUAL(LW(1), 1)
-        GOTO(0)
-    END_IF
-
-    // The Boos gather together into the Atomic Boo.
-    CALL(evt_npc_get_position, STRING("中央テレサ"), LW(0), LW(1), LW(2))
-    CALL(evt_npc_get_dir, STRING("中央テレサ"), LW(3))
-    CALL(evt_npc_set_position, STRING("アトミックテレサ"), LW(0), LW(1), LW(2))
-    CALL(evt_npc_set_ry, STRING("アトミックテレサ"), LW(3))
-    CALL(senteresa_syugo)
-    LOOP(0)
-        PEEK_INT(LW(0), PTR(g_nNumEndProc))
-        IF_INT_EQUAL(LW(0), 200)
+            END_IF
+            WAIT_FRAMES(1)
+            END_LOOP
+            CALL(senteresa_tikaduku_stop)
+            CALL(evt_mario_key_onoff, 0)
+            WAIT_MS(2500)
+            CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+            ADD(LW(1), 60)
+            CALL(evt_npc_set_position, STRING("中央テレサ"), LW(0), LW(1), LW(2))
+            CALL(evt_npc_set_scale, STRING("中央テレサ"), 1, 1, 1)
+            CALL(evt_npc_flag_onoff, 1, STRING("中央テレサ"), NPC_FLAG_NO_TALK_BALLOON)
+            BEGIN_INLINE_EVENT
+            WAIT_MS(300)
+            CALL(evt_npc_get_position, STRING("中央テレサ"), LW(0), LW(1), LW(2))
+            SUBTRACT(LW(1), 20)
+            CALL(evt_cam3d_event_from_road, LW(0), LW(1), LW(2), 0, LW(4), LW(5), LW(6), LW(7), LW(8), LW(9))
+            CALL(evt_cam3d_evt_set, LW(4), LW(5), LW(6), LW(7), LW(8), LW(9), 1000, EASING_SINE_IN_OUT)
+            END_INLINE_EVENT
+            SET_VALUE(LW(0), 0)
+            LOOP(25)
+            ADD(LW(0), 10)
+            CALL(evt_npc_set_color, STRING("中央テレサ"), 255, 255, 255, LW(0))
+            WAIT_FRAMES(1)
+            END_LOOP
+            CALL(evt_npc_set_color, STRING("中央テレサ"), 255, 255, 255, 255)
+            WAIT_MS(800)
+            CALL(evt_msg_print, 0, STRING("stg4_jin_61"), 0, STRING("中央テレサ"))
+            WAIT_MS(500)
+            CALL(evt_npc_get_position, STRING("中央テレサ"), LW(0), LW(1), LW(2))
+            SUBTRACT(LW(1), 20)
+            CALL(evt_cam3d_event_from_road, LW(0), LW(1), LW(2), 0, LW(4), LW(5), LW(6), LW(7), LW(8), LW(9))
+            ADD(LW(5), 160)
+            ADD(LW(8), 160)
+            BEGIN_INLINE_EVENT
+            CALL(evt_cam3d_evt_set, LW(4), LW(5), LW(6), LW(7), LW(8), LW(9), 2000, EASING_SINE_IN_OUT)
+            WAIT_MS(1000)
+            END_INLINE_EVENT
+            CALL(evt_npc_get_position, STRING("中央テレサ"), LW(2), LW(3), LW(4))
+            SET_VALUE(LW(5), LW(3))
+            ADD(LW(5), 200)
+            CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, LW(3), LW(5), 2000)
+            LABEL(0)
+            CALL(evt_sub_intpl_msec_get_value)
+            CALL(evt_npc_set_position, STRING("中央テレサ"), LW(2), LW(0), LW(4))
+            WAIT_FRAMES(1)
+            IF_INT_EQUAL(LW(1), 1)
+            GOTO(0)
+            END_IF
+            CALL(evt_npc_get_position, STRING("中央テレサ"), LW(0), LW(1), LW(2))
+            CALL(evt_npc_get_dir, STRING("中央テレサ"), LW(3))
+            CALL(evt_npc_set_position, STRING("アトミックテレサ"), LW(0), LW(1), LW(2))
+            CALL(evt_npc_set_ry, STRING("アトミックテレサ"), LW(3))
+            CALL(senteresa_syugo)
+            LOOP(0)
+            PEEK_INT(LW(0), PTR(g_nNumEndProc))
+            IF_INT_EQUAL(LW(0), 200)
             BREAK_LOOP
-        END_IF
-        WAIT_FRAMES(1)
-    END_LOOP
-    CALL(evt_npc_get_position, STRING("中央テレサ"), LW(0), LW(1), LW(2))
-    CALL(teresa_eff, LW(0), LW(1), LW(2))
-    WAIT_MS(500)
-    CALL(senteresa_dispoff)
-    CALL(evt_npc_get_position, STRING("中央テレサ"), LW(0), LW(1), LW(2))
-    SUBTRACT(LW(1), 25)
-    CALL(evt_npc_set_position, STRING("アトミックテレサ"), LW(0), LW(1), LW(2))
-    CALL(evt_npc_flag_onoff, 1, STRING("中央テレサ"), NPC_FLAG_NO_DRAW)
-    CALL(evt_npc_flag_onoff, 0, STRING("アトミックテレサ"), NPC_FLAG_NO_DRAW)
-
-    // The Atomic Boo speaks, startling Mario, then floats toward him shaking the camera.
-    CALL(evt_msg_toge, MSG_TOGE_NONE, 0, 0, 0)
-    CALL(evt_msg_print, 0, STRING("stg4_jin_62"), 0, STRING("アトミックテレサ"))
+            END_IF
+            WAIT_FRAMES(1)
+            END_LOOP
+            CALL(evt_npc_get_position, STRING("中央テレサ"), LW(0), LW(1), LW(2))
+            CALL(teresa_eff, LW(0), LW(1), LW(2))
+            WAIT_MS(500)
+            CALL(senteresa_dispoff)
+            CALL(evt_npc_get_position, STRING("中央テレサ"), LW(0), LW(1), LW(2))
+            SUBTRACT(LW(1), 25)
+            CALL(evt_npc_set_position, STRING("アトミックテレサ"), LW(0), LW(1), LW(2))
+            CALL(evt_npc_flag_onoff, 1, STRING("中央テレサ"), NPC_FLAG_NO_DRAW)
+            CALL(evt_npc_flag_onoff, 0, STRING("アトミックテレサ"), NPC_FLAG_NO_DRAW)
+            CALL(evt_msg_toge, MSG_TOGE_NONE, 0, 0, 0)
+            CALL(PTR(ap_SceneDialogue), 0, STRING("stg4_jin_62"), 0, STRING("アトミックテレサ"))
     CALL(evt_cam3d_evt_off, 400, EASING_SINE_IN_OUT)
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_SURPRISED1_2"), LW(0), LW(1), LW(2), 0)
@@ -2390,60 +2385,60 @@ EVT_BEGIN(jin_00_init_evt)
     CALL(evt_snd_set_rev_mode, 2)
     CALL(evt_kagemario_init)
     CALL(evt_mobj_save_blk, STRING("mobj_save"), -500, 260, -200, 0, 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG4_09_STEEPLE_DEMO_INT)
-        SET_VALUE(LW(0), PTR(bero_entry_data))
-        CALL(evt_bero_get_info)
-        SPAWN_EVENT(first_jin00)
+    IF_INT_LESS(GSW(1715), 1)
+    SET_VALUE(LW(0), PTR(bero_entry_data))
+    CALL(evt_bero_get_info)
+    SPAWN_EVENT(first_jin00)
     ELSE
-        SET_VALUE(LW(0), PTR(bero_entry_data))
-        CALL(evt_bero_get_info)
-        CALL_CHILD(evt_bero_info_run)
+    SET_VALUE(LW(0), PTR(bero_entry_data))
+    CALL(evt_bero_get_info)
+    CALL_CHILD(evt_bero_info_run)
     END_IF
     CALL_CHILD(evt_usu_kagemario_party_kill)
     CALL(evt_npc_setup, PTR(npcEnt))
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG4_09_04_KEY)
-        CALL(evt_item_entry, STRING("key00"), ITEM_STEEPLE_KEY_0x16, -555, 200, 190, ITEM_TYPE_GROUND, -1, PTR(evt_key))
+    IF_INT_LESS(GSWF(6046), 1)
+    CALL(evt_item_entry, STRING("key00"), ITEM_STEEPLE_KEY_0x16, -555, 200, 190, ITEM_TYPE_GROUND, -1, PTR(evt_key))
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG4_09_05_LOCK)
-        CALL(evt_mobj_lock, STRING("mobj_lock00"), 22, -435, 210, -245, 0, PTR(lock_item_check), PTR(evt_unlock), GSWF_JIN_00_DOOR_UNLOCKED)
-        SET_VALUE(LW(0), STRING("n_bero_2"))
-        CALL_CHILD(bero_case_switch_off)
+    IF_INT_LESS(GSWF(6047), 1)
+    CALL(evt_mobj_lock, STRING("mobj_lock00"), 22, -435, 210, -245, 0, PTR(lock_item_check), PTR(evt_unlock), GSWF_JIN_00_DOOR_UNLOCKED)
+    SET_VALUE(LW(0), STRING("n_bero_2"))
+    CALL_CHILD(bero_case_switch_off)
     END_IF
     SET_VALUE(GW(0), -1)
     SET_VALUE(GW(1), -1)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_09_02_BOO_BOX)
-        SPAWN_EVENT(tyuou_teresa_kusukusu)
-        SPAWN_EVENT(tyuou_teresa_look_mario)
+    IF_INT_EQUAL(GSW(1716), 1)
+    SPAWN_EVENT(tyuou_teresa_kusukusu)
+    SPAWN_EVENT(tyuou_teresa_look_mario)
     END_IF
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG4_09_03_1000_BOOS)
-        IF_INT_EQUAL(GSWF_JIN_00_ATOMIC_BOO_DEFEATED, 0)
-            BEGIN_INLINE_EVENT
-                CALL(evt_seq_wait, SEQ_GAME)
-                WAIT_MS(1000)
-                SPAWN_EVENT(senteresa_evt)
-            END_INLINE_EVENT
-        END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1716), 2)
+    IF_INT_EQUAL(GSWF_JIN_00_ATOMIC_BOO_DEFEATED, 0)
+    BEGIN_INLINE_EVENT
+    CALL(evt_seq_wait, SEQ_GAME)
+    WAIT_MS(1000)
+    SPAWN_EVENT(senteresa_evt)
+    END_INLINE_EVENT
+    END_IF
     END_IF
     IF_INT_EQUAL(GSWF_JIN_00_ATOMIC_BOO_DEFEATED, 0)
-        CALL(evt_npc_check_delete, STRING("テレサ１"))
-        CALL(evt_npc_check_delete, STRING("テレサ２"))
-        CALL(evt_npc_check_delete, STRING("テレサ３"))
-        CALL(evt_npc_check_delete, STRING("テレサ４"))
-        CALL(evt_npc_check_delete, STRING("テレサ５"))
-        CALL(evt_npc_check_delete, STRING("テレサ８"))
+    CALL(evt_npc_check_delete, STRING("テレサ１"))
+    CALL(evt_npc_check_delete, STRING("テレサ２"))
+    CALL(evt_npc_check_delete, STRING("テレサ３"))
+    CALL(evt_npc_check_delete, STRING("テレサ４"))
+    CALL(evt_npc_check_delete, STRING("テレサ５"))
+    CALL(evt_npc_check_delete, STRING("テレサ８"))
     END_IF
     CALL(evt_hit_bind_mapobj, STRING("a_oki01"), STRING("oki01"))
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG4_09_01_PUSH_THE_STATUE)
-        SET_VALUE(GW(10), 0)
-        CALL(evt_run_case_evt, CASE_PUSH, 1, STRING("A_dai"), 0, PTR(push_evt), 0)
-        CALL(evt_run_case_evt, CASE_NOT_PUSH, 1, STRING("A_dai"), 0, PTR(nopush_evt), 0)
+    IF_INT_LESS(GSWF(6045), 1)
+    SET_VALUE(GW(10), 0)
+    CALL(evt_run_case_evt, CASE_PUSH, 1, STRING("A_dai"), 0, PTR(push_evt), 0)
+    CALL(evt_run_case_evt, CASE_NOT_PUSH, 1, STRING("A_dai"), 0, PTR(nopush_evt), 0)
     ELSE
-        CALL(evt_mapobj_trans, 1, STRING("oki01"), FLOAT(50.0f), 0, 0)
-        CALL(evt_hit_bind_update, STRING("a_oki01"))
-        CALL(evt_hitobj_onoff, STRING("a_futa"), 0, 0)
+    CALL(evt_mapobj_trans, 1, STRING("oki01"), FLOAT(50.0f), 0, 0)
+    CALL(evt_hit_bind_update, STRING("a_oki01"))
+    CALL(evt_hitobj_onoff, STRING("a_futa"), 0, 0)
     END_IF
     CALL(evt_map_playanim, STRING("hikari"), MAP_ANIM_PLAY_LOOP, 0)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_10_02_TRADING_PLACES)
+    IF_INT_EQUAL(GSW(1715), 3)
         SET_VALUE(LW(0), STRING("w_bero"))
         CALL_CHILD(bero_case_switch_off)
         CALL(evt_bero_overwrite, STRING("w_bero"), PTR(bero_stg4majo3nin))

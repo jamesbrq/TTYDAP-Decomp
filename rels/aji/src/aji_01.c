@@ -125,16 +125,16 @@ static EvtWord peach_evt_stg3[25];
 static EvtWord peach_evt_stg5[51];
 static EvtWord peach_evt_stg5_1[46];
 static EvtWord peach_evt_door_stop[14];
-static EvtWord peach_evt_ele_2[505];
+static EvtWord peach_evt_ele_2[488];
 static EvtWord peach_evt_ele_init[177];
 static EvtWord peach_evt_key_init[178];
 static EvtWord peach_evt_init[365];
 static EvtWord teshita1_init[42];
 static EvtWord teshita1_talk[14];
-static EvtWord teshita2_init[51];
+static EvtWord teshita2_init[16];
 static EvtWord teshita2_talk[14];
 static EvtWord teshita2_regl[35];
-static EvtWord teshita3_init[46];
+static EvtWord teshita3_init[11];
 static EvtWord teshita3_talk[14];
 static EvtWord teshita3_regl[35];
 static NpcSetupInfo npcEnt[4];
@@ -884,7 +884,7 @@ EVT_BEGIN(elv_unlock1)
         CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ekagi3"), 0, PTR(ele_1), 0)
         CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG7_ELEVATOR_KEY1"), LW(0), LW(1), LW(2), 0)
-        SET_VALUE(GSW_STORY_PROGRESS, STG7_10_ELEVATOR_ACTIVATED)
+        SET_VALUE(GSW(1707), 10)
         CALL(evt_mario_key_onoff, 1)
         CALL(evt_exit_case_evt)
         RETURN
@@ -932,7 +932,7 @@ EVT_BEGIN(elv_unlock2)
         CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ekagi6"), 0, PTR(ele_2), 0)
         CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG7_ELEVATOR_KEY1"), LW(0), LW(1), LW(2), 0)
-        SET_VALUE(GSW_STORY_PROGRESS, STG7_15_ELEVATOR_ACTIVATED_2)
+        SET_VALUE(GSW(1707), 11)
         CALL(evt_mario_key_onoff, 1)
         CALL(evt_exit_case_evt)
         RETURN
@@ -1388,7 +1388,7 @@ static EVT_BEGIN(ele_2)
     SET_VALUE(LW(5), LW(0))
 
     // Without the second Elevator Key the elevator only asks for it.
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG7_14_ELEVATOR_KEY_B)
+    IF_INT_LESS(GSW(1707), 11)
         CALL(evt_mario_key_onoff, 0)
         CALL(evt_msg_print, 0, STRING("stg7_aji_65"), 0, 0)
         CALL(evt_mario_key_onoff, 1)
@@ -1631,38 +1631,38 @@ EVT_END()
  * STG7_25_00_1_BOWSER_POSHLEY_SANCTUM panels 1 to 3 run last_elv_lock.
  */
 static EVT_BEGIN(evt_elv_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG7_20_LORD_CRUMP_DEFEATED, STG7_25_00_1_BOWSER_POSHLEY_SANCTUM)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi1_aka"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi2_aka"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi3_aka"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi1_mid"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi2_mid"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi3_mid"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ekagi1"), 0, PTR(last_elv_lock), 0)
-            CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ekagi2"), 0, PTR(last_elv_lock), 0)
-            CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ekagi3"), 0, PTR(last_elv_lock), 0)
-        CASE_DEFAULT
-            IF_INT_LESS(GSW_STORY_PROGRESS, STG7_10_ELEVATOR_ACTIVATED)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi1_aka"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi1_mid"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ekagi1"), 0, PTR(elv_unlock1), 0)
-            ELSE
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi1_aka"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi2_aka"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi3_aka"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi1_mid"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi2_mid"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi3_mid"), MAP_OBJ_FLAG_HIDDEN)
-                SET_VALUE(LW(0), 0)
-                CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ekagi1"), 0, PTR(ele_1), 0)
-                SET_VALUE(LW(0), 1)
-                CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ekagi2"), 0, PTR(ele_1), 0)
-                SET_VALUE(LW(0), 2)
-                CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ekagi3"), 0, PTR(ele_1), 0)
-            END_IF
+    SWITCH(GSW(1707))
+    CASE_BETWEEN(99, STG7_25_00_1_BOWSER_POSHLEY_SANCTUM)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi1_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi2_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi3_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi1_mid"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi2_mid"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi3_mid"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ekagi1"), 0, PTR(last_elv_lock), 0)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ekagi2"), 0, PTR(last_elv_lock), 0)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ekagi3"), 0, PTR(last_elv_lock), 0)
+    CASE_DEFAULT
+    IF_INT_LESS(GSW(1707), 10)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi1_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi1_mid"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ekagi1"), 0, PTR(elv_unlock1), 0)
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi1_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi2_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi3_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi1_mid"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi2_mid"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi3_mid"), MAP_OBJ_FLAG_HIDDEN)
+    SET_VALUE(LW(0), 0)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ekagi1"), 0, PTR(ele_1), 0)
+    SET_VALUE(LW(0), 1)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ekagi2"), 0, PTR(ele_1), 0)
+    SET_VALUE(LW(0), 2)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ekagi3"), 0, PTR(ele_1), 0)
+    END_IF
     END_SWITCH
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG7_15_ELEVATOR_ACTIVATED_2)
+    IF_INT_LESS(GSW(1707), 11)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi4_aka"), MAP_OBJ_FLAG_HIDDEN)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi4_mid"), MAP_OBJ_FLAG_HIDDEN)
         CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ekagi4"), 0, PTR(elv_unlock2), 0)
@@ -1743,18 +1743,18 @@ EVT_END()
  * each locked exit has its bero case switched off.
  */
 static EVT_BEGIN(evt_key_init)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG7_20_LORD_CRUMP_DEFEATED)
-        CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero_5"), 0, PTR(key_lock), 0)
-        SET_VALUE(LW(0), STRING("e_bero_5"))
-        CALL_CHILD(bero_case_switch_off)
+    IF_INT_LESS(GSW(1707), 16)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero_5"), 0, PTR(key_lock), 0)
+    SET_VALUE(LW(0), STRING("e_bero_5"))
+    CALL_CHILD(bero_case_switch_off)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG7_25_THE_LAST_MAIL)
-        CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero_5"), 0, PTR(last_key_lock), 0)
-        SET_VALUE(LW(0), STRING("e_bero_5"))
-        CALL_CHILD(bero_case_switch_off)
+    IF_INT_EQUAL(GSW(1707), 19)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero_5"), 0, PTR(last_key_lock), 0)
+    SET_VALUE(LW(0), STRING("e_bero_5"))
+    CALL_CHILD(bero_case_switch_off)
     END_IF
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG7_20_LORD_CRUMP_DEFEATED, STG7_25_00_1_BOWSER_POSHLEY_SANCTUM)
+    SWITCH(GSW(1707))
+    CASE_BETWEEN(16, 18)
             CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("n_bero_1"), 0, PTR(last_key_lock), 0)
             CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("n_bero_2"), 0, PTR(last_key_lock), 0)
             CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("n_bero_3"), 0, PTR(last_key_lock), 0)
@@ -1851,7 +1851,7 @@ static EVT_BEGIN(evt_aikotoba)
     CALL(get_password, LW(1))
     IF_STR_EQUAL(LW(0), LW(1))
         CALL(evt_msg_print, 0, STRING("stg7_aji_70"), 0, 0)
-        SET_VALUE(GSW_STORY_PROGRESS, STG7_12_PASSWORD_ENTRY)
+        SET_VALUE(GSWF(6068), 1)
         SET_VALUE(LW(0), STRING("e_bero_2"))
         CALL_CHILD(bero_case_switch_on)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_kagi1_mid"), MAP_OBJ_FLAG_HIDDEN)
@@ -1996,7 +1996,7 @@ static EVT_BEGIN(peach_evt_stg3)
     CALL(evt_seq_wait, SEQ_GAME)
     CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
     CALL(evt_msg_print, 0, STRING("peach_aji_126"), 0, STRING("mario"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_33_01_PEACH_TECS_REQUEST)
+    SET_VALUE(GSW(1703), 22)
     SPAWN_EVENT(peach_evt_stg3_1)
     CALL(evt_mario_key_onoff, 1)
     RETURN
@@ -2055,6 +2055,59 @@ static EVT_BEGIN(peach_evt_door_stop)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(peach_evt_ele_2_evt)
+    IF_INT_EQUAL(GSW(1703), 22)
+        SET_VALUE(LW(8), 2)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1717), 19)
+        SET_VALUE(LW(8), 2)
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("peach_aji_40"), 0, STRING("mario"))
+    CALL(evt_mario_key_onoff, 1)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(teshita2_init_evt)
+    IF_INT_EQUAL(GSW(1703), 23)
+        CALL(evt_npc_set_position, STRING("me"), 0, 1000, -15)
+        RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 20)
+        IF_INT_LESS_OR_EQUAL(GSW(1717), 22)
+            CALL(evt_npc_set_position, STRING("me"), 0, 1000, -15)
+            CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
+            RETURN
+        END_IF
+    END_IF
+    CALL(evt_npc_change_interrupt, STRING("me"), 1, 0)
+    CALL(evt_npc_flag_onoff, 1, STRING("me"), 160)
+    CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(teshita3_init_evt)
+    IF_INT_EQUAL(GSW(1703), 23)
+        CALL(evt_npc_set_position, STRING("me"), 750, 1000, 20)
+        RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 20)
+        IF_INT_LESS_OR_EQUAL(GSW(1717), 22)
+            CALL(evt_npc_set_position, STRING("me"), 750, 1000, 20)
+            CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
+            RETURN
+        END_IF
+    END_IF
+    CALL(evt_npc_change_interrupt, STRING("me"), 1, 0)
+    CALL(evt_npc_flag_onoff, 1, STRING("me"), 160)
+    CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
+    RETURN
+EVT_END()
+
 /**
  * Peach's ride in elevator 2 (LW(0) = her floor, LW(1) = 1 to walk her in from the key panel).
  * It only runs at STG3_33_01_PEACH_TECS_REQUEST and STG5_44_PEACH_TECS_REQUEST_2;
@@ -2073,100 +2126,88 @@ static EVT_BEGIN(peach_evt_ele_2)
     // Peach is locked out of control; she says the elevator doesn't work until the story reaches the right
     // point (peach_aji_40).
     CALL(evt_mario_key_onoff, 0)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG3_33_01_PEACH_TECS_REQUEST)
-            SET_VALUE(LW(8), 2)
-        CASE_EQUAL(STG5_44_PEACH_TECS_REQUEST_2)
-            SET_VALUE(LW(8), 2)
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("peach_aji_40"), 0, STRING("mario"))
-            CALL(evt_mario_key_onoff, 1)
-            RETURN
-    END_SWITCH
-
-    // If the cabin is on another floor it first comes to Peach's floor.
+    CALL_CHILD(peach_evt_ele_2_evt)
+    IF_INT_NOT_EQUAL(LW(8), 2)
+    RETURN
+    END_IF
     IF_INT_NOT_EQUAL(GW(1), LW(5))
-        SWITCH(GW(1))
-            CASE_EQUAL(2)
-                SET_VALUE(LW(0), 2000)
-            CASE_EQUAL(3)
-                SET_VALUE(LW(0), 1000)
-            CASE_EQUAL(4)
-                SET_VALUE(LW(0), 0)
-        END_SWITCH
-        SWITCH(LW(5))
-            CASE_EQUAL(2)
-                SET_VALUE(LW(1), 2000)
-            CASE_EQUAL(3)
-                SET_VALUE(LW(1), 1000)
-            CASE_EQUAL(4)
-                SET_VALUE(LW(1), 0)
-        END_SWITCH
-        SET_VALUE(LW(2), LW(0))
-        SUBTRACT(LW(2), LW(1))
-        IF_INT_LESS(LW(2), 0)
-            MULTIPLY(LW(2), -1)
-        END_IF
-        CALL(evt_mapobj_get_position, STRING("ere2_m"), LW(3), LW(4), LW(6))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_PEACH_ELEVATOR_MOVE1"), LW(3), LW(4), LW(6), LW(10))
-        CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, LW(0), LW(1), LW(2))
-        LABEL(0)
-        CALL(evt_sub_intpl_msec_get_value)
-        CALL(evt_mapobj_trans, 1, STRING("ere2_m"), 0, LW(0), 0)
-        ADD(LW(0), LW(4))
-        CALL(evt_snd_sfx_pos, LW(10), LW(3), LW(0), LW(6))
-        WAIT_FRAMES(1)
-        IF_INT_EQUAL(LW(1), 1)
-            GOTO(0)
-        END_IF
-        CALL(evt_hit_bind_update, STRING("A_ere2_m"))
-        CALL(evt_snd_sfxoff, LW(10))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_PEACH_ELEVATOR_APPEAR1"), LW(3), LW(0), LW(6), 0)
-    END_IF
-    IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG3_33_01_PEACH_TECS_REQUEST)
-        SET_VALUE(LW(0), LW(5))
-
-        // The doors open and Peach steps into the cabin.
-        CALL_CHILD(ele2_door_open)
-    END_IF
-    IF_INT_EQUAL(LW(9), 1)
-        CALL(evt_mario_mov_pos2, 550, -40, FLOAT(80.0f))
-    END_IF
-    CALL(evt_mario_mov_pos2, 550, -120, FLOAT(120.0f))
-    CALL(evt_mario_adjust_dir)
-    BEGIN_INLINE_EVENT
-        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-        CALL(evt_cam3d_get_shift, LW(0), LW(1), LW(2), LW(3))
-        CALL(evt_cam3d_event_from_road, LW(0), LW(1), LW(2), LW(3), LW(4), LW(6), LW(7), LW(9), LW(10), LW(11))
-        CALL(evt_cam3d_evt_set, LW(4), LW(6), LW(7), LW(9), LW(10), LW(11), 0, EASING_SINE_IN_OUT)
-        WAIT_FRAMES(1)
-        CALL(evt_cam3d_road_shift_onoff, 0)
-        CALL(evt_cam3d_evt_off, 1000, EASING_SINE_IN_OUT)
-    END_INLINE_EVENT
-    SET_VALUE(LW(0), LW(5))
-
-    // The doors close and the cabin carries her to floor 2.
-    CALL_CHILD(ele2_door_close)
-    SWITCH(LW(5))
-        CASE_EQUAL(2)
-            SET_VALUE(LW(0), 2000)
-        CASE_EQUAL(3)
-            SET_VALUE(LW(0), 1000)
-        CASE_EQUAL(4)
-            SET_VALUE(LW(0), 0)
+    SWITCH(GW(1))
+    CASE_EQUAL(2)
+    SET_VALUE(LW(0), 2000)
+    CASE_EQUAL(3)
+    SET_VALUE(LW(0), 1000)
+    CASE_EQUAL(4)
+    SET_VALUE(LW(0), 0)
     END_SWITCH
-    SWITCH(LW(8))
-        CASE_EQUAL(2)
-            SET_VALUE(LW(1), 2000)
-        CASE_EQUAL(3)
-            SET_VALUE(LW(1), 1000)
-        CASE_EQUAL(4)
-            SET_VALUE(LW(1), 0)
+    SWITCH(LW(5))
+    CASE_EQUAL(2)
+    SET_VALUE(LW(1), 2000)
+    CASE_EQUAL(3)
+    SET_VALUE(LW(1), 1000)
+    CASE_EQUAL(4)
+    SET_VALUE(LW(1), 0)
     END_SWITCH
     SET_VALUE(LW(2), LW(0))
     SUBTRACT(LW(2), LW(1))
     IF_INT_LESS(LW(2), 0)
-        MULTIPLY(LW(2), -1)
+    MULTIPLY(LW(2), -1)
+    END_IF
+    CALL(evt_mapobj_get_position, STRING("ere2_m"), LW(3), LW(4), LW(6))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_PEACH_ELEVATOR_MOVE1"), LW(3), LW(4), LW(6), LW(10))
+    CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, LW(0), LW(1), LW(2))
+    LABEL(0)
+    CALL(evt_sub_intpl_msec_get_value)
+    CALL(evt_mapobj_trans, 1, STRING("ere2_m"), 0, LW(0), 0)
+    ADD(LW(0), LW(4))
+    CALL(evt_snd_sfx_pos, LW(10), LW(3), LW(0), LW(6))
+    WAIT_FRAMES(1)
+    IF_INT_EQUAL(LW(1), 1)
+    GOTO(0)
+    END_IF
+    CALL(evt_hit_bind_update, STRING("A_ere2_m"))
+    CALL(evt_snd_sfxoff, LW(10))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_PEACH_ELEVATOR_APPEAR1"), LW(3), LW(0), LW(6), 0)
+    END_IF
+    IF_INT_NOT_EQUAL(GSW(1703), 22)
+    SET_VALUE(LW(0), LW(5))
+    CALL_CHILD(ele2_door_open)
+    END_IF
+    IF_INT_EQUAL(LW(9), 1)
+    CALL(evt_mario_mov_pos2, 550, -40, FLOAT(80.0f))
+    END_IF
+    CALL(evt_mario_mov_pos2, 550, -120, FLOAT(120.0f))
+    CALL(evt_mario_adjust_dir)
+    BEGIN_INLINE_EVENT
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_cam3d_get_shift, LW(0), LW(1), LW(2), LW(3))
+    CALL(evt_cam3d_event_from_road, LW(0), LW(1), LW(2), LW(3), LW(4), LW(6), LW(7), LW(9), LW(10), LW(11))
+    CALL(evt_cam3d_evt_set, LW(4), LW(6), LW(7), LW(9), LW(10), LW(11), 0, EASING_SINE_IN_OUT)
+    WAIT_FRAMES(1)
+    CALL(evt_cam3d_road_shift_onoff, 0)
+    CALL(evt_cam3d_evt_off, 1000, EASING_SINE_IN_OUT)
+    END_INLINE_EVENT
+    SET_VALUE(LW(0), LW(5))
+    CALL_CHILD(ele2_door_close)
+    SWITCH(LW(5))
+    CASE_EQUAL(2)
+    SET_VALUE(LW(0), 2000)
+    CASE_EQUAL(3)
+    SET_VALUE(LW(0), 1000)
+    CASE_EQUAL(4)
+    SET_VALUE(LW(0), 0)
+    END_SWITCH
+    SWITCH(LW(8))
+    CASE_EQUAL(2)
+    SET_VALUE(LW(1), 2000)
+    CASE_EQUAL(3)
+    SET_VALUE(LW(1), 1000)
+    CASE_EQUAL(4)
+    SET_VALUE(LW(1), 0)
+    END_SWITCH
+    SET_VALUE(LW(2), LW(0))
+    SUBTRACT(LW(2), LW(1))
+    IF_INT_LESS(LW(2), 0)
+    MULTIPLY(LW(2), -1)
     END_IF
     MULTIPLY(LW(2), 4)
     CALL(evt_mario_cont_onoff, 0)
@@ -2187,30 +2228,26 @@ static EVT_BEGIN(peach_evt_ele_2)
     CALL(evt_mario_set_pos, LW(2), LW(0), LW(9))
     WAIT_FRAMES(1)
     IF_INT_EQUAL(LW(1), 1)
-        GOTO(5)
+    GOTO(5)
     END_IF
     CALL(evt_snd_sfxoff, LW(10))
     CALL(evt_mapobj_get_position, STRING("ere2_m"), LW(3), LW(4), LW(6))
     CALL(evt_snd_sfxon_3d, STRING("SFX_PEACH_ELEVATOR_APPEAR1"), LW(3), LW(4), LW(6), 0)
-
-    // TEC's chapter 3 errand: TEC asks her to wait because soldiers are near, and an X-Naut walks past outside.
     CALL(evt_mario_cont_onoff, 1)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_01_PEACH_TECS_REQUEST)
-        CALL(evt_msg_print, 0, STRING("peach_aji_128"), 0, 0)
-        WAIT_MS(500)
-        CALL(evt_msg_print, 0, STRING("peach_aji_129"), 0, STRING("mario"))
-        CALL(evt_npc_flag_onoff, 0, STRING("手下１"), NPC_FLAG_NO_DRAW)
-        CALL(evt_npc_set_position, STRING("手下１"), 700, 1000, 0)
-        CALL(evt_npc_set_ry, STRING("手下１"), 270)
-        CALL(evt_npc_move_position, STRING("手下１"), 300, 0, 0, 70, 0)
-        CALL(evt_npc_set_position, STRING("手下１"), 0, -1000, 0)
-        CALL(evt_npc_flag_onoff, 1, STRING("手下１"), NPC_FLAG_NO_DRAW)
-        WAIT_MS(2000)
-        CALL(evt_msg_print, 0, STRING("peach_aji_131"), 0, 0)
+    IF_INT_EQUAL(GSW(1703), 22)
+    CALL(evt_msg_print, 0, STRING("peach_aji_128"), 0, 0)
+    WAIT_MS(500)
+    CALL(evt_msg_print, 0, STRING("peach_aji_129"), 0, STRING("mario"))
+    CALL(evt_npc_flag_onoff, 0, STRING("手下１"), NPC_FLAG_NO_DRAW)
+    CALL(evt_npc_set_position, STRING("手下１"), 700, 1000, 0)
+    CALL(evt_npc_set_ry, STRING("手下１"), 270)
+    CALL(evt_npc_move_position, STRING("手下１"), 300, 0, 0, 70, 0)
+    CALL(evt_npc_set_position, STRING("手下１"), 0, -1000, 0)
+    CALL(evt_npc_flag_onoff, 1, STRING("手下１"), NPC_FLAG_NO_DRAW)
+    WAIT_MS(2000)
+    CALL(evt_msg_print, 0, STRING("peach_aji_131"), 0, 0)
     END_IF
-
-    // In chapter 5 TEC sends Peach away from Grodus's room.
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_44_PEACH_TECS_REQUEST_2)
+    IF_INT_EQUAL(GSW(1717), 19)
         CALL(evt_msg_print, 0, STRING("peach_aji_218"), 0, 0)
     END_IF
     SET_VALUE(LW(0), LW(8))
@@ -2241,6 +2278,25 @@ EVT_END()
 static EVT_BEGIN(peach_evt_ele_init)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi3_aka"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi3_mid"), MAP_OBJ_FLAG_HIDDEN)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_EQUAL(GSW(1717), 19)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi4_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi5_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi6_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi4_mid"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi5_mid"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi6_mid"), MAP_OBJ_FLAG_HIDDEN)
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi4_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi5_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi6_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi4_mid"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi5_mid"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi6_mid"), MAP_OBJ_FLAG_HIDDEN)
+    END_IF
+    SET_VALUE(GW(1), 4)
+    IF_INT_EQUAL(GSW(1703), 21)
+#else
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_44_PEACH_TECS_REQUEST_2)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi4_aka"), MAP_OBJ_FLAG_HIDDEN)
 #if VERSION <= VERSION_DEMO_JP
@@ -2266,6 +2322,7 @@ static EVT_BEGIN(peach_evt_ele_init)
     END_IF
     SET_VALUE(GW(1), 4)
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_PEACH_THE_SECRET_WEAPON)
+#endif
         CALL(evt_bero_get_entername, LW(0))
         IF_STR_EQUAL(LW(0), STRING("e_bero_5"))
             SET_VALUE(LW(0), 4)
@@ -2296,13 +2353,13 @@ EVT_END()
 static EVT_BEGIN(peach_evt_key_init)
     SET_VALUE(LF(0), 0)
     SET_VALUE(LF(1), 0)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG3_33_PEACH_THE_SECRET_WEAPON)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG3_33_04_PEACH_BACK_TO_TEC)
-            SET_VALUE(LF(0), 1)
-        END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 21)
+    IF_INT_LESS(GSW(1703), 25)
+    SET_VALUE(LF(0), 1)
     END_IF
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG5_44_PEACH_TECS_REQUEST_2)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG5_47_PEACH_TEC_TALK)
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 19)
+    IF_INT_LESS(GSW(1717), 22)
             SET_VALUE(LF(1), 1)
         END_IF
     END_IF
@@ -2391,104 +2448,96 @@ static EVT_BEGIN(peach_evt_init)
     CALL(evt_snd_envoff, PSND_FADEOUT)
     SPAWN_EVENT(peach_evt_ele_init)
     SPAWN_EVENT(peach_evt_key_init)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG1_18_01_PEACH_AN_OPEN_DOOR)
-        SPAWN_EVENT(peach_evt_stg1_1)
-        SPAWN_EVENT(peach_evt_stg1_2)
+    IF_INT_EQUAL(GSW(1711), 10)
+    SPAWN_EVENT(peach_evt_stg1_1)
+    SPAWN_EVENT(peach_evt_stg1_2)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_PEACH_THE_SECRET_WEAPON)
-        CALL(evt_bero_get_entername, LW(0))
-        IF_STR_EQUAL(LW(0), STRING("e_bero_5"))
-            SPAWN_EVENT(peach_evt_stg3)
-            BEGIN_INLINE_EVENT
-                CALL(evt_seq_wait, SEQ_GAME)
-                CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi4_aka"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi4_mid"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi5_aka"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi5_mid"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi6_aka"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi6_mid"), MAP_OBJ_FLAG_HIDDEN)
-                SET_VALUE(LW(0), STRING("w_bero_3"))
-                CALL_CHILD(bero_case_switch_off)
-                SET_VALUE(LW(0), STRING("e_bero3"))
-                CALL_CHILD(bero_case_switch_off)
-                SET_VALUE(LW(0), STRING("w_bero_5"))
-                CALL_CHILD(bero_case_switch_off)
-                SET_VALUE(LW(0), STRING("e_bero_5"))
-                CALL_CHILD(bero_case_switch_off)
-                CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("w_bero_3"), 0, PTR(peach_evt_door_stop), 0)
-                CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero3"), 0, PTR(peach_evt_door_stop), 0)
-                CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("w_bero_5"), 0, PTR(peach_evt_door_stop), 0)
-                CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero_5"), 0, PTR(peach_evt_door_stop), 0)
-            END_INLINE_EVENT
-        END_IF
+    IF_INT_EQUAL(GSW(1703), 21)
+    CALL(evt_bero_get_entername, LW(0))
+    IF_STR_EQUAL(LW(0), STRING("e_bero_5"))
+    SPAWN_EVENT(peach_evt_stg3)
+    BEGIN_INLINE_EVENT
+    CALL(evt_seq_wait, SEQ_GAME)
+    CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi4_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi4_mid"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi5_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi5_mid"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ekagi6_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ekagi6_mid"), MAP_OBJ_FLAG_HIDDEN)
+    SET_VALUE(LW(0), STRING("w_bero_3"))
+    CALL_CHILD(bero_case_switch_off)
+    SET_VALUE(LW(0), STRING("e_bero3"))
+    CALL_CHILD(bero_case_switch_off)
+    SET_VALUE(LW(0), STRING("w_bero_5"))
+    CALL_CHILD(bero_case_switch_off)
+    SET_VALUE(LW(0), STRING("e_bero_5"))
+    CALL_CHILD(bero_case_switch_off)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("w_bero_3"), 0, PTR(peach_evt_door_stop), 0)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero3"), 0, PTR(peach_evt_door_stop), 0)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("w_bero_5"), 0, PTR(peach_evt_door_stop), 0)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero_5"), 0, PTR(peach_evt_door_stop), 0)
+    END_INLINE_EVENT
     END_IF
-
-    // At this story point, start peach_evt_stg3_1 to watch for Peach near the elevator.
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_01_PEACH_TECS_REQUEST)
-        SPAWN_EVENT(peach_evt_stg3_1)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_02_PEACH_INCOGNITO)
-        BEGIN_INLINE_EVENT
-            CALL(evt_seq_wait, SEQ_GAME)
-            CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
-            SET_VALUE(LW(0), STRING("w_bero_3"))
-            CALL_CHILD(bero_case_switch_off)
-            CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("w_bero_3"), 0, PTR(peach_evt_door_stop), 0)
-        END_INLINE_EVENT
+    IF_INT_EQUAL(GSW(1703), 22)
+    SPAWN_EVENT(peach_evt_stg3_1)
     END_IF
-
-    // Chapter 5: a guard stands watch while Peach works on the invisibility potion and the data disk.
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG5_45_PEACH_POTION_PUZZLE)
-        IF_INT_LESS_OR_EQUAL(GSW_STORY_PROGRESS, STG5_46_PEACH_DISK_SEARCH)
-            CALL(evt_npc_entry, STRING("見張り"), STRING("c_zako_n")) // an X-Naut guard watching while Peach is invisible
-            CALL(evt_npc_set_tribe, STRING("見張り"), STRING("第三勢力部下"))
-            CALL(evt_npc_set_position, STRING("見張り"), -900, 1000, -50)
-            CALL(evt_npc_set_ry, STRING("見張り"), 90)
-            CALL(evt_npc_set_width, STRING("見張り"), 30)
-            CALL(evt_npc_set_height, STRING("見張り"), 33)
-            CALL(evt_npc_flag_onoff, 1, STRING("見張り"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-            CALL(evt_npc_set_stay_anim, STRING("見張り"))
-            BEGIN_INLINE_EVENT
-                CALL(evt_seq_wait, SEQ_GAME)
-                CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
-                SET_VALUE(LW(0), STRING("w_bero_3"))
-                CALL_CHILD(bero_case_switch_off)
-                SET_VALUE(LW(0), STRING("w_bero_5"))
-                CALL_CHILD(bero_case_switch_off)
-                SET_VALUE(LW(0), STRING("e_bero_5"))
-                CALL_CHILD(bero_case_switch_off)
-                CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("w_bero_3"), 0, PTR(peach_evt_door_stop), 0)
-                CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("w_bero_5"), 0, PTR(peach_evt_door_stop), 0)
-                CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero_5"), 0, PTR(peach_evt_door_stop), 0)
-            END_INLINE_EVENT
-        END_IF
+    IF_INT_EQUAL(GSW(1703), 23)
+    BEGIN_INLINE_EVENT
+    CALL(evt_seq_wait, SEQ_GAME)
+    CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
+    SET_VALUE(LW(0), STRING("w_bero_3"))
+    CALL_CHILD(bero_case_switch_off)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("w_bero_3"), 0, PTR(peach_evt_door_stop), 0)
+    END_INLINE_EVENT
     END_IF
-
-    // TEC sends Peach away from Grodus's room to the room with the green lamp.
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_44_PEACH_TECS_REQUEST_2)
-        SPAWN_EVENT(peach_evt_stg5)
-        BEGIN_INLINE_EVENT
-            CALL(evt_seq_wait, SEQ_GAME)
-            CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
-            SET_VALUE(LW(0), STRING("w_bero_3"))
-            CALL_CHILD(bero_case_switch_off)
-            SET_VALUE(LW(0), STRING("w_bero_5"))
-            CALL_CHILD(bero_case_switch_off)
-            SET_VALUE(LW(0), STRING("e_bero_5"))
-            CALL_CHILD(bero_case_switch_off)
-            CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("w_bero_3"), 0, PTR(peach_evt_door_stop), 0)
-            CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("w_bero_5"), 0, PTR(peach_evt_door_stop), 0)
-            CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero_5"), 0, PTR(peach_evt_door_stop), 0)
-        END_INLINE_EVENT
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 20)
+    IF_INT_LESS_OR_EQUAL(GSW(1717), 21)
+    CALL(evt_npc_entry, STRING("見張り"), STRING("c_zako_n"))
+    CALL(evt_npc_set_tribe, STRING("見張り"), STRING("第三勢力部下"))
+    CALL(evt_npc_set_position, STRING("見張り"), -900, 1000, -50)
+    CALL(evt_npc_set_ry, STRING("見張り"), 90)
+    CALL(evt_npc_set_width, STRING("見張り"), 30)
+    CALL(evt_npc_set_height, STRING("見張り"), 33)
+    CALL(evt_npc_flag_onoff, 1, STRING("見張り"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
+    CALL(evt_npc_set_stay_anim, STRING("見張り"))
+    BEGIN_INLINE_EVENT
+    CALL(evt_seq_wait, SEQ_GAME)
+    CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
+    SET_VALUE(LW(0), STRING("w_bero_3"))
+    CALL_CHILD(bero_case_switch_off)
+    SET_VALUE(LW(0), STRING("w_bero_5"))
+    CALL_CHILD(bero_case_switch_off)
+    SET_VALUE(LW(0), STRING("e_bero_5"))
+    CALL_CHILD(bero_case_switch_off)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("w_bero_3"), 0, PTR(peach_evt_door_stop), 0)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("w_bero_5"), 0, PTR(peach_evt_door_stop), 0)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero_5"), 0, PTR(peach_evt_door_stop), 0)
+    END_INLINE_EVENT
     END_IF
-
-    // Potion puzzle and disk search: Peach is made invisible for these parts.
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_45_PEACH_POTION_PUZZLE)
-        CALL(peach_evt_toumei)
-        SPAWN_EVENT(peach_evt_stg5_1)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_46_PEACH_DISK_SEARCH)
+    IF_INT_EQUAL(GSW(1717), 19)
+    SPAWN_EVENT(peach_evt_stg5)
+    BEGIN_INLINE_EVENT
+    CALL(evt_seq_wait, SEQ_GAME)
+    CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
+    SET_VALUE(LW(0), STRING("w_bero_3"))
+    CALL_CHILD(bero_case_switch_off)
+    SET_VALUE(LW(0), STRING("w_bero_5"))
+    CALL_CHILD(bero_case_switch_off)
+    SET_VALUE(LW(0), STRING("e_bero_5"))
+    CALL_CHILD(bero_case_switch_off)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("w_bero_3"), 0, PTR(peach_evt_door_stop), 0)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("w_bero_5"), 0, PTR(peach_evt_door_stop), 0)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("e_bero_5"), 0, PTR(peach_evt_door_stop), 0)
+    END_INLINE_EVENT
+    END_IF
+    IF_INT_EQUAL(GSW(1717), 20)
+    CALL(peach_evt_toumei)
+    SPAWN_EVENT(peach_evt_stg5_1)
+    END_IF
+    IF_INT_EQUAL(GSW(1717), 21)
         CALL(peach_evt_toumei)
     END_IF
     RETURN
@@ -2503,8 +2552,8 @@ static EVT_BEGIN(teshita1_init)
     CALL_CHILD(npc_init_evt)
     CALL(evt_npc_flag_onoff, 0, STRING("me"), NPC_FLAG_STOP_FOR_EVENT)
     CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG3_33_02_PEACH_INCOGNITO)
+    SWITCH(GSW(1703))
+    CASE_EQUAL(23)
             CALL(evt_npc_set_position, STRING("me"), 100, 1000, -50)
             RETURN
         CASE_DEFAULT
@@ -2532,17 +2581,7 @@ static EVT_BEGIN(teshita2_init)
     CALL_CHILD(npc_init_evt)
     CALL(evt_npc_flag_onoff, 0, STRING("me"), NPC_FLAG_STOP_FOR_EVENT)
     CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG3_33_02_PEACH_INCOGNITO)
-            CALL(evt_npc_set_position, STRING("me"), 0, 1000, -15)
-            RETURN
-        CASE_BETWEEN(STG5_45_PEACH_POTION_PUZZLE, STG5_47_PEACH_TEC_TALK)
-            CALL(evt_npc_set_position, STRING("me"), 0, 1000, -15)
-        CASE_DEFAULT
-            CALL(evt_npc_change_interrupt, STRING("me"), 1, 0)
-            CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_DRAW)
-    END_SWITCH
-    CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
+    CALL_CHILD(teshita2_init_evt)
     RETURN
 EVT_END()
 
@@ -2576,17 +2615,7 @@ EVT_END()
 static EVT_BEGIN(teshita3_init)
     CALL_CHILD(npc_init_evt)
     CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG3_33_02_PEACH_INCOGNITO)
-            CALL(evt_npc_set_position, STRING("me"), 750, 1000, 20)
-            RETURN
-        CASE_BETWEEN(STG5_45_PEACH_POTION_PUZZLE, STG5_47_PEACH_TEC_TALK)
-            CALL(evt_npc_set_position, STRING("me"), 750, 1000, 20)
-        CASE_DEFAULT
-            CALL(evt_npc_change_interrupt, STRING("me"), 1, 0)
-            CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_DRAW)
-    END_SWITCH
-    CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
+    CALL_CHILD(teshita3_init_evt)
     RETURN
 EVT_END()
 
@@ -2675,20 +2704,20 @@ EVT_BEGIN(aji_01_init_evt)
     CALL(evt_map_playanim, STRING("hosi_02"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("hosi_03"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("polySurface1300_q00266"), MAP_OBJ_FLAG_CLIP)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG7_12_PASSWORD_ENTRY)
-        SET_VALUE(LW(0), STRING("e_bero_2"))
-        CALL_CHILD(bero_case_switch_off)
-        CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_kagi1"), 0, PTR(evt_aikotoba), 0)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_kagi1_mid"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_kagi1_aka"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_lights5_m"), MAP_OBJ_FLAG_HIDDEN)
+    IF_INT_LESS(GSWF(6068), 1)
+    SET_VALUE(LW(0), STRING("e_bero_2"))
+    CALL_CHILD(bero_case_switch_off)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_kagi1"), 0, PTR(evt_aikotoba), 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_kagi1_mid"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_kagi1_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_lights5_m"), MAP_OBJ_FLAG_HIDDEN)
     ELSE
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_kagi1_mid"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_kagi1_aka"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_lights5_r"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_kagi1_mid"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_kagi1_aka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_lights5_r"), MAP_OBJ_FLAG_HIDDEN)
     END_IF
     SPAWN_EVENT(evt_emergency)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG7_20_LORD_CRUMP_DEFEATED)
+    IF_INT_GREATER_OR_EQUAL(GSW(1707), 16)
         CALL(evt_npc_check_delete, STRING("軍団ザコ１"))
         CALL(evt_npc_check_delete, STRING("軍団ザコ２"))
         CALL(evt_npc_check_delete, STRING("軍団ザコ３"))

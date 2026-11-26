@@ -104,7 +104,7 @@ void GXEnableTexOffsets(GXTexCoordID coord, u8 line_enable, u8 point_enable) {
     __GXData->bpSentNot = 0;
 }
 
-void GXSetCullMode(GXCullMode mode) {
+void ap_vanilla_GXSetCullMode(GXCullMode mode) {
     GXCullMode hwMode;
 
     CHECK_GXBEGIN(557, "GXSetCullMode");
@@ -121,6 +121,18 @@ void GXSetCullMode(GXCullMode mode) {
 
     SET_REG_FIELD(570, __GXData->genMode, 2, 14, hwMode);
     __GXData->dirtyState |= GX_DIRTY_GEN_MODE;
+}
+
+/** AP: the mod's hook on GXSetCullMode (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_GXSetCullMode)(GXCullMode mode) = NULL;
+
+/** AP: the mod's hook when it is set (GXSetCullModeHook), else the game's GXSetCullMode (ap_vanilla_GXSetCullMode). */
+void GXSetCullMode(GXCullMode mode) {
+    if (ap_hook_GXSetCullMode != NULL) {
+        ap_hook_GXSetCullMode(mode);
+        return;
+    }
+    ap_vanilla_GXSetCullMode(mode);
 }
 
 void GXGetCullMode(GXCullMode* mode) {

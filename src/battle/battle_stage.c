@@ -16,6 +16,8 @@
 #include <string.h>
 #include "libc_decls.h"
 #include "eff/eff_magic1_n64.h"
+#include "ap/ap.h"
+#include "ap/mod.h"
 
 typedef struct ScreenWork {
     void* tex;         // 0x0
@@ -939,7 +941,7 @@ USER_FUNC(tou_gamen_screen_tev_init) {
     screen_wp->y = screen_wp->yTarget = 0.0f;
     screen_wp->count = 0;
     screen_wp->param = -1.0f;
-    if (evtGetValue(event, GSW_STORY_PROGRESS) == STG3_31_GRUBBAS_PLANS) {
+    if (evtGetValue(event, GSW(AP_GSW(3))) == 19) { // AP: GSW(1703) (was STG3_31_GRUBBAS_PLANS)
         screen_wp->mode = 1;
     }
     evtEntry(screen_evt, 0, 0);
@@ -964,7 +966,8 @@ void tou_gamen_screen_tev(MapTevCallbackInfo* p) {
     f32 x, y;
     CameraEntry* camera;
 
-    if (screen_wp->captured == 0) {
+    // AP: nothing while the screen isn't set up (screen_wp NULL)
+    if (screen_wp == NULL || screen_wp->captured == 0) {
         return;
     }
     if (screen_wp->mode != 0) {
@@ -1045,7 +1048,7 @@ void tou_gamen_screen_tev(MapTevCallbackInfo* p) {
         PSMTXScale(m, 4.75f, 3.75f, 0.0f);
     }
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX0, GX_FALSE, GX_PTIDENTITY);
-    GXLoadTexMtxImm(m, GX_TEXMTX0, GX_MTX2x4);
+    ap_touScreenTexMtxHook(m, GX_TEXMTX0, GX_MTX2x4); // AP: mirror mode (the capture)
     camera = camGetPtr(CAMERA_3D);
     PSMTXScale(m, 1.0f, 16.0f + 6.0f * ((100.0f - camera->cameraPos.z) / 1000.0f), 1.0f);
     GXSetTexCoordGen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX1, GX_FALSE, GX_PTIDENTITY);

@@ -45,7 +45,7 @@ static const char* door_5[7];
 #if VERSION >= VERSION_US
 EvtWord evt_rsh_konarikin_irai_party_talk[89];
 #else
-EvtWord evt_rsh_konarikin_irai_party_talk[85];
+EvtWord evt_rsh_konarikin_irai_party_talk[];
 #endif
 
 #if VERSION >= VERSION_US
@@ -68,7 +68,7 @@ static s32 item_tbl[2];
 #if VERSION == VERSION_DEMO_JP
 static EvtWord evt_daijisouna_kami[206];
 #else
-static EvtWord evt_daijisouna_kami[208];
+static EvtWord evt_daijisouna_kami[203];
 #endif
 
 static EvtWord evt_syasyou_auto_talk[27];
@@ -76,11 +76,15 @@ static EvtWord init_syashou[56];
 static s32 item_tbl2[2];
 
 #if VERSION >= VERSION_US
-static EvtWord talk_syashou[413];
+static EvtWord talk_syashou[408];
 #elif VERSION == VERSION_DEMO_JP
 static EvtWord talk_syashou[354];
 #else
+#if defined(AP_MOD) && VERSION == VERSION_JP // AP: the AP script's length on JP
+static EvtWord talk_syashou[362];
+#else
 static EvtWord talk_syashou[367];
+#endif
 #endif
 
 static EvtWord talk_sarary_repeat[43];
@@ -88,12 +92,12 @@ static EvtWord init_sarary[55];
 static EvtWord talk_sarary[72];
 static EvtWord talk_papa_mama[167];
 static EvtWord talk_papa_repeat[40];
-static EvtWord init_papa[46];
+static EvtWord init_papa[19];
 static EvtWord talk_papa[49];
 static EvtWord talk_mama_repeat[40];
 static EvtWord init_mama[37];
 static EvtWord talk_mama[57];
-static EvtWord init_konari[46];
+static EvtWord init_konari[19];
 static s32 item_tbl3[2];
 
 #if VERSION >= VERSION_US
@@ -105,7 +109,7 @@ static EvtWord talk_konari[219];
 #endif
 
 static EvtWord talk_powan_repeat[43];
-static EvtWord init_powan[64];
+static EvtWord init_powan[19];
 static EvtWord talk_powan[204];
 static NpcSetupInfo npc_data[7];
 
@@ -143,9 +147,13 @@ static EvtWord evt_narikin_room[87];
 static EvtWord evt_powan_room[83];
 
 #if VERSION >= VERSION_US
-static EvtWord rsh_04_init_evt[214];
+static EvtWord rsh_04_init_evt[72];
+#else
+#if defined(AP_MOD) && VERSION == VERSION_JP // AP: the AP script's length on JP
+static EvtWord rsh_04_init_evt[72];
 #else
 static EvtWord rsh_04_init_evt[201];
+#endif
 #endif
 
 EvtWord rsh_04_a_init_evt[96];
@@ -377,11 +385,13 @@ EVT_BEGIN(evt_rsh_konarikin_irai_party_talk)
     END_SWITCH
     CALL(evt_party_run, 0)
 #if VERSION >= VERSION_US
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_10_THE_CONDUCTOR_ZIP_TOAD)
-        SET_VALUE(GSW_STORY_PROGRESS, STG6_10_THE_CONDUCTOR_ZIP_TOAD)
+    IF_INT_LESS(GSW(1706), 12)
+    SET_VALUE(GSW(1706), 12)
     END_IF
 #else
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_10_THE_CONDUCTOR_ZIP_TOAD)
+    IF_INT_LESS(GSW(1706), 12) // AP: the mod's chapter-6 byte (as US)
+    SET_VALUE(GSW(1706), 12)
+    END_IF
 #endif
     RETURN
 EVT_END()
@@ -413,7 +423,7 @@ static EVT_BEGIN(evt_allow_kamotsu)
     CALL(evt_npc_move_position, STRING("車掌"), -395, -145, 1000, 0, 1)
     CALL(evt_npc_flag_onoff, 0, STRING("車掌"), NPC_FLAG_NO_HIT)
     CALL(evt_set_dir_to_target, STRING("車掌"), STRING("mario"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_16_THE_BAGGAGE_CAR)
+    SET_VALUE(GSW(1706), 18)
     SET_VALUE(LW(0), 0)
     CALL_CHILD(bero_case_switch_on)
     RETURN
@@ -560,7 +570,7 @@ static EVT_BEGIN(evt_shorui_funshitu)
     CALL(evt_npc_flag_onoff, 0, STRING("ポワン探偵"), NPC_FLAG_NO_HIT)
     CALL(evt_npc_flag_onoff, 0, STRING("ポワン探偵"), NPC_FLAG_NO_TALK_BALLOON)
     CALL(evt_npc_flag_onoff, 0, STRING("サラリーマン"), NPC_FLAG_NO_TALK_BALLOON)
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_22_DOCUMENT)
+    SET_VALUE(GSW(1706), 24)
     RETURN
 EVT_END()
 
@@ -576,6 +586,144 @@ static s32 item_tbl[] = {
  * and the story advances to STG6_24_A_VITAL_CLUE.
  */
 // Cancelling leaves the clue unresolved; accepting displays a temporary paper without consuming the pouch item.
+// Archipelago (from the subrel)
+static EVT_BEGIN(rsh_evt_daijisouna_kami_paper_check)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_172"), 0, STRING("me"))
+    CALL(evt_pouch_check_item, 80, LW(0))
+    IF_INT_EQUAL(LW(0), 0)
+        CALL(evt_msg_print, 0, STRING("no_paper"), 0, STRING("me"))
+        CALL(evt_cam3d_evt_off, 500, 11)
+        RETURN
+    END_IF
+    CALL(evt_win_item_select, 0, PTR(item_tbl), LW(1), 0)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(rsh_talk_syashou_04_blanket_check)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_142"), 0, 0)
+    CALL(evt_pouch_check_item, 79, LW(0))
+    IF_INT_EQUAL(LW(0), 0)
+        CALL(evt_msg_print, 0, STRING("no_blanket"), 0, 0)
+        RETURN
+    END_IF
+    CALL(evt_win_item_select, 0, PTR(item_tbl2), LW(1), 0)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(init_konari_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1720), 1)
+        IF_INT_LESS(GSW(1720), 9)
+            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
+            RETURN
+        END_IF
+    END_IF
+    SWITCH(GSW(1706))
+        CASE_BETWEEN(32, 36)
+            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
+        CASE_END
+        CASE_GREATER_OR_EQUAL(38)
+            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
+        CASE_END
+    END_SWITCH
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(init_powan_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1720), 1)
+        IF_INT_LESS(GSW(1720), 9)
+            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
+            RETURN
+        END_IF
+    END_IF
+    SWITCH(GSW(1706))
+        CASE_BETWEEN(3, 6)
+            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
+        CASE_END
+        CASE_BETWEEN(23, 29)
+            CALL(evt_npc_set_position, STRING("me"), 230, 0, -180)
+        CASE_END
+        CASE_BETWEEN(32, 36)
+            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
+        CASE_END
+        CASE_GREATER_OR_EQUAL(38)
+            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
+        CASE_END
+    END_SWITCH
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(rsh_04_init_evt_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1720), 1)
+        IF_INT_LESS(GSW(1720), 9)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 37)
+        RETURN
+    END_IF
+    CALL(evt_map_playanim, STRING("yure"), 1, 0)
+    CALL(evt_map_playanim, STRING("hai_sora"), 1, 0)
+    CALL(evt_map_playanim, STRING("hai_yama"), 1, 0)
+    CALL(evt_map_playanim, STRING("hai_iwayama"), 1, 0)
+    CALL(evt_map_playanim, STRING("hai_saboten"), 1, 0)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(rsh_04_init_evt_music)
+    IF_INT_GREATER_OR_EQUAL(GSW(1720), 1)
+        IF_INT_LESS(GSW(1720), 9)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_HOM1"))
+            CALL(evt_snd_envoff, 512)
+            CALL(evt_snd_bgmoff, 26624)
+            RETURN
+        END_IF
+    END_IF
+    SWITCH(GSW(1706))
+        CASE_BETWEEN(4, 6)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_HOM1"))
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(24, 29)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_POWAN1"))
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(31, 32)
+            CALL(evt_snd_bgmoff, 512)
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(33, 35)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_DANGER4"))
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(38, 48)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_PIK1"))
+            CALL(evt_snd_envoff, 512)
+            CALL(evt_snd_bgmoff, 26624)
+        CASE_END
+        CASE_DEFAULT
+            CALL(evt_sub_get_mapname, LW(0))
+            IF_STR_EQUAL(LW(0), STRING("rsh_04_a"))
+                CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_RSH1"))
+                CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1"))
+            END_IF
+            IF_STR_EQUAL(LW(0), STRING("rsh_04_b"))
+                CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_RSH3"))
+                CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1"))
+            END_IF
+            IF_STR_EQUAL(LW(0), STRING("rsh_04_c"))
+                CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_RSH2"))
+                CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1"))
+            END_IF
+        CASE_END
+    END_SWITCH
+    RETURN
+EVT_END()
+
 static EVT_BEGIN(evt_daijisouna_kami)
     CALL(evt_cam3d_evt_set, 220, 107, 165, 220, 45, -180, 500, EASING_SINE_IN_OUT)
     BEGIN_INLINE_EVENT
@@ -595,6 +743,46 @@ static EVT_BEGIN(evt_daijisouna_kami)
     CALL(evt_set_dir_to_target, STRING("サラリーマン"), STRING("mario"))
     CALL(evt_set_dir_to_target, STRING("me"), STRING("mario"))
     CALL(evt_npc_flag_onoff, 0, STRING("ポワン探偵"), NPC_FLAG_NO_HIT)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    CALL_CHILD(rsh_evt_daijisouna_kami_paper_check)
+    IF_INT_LESS(LW(0), 1)
+    RETURN
+    END_IF
+    IF_INT_EQUAL(LW(1), -1)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_173_2"), 0, STRING("me"))
+    CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
+    RETURN
+    END_IF
+    CALL(evt_mario_set_pose, STRING("M_C_3"))
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    ADD(LW(0), -20)
+    ADD(LW(1), 15)
+    CALL(evt_item_entry, STRING("dummy"), ITEM_VITAL_PAPER, LW(0), LW(1), LW(2), ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_173"), 0, STRING("me"))
+    CALL(evt_eff_fukidashi, FUKIDASHI_AT_NPC, STRING("a"), STRING("サラリーマン"), 0, 0, 0, 0, 0, 0, 0, 0)
+    WAIT_MS(1200)
+    BEGIN_INLINE_EVENT
+    WAIT_MS(500)
+    CALL(evt_set_dir_to_target, STRING("ポワン探偵"), STRING("サラリーマン"))
+    CALL(evt_mario_set_dir_npc, STRING("サラリーマン"))
+    END_INLINE_EVENT
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_174"), 0, STRING("サラリーマン"))
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    CALL(evt_item_delete, STRING("dummy"))
+    WAIT_MS(1000)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_175"), 0, STRING("me"))
+    CALL(evt_mario_set_pose, STRING("M_I_N"))
+    CALL(evt_set_dir_to_target, STRING("ポワン探偵"), STRING("mario"))
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_176"), 0, STRING("me"))
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_HAND_UP1_4"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_mario_set_pose, STRING("M_I_2"))
+    WAIT_MS(2000)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_177_00"), 0, STRING("me"))
+    CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
+    SET_VALUE(GSW(1706), 26)
+#else
     CALL(evt_msg_print, 0, STRING("stg6_rsh_172"), 0, STRING("me"))
 #if VERSION <= VERSION_DEMO_JP
     CALL(evt_win_item_select, PTR(item_tbl), LW(1))
@@ -635,6 +823,7 @@ static EVT_BEGIN(evt_daijisouna_kami)
     CALL(evt_msg_print, 0, STRING("stg6_rsh_177_00"), 0, STRING("me"))
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     SET_VALUE(GSW_STORY_PROGRESS, STG6_24_A_VITAL_CLUE)
+#endif
     RETURN
 EVT_END()
 
@@ -662,10 +851,10 @@ EVT_END()
  * below y 0, NPC_FLAG_GRAVITY is turned off.
  */
 static EVT_BEGIN(init_syashou)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_16_THE_BAGGAGE_CAR, STG6_17_GHOST_DIARY)
-            CALL(evt_npc_set_position, STRING("車掌"), -395, 0, -145)
-        CASE_BETWEEN(STG6_45_DAY_3_STARTS, STG6_48_SMORG_MIASMA)
+    SWITCH(GSW(1706))
+    CASE_BETWEEN(1, 31)
+    CALL(evt_npc_set_position, STRING("車掌"), -395, 0, -145)
+    CASE_BETWEEN(32, 36)
             CALL(evt_npc_set_position, STRING("車掌"), 0, -1000, 0)
         CASE_DEFAULT
             IF_INT_EQUAL(GSWF_HOM_TRAIN_BOUND_FOR_ROGUEPORT, 0)
@@ -694,6 +883,134 @@ static s32 item_tbl2[] = {
  * day 3 and return-trip lines.
  */
 static EVT_BEGIN(talk_syashou)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SWITCH(GSW(1706))
+    CASE_BETWEEN(14, 20)
+    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(4))
+    END_SWITCH
+    SWITCH(GSW(1706))
+    CASE_LESS(3)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_06"), 0, 0)
+    WAIT_MS(300)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_HAND_UP1_1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_mario_set_pose, STRING("M_I_2"))
+    WAIT_MS(800)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_06_01"), 0, 0)
+    CALL(evt_npc_set_position, STRING("サラリーマン"), 0, -1000, 0)
+    CALL(evt_npc_set_position, STRING("ポワン探偵"), 0, -1000, 0)
+    SET_VALUE(GSW(1706), 3)
+    CASE_LESS(8)
+    IF_INT_EQUAL(LSWF_RSH_04_CONDUCTOR_TALK_TOGGLE, 0)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_07"), 0, 0)
+    SET_VALUE(LSWF_RSH_04_CONDUCTOR_TALK_TOGGLE, 1)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_08"), 0, 0)
+    SET_VALUE(LSWF_RSH_04_CONDUCTOR_TALK_TOGGLE, 0)
+    END_IF
+    CASE_LESS(11)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_84_01"), 0, 0)
+    CASE_LESS(14)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_105"), 0, 0)
+    SET_VALUE(GSWF_RSH_CONDUCTOR_BUB_HINT_HEARD, 1)
+    CALL_CHILD(evt_rsh_konarikin_irai_party_talk)
+    IF_INT_EQUAL(GSWF_RSH_BUB_HINT_REPEATED, 1)
+    IF_INT_LESS(GSW(1706), 12)
+    SET_VALUE(GSW(1706), 12)
+    END_IF
+    END_IF
+    CASE_LESS(15)
+    IF_INT_EQUAL(GSWF_RSH_CONDUCTOR_BLANKET_TALK_DONE, 0)
+    SET_VALUE(GSWF_RSH_CONDUCTOR_BLANKET_TALK_DONE, 1)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_111"), 0, 0)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_114"), 0, 0)
+    END_IF
+    CALL(evt_msg_select, 0, STRING("stg6_rsh_114_yn"))
+    IF_INT_EQUAL(LW(0), 0)
+    CALL(evt_msg_print_add, 0, STRING("stg6_rsh_112"))
+    SET_VALUE(GSW(1706), 15)
+    ELSE
+    CALL(evt_msg_print_add, 0, STRING("stg6_rsh_113"))
+    END_IF
+    CASE_LESS(17)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_115"), 0, 0)
+    CASE_LESS(18)
+    CALL_CHILD(evt_allow_kamotsu)
+    CASE_LESS(19)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_129_01"), 0, 0)
+    CASE_LESS(20)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_129"), 0, 0)
+    CASE_LESS(21)
+    CALL_CHILD(rsh_talk_syashou_04_blanket_check)
+    IF_INT_LESS(LW(0), 1)
+    RETURN
+    END_IF
+    IF_INT_NOT_EQUAL(LW(1), -1)
+#if VERSION >= VERSION_US
+    CALL(evt_mario_adjust_dir)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_mario_get_dispdir, LW(3))
+    IF_INT_LESS(LW(3), 90)
+        ADD(LW(0), -18)
+    ELSE
+        ADD(LW(0), 18)
+    END_IF
+    ADD(LW(1), 18)
+    CALL(evt_item_entry, STRING("mofu"), ITEM_BLANKET, LW(0), LW(1), LW(2), ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_mario_set_pose, STRING("M_C_3"))
+    WAIT_MS(1000)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    CALL(evt_item_delete, STRING("mofu"))
+#endif
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_143"), 0, 0)
+    CALL(evt_item_entry, STRING("orei"), ITEM_MUSHROOM, 0, 0, 0, ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_item_get_item, STRING("orei"))
+    CALL(evt_item_get_item_end_wait, STRING("orei"))
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_145"), 0, 0)
+    SET_VALUE(GSW(1706), 21)
+    CALL(evt_pouch_remove_item, ITEM_BLANKET, LW(0))
+    END_IF
+    CASE_LESS(22)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_145"), 0, 0)
+    CASE_LESS(29)
+    IF_INT_EQUAL(LSWF_RSH_04_CONDUCTOR_DAY2_TOGGLE, 0)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_158"), 0, 0)
+    SET_VALUE(LSWF_RSH_04_CONDUCTOR_DAY2_TOGGLE, 1)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_159"), 0, 0)
+    SET_VALUE(LSWF_RSH_04_CONDUCTOR_DAY2_TOGGLE, 0)
+    END_IF
+    CASE_LESS(30)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_213"), 0, 0)
+    CASE_LESS(31)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_220"), 0, 0)
+    CASE_LESS(STG6_57_A_MAIL_FROM_PEACH)
+    CALL(evt_msg_print, 40, STRING("stg6_rsh_254"), 0, 0)
+    CASE_DEFAULT
+    CALL(evt_sub_get_mapname, LW(0))
+    IF_STR_EQUAL(LW(0), STRING("rsh_04_a"))
+    IF_INT_EQUAL(GSWF_HOM_TRAIN_AT_POSHLEY, 1)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_c_09_1"), 0, 0)
+    RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_c_09"), 0, 0)
+    ELSE
+    IF_INT_EQUAL(GSWF_HOM_TRAIN_BOUND_FOR_ROGUEPORT, 0)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_c_13"), 0, 0)
+    ELSE
+    IF_INT_EQUAL(GSWF_HOM_TRAIN_AT_ROGUEPORT, 0)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_c_14"), 0, 0)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_c_09_1"), 0, 0)
+    END_IF
+    END_IF
+    END_IF
+    END_SWITCH
+    SWITCH(GSW(1706))
+    CASE_BETWEEN(14, 21)
+#else
     SWITCH(GSW_STORY_PROGRESS)
         CASE_BETWEEN(STG6_12_GIVE_AUTOGRAPH, STG6_18_BLANKET_EXCHANGE)
             CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(4))
@@ -839,6 +1156,7 @@ static EVT_BEGIN(talk_syashou)
     END_SWITCH
     SWITCH(GSW_STORY_PROGRESS)
         CASE_BETWEEN(STG6_12_GIVE_AUTOGRAPH, STG6_19_GIVE_BLANKET)
+#endif
             CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_UNSILENT, 0)
     END_SWITCH
     RETURN
@@ -871,14 +1189,14 @@ EVT_END()
  * flag is turned off.
  */
 static EVT_BEGIN(init_sarary)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_01_THE_CONDUCTOR, STG6_04_GRILLING_HEFF_T)
-            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
-        CASE_BETWEEN(STG6_21_DAY_2, STG6_26_ZIP_TOAD_CAUGHT)
-            CALL(evt_npc_set_position, STRING("me"), 190, 0, -150)
-        CASE_BETWEEN(STG6_45_DAY_3_STARTS, STG6_48_SMORG_MIASMA)
-            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
-        CASE_GREATER_OR_EQUAL(STG6_49_POSHLEY_HEIGHTS)
+    SWITCH(GSW(1706))
+    CASE_BETWEEN(3, 6)
+    CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
+    CASE_BETWEEN(23, 29)
+    CALL(evt_npc_set_position, STRING("me"), 190, 0, -150)
+    CASE_BETWEEN(32, 36)
+    CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
+    CASE_GREATER_OR_EQUAL(38)
             CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
     END_SWITCH
     CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
@@ -890,24 +1208,24 @@ EVT_END()
 
 /** Talk script of the salaryman in rsh_04: lines for the story stage (stg6_rsh_18, 79, 79_01, 125, 147_08, 166, 215, 229). */
 static EVT_BEGIN(talk_sarary)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_05_GALLEY_KETTLE_DISCOVERED)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_18"), 0, 0)
-        CASE_LESS(STG6_12_GIVE_AUTOGRAPH)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_79"), 0, 0)
-        CASE_LESS(STG6_19_GIVE_BLANKET)
-            IF_INT_EQUAL(GSWF_RSH_PENNINGTON_GHOST_TALK_DONE, 0)
-                CALL(evt_msg_print, 0, STRING("stg6_rsh_79_01"), 0, 0)
-            ELSE
-                CALL(evt_msg_print, 0, STRING("stg6_rsh_125"), 0, 0)
-            END_IF
-        CASE_LESS(STG6_20_END_OF_DAY_1)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_147_08"), 0, 0)
-        CASE_LESS(STG6_27_RIVERSIDE_STATION)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_166"), 0, 0)
-        CASE_LESS(STG6_43_CONDUCTOR_APPEARS)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_215"), 0, 0)
-        CASE_LESS(STG6_44_END_OF_DAY_2)
+    SWITCH(GSW(1706))
+    CASE_LESS(7)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_18"), 0, 0)
+    CASE_LESS(14)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_79"), 0, 0)
+    CASE_LESS(21)
+    IF_INT_EQUAL(GSWF_RSH_PENNINGTON_GHOST_TALK_DONE, 0)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_79_01"), 0, 0)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_125"), 0, 0)
+    END_IF
+    CASE_LESS(22)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_147_08"), 0, 0)
+    CASE_LESS(29)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_166"), 0, 0)
+    CASE_LESS(30)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_215"), 0, 0)
+    CASE_LESS(31)
             CALL(evt_msg_print, 0, STRING("stg6_rsh_229"), 0, 0)
     END_SWITCH
     RETURN
@@ -954,11 +1272,11 @@ static EVT_BEGIN(talk_papa_mama)
     CALL(evt_msg_select, 0, STRING("stg6_rsh_94_yn"))
     IF_INT_EQUAL(LW(0), 0)
         CALL(evt_msg_print_add, 0, STRING("stg6_rsh_92"))
-        SET_VALUE(GSW_STORY_PROGRESS, STG6_09_BUBS_REQUEST)
-    ELSE
+        SET_VALUE(GSW(1706), 11)
+        ELSE
         CALL(evt_msg_print_add, 0, STRING("stg6_rsh_93"))
-        SET_VALUE(GSW_STORY_PROGRESS, STG6_07_SYLVIA)
-        SET_VALUE(GSW_STORY_PROGRESS, STG6_08_BUB)
+        SET_VALUE(GSW(1706), 9)
+        SET_VALUE(GSW(1706), 10)
     END_IF
     CALL(evt_npc_flag_onoff, 0, STRING("ナリキンパパ"), NPC_FLAG_NO_HIT)
     CALL(evt_npc_flag_onoff, 0, STRING("ナリキンママ"), NPC_FLAG_NO_HIT)
@@ -992,14 +1310,7 @@ EVT_END()
  * turning his gravity flag off; otherwise he keeps his setup position.
  */
 static EVT_BEGIN(init_papa)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_27_RIVERSIDE_STATION, STG6_42_DRAWBRIDGE_DOWN)
-            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
-        CASE_BETWEEN(STG6_45_DAY_3_STARTS, STG6_48_SMORG_MIASMA)
-            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
-        CASE_GREATER_OR_EQUAL(STG6_49_POSHLEY_HEIGHTS)
-            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
-    END_SWITCH
+    CALL_CHILD(init_konari_evt)
     CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
     IF_INT_LESS(LW(1), 0)
         CALL(evt_npc_flag_onoff, 0, STRING("me"), NPC_FLAG_GRAVITY)
@@ -1009,18 +1320,18 @@ EVT_END()
 
 /** Talk script of Papa Narikin: by story stage; once the family has been introduced he runs talk_papa_mama. */
 static EVT_BEGIN(talk_papa)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_06_PENNINGTONS_ASSISTANT)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_15"), 0, 0)
-        CASE_LESS(STG6_07_SYLVIA)
-            CALL_CHILD(talk_papa_mama)
-        CASE_LESS(STG6_19_GIVE_BLANKET)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_85"), 0, 0)
-        CASE_LESS(STG6_20_END_OF_DAY_1)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_147_09"), 0, 0)
-        CASE_LESS(STG6_27_RIVERSIDE_STATION)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_163"), 0, 0)
-        CASE_LESS(STG6_44_END_OF_DAY_2)
+    SWITCH(GSW(1706))
+    CASE_LESS(8)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_15"), 0, 0)
+    CASE_LESS(9)
+    CALL_CHILD(talk_papa_mama)
+    CASE_LESS(21)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_85"), 0, 0)
+    CASE_LESS(22)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_147_09"), 0, 0)
+    CASE_LESS(29)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_163"), 0, 0)
+    CASE_LESS(31)
             CALL(evt_msg_print, 0, STRING("stg6_rsh_226"), 0, 0)
     END_SWITCH
     RETURN
@@ -1049,10 +1360,10 @@ EVT_END()
  * STG6_49_POSHLEY_HEIGHTS on, turning her gravity flag off; otherwise she keeps her setup position.
  */
 static EVT_BEGIN(init_mama)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_45_DAY_3_STARTS, STG6_48_SMORG_MIASMA)
-            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
-        CASE_GREATER_OR_EQUAL(STG6_49_POSHLEY_HEIGHTS)
+    SWITCH(GSW(1706))
+    CASE_BETWEEN(32, 36)
+    CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
+    CASE_GREATER_OR_EQUAL(38)
             CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
     END_SWITCH
     CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
@@ -1064,20 +1375,20 @@ EVT_END()
 
 /** Talk script of Mama Narikin: by story stage; once the family has been introduced she runs talk_papa_mama. */
 static EVT_BEGIN(talk_mama)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_06_PENNINGTONS_ASSISTANT)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_16"), 0, 0)
-        CASE_LESS(STG6_07_SYLVIA)
-            CALL_CHILD(talk_papa_mama)
-        CASE_LESS(STG6_19_GIVE_BLANKET)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_89"), 0, 0)
-        CASE_LESS(STG6_20_END_OF_DAY_1)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_147_10"), 0, 0)
-        CASE_LESS(STG6_27_RIVERSIDE_STATION)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_164"), 0, 0)
-        CASE_LESS(STG6_43_CONDUCTOR_APPEARS)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_214"), 0, 0)
-        CASE_LESS(STG6_44_END_OF_DAY_2)
+    SWITCH(GSW(1706))
+    CASE_LESS(8)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_16"), 0, 0)
+    CASE_LESS(9)
+    CALL_CHILD(talk_papa_mama)
+    CASE_LESS(21)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_89"), 0, 0)
+    CASE_LESS(22)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_147_10"), 0, 0)
+    CASE_LESS(29)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_164"), 0, 0)
+    CASE_LESS(30)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_214"), 0, 0)
+    CASE_LESS(31)
             CALL(evt_msg_print, 0, STRING("stg6_rsh_227"), 0, 0)
     END_SWITCH
     RETURN
@@ -1089,14 +1400,7 @@ EVT_END()
  * turning its gravity flag off; otherwise it keeps its setup position.
  */
 static EVT_BEGIN(init_konari)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_27_RIVERSIDE_STATION, STG6_42_DRAWBRIDGE_DOWN)
-            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
-        CASE_BETWEEN(STG6_45_DAY_3_STARTS, STG6_48_SMORG_MIASMA)
-            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
-        CASE_GREATER_OR_EQUAL(STG6_49_POSHLEY_HEIGHTS)
-            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
-    END_SWITCH
+    CALL_CHILD(init_konari_evt)
     CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
     IF_INT_LESS(LW(1), 0)
         CALL(evt_npc_flag_onoff, 0, STRING("me"), NPC_FLAG_GRAVITY)
@@ -1116,6 +1420,87 @@ static s32 item_tbl3[] = {
  * otherwise lines by story stage (none from STG6_44_END_OF_DAY_2 on).
  */
 static EVT_BEGIN(talk_konari)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SWITCH(GSW(1706))
+    CASE_LESS(8)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_17"), 0, 0)
+    CASE_LESS(9)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_90"), 0, 0)
+    CASE_LESS_OR_EQUAL(12)
+    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(4))
+    IF_INT_LESS(GSW(1706), 10)
+    SET_VALUE(GSW(1706), 10)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_91"), 0, 0)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_94"), 0, 0)
+    END_IF
+    CALL(evt_msg_select, 0, STRING("stg6_rsh_94_yn"))
+    IF_INT_EQUAL(LW(0), 0)
+    CALL(evt_msg_print_add, 0, STRING("stg6_rsh_92"))
+    SET_VALUE(GSW(1706), 11)
+    ELSE
+    CALL(evt_msg_print_add, 0, STRING("stg6_rsh_93"))
+    END_IF
+    CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_UNSILENT, 0)
+    CASE_LESS(14)
+    CALL(evt_pouch_check_item, ITEM_AUTOGRAPH, LW(0))
+    IF_INT_LESS_OR_EQUAL(LW(0), 0)
+    IF_INT_EQUAL(GSWF_RSH_BUB_HINT_GIVEN, 0)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_95"), 0, 0)
+    SET_VALUE(GSWF_RSH_BUB_HINT_GIVEN, 1)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_95_01"), 0, 0)
+    SET_VALUE(GSWF_RSH_BUB_HINT_REPEATED, 1)
+    IF_INT_EQUAL(GSWF_RSH_CONDUCTOR_BUB_HINT_HEARD, 1)
+    IF_INT_LESS(GSW(1706), 12)
+    SET_VALUE(GSW(1706), 12)
+    END_IF
+    END_IF
+    END_IF
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_96"), 0, 0)
+    CALL(evt_win_item_select, 0, PTR(item_tbl3), LW(1), 0)
+    IF_INT_EQUAL(LW(1), -1)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_101"), 0, 0)
+    ELSE
+    IF_INT_NOT_EQUAL(LW(1), ITEM_AUTOGRAPH)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_100"), 0, 0)
+    ELSE
+#if VERSION >= VERSION_US
+    CALL(evt_mario_adjust_dir)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_mario_get_dispdir, LW(3))
+    IF_INT_LESS(LW(3), 90)
+        ADD(LW(0), -18)
+    ELSE
+        ADD(LW(0), 18)
+    END_IF
+    ADD(LW(1), 18)
+    CALL(evt_item_entry, STRING("sign"), ITEM_AUTOGRAPH, LW(0), LW(1), LW(2), ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_mario_set_pose, STRING("M_C_3"))
+    WAIT_MS(1000)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    CALL(evt_item_delete, STRING("sign"))
+#endif
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_97"), 0, 0)
+    CALL(evt_item_entry, STRING("orei"), ITEM_SHINE_SPRITE, 0, 0, 0, ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_item_get_item, STRING("orei"))
+    CALL(evt_item_get_item_end_wait, STRING("orei"))
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_99"), 0, 0)
+    CALL(evt_pouch_remove_item, ITEM_AUTOGRAPH, LW(0))
+    SET_VALUE(GSW(1706), 14)
+    SET_VALUE(GSWF_SHINE_35, 1)
+    END_IF
+    END_IF
+    END_IF
+    CASE_LESS(21)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_102"), 0, 0)
+    CASE_LESS(22)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_147_11"), 0, 0)
+    CASE_LESS(STG6_27_RIVERSIDE_STATION)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_165"), 0, 0)
+    CASE_LESS(31)
+#else
     SWITCH(GSW_STORY_PROGRESS)
         CASE_LESS(STG6_06_PENNINGTONS_ASSISTANT)
 
@@ -1209,6 +1594,7 @@ static EVT_BEGIN(talk_konari)
         CASE_LESS(STG6_27_RIVERSIDE_STATION)
             CALL(evt_msg_print, 0, STRING("stg6_rsh_165"), 0, 0)
         CASE_LESS(STG6_44_END_OF_DAY_2)
+#endif
             CALL(evt_msg_print, 0, STRING("stg6_rsh_228"), 0, 0)
     END_SWITCH
     RETURN
@@ -1240,18 +1626,7 @@ EVT_END()
  * position. When parked below y 0 his gravity flag is turned off.
  */
 static EVT_BEGIN(init_powan)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_01_THE_CONDUCTOR, STG6_04_GRILLING_HEFF_T)
-            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
-        CASE_BETWEEN(STG6_21_DAY_2, STG6_26_ZIP_TOAD_CAUGHT)
-            CALL(evt_npc_set_position, STRING("me"), 230, 0, -180)
-        CASE_BETWEEN(STG6_27_RIVERSIDE_STATION, STG6_42_DRAWBRIDGE_DOWN)
-            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
-        CASE_BETWEEN(STG6_45_DAY_3_STARTS, STG6_48_SMORG_MIASMA)
-            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
-        CASE_GREATER_OR_EQUAL(STG6_49_POSHLEY_HEIGHTS)
-            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
-    END_SWITCH
+    CALL_CHILD(init_powan_evt)
     CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
     IF_INT_LESS(LW(1), 0)
         CALL(evt_npc_flag_onoff, 0, STRING("me"), NPC_FLAG_GRAVITY)
@@ -1265,57 +1640,57 @@ EVT_END()
  * STG6_06_PENNINGTONS_ASSISTANT).
  */
 static EVT_BEGIN(talk_powan)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_05_GALLEY_KETTLE_DISCOVERED)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_14"), 0, 0)
-        CASE_LESS(STG6_06_PENNINGTONS_ASSISTANT)
-            BEGIN_INLINE_EVENT
-                CALL(evt_party_set_dir_npc, 0, STRING("ポワン探偵"))
-            END_INLINE_EVENT
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_65"), 0, 0)
-            CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-            CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_QUESTION1"), LW(0), LW(1), LW(2), 0)
-            CALL(evt_mario_set_pose, STRING("M_I_G"))
-            WAIT_MS(800)
-            CALL(evt_mario_set_pose, STRING("M_S_1"))
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_66"), 0, 0)
-            CALL(evt_cam3d_evt_set, 265, 93, 137, 265, 36, -183, 500, EASING_SINE_IN_OUT)
-            WAIT_MS(500)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_67"), 0, 0)
-            CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-            CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_SURPRISED1"), LW(0), LW(1), LW(2), 0)
-            CALL(evt_mario_set_pose, STRING("M_N_7"))
-            WAIT_MS(1500)
-            CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_NO1"), LW(0), LW(1), LW(2), 0)
-            CALL(evt_mario_set_pose, STRING("M_N_C"))
-            WAIT_MS(800)
-            CALL(evt_mario_set_pose, STRING("M_S_1"))
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_68"), 0, 0)
-            SET_VALUE(GSW_STORY_PROGRESS, STG6_06_PENNINGTONS_ASSISTANT)
-            CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-        CASE_LESS(STG6_09_BUBS_REQUEST)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_69"), 0, 0)
-        CASE_LESS(STG6_12_GIVE_AUTOGRAPH)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_103"), 0, 0)
-            SET_VALUE(GSWF_RSH_PENNINGTON_BUB_TALK_UNUSED, 1)
-        CASE_LESS(STG6_13_TALK_TO_THE_CONDUCTOR)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_104"), 0, 0)
-        CASE_LESS(STG6_15_GHOST_REQUEST)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_116"), 0, 0)
-        CASE_LESS(STG6_19_GIVE_BLANKET)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_124"), 0, 0)
-            SET_VALUE(GSWF_RSH_PENNINGTON_GHOST_TALK_DONE, 1)
-        CASE_LESS(STG6_20_END_OF_DAY_1)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_147"), 0, 0)
-        CASE_LESS(STG6_22_DOCUMENT)
-            CALL_CHILD(evt_shorui_funshitu)
-        CASE_LESS(STG6_23_VITAL_PAPER)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_170"), 0, 0)
-        CASE_LESS(STG6_24_A_VITAL_CLUE)
-            CALL_CHILD(evt_daijisouna_kami)
-        CASE_LESS(STG6_26_ZIP_TOAD_CAUGHT)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_177_01"), 0, 0)
-        CASE_LESS(STG6_44_END_OF_DAY_2)
+    SWITCH(GSW(1706))
+    CASE_LESS(7)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_14"), 0, 0)
+    CASE_LESS(8)
+    BEGIN_INLINE_EVENT
+    CALL(evt_party_set_dir_npc, 0, STRING("ポワン探偵"))
+    END_INLINE_EVENT
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_65"), 0, 0)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_QUESTION1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_mario_set_pose, STRING("M_I_G"))
+    WAIT_MS(800)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_66"), 0, 0)
+    CALL(evt_cam3d_evt_set, 265, 93, 137, 265, 36, -183, 500, EASING_SINE_IN_OUT)
+    WAIT_MS(500)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_67"), 0, 0)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_SURPRISED1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_mario_set_pose, STRING("M_N_7"))
+    WAIT_MS(1500)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_NO1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_mario_set_pose, STRING("M_N_C"))
+    WAIT_MS(800)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_68"), 0, 0)
+    SET_VALUE(GSW(1706), 8)
+    CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
+    CASE_LESS(11)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_69"), 0, 0)
+    CASE_LESS(14)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_103"), 0, 0)
+    SET_VALUE(GSWF_RSH_PENNINGTON_BUB_TALK_UNUSED, 1)
+    CASE_LESS(15)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_104"), 0, 0)
+    CASE_LESS(17)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_116"), 0, 0)
+    CASE_LESS(21)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_124"), 0, 0)
+    SET_VALUE(GSWF_RSH_PENNINGTON_GHOST_TALK_DONE, 1)
+    CASE_LESS(22)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_147"), 0, 0)
+    CASE_LESS(24)
+    CALL_CHILD(evt_shorui_funshitu)
+    CASE_LESS(25)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_170"), 0, 0)
+    CASE_LESS(26)
+    CALL_CHILD(evt_daijisouna_kami)
+    CASE_LESS(29)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_177_01"), 0, 0)
+    CASE_LESS(31)
             CALL(evt_msg_print, 0, STRING("stg6_rsh_225"), 0, 0)
     END_SWITCH
     RETURN
@@ -1410,7 +1785,7 @@ EVT_BEGIN(evt_tana_5)
     END_IF
 #else
     IF_INT_EQUAL(GSWF_STARPIECE_85, 1)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG6_56_ROGUEPORT_STATION)
+        IF_INT_LESS(GSW(1706), 49)
             CALL(evt_msg_print, 0, LW(1), 0, 0)
         ELSE
             CALL(evt_msg_print, 0, LW(3), 0, 0)
@@ -1448,7 +1823,7 @@ static EVT_BEGIN(evt_access)
     CALL(evt_mario_key_onoff, 0)
     IF_INT_EQUAL(LW(2), 0)
 #if VERSION >= VERSION_JP
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG6_56_ROGUEPORT_STATION)
+        IF_INT_LESS(GSW(1706), 49)
             CALL(evt_msg_print, 0, LW(1), 0, 0)
         ELSE
             CALL(evt_msg_print, 0, LW(3), 0, 0)
@@ -1533,27 +1908,27 @@ static EVT_BEGIN(evt_narikin_room)
                 CALL(mario_flag, LW(0))
                 IF_INT_EQUAL(LW(0), 0)
                     SET_VALUE(LF(0), 1)
-                    SWITCH(GSW_STORY_PROGRESS)
-                        CASE_BETWEEN(STG6_06_PENNINGTONS_ASSISTANT, STG6_18_BLANKET_EXCHANGE)
-                            SPAWN_EVENT_GET_ID(PTR(talk_papa_repeat), GW(14))
-                            SPAWN_EVENT_GET_ID(PTR(talk_mama_repeat), GW(15))
+                    SWITCH(GSW(1706))
+                    CASE_BETWEEN(8, 20)
+                    SPAWN_EVENT_GET_ID(PTR(talk_papa_repeat), GW(14))
+                    SPAWN_EVENT_GET_ID(PTR(talk_mama_repeat), GW(15))
                     END_SWITCH
-                END_IF
-            ELSE
-                CALL(mario_flag, LW(0))
-                IF_INT_EQUAL(LW(0), 1)
+                    END_IF
+                    ELSE
+                    CALL(mario_flag, LW(0))
+                    IF_INT_EQUAL(LW(0), 1)
                     SET_VALUE(LF(0), 0)
                     DELETE_EVENT(GW(14))
                     DELETE_EVENT(GW(15))
                     CALL(evt_msg_close, STRING("stg6_rsh_85_01"))
                     CALL(evt_msg_close, STRING("stg6_rsh_85_02"))
-                END_IF
-            END_IF
-        ELSE
-            IF_INT_EQUAL(LF(0), 1)
-                SET_VALUE(LF(0), 0)
-                SWITCH(GSW_STORY_PROGRESS)
-                    CASE_BETWEEN(STG6_06_PENNINGTONS_ASSISTANT, STG6_18_BLANKET_EXCHANGE)
+                    END_IF
+                    END_IF
+                    ELSE
+                    IF_INT_EQUAL(LF(0), 1)
+                    SET_VALUE(LF(0), 0)
+                    SWITCH(GSW(1706))
+                    CASE_BETWEEN(8, 20)
                         DELETE_EVENT(GW(14))
                         DELETE_EVENT(GW(15))
                         CALL(evt_msg_close, STRING("stg6_rsh_85_01"))
@@ -1579,27 +1954,27 @@ static EVT_BEGIN(evt_powan_room)
                 CALL(mario_flag, LW(0))
                 IF_INT_EQUAL(LW(0), 0)
                     SET_VALUE(LF(0), 1)
-                    SWITCH(GSW_STORY_PROGRESS)
-                        CASE_EQUAL(STG6_21_DAY_2)
-                            SPAWN_EVENT_GET_ID(PTR(talk_sarary_repeat), GW(14))
-                            SPAWN_EVENT_GET_ID(PTR(talk_powan_repeat), GW(15))
+                    SWITCH(GSW(1706))
+                    CASE_EQUAL(23)
+                    SPAWN_EVENT_GET_ID(PTR(talk_sarary_repeat), GW(14))
+                    SPAWN_EVENT_GET_ID(PTR(talk_powan_repeat), GW(15))
                     END_SWITCH
-                END_IF
-            ELSE
-                CALL(mario_flag, LW(0))
-                IF_INT_EQUAL(LW(0), 1)
+                    END_IF
+                    ELSE
+                    CALL(mario_flag, LW(0))
+                    IF_INT_EQUAL(LW(0), 1)
                     SET_VALUE(LF(0), 0)
                     DELETE_EVENT(GW(14))
                     DELETE_EVENT(GW(15))
                     CALL(evt_msg_close, STRING("stg6_rsh_165_01"))
                     CALL(evt_msg_close, STRING("stg6_rsh_165_02"))
-                END_IF
-            END_IF
-        ELSE
-            IF_INT_EQUAL(LF(0), 1)
-                SET_VALUE(LF(0), 0)
-                SWITCH(GSW_STORY_PROGRESS)
-                    CASE_EQUAL(STG6_21_DAY_2)
+                    END_IF
+                    END_IF
+                    ELSE
+                    IF_INT_EQUAL(LF(0), 1)
+                    SET_VALUE(LF(0), 0)
+                    SWITCH(GSW(1706))
+                    CASE_EQUAL(23)
                         DELETE_EVENT(GW(14))
                         DELETE_EVENT(GW(15))
                         CALL(evt_msg_close, STRING("stg6_rsh_165_01"))
@@ -1618,6 +1993,40 @@ EVT_END()
  * the shelf signs, the cabin watchers (evt_narikin_room, evt_powan_room), and the music for the story stage.
  */
 static EVT_BEGIN(rsh_04_init_evt)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    CALL_CHILD(rsh_04_init_evt_evt)
+    CALL_CHILD(evt_rsh_door_init)
+    SET_VALUE(LW(0), PTR(&door_3))
+    CALL_CHILD(evt_rsh_door_entry)
+    SET_VALUE(LW(0), PTR(&door_4))
+    CALL_CHILD(evt_rsh_door_entry)
+    SET_VALUE(LW(0), PTR(&door_5))
+    CALL_CHILD(evt_rsh_door_entry)
+    CALL(evt_npc_setup, PTR(npc_data))
+    IF_INT_LESS(GSW(1706), 18)
+    SET_VALUE(LW(0), 0)
+    CALL_CHILD(bero_case_switch_off)
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 20)
+    SET_VALUE(LW(0), 0)
+    CALL_CHILD(bero_case_switch_off)
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 0)
+    SET_VALUE(LW(0), 0)
+    CALL_CHILD(bero_case_switch_on)
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 38)
+    IF_INT_LESS(GSW(1706), 44)
+    SET_VALUE(LW(0), 0)
+    CALL_CHILD(bero_case_switch_off)
+    END_IF
+    END_IF
+    CALL_CHILD(evt_access_entry)
+    SPAWN_EVENT(evt_narikin_room)
+    SPAWN_EVENT(evt_powan_room)
+    CALL_CHILD(rsh_04_init_evt_music)
+    RETURN
+#else
     SWITCH(GSW_STORY_PROGRESS)
         CASE_BETWEEN(STG6_27_RIVERSIDE_STATION, STG6_42_DRAWBRIDGE_DOWN)
         CASE_GREATER_OR_EQUAL(STG6_49_00_TRAIN_ARRIVAL)
@@ -1696,6 +2105,7 @@ static EVT_BEGIN(rsh_04_init_evt)
             END_IF
     END_SWITCH
     RETURN
+#endif
 EVT_END()
 
 /**
@@ -1708,7 +2118,7 @@ EVT_BEGIN(rsh_04_a_init_evt)
     CALL_CHILD(evt_bero_info_run)
     CALL_CHILD(rsh_04_init_evt)
     CALL_CHILD(evt_rsh_moamoa_on_window)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_45_DAY_3_STARTS)
+    IF_INT_EQUAL(GSW(1706), 32)
         SET_VALUE(LW(0), 0)
         CALL_CHILD(bero_case_switch_off)
         CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("w_bero"), 0, PTR(evt_door_msg), 0)
@@ -1786,7 +2196,7 @@ EVT_BEGIN(rsh_04_c_init_evt)
     CALL(evt_map_playanim, STRING("ranpu"), MAP_ANIM_PLAY_LOOP, 0)
     SET_VALUE(LW(0), PTR(&window_tbl))
     CALL_CHILD(evt_rsh_window)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_17_GHOST_DIARY)
+    IF_INT_EQUAL(GSW(1706), 19)
         CALL(evt_bero_get_entername, LW(0))
         IF_STR_EQUAL(LW(0), STRING("w_bero"))
             SPAWN_EVENT(evt_syasyou_auto_talk)

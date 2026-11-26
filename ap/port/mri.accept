@@ -1,0 +1,5 @@
+# mri: differences from the subrel's run-time result that were reviewed by hand (ap/tools/verify_area.py).
+puni_1_talk: the subrel's hook over the whole script (RUN_CHILD puni_1_talk_evt + RETURN); the US arm now is that child's body
+mri_01_init_evt: the subrel's hook3 jumped to a separate patch (mri_01_init_evt_resume: GSW(1703) 25..27 -> word 245, else 190); now CALL_CHILD(ap_mri_01_init_evt_evt2) + IF ... GOTO(110), LABEL(110) at word 245's command
+mri_puni_init: the subrel set the SWITCH value to 0 instead of GSW(1708) when loading mri_01 with GSW(1713) 9..10; the script decides that now (LW(13))
+guide_sister_before: the subrel replaced the evt_puni_wait_systemmode at word 4 by waitForGuidePuniSetup at run time; now CALL(ap_mri_waitForGuidePuniSetup, 2)

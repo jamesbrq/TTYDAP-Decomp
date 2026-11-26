@@ -67,8 +67,8 @@ EVT_END()
  * if he has no badge equipped yet, it plays lecture_badge_after_00_evt. Returns 0 in LW(0).
  */
 static EVT_BEGIN(dokan_2_in_evt)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG0_17_BADGE_TUTORIAL)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG0_19_BLOOPER_BATTLE)
+    IF_INT_GREATER_OR_EQUAL(GSW(1700), 99)
+    IF_INT_LESS(GSWF(6056), 1)
             CALL(evt_pouch_get_equipbadgecnt, LW(0))
             IF_INT_EQUAL(LW(0), 0)
                 SPAWN_EVENT(lecture_badge_after_00_evt)
@@ -461,7 +461,7 @@ static EVT_BEGIN(gorotuki_sanninngumi)
     CALL(evt_party_run, 1)
 
     // The Goomba gang is marked done, the a_rec collision group is switched off and the sewer music returns.
-    SET_VALUE(GSW_STORY_PROGRESS, STG0_11_3_GOOMBA_GOONS)
+    SET_VALUE(GSW(1700), 12)
     CALL(evt_hitobj_onoff, STRING("a_rec"), 1, 0)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_snd_bgmon_f, PSND_FADEIN | PSND_FADEOUT, STRING("BGM_STG0_TIK1"), 2000)
@@ -604,6 +604,56 @@ EVT_BEGIN(tik_01_init_evt)
     CALL_CHILD(evt_bero_info_run)
     IF_INT_EQUAL(GSWF_GOR_CONTACT_LENS_ARRIVED, 0)
         IF_INT_EQUAL(GSWF_GOR_CONTACT_LENS_ORDERED_LATE, 1)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+            IF_INT_GREATER_OR_EQUAL(GSW(1711), 8)
+            SET_VALUE(GSWF_GOR_CONTACT_LENS_ARRIVED, 1)
+            END_IF
+            END_IF
+            END_IF
+            CALL(evt_paper_entry, STRING("OFF_d_bom_ver2"))
+            IF_INT_EQUAL(GSWF_TIK_01_WALL_BOMBED, 0)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("bom_kabe_2"), MAP_OBJ_FLAG_HIDDEN)
+            CALL(evt_hitobj_onoff, STRING("a_dom_kabe_2"), 1, 0)
+            CALL(evt_run_case_evt, CASE_BOBBERY, 1, STRING("a_dom_kabe_1"), 0, PTR(wall_bomb00), 0)
+            ELSE
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("bom_kabe_1"), MAP_OBJ_FLAG_HIDDEN)
+            CALL(evt_hitobj_onoff, STRING("a_dom_kabe_1"), 1, 0)
+            END_IF
+            IF_INT_EQUAL(GSWF_TIK_01_EAST_WALL_BOMBED, 0)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("bom_kabe_4"), MAP_OBJ_FLAG_HIDDEN)
+            SET_VALUE(LW(0), STRING("e_bero_2"))
+            CALL_CHILD(bero_case_switch_off)
+            CALL(evt_hitobj_attr_onoff, 1, 0, STRING("e_bero_2"), 4)
+            CALL(evt_run_case_evt, CASE_BOBBERY, 1, STRING("e_bero_2"), 0, PTR(wall_bomb01), 0)
+            ELSE
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("bom_kabe_3"), MAP_OBJ_FLAG_HIDDEN)
+            END_IF
+            CALL(evt_mobj_itembox, STRING("mobj_box00"), 540, 125, -100, MOBJ_ITEMBOX_NORMAL, 0, PTR(mobj_box00), GSWF_TIK_01_DEFEND_PLUS_P_CHEST)
+            CALL(evt_mobj_kururing_floor, STRING("kururin1"), -100, 0, 50, STRING("jimen"), 125, GSWF_STARPIECE_22)
+            CALL(evt_mobj_save_blk, STRING("mobj_save"), -455, 135, -60, 0, 0)
+            SET_VALUE(LW(0), STRING("ugo_yuka_1"))
+            SET_VALUE(LW(1), STRING("a_ugo_yuka_1"))
+#if VERSION >= VERSION_US
+            SET_VALUE(LW(2), -15)
+            SET_VALUE(LW(3), 103)
+            SET_VALUE(LW(4), 2700)
+#else
+            SET_VALUE(LW(2), 0)
+            SET_VALUE(LW(3), 85)
+            SET_VALUE(LW(4), 2000)
+#endif
+            SET_VALUE(LW(5), 500)
+            SET_VALUE(LW(6), 0)
+            SET_VALUE(LW(7), 0)
+            SET_VALUE(LW(11), 0)
+            SET_VALUE(LW(12), 0)
+            SPAWN_EVENT(moving_floor)
+            CALL(evt_map_entry_airport_harbor, 0, STRING("hikou"), STRING("a_hi1"))
+            IF_INT_LESS(GSW(1700), 16)
+            CALL(evt_npc_check_delete, STRING("トゲクリボー"))
+            END_IF
+            IF_INT_LESS_OR_EQUAL(GSW(1700), 11)
+#else
             IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG1_17_FATHER_SON_REUNITED)
                 SET_VALUE(GSWF_GOR_CONTACT_LENS_ARRIVED, 1)
             END_IF
@@ -652,6 +702,7 @@ EVT_BEGIN(tik_01_init_evt)
         CALL(evt_npc_check_delete, STRING("トゲクリボー"))
     END_IF
     IF_INT_LESS_OR_EQUAL(GSW_STORY_PROGRESS, STG0_10_01_FRANKLYS_TUTORIAL)
+#endif
         SPAWN_EVENT(gorotuki_sanninngumi)
     ELSE
         CALL(evt_hitobj_onoff, STRING("a_rec"), 1, 0)

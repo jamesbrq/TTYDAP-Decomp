@@ -37,6 +37,11 @@
 #include "driver/itemdrv.h"
 #include "mario/mario.h"
 #include <dolphin/pad.h>
+#include "evt/evt_window.h"
+#include "ap/mod.h"
+#include "tou.h"
+#include "tou_ap.h"
+#include "ap/ap.h"
 
 static void gans_msg_callback(s32 type, void** work);
 
@@ -63,7 +68,7 @@ EvtWord evt_hiki_open[193];
 static EvtWord init_gans[29];
 static EvtWord talk_gans[182];
 static EvtWord init_kinoshikowa[18];
-static EvtWord talk_kinoshikowa[386];
+static EvtWord talk_kinoshikowa[410];
 static NpcSetupInfo npcEnt[3];
 static EvtWord evt_kinoshikowa[222];
 static EvtWord evt_sensyu[430];
@@ -82,7 +87,7 @@ static EvtWord evt_sensyu_reentry[293];
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord tou_05_init_evt[];
 #else
-EvtWord tou_05_init_evt[445];
+EvtWord tou_05_init_evt[373];
 #endif
 
 /**
@@ -323,7 +328,7 @@ EVT_BEGIN(evt_takurami)
 
     // The story moves on to Grubba's plans, the office door's entrance is switched on
     // and control returns to Mario.
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_31_GRUBBAS_PLANS)
+    SET_VALUE(GSW(1703), 19)
     SET_VALUE(LW(0), 0)
     CALL_CHILD(bero_case_switch_on)
     CALL(evt_party_run, 0)
@@ -388,6 +393,46 @@ EVT_BEGIN(evt_hiki_open)
 
     // The partner comes over to the desk when it is the special drawer and Grubba's secret is still unknown.
     IF_STR_EQUAL(LW(0), STRING("hikidasi_H"))
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+        IF_INT_LESS(GSW(1703), 19)
+        BEGIN_INLINE_EVENT
+        CALL(evt_party_stop, 0)
+        WAIT_MS(100)
+        CALL(evt_party_move_pos2, 0, 120, 65, FLOAT(60.0f))
+        CALL(evt_party_stop, 0)
+        WAIT_MS(100)
+        CALL(evt_party_move_pos2, 0, 85, 55, FLOAT(60.0f))
+        CALL(evt_party_set_dir, 0, 90, 300)
+        END_INLINE_EVENT
+        END_IF
+        END_IF
+        BEGIN_INLINE_EVENT
+        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+        ADD(LW(0), 20)
+        CALL(evt_mario_mov_pos2, LW(0), LW(2), FLOAT(60.0f))
+        CALL(evt_mario_set_dir, 270, 300, 0)
+        END_INLINE_EVENT
+        CALL(evt_mapobj_get_position, LW(0), LW(10), LW(11), LW(12))
+        CALL(evt_snd_sfxon_3d, STRING("SFX_STG3_DRAWER_OPEN1"), LW(10), LW(11), LW(12), 0)
+        SET_VALUE(LW(8), LW(0))
+        SET_VALUE(LW(9), LW(1))
+        CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 0, 100, 500)
+        LOOP(0)
+        CALL(evt_sub_intpl_msec_get_value)
+        DIVIDE_FLOAT(LW(0), FLOAT(10.0f))
+        CALL(evt_mapobj_trans, 1, LW(8), 0, 0, LW(0))
+        CALL(evt_hit_bind_update, LW(9))
+        WAIT_FRAMES(1)
+        IF_INT_EQUAL(LW(1), 0)
+        BREAK_LOOP
+        END_IF
+        END_LOOP
+        SET_VALUE(LW(0), LW(8))
+        SET_VALUE(LW(1), LW(9))
+        CALL(evt_run_case_evt, CASE_PUSH, 1, LW(1), 0, PTR(evt_hiki_close), 0)
+        IF_STR_EQUAL(LW(0), STRING("hikidasi_H"))
+        IF_INT_LESS(GSW(1703), 19)
+#else
         IF_INT_LESS(GSW_STORY_PROGRESS, STG3_31_GRUBBAS_PLANS)
 #if VERSION <= VERSION_DEMO_JP
             CALL(evt_mario_key_onoff, 0)
@@ -445,6 +490,7 @@ EVT_BEGIN(evt_hiki_open)
     // The special drawer plays the discovery scene of Grubba's secret paper.
     IF_STR_EQUAL(LW(0), STRING("hikidasi_H"))
         IF_INT_LESS(GSW_STORY_PROGRESS, STG3_31_GRUBBAS_PLANS)
+#endif
 #if VERSION <= VERSION_DEMO_JP
             CALL_CHILD(evt_takurami)
 #else
@@ -485,11 +531,11 @@ EVT_END()
  * 270.
  */
 static EVT_BEGIN(init_gans)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_03_GRUBBA)
-            CALL(evt_npc_set_position, STRING("me"), 120, 0, 0)
-            CALL(evt_npc_set_ry, STRING("me"), 270)
-        CASE_LESS(STG3_04_GONZALES_IS_BORN)
+    SWITCH(GSW(1703))
+    CASE_LESS(4)
+    CALL(evt_npc_set_position, STRING("me"), 120, 0, 0)
+    CALL(evt_npc_set_ry, STRING("me"), 270)
+    CASE_LESS(16)
             CALL(evt_npc_set_position, STRING("me"), 120, 0, 0)
             CALL(evt_npc_set_ry, STRING("me"), 270)
     END_SWITCH
@@ -552,7 +598,7 @@ static EVT_BEGIN(talk_gans)
 
         // BUG: signing stores STG3_03_GRUBBA (already the value here; evt_sensyu2's signing stores STG3_04), so the
         // story stays at 03 and the room init keeps installing talk_gans until tou_04 sets STG3_05_MATCH.
-        SET_VALUE(GSW_STORY_PROGRESS, STG3_03_GRUBBA)
+        SET_VALUE(GSW(1703), 4)
         CALL_CHILD(evt_kinoshikowa)
     END_IF
     CALL(evt_mario_key_onoff, 1)
@@ -564,12 +610,94 @@ EVT_END()
  * from STG3_32_BOSS_BATTLE on she stands at (127, 0, 7) facing 270.
  */
 static EVT_BEGIN(init_kinoshikowa)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_32_BOSS_BATTLE)
+    SWITCH(GSW(1703))
+    CASE_LESS(20)
         CASE_DEFAULT
             CALL(evt_npc_set_position, STRING("キノシコワ"), 127, 0, 7)
             CALL(evt_npc_set_ry, STRING("キノシコワ"), 270)
     END_SWITCH
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(tou_talk_kinoshikowa_evt)
+    CALL(evt_mario_key_onoff, 0)
+    // Insert BGM here
+    CALL(evt_msg_print, 0, STRING("jolene_bribe"), 0, STRING("\x83\x4C\x83\x6D\x83\x56\x83\x52\x83\x8F"))
+    CALL(evt_tou_get_ranking, LW(2))
+    SET_VALUE(GSW(1724), LW(2))
+    IF_INT_LESS(GSW(1703), 12) // see tou_05_talk_gans_evt
+        SET_VALUE(LW(14), PTR("<numselect 11 20 20 1>\n %ld")) // Min, Max, Start, Step
+    ELSE
+        SET_VALUE(LW(14), PTR("<numselect 1 20 20 1>\n %ld")) // Min, Max, Start, Step
+    END_IF
+    CALL(evt_msg_fmt_int, 1, LW(14), LW(14), LW(2))
+    CALL(ap_evt_msg_numselect, LW(14), LW(0))
+    IF_INT_GREATER_OR_EQUAL(LW(0), 0)
+        SET_VALUE(LW(1), LW(0))
+        CALL(evt_tou_get_ranking, LW(2))
+        IF_INT_EQUAL(LW(2), LW(1))
+            CALL(evt_msg_print_add, 0, STRING("jolene_rank_same"))
+            CALL(evt_mario_key_onoff, 1)
+            RETURN
+        END_IF
+        SUBTRACT(LW(2), LW(1))
+        SET_VALUE(LW(3), GSW(1728)) // shared bribeCost setting
+        SET_VALUE(LW(4), LW(2))
+        MULTIPLY(LW(2), LW(3))
+        IF_INT_LESS(LW(2), 0)
+            MULTIPLY(LW(2), -1)
+        END_IF
+        SWITCH(GSW(1727))
+            CASE_EQUAL(0) // Up Only
+                IF_INT_LESS(LW(4), 0)
+                    SET_VALUE(LW(2), 0)
+                END_IF
+            CASE_EQUAL(1) // Down Only
+                IF_INT_GREATER(LW(4), 0)
+                    SET_VALUE(LW(2), 0)
+                END_IF
+            CASE_EQUAL(2)
+        END_SWITCH
+        IF_INT_EQUAL(LW(2), 0)
+            CALL(evt_msg_print_add, 0, STRING("jolene_pay_free"))
+            CALL(evt_msg_select, 0, STRING("jolene_pay_prompt"))
+            IF_INT_EQUAL(LW(0), 0)
+                CALL(evt_msg_print_add, 0, STRING("jolene_pay_accept_free"))
+                CALL(ap_tou_setRanking, LW(1))
+                CALL(evt_mario_key_onoff, 1)
+                RETURN
+            ELSE
+                CALL(evt_msg_print_add, 0, STRING("jolene_pay_accept_no"))
+                CALL(evt_mario_key_onoff, 1)
+                RETURN
+            END_IF
+        END_IF
+        CALL(evt_win_coin_on, 0, LW(10))
+        CALL(evt_msg_fmt_int, 0, LW(14), STRING("jolene_pay"), LW(2))
+        CALL(evt_msg_print_add, 1, LW(14))
+        CALL(evt_msg_select, 0, STRING("jolene_pay_prompt"))
+        IF_INT_EQUAL(LW(0), 0)
+            CALL(evt_pouch_get_coin, LW(3))
+            IF_INT_LESS(LW(3), LW(2))
+                CALL(evt_msg_print_add, 0, STRING("jolene_no_coins"))
+                CALL(evt_win_coin_off, LW(10))
+            ELSE
+                MULTIPLY(LW(2), -1)
+                CALL(evt_pouch_add_coin, LW(2))
+                CALL(evt_msg_print_add, 0, STRING("jolene_pay_accept"))
+                CALL(evt_win_coin_off, LW(10))
+                CALL(ap_tou_setRanking, LW(1))
+            END_IF
+        ELSE
+            CALL(evt_msg_print_add, 0, STRING("jolene_pay_accept_no"))
+            CALL(evt_win_coin_off, LW(10))
+        END_IF
+    ELSE
+        CALL(evt_msg_print_add, 0, STRING("jolene_pay_reject"))
+    END_IF
+    // Revert BGM here
+    CALL(evt_mario_key_onoff, 1)
     RETURN
 EVT_END()
 
@@ -583,122 +711,218 @@ EVT_END()
  */
 static EVT_BEGIN(talk_kinoshikowa)
     // First confirm all 20 trunks; after that acknowledgement, reward the player only once none remain.
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_HELP_WANTED)
+    IF_INT_EQUAL(GSW(1743), 1)
+    // AP: with troublesanity the trunks are counted by their checks (the subrel's check_shorts hook)
+    CALL(ap_evt_get_setting, AP_SETTING_TROUBLES, LW(13))
+    IF_INT_NOT_EQUAL(LW(13), 0)
+        CALL(ap_tou_checkShorts, LW(0))
+    ELSE
         CALL(evt_pouch_check_item, ITEM_BATTLE_TRUNKS, LW(0))
-        IF_INT_EQUAL(GSWF_TROUBLE_WORK(1), 0)
-            IF_INT_EQUAL(LW(0), 20)
-                IF_INT_EQUAL(GSWF_TROUBLE_WORK(0), 0)
-                    CALL(evt_msg_print, 0, STRING("irai_13_03_b"), 0, 0)
-                    SET_VALUE(GSWF_TROUBLE_WORK(0), 1)
-                ELSE
-                    CALL(evt_msg_print, 0, STRING("irai_13_04"), 0, 0)
+    END_IF
+    IF_INT_LESS(GSW(1773), 2)
+    IF_INT_EQUAL(LW(0), 20)
+    IF_INT_EQUAL(GSW(1773), 0)
+    CALL(evt_msg_print, 0, STRING("irai_13_03_b"), 0, 0)
+    SET_VALUE(GSW(1773), 1)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("irai_13_04"), 0, 0)
+    END_IF
+    SET_VALUE(GSW(1773), 2)
+    ELSE
+    IF_INT_EQUAL(GSWF_TROUBLE_WORK(0), 0)
+    CALL(evt_msg_print, 0, STRING("irai_13_00"), 0, 0)
+    SET_VALUE(GSWF_TROUBLE_WORK(0), 1)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("irai_13_02"), 0, 0)
+    END_IF
+    END_IF
+    ELSE
+    // AP: with troublesanity, rewarded once the trunks are acknowledged (GSW(1773) 3) instead of LW(0) 0
+    IF_INT_NOT_EQUAL(LW(13), 0)
+        SET_VALUE(LW(12), GSW(1773))
+        SET_VALUE(LW(11), 3)
+    ELSE
+        SET_VALUE(LW(12), LW(0))
+        SET_VALUE(LW(11), 0)
+    END_IF
+    IF_INT_EQUAL(LW(12), LW(11))
+    CALL(evt_msg_print, 0, STRING("irai_13_03"), 0, 0)
+    CALL(PTR(ap_irai_complete_item_get), 30)
+    CALL(evt_npc_set_anim, STRING("me"), STRING("M_1"))
+    WAIT_MS(200)
+    CALL(evt_npc_set_anim, STRING("me"), STRING("M_1"))
+    WAIT_MS(200)
+    CALL(evt_msg_print, 0, STRING("irai_13_05"), 0, 0)
+    CALL(evt_sub_save_playtime, GSW_TOU_HELP_WANTED_DONE_TIME)
+    SET_VALUE(GSW_TROUBLE_ACCEPTED, TROUBLE_NONE)
+    SET_VALUE(GSW(1743), 2)
+    CALL(evt_msg_print, 0, STRING("sys_request_finish"), 0, 0)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("irai_13_04"), 0, 0)
+    END_IF
+    END_IF
+    RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1753), 1)
+    CALL(evt_pouch_check_item, ITEM_WRESTLING_MAG, LW(0))
+    IF_INT_GREATER(GSW(1783), 0)
+    CALL(evt_npc_set_anim, STRING("me"), STRING("M_1"))
+    WAIT_MS(200)
+    CALL(evt_npc_set_anim, STRING("me"), STRING("M_1"))
+    WAIT_MS(200)
+    CALL(evt_msg_print, 0, STRING("irai_23_03"), 0, 0)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("irai_23_00"), 0, 0)
+    CALL(evt_mario_set_pose, STRING("M_N_3"))
+    WAIT_MS(500)
+    CALL(evt_mario_set_pose, STRING("M_I_2"))
+    WAIT_MS(1000)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    CALL(evt_msg_print, 0, STRING("irai_23_01"), 0, 0)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_npc_get_position, STRING("me"), LW(3), LW(4), LW(5))
+    CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_NO_HIT)
+    CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
+    BEGIN_INLINE_EVENT
+    WAIT_MS(800)
+    CALL(evt_cam3d_evt_set, -51, 121, 485, -51, 45, -9, 1800, EASING_SINE_IN_OUT)
+    END_INLINE_EVENT
+    IF_INT_GREATER(LW(2), LW(5))
+    SET_VALUE(LF(0), 0)
+    CALL(evt_npc_move_position, STRING("me"), 120, -70, 0, 80, 0)
+    CALL(evt_npc_move_position, STRING("me"), 30, -70, 0, 80, 0)
+    ELSE
+    SET_VALUE(LF(0), 1)
+    CALL(evt_npc_move_position, STRING("me"), 120, 65, 0, 80, 0)
+    CALL(evt_npc_move_position, STRING("me"), 30, 60, 0, 80, 0)
+    END_IF
+    CALL(evt_npc_move_position, STRING("me"), -108, -85, 0, 80, 0)
+    WAIT_MS(500)
+    CALL(evt_cam3d_evt_off, 1800, EASING_SINE_IN_OUT)
+    IF_INT_EQUAL(LF(0), 0)
+    CALL(evt_npc_move_position, STRING("me"), 30, -70, 0, 80, 0)
+    CALL(evt_npc_move_position, STRING("me"), 127, -70, 0, 80, 0)
+    CALL(evt_npc_move_position, STRING("me"), 127, 0, 0, 80, 0)
+    ELSE
+    CALL(evt_npc_move_position, STRING("me"), 30, 60, 0, 80, 0)
+    CALL(evt_npc_move_position, STRING("me"), 127, 65, 0, 80, 0)
+    CALL(evt_npc_move_position, STRING("me"), 127, 10, 0, 80, 0)
+    END_IF
+    CALL(evt_set_dir_to_target, STRING("me"), STRING("mario"))
+    WAIT_FRAMES(1)
+    CALL(evt_npc_wait_pera, STRING("me"))
+    WAIT_MS(300)
+    CALL(evt_npc_flag_onoff, 0, STRING("me"), NPC_FLAG_NO_HIT)
+    CALL(evt_npc_set_anim, STRING("me"), STRING("M_1"))
+    WAIT_MS(200)
+    CALL(evt_npc_set_anim, STRING("me"), STRING("M_1"))
+    WAIT_MS(200)
+    CALL(evt_msg_print, 0, STRING("irai_23_02"), 0, 0)
+    CALL(evt_item_entry, STRING("pm"), ITEM_WRESTLING_MAG, 0, -1000, 0, ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_item_get_item, STRING("pm"))
+    SET_VALUE(GSW(1783), 1)
+    CALL(evt_npc_set_ry, STRING("me"), 270)
+    END_IF
+    RETURN
+    END_IF
+    SWITCH(GSW(1703))
+    CASE_LESS(20)
+    CASE_DEFAULT
+    CALL_CHILD(tou_talk_kinoshikowa_evt)
+    RETURN
+EVT_END()
+
+/** AP: Grubba's talk: bribes for a rank (the subrel's tou_05_talk_gans_evt; the vanilla talk before GSW(1703) 5). */
+static EVT_BEGIN(ap_talk_gans)
+    IF_INT_LESS_OR_EQUAL(GSW(1703), 4)
+        CALL_CHILD(&talk_gans)
+        RETURN
+    END_IF
+    // No bribes once Rawk Hawk is beaten (GSW(1703) 14+): vanilla locks matches there, and re-ranking the
+    // champion sends you back into the title match (crash / second Champ's Belt). Vanilla talk_gans
+    // can't be used either, it rewinds GSW(1703) to 4.
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 14)
+        RETURN
+    END_IF
+    CALL(evt_mario_key_onoff, 0)
+    // Insert BGM here
+    CALL(evt_msg_print, 0, STRING("grubba_bribe"), 0, STRING("\x83\x4B\x83\x93\x83\x58"))
+    CALL(evt_tou_get_ranking, LW(2))
+    SET_VALUE(GSW(1724), LW(2))
+    // Majors (rank 10 and up) only once promoted past the Armored Harriers (evt_1st_leagu sets
+    // GSW(1703) 12). GSWF(6075) is the Yoshi hatch, which can happen without beating them.
+    IF_INT_LESS(GSW(1703), 12)
+        SET_VALUE(LW(14), PTR("<numselect 11 20 20 1>\n %ld"))// Min, Max, Start, Step
+    ELSE
+        SET_VALUE(LW(14), PTR("<numselect 1 20 20 1>\n %ld"))// Min, Max, Start, Step
+    END_IF
+    CALL(evt_msg_fmt_int, 1, LW(14), LW(14), LW(2))
+    CALL(ap_evt_msg_numselect, LW(14), LW(0))
+    IF_INT_GREATER_OR_EQUAL(LW(0), 0)
+        SET_VALUE(LW(1), LW(0))
+        CALL(evt_tou_get_ranking, LW(2))
+        IF_INT_EQUAL(LW(2), LW(1))
+            CALL(evt_msg_print_add, 0, STRING("grubba_rank_same"))
+            CALL(evt_mario_key_onoff, 1)
+            RETURN
+        END_IF
+        SUBTRACT(LW(2), LW(1))
+        SET_VALUE(LW(3), GSW(1728)) // grubbaBribeCost setting
+        SET_VALUE(LW(4), LW(2))
+        MULTIPLY(LW(2), LW(3))
+        IF_INT_LESS(LW(2), 0)
+            MULTIPLY(LW(2), -1)
+        END_IF
+        SWITCH(GSW(1727))
+            CASE_EQUAL(0) // Up Only
+                IF_INT_LESS(LW(4), 0)
+                    SET_VALUE(LW(2), 0)
                 END_IF
-                SET_VALUE(GSWF_TROUBLE_WORK(1), 1)
-            ELSE
-                IF_INT_EQUAL(GSWF_TROUBLE_WORK(0), 0)
-                    CALL(evt_msg_print, 0, STRING("irai_13_00"), 0, 0)
-                    SET_VALUE(GSWF_TROUBLE_WORK(0), 1)
-                ELSE
-                    CALL(evt_msg_print, 0, STRING("irai_13_02"), 0, 0)
+            CASE_EQUAL(1) // Down Only
+                IF_INT_GREATER(LW(4), 0)
+                    SET_VALUE(LW(2), 0)
                 END_IF
-            END_IF
-        ELSE
-            // With the trunks gone from his pack she thanks him, pays 30 coins and the job is finished;
-            // while he still carries any she complains about the smell.
+            CASE_EQUAL(2)
+        END_SWITCH
+        IF_INT_EQUAL(LW(2), 0)
+            CALL(evt_msg_print_add, 0, STRING("grubba_pay_free"))
+            CALL(evt_msg_select, 0, STRING("grubba_pay_prompt"))
             IF_INT_EQUAL(LW(0), 0)
-                CALL(evt_msg_print, 0, STRING("irai_13_03"), 0, 0)
-                CALL(evt_sub_get_coin, 30)
-                CALL(evt_npc_set_anim, STRING("me"), STRING("M_1"))
-                WAIT_MS(200)
-                CALL(evt_npc_set_anim, STRING("me"), STRING("M_1"))
-                WAIT_MS(200)
-                CALL(evt_msg_print, 0, STRING("irai_13_05"), 0, 0)
-                CALL(evt_sub_save_playtime, GSW_TOU_HELP_WANTED_DONE_TIME)
-                SET_VALUE(GSW_TROUBLE_ACCEPTED, TROUBLE_NONE)
-                SET_VALUE(GSWF_TROUBLE_DONE(TROUBLE_HELP_WANTED), 1)
-                CALL(evt_msg_print, 0, STRING("sys_request_finish"), 0, 0)
+                CALL(evt_msg_print_add, 0, STRING("grubba_pay_accept_free"))
+                CALL(ap_tou_setRanking, LW(1))
+                CALL(evt_mario_key_onoff, 1)
+                RETURN
             ELSE
-                CALL(evt_msg_print, 0, STRING("irai_13_04"), 0, 0)
+                CALL(evt_msg_print_add, 0, STRING("grubba_pay_accept_no"))
+                CALL(evt_mario_key_onoff, 1)
+                RETURN
             END_IF
         END_IF
-        RETURN
-    END_IF
-
-    // Job 23 (Toodles's magazine): if Mario already has the Wrestling Mag she insists she only reads it to
-    // follow trends.
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_I_MUST_HAVE_THAT_BOOK)
-        CALL(evt_pouch_check_item, ITEM_WRESTLING_MAG, LW(0))
-        IF_INT_GREATER(LW(0), 0)
-            CALL(evt_npc_set_anim, STRING("me"), STRING("M_1"))
-            WAIT_MS(200)
-            CALL(evt_npc_set_anim, STRING("me"), STRING("M_1"))
-            WAIT_MS(200)
-            CALL(evt_msg_print, 0, STRING("irai_23_03"), 0, 0)
+        CALL(evt_win_coin_on, 0, LW(10))
+        CALL(evt_msg_fmt_int, 0, LW(14), STRING("grubba_pay"), LW(2))
+        CALL(evt_msg_print_add, 1, LW(14))
+        CALL(evt_msg_select, 0, STRING("grubba_pay_prompt"))
+        IF_INT_EQUAL(LW(0), 0)
+            CALL(evt_pouch_get_coin, LW(3))
+            IF_INT_LESS(LW(3), LW(2))
+                CALL(evt_msg_print_add, 0, STRING("grubba_no_coins"))
+                CALL(evt_win_coin_off, LW(10))
+            ELSE
+                MULTIPLY(LW(2), -1)
+                CALL(evt_pouch_add_coin, LW(2))
+                CALL(evt_msg_print_add, 0, STRING("grubba_pay_accept"))
+                CALL(evt_win_coin_off, LW(10))
+                CALL(ap_tou_setRanking, LW(1))
+            END_IF
         ELSE
-            // Otherwise she promises to return it soon, gives in when Mario insists,
-            // hurries to the back of the office with the camera following her and fetches it.
-            CALL(evt_msg_print, 0, STRING("irai_23_00"), 0, 0)
-            CALL(evt_mario_set_pose, STRING("M_N_3"))
-            WAIT_MS(500)
-            CALL(evt_mario_set_pose, STRING("M_I_2"))
-            WAIT_MS(1000)
-            CALL(evt_mario_set_pose, STRING("M_S_1"))
-            CALL(evt_msg_print, 0, STRING("irai_23_01"), 0, 0)
-            CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-            CALL(evt_npc_get_position, STRING("me"), LW(3), LW(4), LW(5))
-            CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_NO_HIT)
-            CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
-            BEGIN_INLINE_EVENT
-                WAIT_MS(800)
-                CALL(evt_cam3d_evt_set, -51, 121, 485, -51, 45, -9, 1800, EASING_SINE_IN_OUT)
-            END_INLINE_EVENT
-            IF_INT_GREATER(LW(2), LW(5))
-                SET_VALUE(LF(0), 0)
-                CALL(evt_npc_move_position, STRING("me"), 120, -70, 0, 80, 0)
-                CALL(evt_npc_move_position, STRING("me"), 30, -70, 0, 80, 0)
-            ELSE
-                SET_VALUE(LF(0), 1)
-                CALL(evt_npc_move_position, STRING("me"), 120, 65, 0, 80, 0)
-                CALL(evt_npc_move_position, STRING("me"), 30, 60, 0, 80, 0)
-            END_IF
-            CALL(evt_npc_move_position, STRING("me"), -108, -85, 0, 80, 0)
-            WAIT_MS(500)
-            CALL(evt_cam3d_evt_off, 1800, EASING_SINE_IN_OUT)
-            IF_INT_EQUAL(LF(0), 0)
-                CALL(evt_npc_move_position, STRING("me"), 30, -70, 0, 80, 0)
-                CALL(evt_npc_move_position, STRING("me"), 127, -70, 0, 80, 0)
-                CALL(evt_npc_move_position, STRING("me"), 127, 0, 0, 80, 0)
-            ELSE
-                CALL(evt_npc_move_position, STRING("me"), 30, 60, 0, 80, 0)
-                CALL(evt_npc_move_position, STRING("me"), 127, 65, 0, 80, 0)
-                CALL(evt_npc_move_position, STRING("me"), 127, 10, 0, 80, 0)
-            END_IF
-            CALL(evt_set_dir_to_target, STRING("me"), STRING("mario"))
-            WAIT_FRAMES(1)
-            CALL(evt_npc_wait_pera, STRING("me"))
-            WAIT_MS(300)
-            CALL(evt_npc_flag_onoff, 0, STRING("me"), NPC_FLAG_NO_HIT)
-            CALL(evt_npc_set_anim, STRING("me"), STRING("M_1"))
-            WAIT_MS(200)
-            CALL(evt_npc_set_anim, STRING("me"), STRING("M_1"))
-            WAIT_MS(200)
-
-            // She hands the Wrestling Mag over to Mario.
-            CALL(evt_msg_print, 0, STRING("irai_23_02"), 0, 0)
-            CALL(evt_item_entry, STRING("pm"), ITEM_WRESTLING_MAG, 0, -1000, 0, ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
-            CALL(evt_item_get_item, STRING("pm"))
-            CALL(evt_item_get_item_end_wait, STRING("pm"))
-            CALL(evt_npc_set_ry, STRING("me"), 270)
+            CALL(evt_msg_print_add, 0, STRING("grubba_pay_accept_no"))
+            CALL(evt_win_coin_off, LW(10))
         END_IF
-        RETURN
+    ELSE
+        CALL(evt_msg_print_add, 0, STRING("grubba_pay_reject"))
     END_IF
-
-    // Outside the jobs she says nothing early in the story and later tells Mario she is busy.
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg3_tou_re_008"), 0, 0)
-    END_SWITCH
+    // Revert BGM here
+    CALL(evt_mario_key_onoff, 1)
     RETURN
 EVT_END()
 
@@ -710,7 +934,7 @@ static NpcSetupInfo npcEnt[] = {
         0, // reactionFlags
         init_gans, // initEvent
         NULL, // regularEvent
-        talk_gans, // talkEvent
+        ap_talk_gans, // talkEvent (AP: vanilla talk_gans)
         NULL, NULL, NULL, NULL, NULL, 0, // deadEvent..territoryType
         {0}, // territoryBase
         {0}, // territoryLoiter
@@ -999,7 +1223,7 @@ static EVT_BEGIN(evt_sensyu2)
         WAIT_MS(300)
         CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, STRING("a"), 0, 4, 0, 0, 0, 0, 0, 0, 0)
         WAIT_MS(1500)
-        SET_VALUE(GSW_STORY_PROGRESS, STG3_04_GONZALES_IS_BORN)
+        SET_VALUE(GSW(1703), 5)
         CALL_CHILD(evt_kinoshikowa)
     END_IF
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
@@ -1197,20 +1421,17 @@ static EVT_BEGIN(evt_nozoki)
     // Mario freezes in place; the first time, Grubba and Jolene are placed in the office below.
     CALL(evt_mario_key_onoff, 0)
     CALL(evt_party_stop, 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_20_12_JOLENES_SECRET)
-        DELETE_EVENT(GW(9))
-        CALL(evt_npc_set_position, STRING("ガンス"), 120, 0, 0)
-        CALL(evt_set_dir_to_target, STRING("ガンス"), STRING("キノシコワ"))
-        CALL(evt_npc_set_position, STRING("キノシコワ"), 20, 0, 0)
-        CALL(evt_set_dir_to_target, STRING("キノシコワ"), STRING("ガンス"))
-        CALL(evt_npc_flag_onoff, 1, STRING("ガンス"), NPC_FLAG_NO_HIT)
-        CALL(evt_npc_status_onoff, 1, STRING("ガンス"), NPC_STATUS_FACE_MOVE_DIR)
-        CALL(evt_npc_flag_onoff, 1, STRING("キノシコワ"), NPC_FLAG_NO_HIT)
-        CALL(evt_npc_status_onoff, 1, STRING("キノシコワ"), NPC_STATUS_FACE_MOVE_DIR)
+    IF_INT_LESS(GSWF(6030), 1)
+    DELETE_EVENT(GW(9))
+    CALL(evt_npc_set_position, STRING("ガンス"), 120, 0, 0)
+    CALL(evt_set_dir_to_target, STRING("ガンス"), STRING("キノシコワ"))
+    CALL(evt_npc_set_position, STRING("キノシコワ"), 20, 0, 0)
+    CALL(evt_set_dir_to_target, STRING("キノシコワ"), STRING("ガンス"))
+    CALL(evt_npc_flag_onoff, 1, STRING("ガンス"), NPC_FLAG_NO_HIT)
+    CALL(evt_npc_status_onoff, 1, STRING("ガンス"), NPC_STATUS_FACE_MOVE_DIR)
+    CALL(evt_npc_flag_onoff, 1, STRING("キノシコワ"), NPC_FLAG_NO_HIT)
+    CALL(evt_npc_status_onoff, 1, STRING("キノシコワ"), NPC_STATUS_FACE_MOVE_DIR)
     END_IF
-
-    // The camera moves in and the dark panel over the vent peels open like a page,
-    // letting Mario see into the office.
     CALL(evt_cam3d_evt_set, 0, 145, 534, 0, 50, -8, 2000, EASING_SINE_IN_OUT)
     WAIT_MS(2000)
     CALL(evt_paper_entry, STRING("OFF_d_meku"))
@@ -1228,173 +1449,155 @@ static EVT_BEGIN(evt_nozoki)
     CALL(evt_img_set_paper_anim, STRING("img"), STRING("A_1"))
     CALL(evt_img_onoff, STRING("img"), 1)
     BEGIN_INLINE_EVENT
-        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_OFF3_VIEW_ROOM1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_OFF3_VIEW_ROOM1"), LW(0), LW(1), LW(2), 0)
     END_INLINE_EVENT
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("kuro_P"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_img_wait_animend, STRING("img"))
     CALL(evt_img_onoff, STRING("img"), 0)
-
-    // The first time: Grubba and Jolene talk below about the storage room intruder,
-    // King K's disappearance and keeping it quiet.
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_20_12_JOLENES_SECRET)
-        CALL(evt_msg_print, 0, STRING("stg3_tou_316_05"), 0, STRING("ガンス"))
-        WAIT_MS(300)
-        CALL(evt_msg_print, 0, STRING("stg3_tou_316_06"), 0, STRING("キノシコワ"))
-        WAIT_MS(300)
-        CALL(evt_cam3d_evt_set, 70, 114, 386, 70, 45, -8, 1200, EASING_SINE_IN_OUT)
-        WAIT_MS(1200)
-        CALL(evt_msg_print, 0, STRING("stg3_tou_316_07"), 0, STRING("ガンス"))
-        WAIT_MS(300)
-        CALL(evt_msg_print, 0, STRING("stg3_tou_316_08"), 0, STRING("キノシコワ"))
-        WAIT_MS(300)
-        CALL(evt_msg_print, 0, STRING("stg3_tou_316_09"), 0, STRING("ガンス"))
-        WAIT_MS(300)
-        CALL(evt_msg_print, 0, STRING("stg3_tou_316_10"), 0, STRING("キノシコワ"))
-        WAIT_MS(300)
-
-        // The camera pulls back; Grubba has her tell the others King K went home, then asks where she keeps
-        // vanishing to (she refuses to say) and whether she has heard of the Crystal Star.
-        CALL(evt_cam3d_evt_set, 0, 145, 534, 0, 50, -8, 1000, EASING_SINE_IN_OUT)
-        WAIT_MS(1000)
-        CALL(evt_msg_print, 0, STRING("stg3_tou_316_11"), 0, STRING("ガンス"))
-        WAIT_MS(300)
-        CALL(evt_msg_print, 0, STRING("stg3_tou_316_12"), 0, STRING("キノシコワ"))
-        WAIT_MS(300)
-        CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("M_1"))
-        WAIT_MS(600)
-        CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("S_1"))
-        CALL(evt_npc_move_position, STRING("キノシコワ"), 0, 0, 0, FLOAT(80.0f), 1)
-        CALL(evt_set_dir_to_target, STRING("キノシコワ"), STRING("ガンス"))
-        CALL(evt_msg_print, 0, STRING("stg3_tou_316_13"), 0, STRING("ガンス"))
-        WAIT_MS(300)
-        CALL(evt_msg_print, 0, STRING("stg3_tou_316_14"), 0, STRING("キノシコワ"))
-        WAIT_MS(300)
-        CALL(evt_msg_print, 0, STRING("stg3_tou_316_15"), 0, STRING("ガンス"))
-        WAIT_MS(300)
-        CALL(evt_msg_print, 0, STRING("stg3_tou_316_16"), 0, STRING("キノシコワ"))
-        WAIT_MS(300)
-        CALL(evt_msg_print, 0, STRING("stg3_tou_316_17"), 0, STRING("ガンス"))
-        WAIT_MS(300)
-
-        // Jolene leaves through the door, and Grubba grumbles that good fighters are a dying breed.
-        CALL(evt_npc_move_position, STRING("キノシコワ"), 0, -120, 0, FLOAT(80.0f), 1)
-        SET_VALUE(LW(1), 0)
-        SPAWN_EVENT(bero_open_door_play_se)
-        CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 0, 180, 500)
-        LOOP(0)
-            CALL(evt_sub_intpl_msec_get_value)
-            CALL_CHILD(n_door_open)
-            IF_INT_EQUAL(LW(1), 0)
-                BREAK_LOOP
-            END_IF
-        END_LOOP
-        BEGIN_INLINE_EVENT
-            CALL(evt_npc_move_position, STRING("キノシコワ"), 0, -200, 0, FLOAT(80.0f), 1)
-            CALL(evt_npc_set_position, STRING("キノシコワ"), 0, -1000, 0)
-        END_INLINE_EVENT
-        WAIT_MS(500)
-        SET_VALUE(LW(1), 0)
-        SPAWN_EVENT(bero_close_door_play_se)
-        CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 180, 0, 500)
-        LOOP(0)
-            CALL(evt_sub_intpl_msec_get_value)
-            CALL_CHILD(n_door_open)
-            IF_INT_EQUAL(LW(1), 0)
-                BREAK_LOOP
-            END_IF
-        END_LOOP
-        CALL(evt_msg_print, 0, STRING("stg3_tou_320"), 0, STRING("ガンス"))
-        WAIT_MS(300)
-
-        // Mario and his partner crouch in the vent; the partner whispers to him and Mario nods.
-        CALL(evt_mario_set_pos, -20, 150, 0)
-        CALL(evt_mario_set_dir, 90, 0, 0)
-        CALL(evt_party_set_pos, 0, 20, 150, 0)
-        CALL(evt_party_set_dir, 0, 270, -1)
-        CALL(evt_party_stop, 0)
-        CALL(evt_cam3d_evt_set, 0, 210, 345, 0, 185, -4, 2000, EASING_SINE_IN_OUT)
-        WAIT_MS(2000)
-        CALL(evt_msg_print_party, STRING("stg3_tou_321"))
-        WAIT_MS(300)
-        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_NOD1"), LW(0), LW(1), LW(2), 0)
-        CALL(evt_mario_set_pose, STRING("M_N_2"))
-        WAIT_MS(500)
-        CALL(evt_mario_set_pose, STRING("M_S_1"))
-        CALL(evt_cam3d_evt_set, 100, 114, 386, 100, 45, -8, 0, EASING_SINE_IN_OUT)
-        WAIT_FRAMES(1)
-
-        // Grubba hears something in the ceiling and asks who is there; Mario answers with a noise (Squeak,
-        // Meow or Belch) and Grubba reacts.
-        CALL(evt_msg_print, 0, STRING("stg3_tou_322"), 0, STRING("ガンス"))
-        CALL(evt_msg_select, 0, STRING("stg3_tou_322_yn"))
-        CALL(evt_msg_continue)
-        CALL(evt_msg_toge, MSG_TOGE_AT_POS, 100, 120, 0)
-        CALL(evt_msg_togelr, 2)
-        SWITCH(LW(0))
-            CASE_EQUAL(0)
-                CALL(evt_msg_print, 0, STRING("stg3_tou_323_kur"), 0, 0)
-                CALL(evt_msg_print, 0, STRING("stg3_tou_325"), 0, STRING("ガンス"))
-            CASE_EQUAL(1)
-                CALL(evt_msg_print, 0, STRING("stg3_tou_324_kur"), 0, 0)
-                CALL(evt_msg_print, 0, STRING("stg3_tou_325_01"), 0, STRING("ガンス"))
-            CASE_EQUAL(2)
-                CALL(evt_msg_print, 0, STRING("stg3_tou_324_01_kur"), 0, 0)
-                CALL(evt_msg_print, 0, STRING("stg3_tou_325_02"), 0, STRING("ガンス"))
-        END_SWITCH
-
-        // Grubba shrugs it off, goes back to the ring and leaves the office.
-        CALL(evt_cam3d_evt_set, 0, 145, 534, 0, 50, -8, 1000, EASING_SINE_IN_OUT)
-        WAIT_MS(1000)
-        CALL(evt_npc_move_position, STRING("ガンス"), 115, -80, 0, FLOAT(80.0f), 1)
-        CALL(evt_npc_move_position, STRING("ガンス"), 0, -120, 0, FLOAT(80.0f), 1)
-        SET_VALUE(LW(1), 0)
-        SPAWN_EVENT(bero_open_door_play_se)
-        CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 0, 180, 500)
-        LOOP(0)
-            CALL(evt_sub_intpl_msec_get_value)
-            CALL_CHILD(n_door_open)
-            IF_INT_EQUAL(LW(1), 0)
-                BREAK_LOOP
-            END_IF
-        END_LOOP
-        BEGIN_INLINE_EVENT
-            CALL(evt_npc_move_position, STRING("ガンス"), 0, -200, 0, FLOAT(80.0f), 1)
-            CALL(evt_npc_set_position, STRING("ガンス"), 0, -1000, 0)
-        END_INLINE_EVENT
-        WAIT_MS(500)
-        SET_VALUE(LW(1), 0)
-        SPAWN_EVENT(bero_close_door_play_se)
-        CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 180, 0, 500)
-        LOOP(0)
-            CALL(evt_sub_intpl_msec_get_value)
-            CALL_CHILD(n_door_open)
-            IF_INT_EQUAL(LW(1), 0)
-                BREAK_LOOP
-            END_IF
-        END_LOOP
-
-        // The panel closes again and the partner sums up what they heard;
-        // the story moves on to Jolene's secret.
-        WAIT_MS(500)
-        BEGIN_INLINE_EVENT
-            CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-            CALL(evt_snd_sfxon_3d, STRING("SFX_OFF3_VIEW_ROOM2"), LW(0), LW(1), LW(2), 0)
-        END_INLINE_EVENT
-        CALL(evt_img_onoff, STRING("img"), 1)
-        CALL(evt_img_set_paper_anim, STRING("img"), STRING("A_2"))
-        CALL(evt_img_wait_animend, STRING("img"))
-        CALL(evt_img_onoff, STRING("img"), 0)
-        CALL(evt_mapobj_clear_offscreen, 1, STRING("kuro_P"))
-        CALL(evt_img_release, STRING("img"))
-        CALL(evt_offscreen_delete, STRING("ofs"))
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("kuro_P"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_cam3d_evt_set, 0, 210, 345, 0, 185, -4, 1000, EASING_SINE_IN_OUT)
-        WAIT_MS(1000)
-        CALL(evt_msg_print_party, STRING("stg3_tou_326"))
-        WAIT_MS(300)
-        SET_VALUE(GSW_STORY_PROGRESS, STG3_20_12_JOLENES_SECRET)
+    IF_INT_LESS(GSWF(6030), 1)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_316_05"), 0, STRING("ガンス"))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_316_06"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_cam3d_evt_set, 70, 114, 386, 70, 45, -8, 1200, EASING_SINE_IN_OUT)
+    WAIT_MS(1200)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_316_07"), 0, STRING("ガンス"))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_316_08"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_316_09"), 0, STRING("ガンス"))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_316_10"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_cam3d_evt_set, 0, 145, 534, 0, 50, -8, 1000, EASING_SINE_IN_OUT)
+    WAIT_MS(1000)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_316_11"), 0, STRING("ガンス"))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_316_12"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("M_1"))
+    WAIT_MS(600)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("S_1"))
+    CALL(evt_npc_move_position, STRING("キノシコワ"), 0, 0, 0, FLOAT(80.0f), 1)
+    CALL(evt_set_dir_to_target, STRING("キノシコワ"), STRING("ガンス"))
+    CALL(evt_msg_print, 0, STRING("stg3_tou_316_13"), 0, STRING("ガンス"))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_316_14"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_316_15"), 0, STRING("ガンス"))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_316_16"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_316_17"), 0, STRING("ガンス"))
+    WAIT_MS(300)
+    CALL(evt_npc_move_position, STRING("キノシコワ"), 0, -120, 0, FLOAT(80.0f), 1)
+    SET_VALUE(LW(1), 0)
+    SPAWN_EVENT(bero_open_door_play_se)
+    CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 0, 180, 500)
+    LOOP(0)
+    CALL(evt_sub_intpl_msec_get_value)
+    CALL_CHILD(n_door_open)
+    IF_INT_EQUAL(LW(1), 0)
+    BREAK_LOOP
+    END_IF
+    END_LOOP
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_move_position, STRING("キノシコワ"), 0, -200, 0, FLOAT(80.0f), 1)
+    CALL(evt_npc_set_position, STRING("キノシコワ"), 0, -1000, 0)
+    END_INLINE_EVENT
+    WAIT_MS(500)
+    SET_VALUE(LW(1), 0)
+    SPAWN_EVENT(bero_close_door_play_se)
+    CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 180, 0, 500)
+    LOOP(0)
+    CALL(evt_sub_intpl_msec_get_value)
+    CALL_CHILD(n_door_open)
+    IF_INT_EQUAL(LW(1), 0)
+    BREAK_LOOP
+    END_IF
+    END_LOOP
+    CALL(evt_msg_print, 0, STRING("stg3_tou_320"), 0, STRING("ガンス"))
+    WAIT_MS(300)
+    CALL(evt_mario_set_pos, -20, 150, 0)
+    CALL(evt_mario_set_dir, 90, 0, 0)
+    CALL(evt_party_set_pos, 0, 20, 150, 0)
+    CALL(evt_party_set_dir, 0, 270, -1)
+    CALL(evt_party_stop, 0)
+    CALL(evt_cam3d_evt_set, 0, 210, 345, 0, 185, -4, 2000, EASING_SINE_IN_OUT)
+    WAIT_MS(2000)
+    CALL(evt_msg_print_party, STRING("stg3_tou_321"))
+    WAIT_MS(300)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_NOD1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_mario_set_pose, STRING("M_N_2"))
+    WAIT_MS(500)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    CALL(evt_cam3d_evt_set, 100, 114, 386, 100, 45, -8, 0, EASING_SINE_IN_OUT)
+    WAIT_FRAMES(1)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_322"), 0, STRING("ガンス"))
+    CALL(evt_msg_select, 0, STRING("stg3_tou_322_yn"))
+    CALL(evt_msg_continue)
+    CALL(evt_msg_toge, MSG_TOGE_AT_POS, 100, 120, 0)
+    CALL(evt_msg_togelr, 2)
+    SWITCH(LW(0))
+    CASE_EQUAL(0)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_323_kur"), 0, 0)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_325"), 0, STRING("ガンス"))
+    CASE_EQUAL(1)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_324_kur"), 0, 0)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_325_01"), 0, STRING("ガンス"))
+    CASE_EQUAL(2)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_324_01_kur"), 0, 0)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_325_02"), 0, STRING("ガンス"))
+    END_SWITCH
+    CALL(evt_cam3d_evt_set, 0, 145, 534, 0, 50, -8, 1000, EASING_SINE_IN_OUT)
+    WAIT_MS(1000)
+    CALL(evt_npc_move_position, STRING("ガンス"), 115, -80, 0, FLOAT(80.0f), 1)
+    CALL(evt_npc_move_position, STRING("ガンス"), 0, -120, 0, FLOAT(80.0f), 1)
+    SET_VALUE(LW(1), 0)
+    SPAWN_EVENT(bero_open_door_play_se)
+    CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 0, 180, 500)
+    LOOP(0)
+    CALL(evt_sub_intpl_msec_get_value)
+    CALL_CHILD(n_door_open)
+    IF_INT_EQUAL(LW(1), 0)
+    BREAK_LOOP
+    END_IF
+    END_LOOP
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_move_position, STRING("ガンス"), 0, -200, 0, FLOAT(80.0f), 1)
+    CALL(evt_npc_set_position, STRING("ガンス"), 0, -1000, 0)
+    END_INLINE_EVENT
+    WAIT_MS(500)
+    SET_VALUE(LW(1), 0)
+    SPAWN_EVENT(bero_close_door_play_se)
+    CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 180, 0, 500)
+    LOOP(0)
+    CALL(evt_sub_intpl_msec_get_value)
+    CALL_CHILD(n_door_open)
+    IF_INT_EQUAL(LW(1), 0)
+    BREAK_LOOP
+    END_IF
+    END_LOOP
+    WAIT_MS(500)
+    BEGIN_INLINE_EVENT
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_OFF3_VIEW_ROOM2"), LW(0), LW(1), LW(2), 0)
+    END_INLINE_EVENT
+    CALL(evt_img_onoff, STRING("img"), 1)
+    CALL(evt_img_set_paper_anim, STRING("img"), STRING("A_2"))
+    CALL(evt_img_wait_animend, STRING("img"))
+    CALL(evt_img_onoff, STRING("img"), 0)
+    CALL(evt_mapobj_clear_offscreen, 1, STRING("kuro_P"))
+    CALL(evt_img_release, STRING("img"))
+    CALL(evt_offscreen_delete, STRING("ofs"))
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("kuro_P"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_cam3d_evt_set, 0, 210, 345, 0, 185, -4, 1000, EASING_SINE_IN_OUT)
+    WAIT_MS(1000)
+    CALL(evt_msg_print_party, STRING("stg3_tou_326"))
+    WAIT_MS(300)
+    SET_VALUE(GSWF(6030), 1)
     ELSE
         // On later visits Mario just looks down into the office until A is pressed, then the panel closes.
         LOOP(0)
@@ -1491,6 +1694,51 @@ static EVT_BEGIN(evt_sensyu_reentry)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(tou_05_init_evt_evt3)
+    SET_VALUE(LW(0), STRING("hikidasi_N"))
+    SET_VALUE(LW(1), STRING("a_hikidasi_N"))
+    CALL(evt_hit_bind_mapobj, LW(1), LW(0))
+    CALL(evt_run_case_evt, 9, 1, LW(1), 0, PTR(evt_hiki_open), 0)
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 18)
+        SET_VALUE(LW(0), STRING("hikidasi_H"))
+        SET_VALUE(LW(1), STRING("a_hikidasi_H"))
+        CALL(evt_hit_bind_mapobj, LW(1), LW(0))
+        CALL(evt_run_case_evt, 9, 1, LW(1), 0, PTR(evt_hiki_open), 0)
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(tou_05_init_evt_evt1)
+    CALL(evt_bero_get_entername, LW(0))
+    IF_INT_EQUAL(GSW(1703), 4)
+        IF_STR_EQUAL(LW(0), STRING("fall"))
+            CALL(evt_run_case_evt, 9, 1, STRING("a_p_tukue"), 0, PTR(talk_gans), 0)
+            RETURN
+        END_IF
+    END_IF
+    CALL(evt_mapobj_flag_onoff, 1, 1, STRING("kami_1"), 1)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(tou_05_init_evt_evt2)
+    CALL(evt_bero_get_entername, LW(0))
+    IF_INT_LESS(GSW(1703), 4)
+        IF_STR_NOT_EQUAL(LW(0), STRING("fall"))
+            SET_VALUE(LW(0), 1)
+            IF_INT_EQUAL(GSWF(2375), 0)
+                SPAWN_EVENT(&evt_sensyu)
+            ELSE
+                SET_VALUE(GSWF(2375), 0)
+                SPAWN_EVENT(&evt_sensyu2)
+            END_IF
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
 /**
  * Map init for tou_05, Grubba's office: sets up the Star Piece, the desk papers and the camera animation,
  * drops Mario onto the vent above the office when he enters through "fall" (from the hole in tou_06),
@@ -1545,6 +1793,86 @@ EVT_BEGIN(tou_05_init_evt)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("kuro_Y"), MAP_OBJ_FLAG_HIDDEN)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("kuro_P"), MAP_OBJ_FLAG_HIDDEN)
     END_IF
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    CALL_CHILD(tou_05_init_evt_evt3)
+    CALL(evt_npc_setup, PTR(npcEnt))
+    CALL_CHILD(tou_05_init_evt_evt1)
+    IF_INT_LESS(GSWF(6030), 1)
+    CALL(evt_bero_get_entername, LW(0))
+    IF_STR_EQUAL(LW(0), STRING("fall"))
+    SPAWN_EVENT_GET_ID(PTR(evt_nozoki_msg), GW(9))
+    END_IF
+    END_IF
+    CALL(evt_run_case_evt, CASE_STAND_ON_A, 1, STRING("a_nozoki"), 0, PTR(evt_nozoki), 0)
+    CALL(evt_bero_get_entername, LW(0))
+    IF_STR_EQUAL(LW(0), STRING("fall"))
+    BEGIN_INLINE_EVENT
+    LOOP(0)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    IF_INT_LESS(LW(1), 140)
+    BREAK_LOOP
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    CALL(evt_bero_mapchange, STRING("tou_06"), STRING("fall"))
+    END_INLINE_EVENT
+    END_IF
+    CALL(evt_sub_get_system_flag, LW(0))
+    IF_BITS_SET(LW(0), GW_FLAG_NO_ENTRANCE)
+    RETURN
+    END_IF
+    SET_VALUE(LW(0), 0)
+    CALL_CHILD(tou_05_init_evt_evt2)
+    IF_INT_EQUAL(GSWF_TOU_PROMOTION_TO_MAJORS_PENDING, 1)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_STG3_GANCE1"))
+    CALL(evt_snd_envoff, PSND_FADEOUT)
+    SET_VALUE(LW(0), 1)
+    SPAWN_EVENT(evt_1st_leagu)
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("kami_2"), MAP_OBJ_FLAG_HIDDEN)
+    END_IF
+    IF_INT_EQUAL(GSW(1703), 19)
+    CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    CALL(evt_snd_envoff, PSND_FADEOUT)
+    ELSE
+    IF_INT_EQUAL(LW(0), 0)
+    SWITCH(GSW(1703))
+    CASE_BETWEEN(1, 11)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU6"))
+    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
+    CASE_GREATER_OR_EQUAL(21)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU6"))
+    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
+    CASE_DEFAULT
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU6"))
+    END_SWITCH
+    END_IF
+    END_IF
+    SWITCH(GSW(1703))
+    CASE_LESS(18)
+    SET_VALUE(LF(0), 0)
+    CASE_LESS(28)
+    SET_VALUE(LF(0), 1)
+    CASE_DEFAULT
+    IF_INT_EQUAL(GSWF_TOU_13_DUCT_EXIT_REOPENED, 0)
+    SET_VALUE(LF(0), 0)
+    ELSE
+    SET_VALUE(LF(0), 1)
+    END_IF
+    END_SWITCH
+    IF_INT_EQUAL(LF(0), 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("haikikau_1"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("haikikau_2"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_haikikan"), 1, 0)
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("haikikau_1"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("haikikau_2"), MAP_OBJ_FLAG_HIDDEN)
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 28)
+#else
     IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG3_30_04_AIR_DUCT_EXIT)
         SET_VALUE(LW(0), STRING("hikidasi_N"))
         SET_VALUE(LW(1), STRING("a_hikidasi_N"))
@@ -1663,6 +1991,7 @@ EVT_BEGIN(tou_05_init_evt)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("haikikau_2"), MAP_OBJ_FLAG_HIDDEN)
     END_IF
     IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
+#endif
         CALL(evt_bero_get_entername, LW(0))
         IF_STR_NOT_EQUAL(LW(0), STRING("fall"))
             IF_INT_EQUAL(GSWF_TOU_REMATCH_REGISTERED, 0)

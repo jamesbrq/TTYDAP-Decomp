@@ -37,7 +37,7 @@ static EvtWord chibitoge_talk[4];
 static EvtWord punishop_init[12];
 static EvtWord punishop_talk[2];
 static EvtWord puniinfo_init[12];
-static EvtWord puniinfo_talk[118];
+static EvtWord puniinfo_talk[4];
 static NpcSetupInfo npcEnt[4];
 static BeroEntry bero_entry_data[2];
 EvtWord mri_07_init_evt[108];
@@ -169,9 +169,9 @@ EVT_END()
  * group, he stands at the left of the room facing east.
  */
 static EVT_BEGIN(chibitoge_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_21_BUBBLES_2, STG2_21_03_SUPER_BOOTS)
-        CASE_GREATER_OR_EQUAL(STG2_26_PRAISE_FROM_THE_PUNI)
+    SWITCH(GSW(1713))
+    CASE_BETWEEN(0, 0)
+    CASE_GREATER_OR_EQUAL(0)
         CASE_DEFAULT
             IF_INT_EQUAL(GSWF_MRI_PUNIO_WAITING_AT_JAIL, 0)
                 IF_INT_EQUAL(GSWF_MRI_JABBLE_JOINED, 0)
@@ -208,49 +208,69 @@ static EVT_BEGIN(puniinfo_init)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(puniinfo_talk_evt)
+    IF_INT_LESS(GSW(1713), 11)
+        SWITCH(LSW(714))
+            CASE_EQUAL(0)
+                CALL(evt_msg_print, 0, STRING("stg2_mri_f00_00"), 0, STRING("me"))
+                SET_VALUE(LSW(714), 1)
+                RETURN
+            CASE_END
+            CASE_EQUAL(1)
+                CALL(evt_msg_print, 0, STRING("stg2_mri_f00_01"), 0, STRING("me"))
+                SET_VALUE(LSW(714), 2)
+                RETURN
+            CASE_END
+            CASE_EQUAL(2)
+                CALL(evt_msg_print, 0, STRING("stg2_mri_f00_02"), 0, STRING("me"))
+                SET_VALUE(LSW(714), 0)
+                RETURN
+            CASE_END
+        END_SWITCH
+    END_IF
+    IF_INT_LESS(GSW(1708), 17)
+        SWITCH(LSW(714))
+            CASE_EQUAL(0)
+                CALL(evt_msg_print, 0, STRING("stg2_mri_f00_02_01"), 0, STRING("me"))
+                SET_VALUE(LSW(714), 1)
+                RETURN
+            CASE_END
+            CASE_EQUAL(1)
+                CALL(evt_msg_print, 0, STRING("stg2_mri_f00_02_02"), 0, STRING("me"))
+                SET_VALUE(LSW(714), 2)
+                RETURN
+            CASE_END
+            CASE_EQUAL(2)
+                CALL(evt_msg_print, 0, STRING("stg2_mri_f00_02_03"), 0, STRING("me"))
+                SET_VALUE(LSW(714), 0)
+                RETURN
+            CASE_END
+        END_SWITCH
+    END_IF
+    SWITCH(LSW(714))
+        CASE_EQUAL(0)
+            CALL(evt_msg_print, 0, STRING("stg2_mri_f00_02_04"), 0, STRING("me"))
+            SET_VALUE(LSW(714), 1)
+        CASE_END
+        CASE_EQUAL(1)
+            CALL(evt_msg_print, 0, STRING("stg2_mri_f00_02_05"), 0, STRING("me"))
+            SET_VALUE(LSW(714), 2)
+        CASE_END
+        CASE_EQUAL(2)
+            CALL(evt_msg_print, 0, STRING("stg2_mri_f00_02_06"), 0, STRING("me"))
+            SET_VALUE(LSW(714), 0)
+        CASE_END
+    END_SWITCH
+    RETURN
+EVT_END()
+
 /**
  * Talk script of the Puni information seller: cycles through three lines of tips (counter LSW_MRI_07_PUNI_INFO_TALK_INDEX);
  * the set of lines changes after the boss fight and again at the end of the story.
  */
 static EVT_BEGIN(puniinfo_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            SWITCH(LSW_MRI_07_PUNI_INFO_TALK_INDEX)
-                CASE_EQUAL(0)
-                    CALL(evt_msg_print, 0, STRING("stg2_mri_f00_00"), 0, STRING("me"))
-                    SET_VALUE(LSW_MRI_07_PUNI_INFO_TALK_INDEX, 1)
-                CASE_EQUAL(1)
-                    CALL(evt_msg_print, 0, STRING("stg2_mri_f00_01"), 0, STRING("me"))
-                    SET_VALUE(LSW_MRI_07_PUNI_INFO_TALK_INDEX, 2)
-                CASE_EQUAL(2)
-                    CALL(evt_msg_print, 0, STRING("stg2_mri_f00_02"), 0, STRING("me"))
-                    SET_VALUE(LSW_MRI_07_PUNI_INFO_TALK_INDEX, 0)
-            END_SWITCH
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
-            SWITCH(LSW_MRI_07_PUNI_INFO_TALK_INDEX)
-                CASE_EQUAL(0)
-                    CALL(evt_msg_print, 0, STRING("stg2_mri_f00_02_01"), 0, STRING("me"))
-                    SET_VALUE(LSW_MRI_07_PUNI_INFO_TALK_INDEX, 1)
-                CASE_EQUAL(1)
-                    CALL(evt_msg_print, 0, STRING("stg2_mri_f00_02_02"), 0, STRING("me"))
-                    SET_VALUE(LSW_MRI_07_PUNI_INFO_TALK_INDEX, 2)
-                CASE_EQUAL(2)
-                    CALL(evt_msg_print, 0, STRING("stg2_mri_f00_02_03"), 0, STRING("me"))
-                    SET_VALUE(LSW_MRI_07_PUNI_INFO_TALK_INDEX, 0)
-            END_SWITCH
-        CASE_DEFAULT
-            SWITCH(LSW_MRI_07_PUNI_INFO_TALK_INDEX)
-                CASE_EQUAL(0)
-                    CALL(evt_msg_print, 0, STRING("stg2_mri_f00_02_04"), 0, STRING("me"))
-                    SET_VALUE(LSW_MRI_07_PUNI_INFO_TALK_INDEX, 1)
-                CASE_EQUAL(1)
-                    CALL(evt_msg_print, 0, STRING("stg2_mri_f00_02_05"), 0, STRING("me"))
-                    SET_VALUE(LSW_MRI_07_PUNI_INFO_TALK_INDEX, 2)
-                CASE_EQUAL(2)
-                    CALL(evt_msg_print, 0, STRING("stg2_mri_f00_02_06"), 0, STRING("me"))
-                    SET_VALUE(LSW_MRI_07_PUNI_INFO_TALK_INDEX, 0)
-            END_SWITCH
-    END_SWITCH
+    CALL_CHILD(puniinfo_talk_evt)
     RETURN
 EVT_END()
 
@@ -339,8 +359,8 @@ EVT_BEGIN(mri_07_init_evt)
     CALL(evt_map_playanim, STRING("mizu_02"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("awa_01"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("awa_02"), MAP_ANIM_PLAY_LOOP, 0)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_23_TIME_BOMB_ACTIVATED, STG2_23_01_X_NAUT_BATTLE)
+    SWITCH(GSW(1713))
+    CASE_BETWEEN(8, 9)
             CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
             CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI9"))
         CASE_DEFAULT

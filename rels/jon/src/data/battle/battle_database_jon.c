@@ -9,6 +9,7 @@
 #include "battle/battle_stage.h"
 #include "battle/battle_stage_object.h"
 #include "driver/npcdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 extern BattleUnitKind unit_hyper_jyugem;
 extern BattleUnitKind unit_jyugem;
@@ -437,7 +438,7 @@ static BattleStageData jon_btlstage_data[] = {
 /** Enemy lineup of formation 1 of BTLNO_JON_100_ZONBABA, in the Pit of 100 Trials, floor 100: Bonetail. */
 static BattleUnitSetup btlparty_jon_jon_100_01_off_1[] = {
     {
-        &unit_boss_zonbaba, // unitKindParams
+        AP_STUB_jon_unit_boss_zonbaba, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -465,7 +466,7 @@ static BattleGroupSetup btlgrp_jon_jon_100_01_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_01, in the Pit of 100 Trials, floors 1, 6: Gloomba. */
 static BattleUnitSetup btlparty_jon_jon_01_01_off_1[] = {
     {
-        &unit_yami_kuriboo, // unitKindParams
+        AP_STUB_jon_unit_yami_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -494,7 +495,7 @@ static BattleGroupSetup btlgrp_jon_jon_01_01_off_1 = {
 /** Enemy lineup of formation 2 of BTLNO_JON_01, in the Pit of 100 Trials, floors 1, 6: Gloomba, Spania. */
 static BattleUnitSetup btlparty_jon_jon_01_01_off_2[] = {
     {
-        &unit_yami_kuriboo, // unitKindParams
+        AP_STUB_jon_unit_yami_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -504,7 +505,7 @@ static BattleUnitSetup btlparty_jon_jon_01_01_off_2[] = {
         battle_item_yami_kuriboo, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_jon_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -535,7 +536,7 @@ static BattleGroupSetup btlgrp_jon_jon_01_01_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_01_01_off_3[] = {
     {
-        &unit_yami_kuriboo, // unitKindParams
+        AP_STUB_jon_unit_yami_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -545,7 +546,7 @@ static BattleUnitSetup btlparty_jon_jon_01_01_off_3[] = {
         battle_item_yami_kuriboo, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_jon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -574,7 +575,7 @@ static BattleGroupSetup btlgrp_jon_jon_01_01_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_02, in the Pit of 100 Trials, floors 2, 7: Spinia x5. */
 static BattleUnitSetup btlparty_jon_jon_01_02_off_1[] = {
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_jon_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -584,7 +585,7 @@ static BattleUnitSetup btlparty_jon_jon_01_02_off_1[] = {
         battle_item_hinnya, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_jon_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -594,7 +595,7 @@ static BattleUnitSetup btlparty_jon_jon_01_02_off_1[] = {
         battle_item_hinnya, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_jon_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -604,7 +605,7 @@ static BattleUnitSetup btlparty_jon_jon_01_02_off_1[] = {
         battle_item_hinnya, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_jon_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -614,7 +615,7 @@ static BattleUnitSetup btlparty_jon_jon_01_02_off_1[] = {
         battle_item_hinnya, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_jon_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -643,7 +644,7 @@ static BattleGroupSetup btlgrp_jon_jon_01_02_off_1 = {
 /** Enemy lineup of formation 2 of BTLNO_JON_02, in the Pit of 100 Trials, floors 2, 7: Spinia, Gloomba. */
 static BattleUnitSetup btlparty_jon_jon_01_02_off_2[] = {
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_jon_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -653,7 +654,7 @@ static BattleUnitSetup btlparty_jon_jon_01_02_off_2[] = {
         battle_item_hinnya, // itemDropTable
     },
     {
-        &unit_yami_kuriboo, // unitKindParams
+        AP_STUB_jon_unit_yami_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -684,7 +685,7 @@ static BattleGroupSetup btlgrp_jon_jon_01_02_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_01_02_off_3[] = {
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_jon_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -694,7 +695,7 @@ static BattleUnitSetup btlparty_jon_jon_01_02_off_3[] = {
         battle_item_hinnya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_jon_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -704,7 +705,7 @@ static BattleUnitSetup btlparty_jon_jon_01_02_off_3[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_jon_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -714,7 +715,7 @@ static BattleUnitSetup btlparty_jon_jon_01_02_off_3[] = {
         battle_item_hinnya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_jon_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -724,7 +725,7 @@ static BattleUnitSetup btlparty_jon_jon_01_02_off_3[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_jon_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -753,7 +754,7 @@ static BattleGroupSetup btlgrp_jon_jon_01_02_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_03, in the Pit of 100 Trials, floors 3, 8: Spania x4. */
 static BattleUnitSetup btlparty_jon_jon_01_03_off_1[] = {
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_jon_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -763,7 +764,7 @@ static BattleUnitSetup btlparty_jon_jon_01_03_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_jon_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -773,7 +774,7 @@ static BattleUnitSetup btlparty_jon_jon_01_03_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_jon_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -783,7 +784,7 @@ static BattleUnitSetup btlparty_jon_jon_01_03_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_jon_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -812,7 +813,7 @@ static BattleGroupSetup btlgrp_jon_jon_01_03_off_1 = {
 /** Enemy lineup of formation 2 of BTLNO_JON_03, in the Pit of 100 Trials, floors 3, 8: Spania, Gloomba. */
 static BattleUnitSetup btlparty_jon_jon_01_03_off_2[] = {
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_jon_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -822,7 +823,7 @@ static BattleUnitSetup btlparty_jon_jon_01_03_off_2[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_yami_kuriboo, // unitKindParams
+        AP_STUB_jon_unit_yami_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -853,7 +854,7 @@ static BattleGroupSetup btlgrp_jon_jon_01_03_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_01_03_off_3[] = {
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_jon_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -863,7 +864,7 @@ static BattleUnitSetup btlparty_jon_jon_01_03_off_3[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_jon_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -873,7 +874,7 @@ static BattleUnitSetup btlparty_jon_jon_01_03_off_3[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_jon_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -883,7 +884,7 @@ static BattleUnitSetup btlparty_jon_jon_01_03_off_3[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_jon_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -912,7 +913,7 @@ static BattleGroupSetup btlgrp_jon_jon_01_03_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_04, in the Pit of 100 Trials, floors 4, 9: Dull Bones x4. */
 static BattleUnitSetup btlparty_jon_jon_01_04_off_1[] = {
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_jon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -922,7 +923,7 @@ static BattleUnitSetup btlparty_jon_jon_01_04_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_jon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -932,7 +933,7 @@ static BattleUnitSetup btlparty_jon_jon_01_04_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_jon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -942,7 +943,7 @@ static BattleUnitSetup btlparty_jon_jon_01_04_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_jon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -973,7 +974,7 @@ static BattleGroupSetup btlgrp_jon_jon_01_04_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_01_04_off_2[] = {
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_jon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -983,7 +984,7 @@ static BattleUnitSetup btlparty_jon_jon_01_04_off_2[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_yami_kuriboo, // unitKindParams
+        AP_STUB_jon_unit_yami_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1014,7 +1015,7 @@ static BattleGroupSetup btlgrp_jon_jon_01_04_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_01_04_off_3[] = {
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_jon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1024,7 +1025,7 @@ static BattleUnitSetup btlparty_jon_jon_01_04_off_3[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_jon_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1034,7 +1035,7 @@ static BattleUnitSetup btlparty_jon_jon_01_04_off_3[] = {
         battle_item_hinnya, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_jon_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1063,7 +1064,7 @@ static BattleGroupSetup btlgrp_jon_jon_01_04_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_05, in the Pit of 100 Trials, floors 5, 10: Fuzzy x5. */
 static BattleUnitSetup btlparty_jon_jon_01_05_off_1[] = {
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_jon_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1073,7 +1074,7 @@ static BattleUnitSetup btlparty_jon_jon_01_05_off_1[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_jon_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1083,7 +1084,7 @@ static BattleUnitSetup btlparty_jon_jon_01_05_off_1[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_jon_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1093,7 +1094,7 @@ static BattleUnitSetup btlparty_jon_jon_01_05_off_1[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_jon_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1103,7 +1104,7 @@ static BattleUnitSetup btlparty_jon_jon_01_05_off_1[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_jon_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1132,7 +1133,7 @@ static BattleGroupSetup btlgrp_jon_jon_01_05_off_1 = {
 /** Enemy lineup of formation 2 of BTLNO_JON_05, in the Pit of 100 Trials, floors 5, 10: Fuzzy x2, Gloomba. */
 static BattleUnitSetup btlparty_jon_jon_01_05_off_2[] = {
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_jon_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1142,7 +1143,7 @@ static BattleUnitSetup btlparty_jon_jon_01_05_off_2[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_yami_kuriboo, // unitKindParams
+        AP_STUB_jon_unit_yami_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1152,7 +1153,7 @@ static BattleUnitSetup btlparty_jon_jon_01_05_off_2[] = {
         battle_item_yami_kuriboo, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_jon_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1184,7 +1185,7 @@ static BattleGroupSetup btlgrp_jon_jon_01_05_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_01_05_off_3[] = {
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_jon_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1194,7 +1195,7 @@ static BattleUnitSetup btlparty_jon_jon_01_05_off_3[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_jon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1204,7 +1205,7 @@ static BattleUnitSetup btlparty_jon_jon_01_05_off_3[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_jon_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1214,7 +1215,7 @@ static BattleUnitSetup btlparty_jon_jon_01_05_off_3[] = {
         battle_item_chorobon, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_jon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1243,7 +1244,7 @@ static BattleGroupSetup btlgrp_jon_jon_01_05_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_11, in the Pit of 100 Trials, floors 11, 16: Paragloomba x2. */
 static BattleUnitSetup btlparty_jon_jon_11_01_off_1[] = {
     {
-        &unit_yami_patakuri, // unitKindParams
+        AP_STUB_jon_unit_yami_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1253,7 +1254,7 @@ static BattleUnitSetup btlparty_jon_jon_11_01_off_1[] = {
         battle_item_yami_patakuri, // itemDropTable
     },
     {
-        &unit_yami_patakuri, // unitKindParams
+        AP_STUB_jon_unit_yami_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1285,7 +1286,7 @@ static BattleGroupSetup btlgrp_jon_jon_11_01_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_11_01_off_2[] = {
     {
-        &unit_yami_patakuri, // unitKindParams
+        AP_STUB_jon_unit_yami_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1295,7 +1296,7 @@ static BattleUnitSetup btlparty_jon_jon_11_01_off_2[] = {
         battle_item_yami_patakuri, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_jon_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1305,7 +1306,7 @@ static BattleUnitSetup btlparty_jon_jon_11_01_off_2[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_jon_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1337,7 +1338,7 @@ static BattleGroupSetup btlgrp_jon_jon_11_01_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_11_01_off_3[] = {
     {
-        &unit_yami_patakuri, // unitKindParams
+        AP_STUB_jon_unit_yami_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1347,7 +1348,7 @@ static BattleUnitSetup btlparty_jon_jon_11_01_off_3[] = {
         battle_item_yami_patakuri, // itemDropTable
     },
     {
-        &unit_sambo, // unitKindParams
+        AP_STUB_jon_unit_sambo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1357,7 +1358,7 @@ static BattleUnitSetup btlparty_jon_jon_11_01_off_3[] = {
         battle_item_sambo, // itemDropTable
     },
     {
-        &unit_sambo, // unitKindParams
+        AP_STUB_jon_unit_sambo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1386,7 +1387,7 @@ static BattleGroupSetup btlgrp_jon_jon_11_01_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_12, in the Pit of 100 Trials, floors 12, 17: Cleft x4. */
 static BattleUnitSetup btlparty_jon_jon_11_02_off_1[] = {
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_jon_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1396,7 +1397,7 @@ static BattleUnitSetup btlparty_jon_jon_11_02_off_1[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_jon_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1406,7 +1407,7 @@ static BattleUnitSetup btlparty_jon_jon_11_02_off_1[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_jon_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1416,7 +1417,7 @@ static BattleUnitSetup btlparty_jon_jon_11_02_off_1[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_jon_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1448,7 +1449,7 @@ static BattleGroupSetup btlgrp_jon_jon_11_02_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_11_02_off_2[] = {
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_jon_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1458,7 +1459,7 @@ static BattleUnitSetup btlparty_jon_jon_11_02_off_2[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_jon_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1468,7 +1469,7 @@ static BattleUnitSetup btlparty_jon_jon_11_02_off_2[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_yami_patakuri, // unitKindParams
+        AP_STUB_jon_unit_yami_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1500,7 +1501,7 @@ static BattleGroupSetup btlgrp_jon_jon_11_02_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_11_02_off_3[] = {
     {
-        &unit_monochrome_sinemon, // unitKindParams
+        AP_STUB_jon_unit_monochrome_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1510,7 +1511,7 @@ static BattleUnitSetup btlparty_jon_jon_11_02_off_3[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_jon_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1520,7 +1521,7 @@ static BattleUnitSetup btlparty_jon_jon_11_02_off_3[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_jon_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1549,7 +1550,7 @@ static BattleGroupSetup btlgrp_jon_jon_11_02_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_13, in the Pit of 100 Trials, floors 13, 18: Pokey x4. */
 static BattleUnitSetup btlparty_jon_jon_11_03_off_1[] = {
     {
-        &unit_sambo, // unitKindParams
+        AP_STUB_jon_unit_sambo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1559,7 +1560,7 @@ static BattleUnitSetup btlparty_jon_jon_11_03_off_1[] = {
         battle_item_sambo, // itemDropTable
     },
     {
-        &unit_sambo, // unitKindParams
+        AP_STUB_jon_unit_sambo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1569,7 +1570,7 @@ static BattleUnitSetup btlparty_jon_jon_11_03_off_1[] = {
         battle_item_sambo, // itemDropTable
     },
     {
-        &unit_sambo, // unitKindParams
+        AP_STUB_jon_unit_sambo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1579,7 +1580,7 @@ static BattleUnitSetup btlparty_jon_jon_11_03_off_1[] = {
         battle_item_sambo, // itemDropTable
     },
     {
-        &unit_sambo, // unitKindParams
+        AP_STUB_jon_unit_sambo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1608,7 +1609,7 @@ static BattleGroupSetup btlgrp_jon_jon_11_03_off_1 = {
 /** Enemy lineup of formation 2 of BTLNO_JON_13, in the Pit of 100 Trials, floors 13, 18: Pokey, Dark Puff. */
 static BattleUnitSetup btlparty_jon_jon_11_03_off_2[] = {
     {
-        &unit_sambo, // unitKindParams
+        AP_STUB_jon_unit_sambo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1618,7 +1619,7 @@ static BattleUnitSetup btlparty_jon_jon_11_03_off_2[] = {
         battle_item_sambo, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_jon_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1649,7 +1650,7 @@ static BattleGroupSetup btlgrp_jon_jon_11_03_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_11_03_off_3[] = {
     {
-        &unit_sambo, // unitKindParams
+        AP_STUB_jon_unit_sambo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1659,7 +1660,7 @@ static BattleUnitSetup btlparty_jon_jon_11_03_off_3[] = {
         battle_item_sambo, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_jon_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1669,7 +1670,7 @@ static BattleUnitSetup btlparty_jon_jon_11_03_off_3[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_jon_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1679,7 +1680,7 @@ static BattleUnitSetup btlparty_jon_jon_11_03_off_3[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_sambo, // unitKindParams
+        AP_STUB_jon_unit_sambo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1708,7 +1709,7 @@ static BattleGroupSetup btlgrp_jon_jon_11_03_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_14, in the Pit of 100 Trials, floors 14, 19: Dark Puff x3. */
 static BattleUnitSetup btlparty_jon_jon_11_04_off_1[] = {
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_jon_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1718,7 +1719,7 @@ static BattleUnitSetup btlparty_jon_jon_11_04_off_1[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_jon_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1728,7 +1729,7 @@ static BattleUnitSetup btlparty_jon_jon_11_04_off_1[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_jon_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1759,7 +1760,7 @@ static BattleGroupSetup btlgrp_jon_jon_11_04_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_11_04_off_2[] = {
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_jon_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1769,7 +1770,7 @@ static BattleUnitSetup btlparty_jon_jon_11_04_off_2[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_sambo, // unitKindParams
+        AP_STUB_jon_unit_sambo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1779,7 +1780,7 @@ static BattleUnitSetup btlparty_jon_jon_11_04_off_2[] = {
         battle_item_sambo, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_jon_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1811,7 +1812,7 @@ static BattleGroupSetup btlgrp_jon_jon_11_04_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_11_04_off_3[] = {
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_jon_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1821,7 +1822,7 @@ static BattleUnitSetup btlparty_jon_jon_11_04_off_3[] = {
         battle_item_monochrome_kurokumorn, // itemDropTable
     },
     {
-        &unit_yami_patakuri, // unitKindParams
+        AP_STUB_jon_unit_yami_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1850,7 +1851,7 @@ static BattleGroupSetup btlgrp_jon_jon_11_04_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_15, in the Pit of 100 Trials, floors 15, 20: Pider x4. */
 static BattleUnitSetup btlparty_jon_jon_11_05_off_1[] = {
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_jon_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1860,7 +1861,7 @@ static BattleUnitSetup btlparty_jon_jon_11_05_off_1[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_jon_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1870,7 +1871,7 @@ static BattleUnitSetup btlparty_jon_jon_11_05_off_1[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_jon_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1880,7 +1881,7 @@ static BattleUnitSetup btlparty_jon_jon_11_05_off_1[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_jon_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1911,7 +1912,7 @@ static BattleGroupSetup btlgrp_jon_jon_11_05_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_11_05_off_2[] = {
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_jon_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1921,7 +1922,7 @@ static BattleUnitSetup btlparty_jon_jon_11_05_off_2[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_yami_patakuri, // unitKindParams
+        AP_STUB_jon_unit_yami_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1952,7 +1953,7 @@ static BattleGroupSetup btlgrp_jon_jon_11_05_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_11_05_off_3[] = {
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_jon_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1962,7 +1963,7 @@ static BattleUnitSetup btlparty_jon_jon_11_05_off_3[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_sambo, // unitKindParams
+        AP_STUB_jon_unit_sambo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1972,7 +1973,7 @@ static BattleUnitSetup btlparty_jon_jon_11_05_off_3[] = {
         battle_item_sambo, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_jon_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1982,7 +1983,7 @@ static BattleUnitSetup btlparty_jon_jon_11_05_off_3[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_sambo, // unitKindParams
+        AP_STUB_jon_unit_sambo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2011,7 +2012,7 @@ static BattleGroupSetup btlgrp_jon_jon_11_05_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_21, in the Pit of 100 Trials, floors 21, 26: Spiky Gloomba x3. */
 static BattleUnitSetup btlparty_jon_jon_21_01_off_1[] = {
     {
-        &unit_yami_togekuri, // unitKindParams
+        AP_STUB_jon_unit_yami_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2021,7 +2022,7 @@ static BattleUnitSetup btlparty_jon_jon_21_01_off_1[] = {
         battle_item_yami_togekuri, // itemDropTable
     },
     {
-        &unit_yami_togekuri, // unitKindParams
+        AP_STUB_jon_unit_yami_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2031,7 +2032,7 @@ static BattleUnitSetup btlparty_jon_jon_21_01_off_1[] = {
         battle_item_yami_togekuri, // itemDropTable
     },
     {
-        &unit_yami_togekuri, // unitKindParams
+        AP_STUB_jon_unit_yami_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2063,7 +2064,7 @@ static BattleGroupSetup btlgrp_jon_jon_21_01_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_21_01_off_2[] = {
     {
-        &unit_yami_togekuri, // unitKindParams
+        AP_STUB_jon_unit_yami_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2073,7 +2074,7 @@ static BattleUnitSetup btlparty_jon_jon_21_01_off_2[] = {
         battle_item_yami_togekuri, // itemDropTable
     },
     {
-        &unit_yami_togekuri, // unitKindParams
+        AP_STUB_jon_unit_yami_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2083,7 +2084,7 @@ static BattleUnitSetup btlparty_jon_jon_21_01_off_2[] = {
         battle_item_yami_togekuri, // itemDropTable
     },
     {
-        &unit_bomhei, // unitKindParams
+        AP_STUB_jon_unit_bomhei, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2093,7 +2094,7 @@ static BattleUnitSetup btlparty_jon_jon_21_01_off_2[] = {
         battle_item_bomhei, // itemDropTable
     },
     {
-        &unit_borodo, // unitKindParams
+        AP_STUB_jon_unit_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2125,7 +2126,7 @@ static BattleGroupSetup btlgrp_jon_jon_21_01_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_21_01_off_3[] = {
     {
-        &unit_yami_togekuri, // unitKindParams
+        AP_STUB_jon_unit_yami_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2135,7 +2136,7 @@ static BattleUnitSetup btlparty_jon_jon_21_01_off_3[] = {
         battle_item_yami_togekuri, // itemDropTable
     },
     {
-        &unit_yami_togekuri, // unitKindParams
+        AP_STUB_jon_unit_yami_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2145,7 +2146,7 @@ static BattleUnitSetup btlparty_jon_jon_21_01_off_3[] = {
         battle_item_yami_togekuri, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jon_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2155,7 +2156,7 @@ static BattleUnitSetup btlparty_jon_jon_21_01_off_3[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jon_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2184,7 +2185,7 @@ static BattleGroupSetup btlgrp_jon_jon_21_01_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_22, in the Pit of 100 Trials, floors 22, 27: Bandit x5. */
 static BattleUnitSetup btlparty_jon_jon_21_02_off_1[] = {
     {
-        &unit_borodo, // unitKindParams
+        AP_STUB_jon_unit_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2194,7 +2195,7 @@ static BattleUnitSetup btlparty_jon_jon_21_02_off_1[] = {
         battle_item_borodo, // itemDropTable
     },
     {
-        &unit_borodo, // unitKindParams
+        AP_STUB_jon_unit_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2204,7 +2205,7 @@ static BattleUnitSetup btlparty_jon_jon_21_02_off_1[] = {
         battle_item_borodo, // itemDropTable
     },
     {
-        &unit_borodo, // unitKindParams
+        AP_STUB_jon_unit_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2214,7 +2215,7 @@ static BattleUnitSetup btlparty_jon_jon_21_02_off_1[] = {
         battle_item_borodo, // itemDropTable
     },
     {
-        &unit_borodo, // unitKindParams
+        AP_STUB_jon_unit_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2224,7 +2225,7 @@ static BattleUnitSetup btlparty_jon_jon_21_02_off_1[] = {
         battle_item_borodo, // itemDropTable
     },
     {
-        &unit_borodo, // unitKindParams
+        AP_STUB_jon_unit_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2256,7 +2257,7 @@ static BattleGroupSetup btlgrp_jon_jon_21_02_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_21_02_off_2[] = {
     {
-        &unit_borodo, // unitKindParams
+        AP_STUB_jon_unit_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2266,7 +2267,7 @@ static BattleUnitSetup btlparty_jon_jon_21_02_off_2[] = {
         battle_item_borodo, // itemDropTable
     },
     {
-        &unit_yami_togekuri, // unitKindParams
+        AP_STUB_jon_unit_yami_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2297,7 +2298,7 @@ static BattleGroupSetup btlgrp_jon_jon_21_02_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_21_02_off_3[] = {
     {
-        &unit_borodo, // unitKindParams
+        AP_STUB_jon_unit_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2307,7 +2308,7 @@ static BattleUnitSetup btlparty_jon_jon_21_02_off_3[] = {
         battle_item_borodo, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jon_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2317,7 +2318,7 @@ static BattleUnitSetup btlparty_jon_jon_21_02_off_3[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_borodo, // unitKindParams
+        AP_STUB_jon_unit_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2327,7 +2328,7 @@ static BattleUnitSetup btlparty_jon_jon_21_02_off_3[] = {
         battle_item_borodo, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jon_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2337,7 +2338,7 @@ static BattleUnitSetup btlparty_jon_jon_21_02_off_3[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_borodo, // unitKindParams
+        AP_STUB_jon_unit_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2366,7 +2367,7 @@ static BattleGroupSetup btlgrp_jon_jon_21_02_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_23, in the Pit of 100 Trials, floors 23, 28: Lakitu x4. */
 static BattleUnitSetup btlparty_jon_jon_21_03_off_1[] = {
     {
-        &unit_jyugem, // unitKindParams
+        AP_STUB_jon_unit_jyugem, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2376,7 +2377,7 @@ static BattleUnitSetup btlparty_jon_jon_21_03_off_1[] = {
         battle_item_jyugem, // itemDropTable
     },
     {
-        &unit_jyugem, // unitKindParams
+        AP_STUB_jon_unit_jyugem, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2386,7 +2387,7 @@ static BattleUnitSetup btlparty_jon_jon_21_03_off_1[] = {
         battle_item_jyugem, // itemDropTable
     },
     {
-        &unit_jyugem, // unitKindParams
+        AP_STUB_jon_unit_jyugem, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2396,7 +2397,7 @@ static BattleUnitSetup btlparty_jon_jon_21_03_off_1[] = {
         battle_item_jyugem, // itemDropTable
     },
     {
-        &unit_jyugem, // unitKindParams
+        AP_STUB_jon_unit_jyugem, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2428,7 +2429,7 @@ static BattleGroupSetup btlgrp_jon_jon_21_03_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_21_03_off_2[] = {
     {
-        &unit_jyugem, // unitKindParams
+        AP_STUB_jon_unit_jyugem, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2438,7 +2439,7 @@ static BattleUnitSetup btlparty_jon_jon_21_03_off_2[] = {
         battle_item_jyugem, // itemDropTable
     },
     {
-        &unit_yami_togekuri, // unitKindParams
+        AP_STUB_jon_unit_yami_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2470,7 +2471,7 @@ static BattleGroupSetup btlgrp_jon_jon_21_03_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_21_03_off_3[] = {
     {
-        &unit_jyugem, // unitKindParams
+        AP_STUB_jon_unit_jyugem, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2480,7 +2481,7 @@ static BattleUnitSetup btlparty_jon_jon_21_03_off_3[] = {
         battle_item_jyugem, // itemDropTable
     },
     {
-        &unit_bomhei, // unitKindParams
+        AP_STUB_jon_unit_bomhei, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2490,7 +2491,7 @@ static BattleUnitSetup btlparty_jon_jon_21_03_off_3[] = {
         battle_item_bomhei, // itemDropTable
     },
     {
-        &unit_bomhei, // unitKindParams
+        AP_STUB_jon_unit_bomhei, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2500,7 +2501,7 @@ static BattleUnitSetup btlparty_jon_jon_21_03_off_3[] = {
         battle_item_bomhei, // itemDropTable
     },
     {
-        &unit_jyugem, // unitKindParams
+        AP_STUB_jon_unit_jyugem, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2529,7 +2530,7 @@ static BattleGroupSetup btlgrp_jon_jon_21_03_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_24, in the Pit of 100 Trials, floors 24, 29: Bob-omb x4. */
 static BattleUnitSetup btlparty_jon_jon_21_04_off_1[] = {
     {
-        &unit_bomhei, // unitKindParams
+        AP_STUB_jon_unit_bomhei, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2539,7 +2540,7 @@ static BattleUnitSetup btlparty_jon_jon_21_04_off_1[] = {
         battle_item_bomhei, // itemDropTable
     },
     {
-        &unit_bomhei, // unitKindParams
+        AP_STUB_jon_unit_bomhei, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2549,7 +2550,7 @@ static BattleUnitSetup btlparty_jon_jon_21_04_off_1[] = {
         battle_item_bomhei, // itemDropTable
     },
     {
-        &unit_bomhei, // unitKindParams
+        AP_STUB_jon_unit_bomhei, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2559,7 +2560,7 @@ static BattleUnitSetup btlparty_jon_jon_21_04_off_1[] = {
         battle_item_bomhei, // itemDropTable
     },
     {
-        &unit_bomhei, // unitKindParams
+        AP_STUB_jon_unit_bomhei, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2591,7 +2592,7 @@ static BattleGroupSetup btlgrp_jon_jon_21_04_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_21_04_off_2[] = {
     {
-        &unit_bomhei, // unitKindParams
+        AP_STUB_jon_unit_bomhei, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2601,7 +2602,7 @@ static BattleUnitSetup btlparty_jon_jon_21_04_off_2[] = {
         battle_item_bomhei, // itemDropTable
     },
     {
-        &unit_yami_togekuri, // unitKindParams
+        AP_STUB_jon_unit_yami_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2611,7 +2612,7 @@ static BattleUnitSetup btlparty_jon_jon_21_04_off_2[] = {
         battle_item_yami_togekuri, // itemDropTable
     },
     {
-        &unit_bomhei, // unitKindParams
+        AP_STUB_jon_unit_bomhei, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2642,7 +2643,7 @@ static BattleGroupSetup btlgrp_jon_jon_21_04_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_21_04_off_3[] = {
     {
-        &unit_bomhei, // unitKindParams
+        AP_STUB_jon_unit_bomhei, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2652,7 +2653,7 @@ static BattleUnitSetup btlparty_jon_jon_21_04_off_3[] = {
         battle_item_bomhei, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jon_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2662,7 +2663,7 @@ static BattleUnitSetup btlparty_jon_jon_21_04_off_3[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_bomhei, // unitKindParams
+        AP_STUB_jon_unit_bomhei, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2672,7 +2673,7 @@ static BattleUnitSetup btlparty_jon_jon_21_04_off_3[] = {
         battle_item_bomhei, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jon_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2701,7 +2702,7 @@ static BattleGroupSetup btlgrp_jon_jon_21_04_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_25, in the Pit of 100 Trials, floors 25, 30: Boo x4. */
 static BattleUnitSetup btlparty_jon_jon_21_05_off_1[] = {
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jon_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2711,7 +2712,7 @@ static BattleUnitSetup btlparty_jon_jon_21_05_off_1[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jon_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2721,7 +2722,7 @@ static BattleUnitSetup btlparty_jon_jon_21_05_off_1[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jon_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2731,7 +2732,7 @@ static BattleUnitSetup btlparty_jon_jon_21_05_off_1[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jon_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2763,7 +2764,7 @@ static BattleGroupSetup btlgrp_jon_jon_21_05_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_21_05_off_2[] = {
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jon_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2773,7 +2774,7 @@ static BattleUnitSetup btlparty_jon_jon_21_05_off_2[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jon_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2783,7 +2784,7 @@ static BattleUnitSetup btlparty_jon_jon_21_05_off_2[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_yami_togekuri, // unitKindParams
+        AP_STUB_jon_unit_yami_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2814,7 +2815,7 @@ static BattleGroupSetup btlgrp_jon_jon_21_05_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_21_05_off_3[] = {
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jon_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2824,7 +2825,7 @@ static BattleUnitSetup btlparty_jon_jon_21_05_off_3[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jon_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2834,7 +2835,7 @@ static BattleUnitSetup btlparty_jon_jon_21_05_off_3[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_borodo, // unitKindParams
+        AP_STUB_jon_unit_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2844,7 +2845,7 @@ static BattleUnitSetup btlparty_jon_jon_21_05_off_3[] = {
         battle_item_borodo, // itemDropTable
     },
     {
-        &unit_borodo, // unitKindParams
+        AP_STUB_jon_unit_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2873,7 +2874,7 @@ static BattleGroupSetup btlgrp_jon_jon_21_05_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_31, in the Pit of 100 Trials, floors 31, 36: Dark Koopa x2. */
 static BattleUnitSetup btlparty_jon_jon_31_01_off_1[] = {
     {
-        &unit_yami_noko, // unitKindParams
+        AP_STUB_jon_unit_yami_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2883,7 +2884,7 @@ static BattleUnitSetup btlparty_jon_jon_31_01_off_1[] = {
         battle_item_yami_noko, // itemDropTable
     },
     {
-        &unit_yami_noko, // unitKindParams
+        AP_STUB_jon_unit_yami_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2915,7 +2916,7 @@ static BattleGroupSetup btlgrp_jon_jon_31_01_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_31_01_off_2[] = {
     {
-        &unit_yami_noko, // unitKindParams
+        AP_STUB_jon_unit_yami_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2925,7 +2926,7 @@ static BattleUnitSetup btlparty_jon_jon_31_01_off_2[] = {
         battle_item_yami_noko, // itemDropTable
     },
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_jon_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2935,7 +2936,7 @@ static BattleUnitSetup btlparty_jon_jon_31_01_off_2[] = {
         battle_item_patamet, // itemDropTable
     },
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_jon_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2967,7 +2968,7 @@ static BattleGroupSetup btlgrp_jon_jon_31_01_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_31_01_off_3[] = {
     {
-        &unit_yami_noko, // unitKindParams
+        AP_STUB_jon_unit_yami_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2977,7 +2978,7 @@ static BattleUnitSetup btlparty_jon_jon_31_01_off_3[] = {
         battle_item_yami_noko, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_jon_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2987,7 +2988,7 @@ static BattleUnitSetup btlparty_jon_jon_31_01_off_3[] = {
         battle_item_flower_chorobon, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_jon_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3016,7 +3017,7 @@ static BattleGroupSetup btlgrp_jon_jon_31_01_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_32, in the Pit of 100 Trials, floors 32, 37: Hyper Cleft x3. */
 static BattleUnitSetup btlparty_jon_jon_31_02_off_1[] = {
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_jon_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3026,7 +3027,7 @@ static BattleUnitSetup btlparty_jon_jon_31_02_off_1[] = {
         battle_item_hyper_sinemon, // itemDropTable
     },
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_jon_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3036,7 +3037,7 @@ static BattleUnitSetup btlparty_jon_jon_31_02_off_1[] = {
         battle_item_hyper_sinemon, // itemDropTable
     },
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_jon_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3068,7 +3069,7 @@ static BattleGroupSetup btlgrp_jon_jon_31_02_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_31_02_off_2[] = {
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_jon_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3078,7 +3079,7 @@ static BattleUnitSetup btlparty_jon_jon_31_02_off_2[] = {
         battle_item_hyper_sinemon, // itemDropTable
     },
     {
-        &unit_ura_noko, // unitKindParams
+        AP_STUB_jon_unit_ura_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3088,7 +3089,7 @@ static BattleUnitSetup btlparty_jon_jon_31_02_off_2[] = {
         battle_item_ura_noko, // itemDropTable
     },
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_jon_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3120,7 +3121,7 @@ static BattleGroupSetup btlgrp_jon_jon_31_02_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_31_02_off_3[] = {
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_jon_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3130,7 +3131,7 @@ static BattleUnitSetup btlparty_jon_jon_31_02_off_3[] = {
         battle_item_hyper_sinemon, // itemDropTable
     },
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_jon_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3140,7 +3141,7 @@ static BattleUnitSetup btlparty_jon_jon_31_02_off_3[] = {
         battle_item_hyper_sinemon, // itemDropTable
     },
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_jon_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3169,7 +3170,7 @@ static BattleGroupSetup btlgrp_jon_jon_31_02_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_33, in the Pit of 100 Trials, floors 33, 38: Parabuzzy x4. */
 static BattleUnitSetup btlparty_jon_jon_31_03_off_1[] = {
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_jon_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3179,7 +3180,7 @@ static BattleUnitSetup btlparty_jon_jon_31_03_off_1[] = {
         battle_item_patamet, // itemDropTable
     },
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_jon_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3189,7 +3190,7 @@ static BattleUnitSetup btlparty_jon_jon_31_03_off_1[] = {
         battle_item_patamet, // itemDropTable
     },
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_jon_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3199,7 +3200,7 @@ static BattleUnitSetup btlparty_jon_jon_31_03_off_1[] = {
         battle_item_patamet, // itemDropTable
     },
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_jon_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3231,7 +3232,7 @@ static BattleGroupSetup btlgrp_jon_jon_31_03_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_31_03_off_2[] = {
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_jon_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3241,7 +3242,7 @@ static BattleUnitSetup btlparty_jon_jon_31_03_off_2[] = {
         battle_item_patamet, // itemDropTable
     },
     {
-        &unit_ura_noko, // unitKindParams
+        AP_STUB_jon_unit_ura_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3251,7 +3252,7 @@ static BattleUnitSetup btlparty_jon_jon_31_03_off_2[] = {
         battle_item_ura_noko, // itemDropTable
     },
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_jon_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3261,7 +3262,7 @@ static BattleUnitSetup btlparty_jon_jon_31_03_off_2[] = {
         battle_item_patamet, // itemDropTable
     },
     {
-        &unit_ura_noko, // unitKindParams
+        AP_STUB_jon_unit_ura_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3293,7 +3294,7 @@ static BattleGroupSetup btlgrp_jon_jon_31_03_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_31_03_off_3[] = {
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_jon_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3303,7 +3304,7 @@ static BattleUnitSetup btlparty_jon_jon_31_03_off_3[] = {
         battle_item_patamet, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_jon_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3332,7 +3333,7 @@ static BattleGroupSetup btlgrp_jon_jon_31_03_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_34, in the Pit of 100 Trials, floors 34, 39: Shady Koopa x4. */
 static BattleUnitSetup btlparty_jon_jon_31_04_off_1[] = {
     {
-        &unit_ura_noko, // unitKindParams
+        AP_STUB_jon_unit_ura_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3342,7 +3343,7 @@ static BattleUnitSetup btlparty_jon_jon_31_04_off_1[] = {
         battle_item_ura_noko, // itemDropTable
     },
     {
-        &unit_ura_noko, // unitKindParams
+        AP_STUB_jon_unit_ura_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3352,7 +3353,7 @@ static BattleUnitSetup btlparty_jon_jon_31_04_off_1[] = {
         battle_item_ura_noko, // itemDropTable
     },
     {
-        &unit_ura_noko, // unitKindParams
+        AP_STUB_jon_unit_ura_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3362,7 +3363,7 @@ static BattleUnitSetup btlparty_jon_jon_31_04_off_1[] = {
         battle_item_ura_noko, // itemDropTable
     },
     {
-        &unit_ura_noko, // unitKindParams
+        AP_STUB_jon_unit_ura_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3394,7 +3395,7 @@ static BattleGroupSetup btlgrp_jon_jon_31_04_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_31_04_off_2[] = {
     {
-        &unit_ura_noko, // unitKindParams
+        AP_STUB_jon_unit_ura_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3404,7 +3405,7 @@ static BattleUnitSetup btlparty_jon_jon_31_04_off_2[] = {
         battle_item_ura_noko, // itemDropTable
     },
     {
-        &unit_yami_noko, // unitKindParams
+        AP_STUB_jon_unit_yami_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3414,7 +3415,7 @@ static BattleUnitSetup btlparty_jon_jon_31_04_off_2[] = {
         battle_item_yami_noko, // itemDropTable
     },
     {
-        &unit_ura_noko, // unitKindParams
+        AP_STUB_jon_unit_ura_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3446,7 +3447,7 @@ static BattleGroupSetup btlgrp_jon_jon_31_04_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_31_04_off_3[] = {
     {
-        &unit_ura_noko, // unitKindParams
+        AP_STUB_jon_unit_ura_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3456,7 +3457,7 @@ static BattleUnitSetup btlparty_jon_jon_31_04_off_3[] = {
         battle_item_ura_noko, // itemDropTable
     },
     {
-        &unit_ura_noko, // unitKindParams
+        AP_STUB_jon_unit_ura_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3466,7 +3467,7 @@ static BattleUnitSetup btlparty_jon_jon_31_04_off_3[] = {
         battle_item_ura_noko, // itemDropTable
     },
     {
-        &unit_patamet, // unitKindParams
+        AP_STUB_jon_unit_patamet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3495,7 +3496,7 @@ static BattleGroupSetup btlgrp_jon_jon_31_04_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_35, in the Pit of 100 Trials, floors 35, 40: Flower Fuzzy x5. */
 static BattleUnitSetup btlparty_jon_jon_31_05_off_1[] = {
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_jon_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3505,7 +3506,7 @@ static BattleUnitSetup btlparty_jon_jon_31_05_off_1[] = {
         battle_item_flower_chorobon, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_jon_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3515,7 +3516,7 @@ static BattleUnitSetup btlparty_jon_jon_31_05_off_1[] = {
         battle_item_flower_chorobon, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_jon_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3525,7 +3526,7 @@ static BattleUnitSetup btlparty_jon_jon_31_05_off_1[] = {
         battle_item_flower_chorobon, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_jon_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3535,7 +3536,7 @@ static BattleUnitSetup btlparty_jon_jon_31_05_off_1[] = {
         battle_item_flower_chorobon, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_jon_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3567,7 +3568,7 @@ static BattleGroupSetup btlgrp_jon_jon_31_05_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_31_05_off_2[] = {
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_jon_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3577,7 +3578,7 @@ static BattleUnitSetup btlparty_jon_jon_31_05_off_2[] = {
         battle_item_flower_chorobon, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_jon_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3587,7 +3588,7 @@ static BattleUnitSetup btlparty_jon_jon_31_05_off_2[] = {
         battle_item_flower_chorobon, // itemDropTable
     },
     {
-        &unit_yami_noko, // unitKindParams
+        AP_STUB_jon_unit_yami_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3619,7 +3620,7 @@ static BattleGroupSetup btlgrp_jon_jon_31_05_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_31_05_off_3[] = {
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_jon_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3629,7 +3630,7 @@ static BattleUnitSetup btlparty_jon_jon_31_05_off_3[] = {
         battle_item_flower_chorobon, // itemDropTable
     },
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_jon_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3660,7 +3661,7 @@ static BattleGroupSetup btlgrp_jon_jon_31_05_off_3 = {
  */
 static BattleUnitSetup btlparty_jon_jon_41_01_off_1[] = {
     {
-        &unit_yami_pata, // unitKindParams
+        AP_STUB_jon_unit_yami_pata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3670,7 +3671,7 @@ static BattleUnitSetup btlparty_jon_jon_41_01_off_1[] = {
         battle_item_yami_patakuri, // itemDropTable
     },
     {
-        &unit_yami_pata, // unitKindParams
+        AP_STUB_jon_unit_yami_pata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3680,7 +3681,7 @@ static BattleUnitSetup btlparty_jon_jon_41_01_off_1[] = {
         battle_item_yami_patakuri, // itemDropTable
     },
     {
-        &unit_yami_pata, // unitKindParams
+        AP_STUB_jon_unit_yami_pata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3690,7 +3691,7 @@ static BattleUnitSetup btlparty_jon_jon_41_01_off_1[] = {
         battle_item_yami_patakuri, // itemDropTable
     },
     {
-        &unit_yami_pata, // unitKindParams
+        AP_STUB_jon_unit_yami_pata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3722,7 +3723,7 @@ static BattleGroupSetup btlgrp_jon_jon_41_01_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_41_01_off_2[] = {
     {
-        &unit_yami_pata, // unitKindParams
+        AP_STUB_jon_unit_yami_pata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3732,7 +3733,7 @@ static BattleUnitSetup btlparty_jon_jon_41_01_off_2[] = {
         battle_item_yami_patakuri, // itemDropTable
     },
     {
-        &unit_yami_pata, // unitKindParams
+        AP_STUB_jon_unit_yami_pata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3742,7 +3743,7 @@ static BattleUnitSetup btlparty_jon_jon_41_01_off_2[] = {
         battle_item_yami_patakuri, // itemDropTable
     },
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_jon_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3774,7 +3775,7 @@ static BattleGroupSetup btlgrp_jon_jon_41_01_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_41_01_off_3[] = {
     {
-        &unit_yami_pata, // unitKindParams
+        AP_STUB_jon_unit_yami_pata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3784,7 +3785,7 @@ static BattleUnitSetup btlparty_jon_jon_41_01_off_3[] = {
         battle_item_yami_patakuri, // itemDropTable
     },
     {
-        &unit_yami_pata, // unitKindParams
+        AP_STUB_jon_unit_yami_pata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3794,7 +3795,7 @@ static BattleUnitSetup btlparty_jon_jon_41_01_off_3[] = {
         battle_item_yami_patakuri, // itemDropTable
     },
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_jon_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3823,7 +3824,7 @@ static BattleGroupSetup btlgrp_jon_jon_41_01_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_42, in the Pit of 100 Trials, floors 42, 47: Bulky Bob-omb x4. */
 static BattleUnitSetup btlparty_jon_jon_41_02_off_1[] = {
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_jon_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3833,7 +3834,7 @@ static BattleUnitSetup btlparty_jon_jon_41_02_off_1[] = {
         battle_item_heavy_bom, // itemDropTable
     },
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_jon_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3843,7 +3844,7 @@ static BattleUnitSetup btlparty_jon_jon_41_02_off_1[] = {
         battle_item_heavy_bom, // itemDropTable
     },
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_jon_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3853,7 +3854,7 @@ static BattleUnitSetup btlparty_jon_jon_41_02_off_1[] = {
         battle_item_heavy_bom, // itemDropTable
     },
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_jon_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3882,7 +3883,7 @@ static BattleGroupSetup btlgrp_jon_jon_41_02_off_1 = {
 /** Enemy lineup of formation 2 of BTLNO_JON_42, in the Pit of 100 Trials, floors 42, 47: Bulky Bob-omb x2. */
 static BattleUnitSetup btlparty_jon_jon_41_02_off_2[] = {
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_jon_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3892,7 +3893,7 @@ static BattleUnitSetup btlparty_jon_jon_41_02_off_2[] = {
         battle_item_heavy_bom, // itemDropTable
     },
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_jon_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3924,7 +3925,7 @@ static BattleGroupSetup btlgrp_jon_jon_41_02_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_41_02_off_3[] = {
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_jon_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3934,7 +3935,7 @@ static BattleUnitSetup btlparty_jon_jon_41_02_off_3[] = {
         battle_item_heavy_bom, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_jon_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3944,7 +3945,7 @@ static BattleUnitSetup btlparty_jon_jon_41_02_off_3[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_jon_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3973,7 +3974,7 @@ static BattleGroupSetup btlgrp_jon_jon_41_02_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_43, in the Pit of 100 Trials, floors 43, 48: Lava Bubble x3. */
 static BattleUnitSetup btlparty_jon_jon_41_03_off_1[] = {
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_jon_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3983,7 +3984,7 @@ static BattleUnitSetup btlparty_jon_jon_41_03_off_1[] = {
         battle_item_bubble, // itemDropTable
     },
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_jon_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -3993,7 +3994,7 @@ static BattleUnitSetup btlparty_jon_jon_41_03_off_1[] = {
         battle_item_bubble, // itemDropTable
     },
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_jon_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4025,7 +4026,7 @@ static BattleGroupSetup btlgrp_jon_jon_41_03_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_41_03_off_2[] = {
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_jon_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4035,7 +4036,7 @@ static BattleUnitSetup btlparty_jon_jon_41_03_off_2[] = {
         battle_item_bubble, // itemDropTable
     },
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_jon_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4045,7 +4046,7 @@ static BattleUnitSetup btlparty_jon_jon_41_03_off_2[] = {
         battle_item_bubble, // itemDropTable
     },
     {
-        &unit_yami_pata, // unitKindParams
+        AP_STUB_jon_unit_yami_pata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4077,7 +4078,7 @@ static BattleGroupSetup btlgrp_jon_jon_41_03_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_41_03_off_3[] = {
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_jon_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4087,7 +4088,7 @@ static BattleUnitSetup btlparty_jon_jon_41_03_off_3[] = {
         battle_item_bubble, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_jon_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4097,7 +4098,7 @@ static BattleUnitSetup btlparty_jon_jon_41_03_off_3[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_jon_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4107,7 +4108,7 @@ static BattleUnitSetup btlparty_jon_jon_41_03_off_3[] = {
         battle_item_bubble, // itemDropTable
     },
     {
-        &unit_heavy_bom, // unitKindParams
+        AP_STUB_jon_unit_heavy_bom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4136,7 +4137,7 @@ static BattleGroupSetup btlgrp_jon_jon_41_03_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_44, in the Pit of 100 Trials, floors 44, 49: Poison Pokey x4. */
 static BattleUnitSetup btlparty_jon_jon_41_04_off_1[] = {
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_jon_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4146,7 +4147,7 @@ static BattleUnitSetup btlparty_jon_jon_41_04_off_1[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_jon_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4156,7 +4157,7 @@ static BattleUnitSetup btlparty_jon_jon_41_04_off_1[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_jon_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4166,7 +4167,7 @@ static BattleUnitSetup btlparty_jon_jon_41_04_off_1[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_jon_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4198,7 +4199,7 @@ static BattleGroupSetup btlgrp_jon_jon_41_04_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_41_04_off_2[] = {
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_jon_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4208,7 +4209,7 @@ static BattleUnitSetup btlparty_jon_jon_41_04_off_2[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_jon_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4218,7 +4219,7 @@ static BattleUnitSetup btlparty_jon_jon_41_04_off_2[] = {
         battle_item_patatogemet, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_jon_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4228,7 +4229,7 @@ static BattleUnitSetup btlparty_jon_jon_41_04_off_2[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_jon_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4260,7 +4261,7 @@ static BattleGroupSetup btlgrp_jon_jon_41_04_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_41_04_off_3[] = {
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_jon_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4270,7 +4271,7 @@ static BattleUnitSetup btlparty_jon_jon_41_04_off_3[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_yami_pata, // unitKindParams
+        AP_STUB_jon_unit_yami_pata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4301,7 +4302,7 @@ static BattleGroupSetup btlgrp_jon_jon_41_04_off_3 = {
  */
 static BattleUnitSetup btlparty_jon_jon_41_05_off_1[] = {
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_jon_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4311,7 +4312,7 @@ static BattleUnitSetup btlparty_jon_jon_41_05_off_1[] = {
         battle_item_patatogemet, // itemDropTable
     },
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_jon_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4342,7 +4343,7 @@ static BattleGroupSetup btlgrp_jon_jon_41_05_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_41_05_off_2[] = {
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_jon_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4352,7 +4353,7 @@ static BattleUnitSetup btlparty_jon_jon_41_05_off_2[] = {
         battle_item_patatogemet, // itemDropTable
     },
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_jon_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4362,7 +4363,7 @@ static BattleUnitSetup btlparty_jon_jon_41_05_off_2[] = {
         battle_item_patatogemet, // itemDropTable
     },
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_jon_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4372,7 +4373,7 @@ static BattleUnitSetup btlparty_jon_jon_41_05_off_2[] = {
         battle_item_patatogemet, // itemDropTable
     },
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_jon_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4404,7 +4405,7 @@ static BattleGroupSetup btlgrp_jon_jon_41_05_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_41_05_off_3[] = {
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_jon_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4414,7 +4415,7 @@ static BattleUnitSetup btlparty_jon_jon_41_05_off_3[] = {
         battle_item_patatogemet, // itemDropTable
     },
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_jon_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4424,7 +4425,7 @@ static BattleUnitSetup btlparty_jon_jon_41_05_off_3[] = {
         battle_item_patatogemet, // itemDropTable
     },
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_jon_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4434,7 +4435,7 @@ static BattleUnitSetup btlparty_jon_jon_41_05_off_3[] = {
         battle_item_bubble, // itemDropTable
     },
     {
-        &unit_bubble, // unitKindParams
+        AP_STUB_jon_unit_bubble, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4463,7 +4464,7 @@ static BattleGroupSetup btlgrp_jon_jon_41_05_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_51, in the Pit of 100 Trials, floors 51, 56: Badge Bandit x3. */
 static BattleUnitSetup btlparty_jon_jon_51_01_off_1[] = {
     {
-        &unit_badge_borodo, // unitKindParams
+        AP_STUB_jon_unit_badge_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4473,7 +4474,7 @@ static BattleUnitSetup btlparty_jon_jon_51_01_off_1[] = {
         battle_item_badge_borodo, // itemDropTable
     },
     {
-        &unit_badge_borodo, // unitKindParams
+        AP_STUB_jon_unit_badge_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4483,7 +4484,7 @@ static BattleUnitSetup btlparty_jon_jon_51_01_off_1[] = {
         battle_item_badge_borodo, // itemDropTable
     },
     {
-        &unit_badge_borodo, // unitKindParams
+        AP_STUB_jon_unit_badge_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4515,7 +4516,7 @@ static BattleGroupSetup btlgrp_jon_jon_51_01_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_51_01_off_2[] = {
     {
-        &unit_badge_borodo, // unitKindParams
+        AP_STUB_jon_unit_badge_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4525,7 +4526,7 @@ static BattleUnitSetup btlparty_jon_jon_51_01_off_2[] = {
         battle_item_badge_borodo, // itemDropTable
     },
     {
-        &unit_badge_borodo, // unitKindParams
+        AP_STUB_jon_unit_badge_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4535,7 +4536,7 @@ static BattleUnitSetup btlparty_jon_jon_51_01_off_2[] = {
         battle_item_badge_borodo, // itemDropTable
     },
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_jon_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4567,7 +4568,7 @@ static BattleGroupSetup btlgrp_jon_jon_51_01_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_51_01_off_3[] = {
     {
-        &unit_badge_borodo, // unitKindParams
+        AP_STUB_jon_unit_badge_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4577,7 +4578,7 @@ static BattleUnitSetup btlparty_jon_jon_51_01_off_3[] = {
         battle_item_badge_borodo, // itemDropTable
     },
     {
-        &unit_badge_borodo, // unitKindParams
+        AP_STUB_jon_unit_badge_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4587,7 +4588,7 @@ static BattleUnitSetup btlparty_jon_jon_51_01_off_3[] = {
         battle_item_badge_borodo, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_jon_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4616,7 +4617,7 @@ static BattleGroupSetup btlgrp_jon_jon_51_01_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_52, in the Pit of 100 Trials, floors 52, 57: Ice Puff x4. */
 static BattleUnitSetup btlparty_jon_jon_51_02_off_1[] = {
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_jon_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4626,7 +4627,7 @@ static BattleUnitSetup btlparty_jon_jon_51_02_off_1[] = {
         battle_item_bllizard, // itemDropTable
     },
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_jon_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4636,7 +4637,7 @@ static BattleUnitSetup btlparty_jon_jon_51_02_off_1[] = {
         battle_item_bllizard, // itemDropTable
     },
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_jon_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4646,7 +4647,7 @@ static BattleUnitSetup btlparty_jon_jon_51_02_off_1[] = {
         battle_item_bllizard, // itemDropTable
     },
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_jon_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4678,7 +4679,7 @@ static BattleGroupSetup btlgrp_jon_jon_51_02_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_51_02_off_2[] = {
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_jon_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4688,7 +4689,7 @@ static BattleUnitSetup btlparty_jon_jon_51_02_off_2[] = {
         battle_item_bllizard, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_jon_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4698,7 +4699,7 @@ static BattleUnitSetup btlparty_jon_jon_51_02_off_2[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_jon_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4730,7 +4731,7 @@ static BattleGroupSetup btlgrp_jon_jon_51_02_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_51_02_off_3[] = {
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_jon_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4740,7 +4741,7 @@ static BattleUnitSetup btlparty_jon_jon_51_02_off_3[] = {
         battle_item_bllizard, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_jon_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4769,7 +4770,7 @@ static BattleGroupSetup btlgrp_jon_jon_51_02_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_53, in the Pit of 100 Trials, floors 53, 58: Dark Boo x4. */
 static BattleUnitSetup btlparty_jon_jon_51_03_off_1[] = {
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_jon_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4779,7 +4780,7 @@ static BattleUnitSetup btlparty_jon_jon_51_03_off_1[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_jon_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4789,7 +4790,7 @@ static BattleUnitSetup btlparty_jon_jon_51_03_off_1[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_jon_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4799,7 +4800,7 @@ static BattleUnitSetup btlparty_jon_jon_51_03_off_1[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_jon_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4831,7 +4832,7 @@ static BattleGroupSetup btlgrp_jon_jon_51_03_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_51_03_off_2[] = {
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_jon_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4841,7 +4842,7 @@ static BattleUnitSetup btlparty_jon_jon_51_03_off_2[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_badge_borodo, // unitKindParams
+        AP_STUB_jon_unit_badge_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4851,7 +4852,7 @@ static BattleUnitSetup btlparty_jon_jon_51_03_off_2[] = {
         battle_item_badge_borodo, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_jon_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4883,7 +4884,7 @@ static BattleGroupSetup btlgrp_jon_jon_51_03_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_51_03_off_3[] = {
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_jon_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4893,7 +4894,7 @@ static BattleUnitSetup btlparty_jon_jon_51_03_off_3[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_jon_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4903,7 +4904,7 @@ static BattleUnitSetup btlparty_jon_jon_51_03_off_3[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_burst_wanwan, // unitKindParams
+        AP_STUB_jon_unit_burst_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4932,7 +4933,7 @@ static BattleGroupSetup btlgrp_jon_jon_51_03_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_54, in the Pit of 100 Trials, floors 54, 59: Red Chomp x3. */
 static BattleUnitSetup btlparty_jon_jon_51_04_off_1[] = {
     {
-        &unit_burst_wanwan, // unitKindParams
+        AP_STUB_jon_unit_burst_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4942,7 +4943,7 @@ static BattleUnitSetup btlparty_jon_jon_51_04_off_1[] = {
         battle_item_burst_wanwan, // itemDropTable
     },
     {
-        &unit_burst_wanwan, // unitKindParams
+        AP_STUB_jon_unit_burst_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4952,7 +4953,7 @@ static BattleUnitSetup btlparty_jon_jon_51_04_off_1[] = {
         battle_item_burst_wanwan, // itemDropTable
     },
     {
-        &unit_burst_wanwan, // unitKindParams
+        AP_STUB_jon_unit_burst_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4984,7 +4985,7 @@ static BattleGroupSetup btlgrp_jon_jon_51_04_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_51_04_off_2[] = {
     {
-        &unit_burst_wanwan, // unitKindParams
+        AP_STUB_jon_unit_burst_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -4994,7 +4995,7 @@ static BattleUnitSetup btlparty_jon_jon_51_04_off_2[] = {
         battle_item_burst_wanwan, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_jon_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5004,7 +5005,7 @@ static BattleUnitSetup btlparty_jon_jon_51_04_off_2[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_burst_wanwan, // unitKindParams
+        AP_STUB_jon_unit_burst_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5036,7 +5037,7 @@ static BattleGroupSetup btlgrp_jon_jon_51_04_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_51_04_off_3[] = {
     {
-        &unit_burst_wanwan, // unitKindParams
+        AP_STUB_jon_unit_burst_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5046,7 +5047,7 @@ static BattleUnitSetup btlparty_jon_jon_51_04_off_3[] = {
         battle_item_burst_wanwan, // itemDropTable
     },
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_jon_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5056,7 +5057,7 @@ static BattleUnitSetup btlparty_jon_jon_51_04_off_3[] = {
         battle_item_bllizard, // itemDropTable
     },
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_jon_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5085,7 +5086,7 @@ static BattleGroupSetup btlgrp_jon_jon_51_04_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_55, in the Pit of 100 Trials, floors 55, 60: Moon Cleft x4. */
 static BattleUnitSetup btlparty_jon_jon_51_05_off_1[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_jon_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5095,7 +5096,7 @@ static BattleUnitSetup btlparty_jon_jon_51_05_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_jon_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5105,7 +5106,7 @@ static BattleUnitSetup btlparty_jon_jon_51_05_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_jon_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5115,7 +5116,7 @@ static BattleUnitSetup btlparty_jon_jon_51_05_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_jon_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5147,7 +5148,7 @@ static BattleGroupSetup btlgrp_jon_jon_51_05_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_51_05_off_2[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_jon_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5157,7 +5158,7 @@ static BattleUnitSetup btlparty_jon_jon_51_05_off_2[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_jon_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5167,7 +5168,7 @@ static BattleUnitSetup btlparty_jon_jon_51_05_off_2[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_burst_wanwan, // unitKindParams
+        AP_STUB_jon_unit_burst_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5199,7 +5200,7 @@ static BattleGroupSetup btlgrp_jon_jon_51_05_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_51_05_off_3[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_jon_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5209,7 +5210,7 @@ static BattleUnitSetup btlparty_jon_jon_51_05_off_3[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_jon_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5219,7 +5220,7 @@ static BattleUnitSetup btlparty_jon_jon_51_05_off_3[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_jon_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5248,7 +5249,7 @@ static BattleGroupSetup btlgrp_jon_jon_51_05_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_61, in the Pit of 100 Trials, floors 61, 66: Dark Lakitu x3. */
 static BattleUnitSetup btlparty_jon_jon_61_01_off_1[] = {
     {
-        &unit_hyper_jyugem, // unitKindParams
+        AP_STUB_jon_unit_hyper_jyugem, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5258,7 +5259,7 @@ static BattleUnitSetup btlparty_jon_jon_61_01_off_1[] = {
         battle_item_hyper_jyugem, // itemDropTable
     },
     {
-        &unit_hyper_jyugem, // unitKindParams
+        AP_STUB_jon_unit_hyper_jyugem, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5268,7 +5269,7 @@ static BattleUnitSetup btlparty_jon_jon_61_01_off_1[] = {
         battle_item_hyper_jyugem, // itemDropTable
     },
     {
-        &unit_hyper_jyugem, // unitKindParams
+        AP_STUB_jon_unit_hyper_jyugem, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5300,7 +5301,7 @@ static BattleGroupSetup btlgrp_jon_jon_61_01_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_61_01_off_2[] = {
     {
-        &unit_hyper_jyugem, // unitKindParams
+        AP_STUB_jon_unit_hyper_jyugem, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5310,7 +5311,7 @@ static BattleUnitSetup btlparty_jon_jon_61_01_off_2[] = {
         battle_item_hyper_jyugem, // itemDropTable
     },
     {
-        &unit_hyper_jyugem, // unitKindParams
+        AP_STUB_jon_unit_hyper_jyugem, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5320,7 +5321,7 @@ static BattleUnitSetup btlparty_jon_jon_61_01_off_2[] = {
         battle_item_hyper_jyugem, // itemDropTable
     },
     {
-        &unit_dark_keeper, // unitKindParams
+        AP_STUB_jon_unit_dark_keeper, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5352,7 +5353,7 @@ static BattleGroupSetup btlgrp_jon_jon_61_01_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_61_01_off_3[] = {
     {
-        &unit_hyper_jyugem, // unitKindParams
+        AP_STUB_jon_unit_hyper_jyugem, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5362,7 +5363,7 @@ static BattleUnitSetup btlparty_jon_jon_61_01_off_3[] = {
         battle_item_hyper_jyugem, // itemDropTable
     },
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_jon_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5391,7 +5392,7 @@ static BattleGroupSetup btlgrp_jon_jon_61_01_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_62, in the Pit of 100 Trials, floors 62, 67: Dry Bones x4. */
 static BattleUnitSetup btlparty_jon_jon_61_02_off_1[] = {
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_jon_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5401,7 +5402,7 @@ static BattleUnitSetup btlparty_jon_jon_61_02_off_1[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_jon_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5411,7 +5412,7 @@ static BattleUnitSetup btlparty_jon_jon_61_02_off_1[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_jon_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5421,7 +5422,7 @@ static BattleUnitSetup btlparty_jon_jon_61_02_off_1[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_jon_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5453,7 +5454,7 @@ static BattleGroupSetup btlgrp_jon_jon_61_02_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_61_02_off_2[] = {
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_jon_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5463,7 +5464,7 @@ static BattleUnitSetup btlparty_jon_jon_61_02_off_2[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_dark_keeper, // unitKindParams
+        AP_STUB_jon_unit_dark_keeper, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5495,7 +5496,7 @@ static BattleGroupSetup btlgrp_jon_jon_61_02_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_61_02_off_3[] = {
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_jon_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5505,7 +5506,7 @@ static BattleUnitSetup btlparty_jon_jon_61_02_off_3[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_jon_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5515,7 +5516,7 @@ static BattleUnitSetup btlparty_jon_jon_61_02_off_3[] = {
         battle_item_ice_pakkun, // itemDropTable
     },
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_jon_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5544,7 +5545,7 @@ static BattleGroupSetup btlgrp_jon_jon_61_02_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_63, in the Pit of 100 Trials, floors 63, 68: Dark Wizzerd x3. */
 static BattleUnitSetup btlparty_jon_jon_61_03_off_1[] = {
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_jon_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5554,7 +5555,7 @@ static BattleUnitSetup btlparty_jon_jon_61_03_off_1[] = {
         battle_item_super_mahorn, // itemDropTable
     },
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_jon_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5564,7 +5565,7 @@ static BattleUnitSetup btlparty_jon_jon_61_03_off_1[] = {
         battle_item_super_mahorn, // itemDropTable
     },
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_jon_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5596,7 +5597,7 @@ static BattleGroupSetup btlgrp_jon_jon_61_03_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_61_03_off_2[] = {
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_jon_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5606,7 +5607,7 @@ static BattleUnitSetup btlparty_jon_jon_61_03_off_2[] = {
         battle_item_super_mahorn, // itemDropTable
     },
     {
-        &unit_dark_keeper, // unitKindParams
+        AP_STUB_jon_unit_dark_keeper, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5616,7 +5617,7 @@ static BattleUnitSetup btlparty_jon_jon_61_03_off_2[] = {
         battle_item_dark_keeper, // itemDropTable
     },
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_jon_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5648,7 +5649,7 @@ static BattleGroupSetup btlgrp_jon_jon_61_03_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_61_03_off_3[] = {
     {
-        &unit_super_mahorn, // unitKindParams
+        AP_STUB_jon_unit_super_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5658,7 +5659,7 @@ static BattleUnitSetup btlparty_jon_jon_61_03_off_3[] = {
         battle_item_super_mahorn, // itemDropTable
     },
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_jon_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5668,7 +5669,7 @@ static BattleUnitSetup btlparty_jon_jon_61_03_off_3[] = {
         battle_item_karon, // itemDropTable
     },
     {
-        &unit_karon, // unitKindParams
+        AP_STUB_jon_unit_karon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5697,7 +5698,7 @@ static BattleGroupSetup btlgrp_jon_jon_61_03_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_64, in the Pit of 100 Trials, floors 64, 69: Frost Piranha x4. */
 static BattleUnitSetup btlparty_jon_jon_61_04_off_1[] = {
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_jon_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5707,7 +5708,7 @@ static BattleUnitSetup btlparty_jon_jon_61_04_off_1[] = {
         battle_item_ice_pakkun, // itemDropTable
     },
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_jon_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5717,7 +5718,7 @@ static BattleUnitSetup btlparty_jon_jon_61_04_off_1[] = {
         battle_item_ice_pakkun, // itemDropTable
     },
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_jon_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5727,7 +5728,7 @@ static BattleUnitSetup btlparty_jon_jon_61_04_off_1[] = {
         battle_item_ice_pakkun, // itemDropTable
     },
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_jon_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5759,7 +5760,7 @@ static BattleGroupSetup btlgrp_jon_jon_61_04_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_61_04_off_2[] = {
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_jon_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5769,7 +5770,7 @@ static BattleUnitSetup btlparty_jon_jon_61_04_off_2[] = {
         battle_item_ice_pakkun, // itemDropTable
     },
     {
-        &unit_hyper_jyugem, // unitKindParams
+        AP_STUB_jon_unit_hyper_jyugem, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5779,7 +5780,7 @@ static BattleUnitSetup btlparty_jon_jon_61_04_off_2[] = {
         battle_item_hyper_jyugem, // itemDropTable
     },
     {
-        &unit_hyper_jyugem, // unitKindParams
+        AP_STUB_jon_unit_hyper_jyugem, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5811,7 +5812,7 @@ static BattleGroupSetup btlgrp_jon_jon_61_04_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_61_04_off_3[] = {
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_jon_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5821,7 +5822,7 @@ static BattleUnitSetup btlparty_jon_jon_61_04_off_3[] = {
         battle_item_ice_pakkun, // itemDropTable
     },
     {
-        &unit_dark_keeper, // unitKindParams
+        AP_STUB_jon_unit_dark_keeper, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5850,7 +5851,7 @@ static BattleGroupSetup btlgrp_jon_jon_61_04_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_65, in the Pit of 100 Trials, floors 65, 70: Dark Craw x3. */
 static BattleUnitSetup btlparty_jon_jon_61_05_off_1[] = {
     {
-        &unit_dark_keeper, // unitKindParams
+        AP_STUB_jon_unit_dark_keeper, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5860,7 +5861,7 @@ static BattleUnitSetup btlparty_jon_jon_61_05_off_1[] = {
         battle_item_dark_keeper, // itemDropTable
     },
     {
-        &unit_dark_keeper, // unitKindParams
+        AP_STUB_jon_unit_dark_keeper, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5870,7 +5871,7 @@ static BattleUnitSetup btlparty_jon_jon_61_05_off_1[] = {
         battle_item_dark_keeper, // itemDropTable
     },
     {
-        &unit_dark_keeper, // unitKindParams
+        AP_STUB_jon_unit_dark_keeper, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5902,7 +5903,7 @@ static BattleGroupSetup btlgrp_jon_jon_61_05_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_61_05_off_2[] = {
     {
-        &unit_dark_keeper, // unitKindParams
+        AP_STUB_jon_unit_dark_keeper, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5912,7 +5913,7 @@ static BattleUnitSetup btlparty_jon_jon_61_05_off_2[] = {
         battle_item_dark_keeper, // itemDropTable
     },
     {
-        &unit_hyper_jyugem, // unitKindParams
+        AP_STUB_jon_unit_hyper_jyugem, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5941,7 +5942,7 @@ static BattleGroupSetup btlgrp_jon_jon_61_05_off_2 = {
 /** Enemy lineup of formation 3 of BTLNO_JON_65, in the Pit of 100 Trials, floors 65, 70: Dark Craw x2. */
 static BattleUnitSetup btlparty_jon_jon_61_05_off_3[] = {
     {
-        &unit_dark_keeper, // unitKindParams
+        AP_STUB_jon_unit_dark_keeper, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5951,7 +5952,7 @@ static BattleUnitSetup btlparty_jon_jon_61_05_off_3[] = {
         battle_item_dark_keeper, // itemDropTable
     },
     {
-        &unit_dark_keeper, // unitKindParams
+        AP_STUB_jon_unit_dark_keeper, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5980,7 +5981,7 @@ static BattleGroupSetup btlgrp_jon_jon_61_05_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_71, in the Pit of 100 Trials, floors 71, 76: Wizzerd x3. */
 static BattleUnitSetup btlparty_jon_jon_71_01_off_1[] = {
     {
-        &unit_mahorn, // unitKindParams
+        AP_STUB_jon_unit_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -5990,7 +5991,7 @@ static BattleUnitSetup btlparty_jon_jon_71_01_off_1[] = {
         battle_item_mahorn, // itemDropTable
     },
     {
-        &unit_mahorn, // unitKindParams
+        AP_STUB_jon_unit_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6000,7 +6001,7 @@ static BattleUnitSetup btlparty_jon_jon_71_01_off_1[] = {
         battle_item_mahorn, // itemDropTable
     },
     {
-        &unit_mahorn, // unitKindParams
+        AP_STUB_jon_unit_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6032,7 +6033,7 @@ static BattleGroupSetup btlgrp_jon_jon_71_01_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_71_01_off_2[] = {
     {
-        &unit_mahorn, // unitKindParams
+        AP_STUB_jon_unit_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6042,7 +6043,7 @@ static BattleUnitSetup btlparty_jon_jon_71_01_off_2[] = {
         battle_item_mahorn, // itemDropTable
     },
     {
-        &unit_togenoko_ace, // unitKindParams
+        AP_STUB_jon_unit_togenoko_ace, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6052,7 +6053,7 @@ static BattleUnitSetup btlparty_jon_jon_71_01_off_2[] = {
         battle_item_togenoko_ace, // itemDropTable
     },
     {
-        &unit_mahorn, // unitKindParams
+        AP_STUB_jon_unit_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6084,7 +6085,7 @@ static BattleGroupSetup btlgrp_jon_jon_71_01_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_71_01_off_3[] = {
     {
-        &unit_mahorn, // unitKindParams
+        AP_STUB_jon_unit_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6094,7 +6095,7 @@ static BattleUnitSetup btlparty_jon_jon_71_01_off_3[] = {
         battle_item_mahorn, // itemDropTable
     },
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_jon_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6104,7 +6105,7 @@ static BattleUnitSetup btlparty_jon_jon_71_01_off_3[] = {
         battle_item_wanwan, // itemDropTable
     },
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_jon_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6135,7 +6136,7 @@ static BattleGroupSetup btlgrp_jon_jon_71_01_off_3 = {
  */
 static BattleUnitSetup btlparty_jon_jon_71_02_off_1[] = {
     {
-        &unit_togenoko_ace, // unitKindParams
+        AP_STUB_jon_unit_togenoko_ace, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6145,7 +6146,7 @@ static BattleUnitSetup btlparty_jon_jon_71_02_off_1[] = {
         battle_item_togenoko_ace, // itemDropTable
     },
     {
-        &unit_togenoko_ace, // unitKindParams
+        AP_STUB_jon_unit_togenoko_ace, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6155,7 +6156,7 @@ static BattleUnitSetup btlparty_jon_jon_71_02_off_1[] = {
         battle_item_togenoko_ace, // itemDropTable
     },
     {
-        &unit_togenoko_ace, // unitKindParams
+        AP_STUB_jon_unit_togenoko_ace, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6187,7 +6188,7 @@ static BattleGroupSetup btlgrp_jon_jon_71_02_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_71_02_off_2[] = {
     {
-        &unit_togenoko_ace, // unitKindParams
+        AP_STUB_jon_unit_togenoko_ace, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6197,7 +6198,7 @@ static BattleUnitSetup btlparty_jon_jon_71_02_off_2[] = {
         battle_item_togenoko_ace, // itemDropTable
     },
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_jon_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6207,7 +6208,7 @@ static BattleUnitSetup btlparty_jon_jon_71_02_off_2[] = {
         battle_item_wanwan, // itemDropTable
     },
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_jon_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6239,7 +6240,7 @@ static BattleGroupSetup btlgrp_jon_jon_71_02_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_71_02_off_3[] = {
     {
-        &unit_togenoko_ace, // unitKindParams
+        AP_STUB_jon_unit_togenoko_ace, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6249,7 +6250,7 @@ static BattleUnitSetup btlparty_jon_jon_71_02_off_3[] = {
         battle_item_togenoko_ace, // itemDropTable
     },
     {
-        &unit_togenoko_ace, // unitKindParams
+        AP_STUB_jon_unit_togenoko_ace, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6259,7 +6260,7 @@ static BattleUnitSetup btlparty_jon_jon_71_02_off_3[] = {
         battle_item_togenoko_ace, // itemDropTable
     },
     {
-        &unit_mahorn, // unitKindParams
+        AP_STUB_jon_unit_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6288,7 +6289,7 @@ static BattleGroupSetup btlgrp_jon_jon_71_02_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_73, in the Pit of 100 Trials, floors 73, 78: Phantom Ember x5. */
 static BattleUnitSetup btlparty_jon_jon_71_03_off_1[] = {
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_jon_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6298,7 +6299,7 @@ static BattleUnitSetup btlparty_jon_jon_71_03_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_jon_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6308,7 +6309,7 @@ static BattleUnitSetup btlparty_jon_jon_71_03_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_jon_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6318,7 +6319,7 @@ static BattleUnitSetup btlparty_jon_jon_71_03_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_jon_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6328,7 +6329,7 @@ static BattleUnitSetup btlparty_jon_jon_71_03_off_1[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_jon_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6360,7 +6361,7 @@ static BattleGroupSetup btlgrp_jon_jon_71_03_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_71_03_off_2[] = {
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_jon_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6370,7 +6371,7 @@ static BattleUnitSetup btlparty_jon_jon_71_03_off_2[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_jon_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6380,7 +6381,7 @@ static BattleUnitSetup btlparty_jon_jon_71_03_off_2[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_jon_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6390,7 +6391,7 @@ static BattleUnitSetup btlparty_jon_jon_71_03_off_2[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_mahorn, // unitKindParams
+        AP_STUB_jon_unit_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6422,7 +6423,7 @@ static BattleGroupSetup btlgrp_jon_jon_71_03_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_71_03_off_3[] = {
     {
-        &unit_phantom, // unitKindParams
+        AP_STUB_jon_unit_phantom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6432,7 +6433,7 @@ static BattleUnitSetup btlparty_jon_jon_71_03_off_3[] = {
         battle_item_phantom, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_jon_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6442,7 +6443,7 @@ static BattleUnitSetup btlparty_jon_jon_71_03_off_3[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_jon_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6452,7 +6453,7 @@ static BattleUnitSetup btlparty_jon_jon_71_03_off_3[] = {
         battle_item_wanwan, // itemDropTable
     },
     {
-        &unit_togenoko_ace, // unitKindParams
+        AP_STUB_jon_unit_togenoko_ace, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6481,7 +6482,7 @@ static BattleGroupSetup btlgrp_jon_jon_71_03_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_74, in the Pit of 100 Trials, floors 74, 79: Swoopula x4. */
 static BattleUnitSetup btlparty_jon_jon_71_04_off_1[] = {
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_jon_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6491,7 +6492,7 @@ static BattleUnitSetup btlparty_jon_jon_71_04_off_1[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_jon_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6501,7 +6502,7 @@ static BattleUnitSetup btlparty_jon_jon_71_04_off_1[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_jon_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6511,7 +6512,7 @@ static BattleUnitSetup btlparty_jon_jon_71_04_off_1[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_jon_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6543,7 +6544,7 @@ static BattleGroupSetup btlgrp_jon_jon_71_04_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_71_04_off_2[] = {
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_jon_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6553,7 +6554,7 @@ static BattleUnitSetup btlparty_jon_jon_71_04_off_2[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_jon_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6563,7 +6564,7 @@ static BattleUnitSetup btlparty_jon_jon_71_04_off_2[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_mahorn, // unitKindParams
+        AP_STUB_jon_unit_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6573,7 +6574,7 @@ static BattleUnitSetup btlparty_jon_jon_71_04_off_2[] = {
         battle_item_mahorn, // itemDropTable
     },
     {
-        &unit_mahorn, // unitKindParams
+        AP_STUB_jon_unit_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6605,7 +6606,7 @@ static BattleGroupSetup btlgrp_jon_jon_71_04_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_71_04_off_3[] = {
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_jon_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6615,7 +6616,7 @@ static BattleUnitSetup btlparty_jon_jon_71_04_off_3[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_togenoko_ace, // unitKindParams
+        AP_STUB_jon_unit_togenoko_ace, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6625,7 +6626,7 @@ static BattleUnitSetup btlparty_jon_jon_71_04_off_3[] = {
         battle_item_togenoko_ace, // itemDropTable
     },
     {
-        &unit_basabasa_chururu, // unitKindParams
+        AP_STUB_jon_unit_basabasa_chururu, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6635,7 +6636,7 @@ static BattleUnitSetup btlparty_jon_jon_71_04_off_3[] = {
         battle_item_basabasa_chururu, // itemDropTable
     },
     {
-        &unit_togenoko_ace, // unitKindParams
+        AP_STUB_jon_unit_togenoko_ace, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6664,7 +6665,7 @@ static BattleGroupSetup btlgrp_jon_jon_71_04_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_75, in the Pit of 100 Trials, floors 75, 80: Chain-Chomp x4. */
 static BattleUnitSetup btlparty_jon_jon_71_05_off_1[] = {
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_jon_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6674,7 +6675,7 @@ static BattleUnitSetup btlparty_jon_jon_71_05_off_1[] = {
         battle_item_wanwan, // itemDropTable
     },
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_jon_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6684,7 +6685,7 @@ static BattleUnitSetup btlparty_jon_jon_71_05_off_1[] = {
         battle_item_wanwan, // itemDropTable
     },
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_jon_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6694,7 +6695,7 @@ static BattleUnitSetup btlparty_jon_jon_71_05_off_1[] = {
         battle_item_wanwan, // itemDropTable
     },
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_jon_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6726,7 +6727,7 @@ static BattleGroupSetup btlgrp_jon_jon_71_05_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_71_05_off_2[] = {
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_jon_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6736,7 +6737,7 @@ static BattleUnitSetup btlparty_jon_jon_71_05_off_2[] = {
         battle_item_wanwan, // itemDropTable
     },
     {
-        &unit_togenoko_ace, // unitKindParams
+        AP_STUB_jon_unit_togenoko_ace, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6746,7 +6747,7 @@ static BattleUnitSetup btlparty_jon_jon_71_05_off_2[] = {
         battle_item_togenoko_ace, // itemDropTable
     },
     {
-        &unit_togenoko_ace, // unitKindParams
+        AP_STUB_jon_unit_togenoko_ace, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6778,7 +6779,7 @@ static BattleGroupSetup btlgrp_jon_jon_71_05_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_71_05_off_3[] = {
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_jon_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6788,7 +6789,7 @@ static BattleUnitSetup btlparty_jon_jon_71_05_off_3[] = {
         battle_item_wanwan, // itemDropTable
     },
     {
-        &unit_wanwan, // unitKindParams
+        AP_STUB_jon_unit_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6798,7 +6799,7 @@ static BattleUnitSetup btlparty_jon_jon_71_05_off_3[] = {
         battle_item_wanwan, // itemDropTable
     },
     {
-        &unit_mahorn, // unitKindParams
+        AP_STUB_jon_unit_mahorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6827,7 +6828,7 @@ static BattleGroupSetup btlgrp_jon_jon_71_05_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_81, in the Pit of 100 Trials, floors 81, 86: Spunia x4. */
 static BattleUnitSetup btlparty_jon_jon_81_01_off_1[] = {
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6837,7 +6838,7 @@ static BattleUnitSetup btlparty_jon_jon_81_01_off_1[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6847,7 +6848,7 @@ static BattleUnitSetup btlparty_jon_jon_81_01_off_1[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -6857,7 +6858,7 @@ static BattleUnitSetup btlparty_jon_jon_81_01_off_1[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -6889,7 +6890,7 @@ static BattleGroupSetup btlgrp_jon_jon_81_01_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_81_01_off_2[] = {
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6899,7 +6900,7 @@ static BattleUnitSetup btlparty_jon_jon_81_01_off_2[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_churantalar, // unitKindParams
+        AP_STUB_jon_unit_churantalar, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6909,7 +6910,7 @@ static BattleUnitSetup btlparty_jon_jon_81_01_off_2[] = {
         battle_item_churantalar, // itemDropTable
     },
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6919,7 +6920,7 @@ static BattleUnitSetup btlparty_jon_jon_81_01_off_2[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_churantalar, // unitKindParams
+        AP_STUB_jon_unit_churantalar, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6951,7 +6952,7 @@ static BattleGroupSetup btlgrp_jon_jon_81_01_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_81_01_off_3[] = {
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6961,7 +6962,7 @@ static BattleUnitSetup btlparty_jon_jon_81_01_off_3[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_pakkun_flower, // unitKindParams
+        AP_STUB_jon_unit_pakkun_flower, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -6971,7 +6972,7 @@ static BattleUnitSetup btlparty_jon_jon_81_01_off_3[] = {
         battle_item_pakkun_flower, // itemDropTable
     },
     {
-        &unit_yamitogedaruma, // unitKindParams
+        AP_STUB_jon_unit_yamitogedaruma, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7000,7 +7001,7 @@ static BattleGroupSetup btlgrp_jon_jon_81_01_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_82, in the Pit of 100 Trials, floors 82, 87: Dark Bristle x2. */
 static BattleUnitSetup btlparty_jon_jon_81_02_off_1[] = {
     {
-        &unit_yamitogedaruma, // unitKindParams
+        AP_STUB_jon_unit_yamitogedaruma, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7010,7 +7011,7 @@ static BattleUnitSetup btlparty_jon_jon_81_02_off_1[] = {
         battle_item_yamitogedaruma, // itemDropTable
     },
     {
-        &unit_yamitogedaruma, // unitKindParams
+        AP_STUB_jon_unit_yamitogedaruma, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7042,7 +7043,7 @@ static BattleGroupSetup btlgrp_jon_jon_81_02_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_81_02_off_2[] = {
     {
-        &unit_yamitogedaruma, // unitKindParams
+        AP_STUB_jon_unit_yamitogedaruma, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7052,7 +7053,7 @@ static BattleUnitSetup btlparty_jon_jon_81_02_off_2[] = {
         battle_item_yamitogedaruma, // itemDropTable
     },
     {
-        &unit_churantalar, // unitKindParams
+        AP_STUB_jon_unit_churantalar, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7062,7 +7063,7 @@ static BattleUnitSetup btlparty_jon_jon_81_02_off_2[] = {
         battle_item_churantalar, // itemDropTable
     },
     {
-        &unit_churantalar, // unitKindParams
+        AP_STUB_jon_unit_churantalar, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7072,7 +7073,7 @@ static BattleUnitSetup btlparty_jon_jon_81_02_off_2[] = {
         battle_item_churantalar, // itemDropTable
     },
     {
-        &unit_churantalar, // unitKindParams
+        AP_STUB_jon_unit_churantalar, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -7104,7 +7105,7 @@ static BattleGroupSetup btlgrp_jon_jon_81_02_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_81_02_off_3[] = {
     {
-        &unit_yamitogedaruma, // unitKindParams
+        AP_STUB_jon_unit_yamitogedaruma, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7114,7 +7115,7 @@ static BattleUnitSetup btlparty_jon_jon_81_02_off_3[] = {
         battle_item_yamitogedaruma, // itemDropTable
     },
     {
-        &unit_yamitogedaruma, // unitKindParams
+        AP_STUB_jon_unit_yamitogedaruma, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7124,7 +7125,7 @@ static BattleUnitSetup btlparty_jon_jon_81_02_off_3[] = {
         battle_item_yamitogedaruma, // itemDropTable
     },
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7153,7 +7154,7 @@ static BattleGroupSetup btlgrp_jon_jon_81_02_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_83, in the Pit of 100 Trials, floors 83, 88: Arantula x4. */
 static BattleUnitSetup btlparty_jon_jon_81_03_off_1[] = {
     {
-        &unit_churantalar, // unitKindParams
+        AP_STUB_jon_unit_churantalar, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7163,7 +7164,7 @@ static BattleUnitSetup btlparty_jon_jon_81_03_off_1[] = {
         battle_item_churantalar, // itemDropTable
     },
     {
-        &unit_churantalar, // unitKindParams
+        AP_STUB_jon_unit_churantalar, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7173,7 +7174,7 @@ static BattleUnitSetup btlparty_jon_jon_81_03_off_1[] = {
         battle_item_churantalar, // itemDropTable
     },
     {
-        &unit_churantalar, // unitKindParams
+        AP_STUB_jon_unit_churantalar, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7183,7 +7184,7 @@ static BattleUnitSetup btlparty_jon_jon_81_03_off_1[] = {
         battle_item_churantalar, // itemDropTable
     },
     {
-        &unit_churantalar, // unitKindParams
+        AP_STUB_jon_unit_churantalar, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -7215,7 +7216,7 @@ static BattleGroupSetup btlgrp_jon_jon_81_03_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_81_03_off_2[] = {
     {
-        &unit_churantalar, // unitKindParams
+        AP_STUB_jon_unit_churantalar, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7225,7 +7226,7 @@ static BattleUnitSetup btlparty_jon_jon_81_03_off_2[] = {
         battle_item_churantalar, // itemDropTable
     },
     {
-        &unit_pakkun_flower, // unitKindParams
+        AP_STUB_jon_unit_pakkun_flower, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7235,7 +7236,7 @@ static BattleUnitSetup btlparty_jon_jon_81_03_off_2[] = {
         battle_item_pakkun_flower, // itemDropTable
     },
     {
-        &unit_churantalar, // unitKindParams
+        AP_STUB_jon_unit_churantalar, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7267,7 +7268,7 @@ static BattleGroupSetup btlgrp_jon_jon_81_03_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_81_03_off_3[] = {
     {
-        &unit_churantalar, // unitKindParams
+        AP_STUB_jon_unit_churantalar, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7277,7 +7278,7 @@ static BattleUnitSetup btlparty_jon_jon_81_03_off_3[] = {
         battle_item_churantalar, // itemDropTable
     },
     {
-        &unit_churantalar, // unitKindParams
+        AP_STUB_jon_unit_churantalar, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7287,7 +7288,7 @@ static BattleUnitSetup btlparty_jon_jon_81_03_off_3[] = {
         battle_item_churantalar, // itemDropTable
     },
     {
-        &unit_yamitogedaruma, // unitKindParams
+        AP_STUB_jon_unit_yamitogedaruma, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7316,7 +7317,7 @@ static BattleGroupSetup btlgrp_jon_jon_81_03_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_84, in the Pit of 100 Trials, floors 84, 89: Piranha Plant x4. */
 static BattleUnitSetup btlparty_jon_jon_81_04_off_1[] = {
     {
-        &unit_pakkun_flower, // unitKindParams
+        AP_STUB_jon_unit_pakkun_flower, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7326,7 +7327,7 @@ static BattleUnitSetup btlparty_jon_jon_81_04_off_1[] = {
         battle_item_pakkun_flower, // itemDropTable
     },
     {
-        &unit_pakkun_flower, // unitKindParams
+        AP_STUB_jon_unit_pakkun_flower, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7336,7 +7337,7 @@ static BattleUnitSetup btlparty_jon_jon_81_04_off_1[] = {
         battle_item_pakkun_flower, // itemDropTable
     },
     {
-        &unit_pakkun_flower, // unitKindParams
+        AP_STUB_jon_unit_pakkun_flower, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7346,7 +7347,7 @@ static BattleUnitSetup btlparty_jon_jon_81_04_off_1[] = {
         battle_item_pakkun_flower, // itemDropTable
     },
     {
-        &unit_pakkun_flower, // unitKindParams
+        AP_STUB_jon_unit_pakkun_flower, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7378,7 +7379,7 @@ static BattleGroupSetup btlgrp_jon_jon_81_04_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_81_04_off_2[] = {
     {
-        &unit_pakkun_flower, // unitKindParams
+        AP_STUB_jon_unit_pakkun_flower, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7388,7 +7389,7 @@ static BattleUnitSetup btlparty_jon_jon_81_04_off_2[] = {
         battle_item_pakkun_flower, // itemDropTable
     },
     {
-        &unit_yamitogedaruma, // unitKindParams
+        AP_STUB_jon_unit_yamitogedaruma, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7398,7 +7399,7 @@ static BattleUnitSetup btlparty_jon_jon_81_04_off_2[] = {
         battle_item_yamitogedaruma, // itemDropTable
     },
     {
-        &unit_pakkun_flower, // unitKindParams
+        AP_STUB_jon_unit_pakkun_flower, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7430,7 +7431,7 @@ static BattleGroupSetup btlgrp_jon_jon_81_04_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_81_04_off_3[] = {
     {
-        &unit_pakkun_flower, // unitKindParams
+        AP_STUB_jon_unit_pakkun_flower, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7440,7 +7441,7 @@ static BattleUnitSetup btlparty_jon_jon_81_04_off_3[] = {
         battle_item_pakkun_flower, // itemDropTable
     },
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7450,7 +7451,7 @@ static BattleUnitSetup btlparty_jon_jon_81_04_off_3[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -7460,7 +7461,7 @@ static BattleUnitSetup btlparty_jon_jon_81_04_off_3[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -7489,7 +7490,7 @@ static BattleGroupSetup btlgrp_jon_jon_81_04_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_85, in the Pit of 100 Trials, floors 85, 90: Spunia x4. */
 static BattleUnitSetup btlparty_jon_jon_81_05_off_1[] = {
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7499,7 +7500,7 @@ static BattleUnitSetup btlparty_jon_jon_81_05_off_1[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7509,7 +7510,7 @@ static BattleUnitSetup btlparty_jon_jon_81_05_off_1[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -7519,7 +7520,7 @@ static BattleUnitSetup btlparty_jon_jon_81_05_off_1[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -7548,7 +7549,7 @@ static BattleGroupSetup btlgrp_jon_jon_81_05_off_1 = {
 /** Enemy lineup of formation 2 of BTLNO_JON_85, in the Pit of 100 Trials, floors 85, 90: Spunia x3. */
 static BattleUnitSetup btlparty_jon_jon_81_05_off_2[] = {
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7558,7 +7559,7 @@ static BattleUnitSetup btlparty_jon_jon_81_05_off_2[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7568,7 +7569,7 @@ static BattleUnitSetup btlparty_jon_jon_81_05_off_2[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -7597,7 +7598,7 @@ static BattleGroupSetup btlgrp_jon_jon_81_05_off_2 = {
 /** Enemy lineup of formation 3 of BTLNO_JON_85, in the Pit of 100 Trials, floors 85, 90: Spunia x5. */
 static BattleUnitSetup btlparty_jon_jon_81_05_off_3[] = {
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7607,7 +7608,7 @@ static BattleUnitSetup btlparty_jon_jon_81_05_off_3[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7617,7 +7618,7 @@ static BattleUnitSetup btlparty_jon_jon_81_05_off_3[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7627,7 +7628,7 @@ static BattleUnitSetup btlparty_jon_jon_81_05_off_3[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -7637,7 +7638,7 @@ static BattleUnitSetup btlparty_jon_jon_81_05_off_3[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_jon_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7669,7 +7670,7 @@ static BattleGroupSetup btlgrp_jon_jon_81_05_off_3 = {
  */
 static BattleUnitSetup btlparty_jon_jon_91_01_off_1[] = {
     {
-        &unit_mahorn_custom, // unitKindParams
+        AP_STUB_jon_unit_mahorn_custom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7679,7 +7680,7 @@ static BattleUnitSetup btlparty_jon_jon_91_01_off_1[] = {
         battle_item_mahorn_custom, // itemDropTable
     },
     {
-        &unit_mahorn_custom, // unitKindParams
+        AP_STUB_jon_unit_mahorn_custom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7689,7 +7690,7 @@ static BattleUnitSetup btlparty_jon_jon_91_01_off_1[] = {
         battle_item_mahorn_custom, // itemDropTable
     },
     {
-        &unit_mahorn_custom, // unitKindParams
+        AP_STUB_jon_unit_mahorn_custom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7699,7 +7700,7 @@ static BattleUnitSetup btlparty_jon_jon_91_01_off_1[] = {
         battle_item_mahorn_custom, // itemDropTable
     },
     {
-        &unit_mahorn_custom, // unitKindParams
+        AP_STUB_jon_unit_mahorn_custom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7709,7 +7710,7 @@ static BattleUnitSetup btlparty_jon_jon_91_01_off_1[] = {
         battle_item_mahorn_custom, // itemDropTable
     },
     {
-        &unit_mahorn_custom, // unitKindParams
+        AP_STUB_jon_unit_mahorn_custom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7741,7 +7742,7 @@ static BattleGroupSetup btlgrp_jon_jon_91_01_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_91_01_off_2[] = {
     {
-        &unit_mahorn_custom, // unitKindParams
+        AP_STUB_jon_unit_mahorn_custom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7751,7 +7752,7 @@ static BattleUnitSetup btlparty_jon_jon_91_01_off_2[] = {
         battle_item_mahorn_custom, // itemDropTable
     },
     {
-        &unit_dokugassun, // unitKindParams
+        AP_STUB_jon_unit_dokugassun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7761,7 +7762,7 @@ static BattleUnitSetup btlparty_jon_jon_91_01_off_2[] = {
         battle_item_dokugassun, // itemDropTable
     },
     {
-        &unit_dokugassun, // unitKindParams
+        AP_STUB_jon_unit_dokugassun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7793,7 +7794,7 @@ static BattleGroupSetup btlgrp_jon_jon_91_01_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_91_01_off_3[] = {
     {
-        &unit_mahorn_custom, // unitKindParams
+        AP_STUB_jon_unit_mahorn_custom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7803,7 +7804,7 @@ static BattleUnitSetup btlparty_jon_jon_91_01_off_3[] = {
         battle_item_mahorn_custom, // itemDropTable
     },
     {
-        &unit_mahorn_custom, // unitKindParams
+        AP_STUB_jon_unit_mahorn_custom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7813,7 +7814,7 @@ static BattleUnitSetup btlparty_jon_jon_91_01_off_3[] = {
         battle_item_mahorn_custom, // itemDropTable
     },
     {
-        &unit_basabasa_green, // unitKindParams
+        AP_STUB_jon_unit_basabasa_green, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7842,7 +7843,7 @@ static BattleGroupSetup btlgrp_jon_jon_91_01_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_92, in the Pit of 100 Trials, floors 92, 96: Poison Puff x4. */
 static BattleUnitSetup btlparty_jon_jon_91_02_off_1[] = {
     {
-        &unit_dokugassun, // unitKindParams
+        AP_STUB_jon_unit_dokugassun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7852,7 +7853,7 @@ static BattleUnitSetup btlparty_jon_jon_91_02_off_1[] = {
         battle_item_dokugassun, // itemDropTable
     },
     {
-        &unit_dokugassun, // unitKindParams
+        AP_STUB_jon_unit_dokugassun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7862,7 +7863,7 @@ static BattleUnitSetup btlparty_jon_jon_91_02_off_1[] = {
         battle_item_dokugassun, // itemDropTable
     },
     {
-        &unit_dokugassun, // unitKindParams
+        AP_STUB_jon_unit_dokugassun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -7872,7 +7873,7 @@ static BattleUnitSetup btlparty_jon_jon_91_02_off_1[] = {
         battle_item_dokugassun, // itemDropTable
     },
     {
-        &unit_dokugassun, // unitKindParams
+        AP_STUB_jon_unit_dokugassun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7904,7 +7905,7 @@ static BattleGroupSetup btlgrp_jon_jon_91_02_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_91_02_off_2[] = {
     {
-        &unit_dokugassun, // unitKindParams
+        AP_STUB_jon_unit_dokugassun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7914,7 +7915,7 @@ static BattleUnitSetup btlparty_jon_jon_91_02_off_2[] = {
         battle_item_dokugassun, // itemDropTable
     },
     {
-        &unit_dokugassun, // unitKindParams
+        AP_STUB_jon_unit_dokugassun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7924,7 +7925,7 @@ static BattleUnitSetup btlparty_jon_jon_91_02_off_2[] = {
         battle_item_dokugassun, // itemDropTable
     },
     {
-        &unit_dokugassun, // unitKindParams
+        AP_STUB_jon_unit_dokugassun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -7934,7 +7935,7 @@ static BattleUnitSetup btlparty_jon_jon_91_02_off_2[] = {
         battle_item_dokugassun, // itemDropTable
     },
     {
-        &unit_giant_bomb, // unitKindParams
+        AP_STUB_jon_unit_giant_bomb, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7966,7 +7967,7 @@ static BattleGroupSetup btlgrp_jon_jon_91_02_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_91_02_off_3[] = {
     {
-        &unit_dokugassun, // unitKindParams
+        AP_STUB_jon_unit_dokugassun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7976,7 +7977,7 @@ static BattleUnitSetup btlparty_jon_jon_91_02_off_3[] = {
         battle_item_dokugassun, // itemDropTable
     },
     {
-        &unit_basabasa_green, // unitKindParams
+        AP_STUB_jon_unit_basabasa_green, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7986,7 +7987,7 @@ static BattleUnitSetup btlparty_jon_jon_91_02_off_3[] = {
         battle_item_basabasa_green, // itemDropTable
     },
     {
-        &unit_dokugassun, // unitKindParams
+        AP_STUB_jon_unit_dokugassun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -7996,7 +7997,7 @@ static BattleUnitSetup btlparty_jon_jon_91_02_off_3[] = {
         battle_item_dokugassun, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8025,7 +8026,7 @@ static BattleGroupSetup btlgrp_jon_jon_91_02_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_93, in the Pit of 100 Trials, floors 93, 97: Bob-ulk x4. */
 static BattleUnitSetup btlparty_jon_jon_91_03_off_1[] = {
     {
-        &unit_giant_bomb, // unitKindParams
+        AP_STUB_jon_unit_giant_bomb, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8035,7 +8036,7 @@ static BattleUnitSetup btlparty_jon_jon_91_03_off_1[] = {
         battle_item_giant_bomb, // itemDropTable
     },
     {
-        &unit_giant_bomb, // unitKindParams
+        AP_STUB_jon_unit_giant_bomb, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8045,7 +8046,7 @@ static BattleUnitSetup btlparty_jon_jon_91_03_off_1[] = {
         battle_item_giant_bomb, // itemDropTable
     },
     {
-        &unit_giant_bomb, // unitKindParams
+        AP_STUB_jon_unit_giant_bomb, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -8055,7 +8056,7 @@ static BattleUnitSetup btlparty_jon_jon_91_03_off_1[] = {
         battle_item_giant_bomb, // itemDropTable
     },
     {
-        &unit_giant_bomb, // unitKindParams
+        AP_STUB_jon_unit_giant_bomb, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8087,7 +8088,7 @@ static BattleGroupSetup btlgrp_jon_jon_91_03_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_91_03_off_2[] = {
     {
-        &unit_giant_bomb, // unitKindParams
+        AP_STUB_jon_unit_giant_bomb, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8097,7 +8098,7 @@ static BattleUnitSetup btlparty_jon_jon_91_03_off_2[] = {
         battle_item_giant_bomb, // itemDropTable
     },
     {
-        &unit_giant_bomb, // unitKindParams
+        AP_STUB_jon_unit_giant_bomb, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8107,7 +8108,7 @@ static BattleUnitSetup btlparty_jon_jon_91_03_off_2[] = {
         battle_item_giant_bomb, // itemDropTable
     },
     {
-        &unit_mahorn_custom, // unitKindParams
+        AP_STUB_jon_unit_mahorn_custom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8139,7 +8140,7 @@ static BattleGroupSetup btlgrp_jon_jon_91_03_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_91_03_off_3[] = {
     {
-        &unit_giant_bomb, // unitKindParams
+        AP_STUB_jon_unit_giant_bomb, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8149,7 +8150,7 @@ static BattleUnitSetup btlparty_jon_jon_91_03_off_3[] = {
         battle_item_giant_bomb, // itemDropTable
     },
     {
-        &unit_giant_bomb, // unitKindParams
+        AP_STUB_jon_unit_giant_bomb, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8159,7 +8160,7 @@ static BattleUnitSetup btlparty_jon_jon_91_03_off_3[] = {
         battle_item_giant_bomb, // itemDropTable
     },
     {
-        &unit_giant_bomb, // unitKindParams
+        AP_STUB_jon_unit_giant_bomb, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -8169,7 +8170,7 @@ static BattleUnitSetup btlparty_jon_jon_91_03_off_3[] = {
         battle_item_giant_bomb, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8198,7 +8199,7 @@ static BattleGroupSetup btlgrp_jon_jon_91_03_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_JON_94, in the Pit of 100 Trials, floors 94, 98: Swampire x5. */
 static BattleUnitSetup btlparty_jon_jon_91_04_off_1[] = {
     {
-        &unit_basabasa_green, // unitKindParams
+        AP_STUB_jon_unit_basabasa_green, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8208,7 +8209,7 @@ static BattleUnitSetup btlparty_jon_jon_91_04_off_1[] = {
         battle_item_basabasa_green, // itemDropTable
     },
     {
-        &unit_basabasa_green, // unitKindParams
+        AP_STUB_jon_unit_basabasa_green, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8218,7 +8219,7 @@ static BattleUnitSetup btlparty_jon_jon_91_04_off_1[] = {
         battle_item_basabasa_green, // itemDropTable
     },
     {
-        &unit_basabasa_green, // unitKindParams
+        AP_STUB_jon_unit_basabasa_green, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8228,7 +8229,7 @@ static BattleUnitSetup btlparty_jon_jon_91_04_off_1[] = {
         battle_item_basabasa_green, // itemDropTable
     },
     {
-        &unit_basabasa_green, // unitKindParams
+        AP_STUB_jon_unit_basabasa_green, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8238,7 +8239,7 @@ static BattleUnitSetup btlparty_jon_jon_91_04_off_1[] = {
         battle_item_basabasa_green, // itemDropTable
     },
     {
-        &unit_basabasa_green, // unitKindParams
+        AP_STUB_jon_unit_basabasa_green, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8270,7 +8271,7 @@ static BattleGroupSetup btlgrp_jon_jon_91_04_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_91_04_off_2[] = {
     {
-        &unit_basabasa_green, // unitKindParams
+        AP_STUB_jon_unit_basabasa_green, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8280,7 +8281,7 @@ static BattleUnitSetup btlparty_jon_jon_91_04_off_2[] = {
         battle_item_basabasa_green, // itemDropTable
     },
     {
-        &unit_dokugassun, // unitKindParams
+        AP_STUB_jon_unit_dokugassun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8290,7 +8291,7 @@ static BattleUnitSetup btlparty_jon_jon_91_04_off_2[] = {
         battle_item_dokugassun, // itemDropTable
     },
     {
-        &unit_dokugassun, // unitKindParams
+        AP_STUB_jon_unit_dokugassun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8322,7 +8323,7 @@ static BattleGroupSetup btlgrp_jon_jon_91_04_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_91_04_off_3[] = {
     {
-        &unit_basabasa_green, // unitKindParams
+        AP_STUB_jon_unit_basabasa_green, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8332,7 +8333,7 @@ static BattleUnitSetup btlparty_jon_jon_91_04_off_3[] = {
         battle_item_basabasa_green, // itemDropTable
     },
     {
-        &unit_mahorn_custom, // unitKindParams
+        AP_STUB_jon_unit_mahorn_custom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8342,7 +8343,7 @@ static BattleUnitSetup btlparty_jon_jon_91_04_off_3[] = {
         battle_item_mahorn_custom, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8352,7 +8353,7 @@ static BattleUnitSetup btlparty_jon_jon_91_04_off_3[] = {
         battle_item_twinkling_pansy, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8383,7 +8384,7 @@ static BattleGroupSetup btlgrp_jon_jon_91_04_off_3 = {
  */
 static BattleUnitSetup btlparty_jon_jon_91_05_off_1[] = {
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8393,7 +8394,7 @@ static BattleUnitSetup btlparty_jon_jon_91_05_off_1[] = {
         battle_item_twinkling_pansy, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8403,7 +8404,7 @@ static BattleUnitSetup btlparty_jon_jon_91_05_off_1[] = {
         battle_item_twinkling_pansy, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -8413,7 +8414,7 @@ static BattleUnitSetup btlparty_jon_jon_91_05_off_1[] = {
         battle_item_twinkling_pansy, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -8423,7 +8424,7 @@ static BattleUnitSetup btlparty_jon_jon_91_05_off_1[] = {
         battle_item_twinkling_pansy, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -8454,7 +8455,7 @@ static BattleGroupSetup btlgrp_jon_jon_91_05_off_1 = {
  */
 static BattleUnitSetup btlparty_jon_jon_91_05_off_2[] = {
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8464,7 +8465,7 @@ static BattleUnitSetup btlparty_jon_jon_91_05_off_2[] = {
         battle_item_twinkling_pansy, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8474,7 +8475,7 @@ static BattleUnitSetup btlparty_jon_jon_91_05_off_2[] = {
         battle_item_twinkling_pansy, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -8484,7 +8485,7 @@ static BattleUnitSetup btlparty_jon_jon_91_05_off_2[] = {
         battle_item_twinkling_pansy, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -8494,7 +8495,7 @@ static BattleUnitSetup btlparty_jon_jon_91_05_off_2[] = {
         battle_item_twinkling_pansy, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -8525,7 +8526,7 @@ static BattleGroupSetup btlgrp_jon_jon_91_05_off_2 = {
  */
 static BattleUnitSetup btlparty_jon_jon_91_05_off_3[] = {
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8535,7 +8536,7 @@ static BattleUnitSetup btlparty_jon_jon_91_05_off_3[] = {
         battle_item_twinkling_pansy, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -8545,7 +8546,7 @@ static BattleUnitSetup btlparty_jon_jon_91_05_off_3[] = {
         battle_item_twinkling_pansy, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -8555,7 +8556,7 @@ static BattleUnitSetup btlparty_jon_jon_91_05_off_3[] = {
         battle_item_twinkling_pansy, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -8565,7 +8566,7 @@ static BattleUnitSetup btlparty_jon_jon_91_05_off_3[] = {
         battle_item_twinkling_pansy, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_jon_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -9788,3 +9789,171 @@ NpcTerritoryInfo btl_jon_setup_no_tbl[] = {
     {"BTLNO_JON_100_ZONBABA", 51},
     {0},
 };
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "jon_ap.h"
+
+static BattleGroupSetup* const ap_groups[] = {
+    &btlgrp_jon_jon_01_01_off_1,
+    &btlgrp_jon_jon_01_01_off_2,
+    &btlgrp_jon_jon_01_01_off_3,
+    &btlgrp_jon_jon_01_02_off_1,
+    &btlgrp_jon_jon_01_02_off_2,
+    &btlgrp_jon_jon_01_02_off_3,
+    &btlgrp_jon_jon_01_03_off_1,
+    &btlgrp_jon_jon_01_03_off_2,
+    &btlgrp_jon_jon_01_03_off_3,
+    &btlgrp_jon_jon_01_04_off_1,
+    &btlgrp_jon_jon_01_04_off_2,
+    &btlgrp_jon_jon_01_04_off_3,
+    &btlgrp_jon_jon_01_05_off_1,
+    &btlgrp_jon_jon_01_05_off_2,
+    &btlgrp_jon_jon_01_05_off_3,
+    &btlgrp_jon_jon_11_01_off_1,
+    &btlgrp_jon_jon_11_01_off_2,
+    &btlgrp_jon_jon_11_01_off_3,
+    &btlgrp_jon_jon_11_02_off_1,
+    &btlgrp_jon_jon_11_02_off_2,
+    &btlgrp_jon_jon_11_02_off_3,
+    &btlgrp_jon_jon_11_03_off_1,
+    &btlgrp_jon_jon_11_03_off_2,
+    &btlgrp_jon_jon_11_03_off_3,
+    &btlgrp_jon_jon_11_04_off_1,
+    &btlgrp_jon_jon_11_04_off_2,
+    &btlgrp_jon_jon_11_04_off_3,
+    &btlgrp_jon_jon_11_05_off_1,
+    &btlgrp_jon_jon_11_05_off_2,
+    &btlgrp_jon_jon_11_05_off_3,
+    &btlgrp_jon_jon_21_01_off_1,
+    &btlgrp_jon_jon_21_01_off_2,
+    &btlgrp_jon_jon_21_01_off_3,
+    &btlgrp_jon_jon_21_02_off_1,
+    &btlgrp_jon_jon_21_02_off_2,
+    &btlgrp_jon_jon_21_02_off_3,
+    &btlgrp_jon_jon_21_03_off_1,
+    &btlgrp_jon_jon_21_03_off_2,
+    &btlgrp_jon_jon_21_03_off_3,
+    &btlgrp_jon_jon_21_04_off_1,
+    &btlgrp_jon_jon_21_04_off_2,
+    &btlgrp_jon_jon_21_04_off_3,
+    &btlgrp_jon_jon_21_05_off_1,
+    &btlgrp_jon_jon_21_05_off_2,
+    &btlgrp_jon_jon_21_05_off_3,
+    &btlgrp_jon_jon_31_01_off_1,
+    &btlgrp_jon_jon_31_01_off_2,
+    &btlgrp_jon_jon_31_01_off_3,
+    &btlgrp_jon_jon_31_02_off_1,
+    &btlgrp_jon_jon_31_02_off_2,
+    &btlgrp_jon_jon_31_02_off_3,
+    &btlgrp_jon_jon_31_03_off_1,
+    &btlgrp_jon_jon_31_03_off_2,
+    &btlgrp_jon_jon_31_03_off_3,
+    &btlgrp_jon_jon_31_04_off_1,
+    &btlgrp_jon_jon_31_04_off_2,
+    &btlgrp_jon_jon_31_04_off_3,
+    &btlgrp_jon_jon_31_05_off_1,
+    &btlgrp_jon_jon_31_05_off_2,
+    &btlgrp_jon_jon_31_05_off_3,
+    &btlgrp_jon_jon_41_01_off_1,
+    &btlgrp_jon_jon_41_01_off_2,
+    &btlgrp_jon_jon_41_01_off_3,
+    &btlgrp_jon_jon_41_02_off_1,
+    &btlgrp_jon_jon_41_02_off_2,
+    &btlgrp_jon_jon_41_02_off_3,
+    &btlgrp_jon_jon_41_03_off_1,
+    &btlgrp_jon_jon_41_03_off_2,
+    &btlgrp_jon_jon_41_03_off_3,
+    &btlgrp_jon_jon_41_04_off_1,
+    &btlgrp_jon_jon_41_04_off_2,
+    &btlgrp_jon_jon_41_04_off_3,
+    &btlgrp_jon_jon_41_05_off_1,
+    &btlgrp_jon_jon_41_05_off_2,
+    &btlgrp_jon_jon_41_05_off_3,
+    &btlgrp_jon_jon_51_01_off_1,
+    &btlgrp_jon_jon_51_01_off_2,
+    &btlgrp_jon_jon_51_01_off_3,
+    &btlgrp_jon_jon_51_02_off_1,
+    &btlgrp_jon_jon_51_02_off_2,
+    &btlgrp_jon_jon_51_02_off_3,
+    &btlgrp_jon_jon_51_03_off_1,
+    &btlgrp_jon_jon_51_03_off_2,
+    &btlgrp_jon_jon_51_03_off_3,
+    &btlgrp_jon_jon_51_04_off_1,
+    &btlgrp_jon_jon_51_04_off_2,
+    &btlgrp_jon_jon_51_04_off_3,
+    &btlgrp_jon_jon_51_05_off_1,
+    &btlgrp_jon_jon_51_05_off_2,
+    &btlgrp_jon_jon_51_05_off_3,
+    &btlgrp_jon_jon_61_01_off_1,
+    &btlgrp_jon_jon_61_01_off_2,
+    &btlgrp_jon_jon_61_01_off_3,
+    &btlgrp_jon_jon_61_02_off_1,
+    &btlgrp_jon_jon_61_02_off_2,
+    &btlgrp_jon_jon_61_02_off_3,
+    &btlgrp_jon_jon_61_03_off_1,
+    &btlgrp_jon_jon_61_03_off_2,
+    &btlgrp_jon_jon_61_03_off_3,
+    &btlgrp_jon_jon_61_04_off_1,
+    &btlgrp_jon_jon_61_04_off_2,
+    &btlgrp_jon_jon_61_04_off_3,
+    &btlgrp_jon_jon_61_05_off_1,
+    &btlgrp_jon_jon_61_05_off_2,
+    &btlgrp_jon_jon_61_05_off_3,
+    &btlgrp_jon_jon_71_01_off_1,
+    &btlgrp_jon_jon_71_01_off_2,
+    &btlgrp_jon_jon_71_01_off_3,
+    &btlgrp_jon_jon_71_02_off_1,
+    &btlgrp_jon_jon_71_02_off_2,
+    &btlgrp_jon_jon_71_02_off_3,
+    &btlgrp_jon_jon_71_03_off_1,
+    &btlgrp_jon_jon_71_03_off_2,
+    &btlgrp_jon_jon_71_03_off_3,
+    &btlgrp_jon_jon_71_04_off_1,
+    &btlgrp_jon_jon_71_04_off_2,
+    &btlgrp_jon_jon_71_04_off_3,
+    &btlgrp_jon_jon_71_05_off_1,
+    &btlgrp_jon_jon_71_05_off_2,
+    &btlgrp_jon_jon_71_05_off_3,
+    &btlgrp_jon_jon_81_01_off_1,
+    &btlgrp_jon_jon_81_01_off_2,
+    &btlgrp_jon_jon_81_01_off_3,
+    &btlgrp_jon_jon_81_02_off_1,
+    &btlgrp_jon_jon_81_02_off_2,
+    &btlgrp_jon_jon_81_02_off_3,
+    &btlgrp_jon_jon_81_03_off_1,
+    &btlgrp_jon_jon_81_03_off_2,
+    &btlgrp_jon_jon_81_03_off_3,
+    &btlgrp_jon_jon_81_04_off_1,
+    &btlgrp_jon_jon_81_04_off_2,
+    &btlgrp_jon_jon_81_04_off_3,
+    &btlgrp_jon_jon_81_05_off_1,
+    &btlgrp_jon_jon_81_05_off_2,
+    &btlgrp_jon_jon_81_05_off_3,
+    &btlgrp_jon_jon_91_01_off_1,
+    &btlgrp_jon_jon_91_01_off_2,
+    &btlgrp_jon_jon_91_01_off_3,
+    &btlgrp_jon_jon_91_02_off_1,
+    &btlgrp_jon_jon_91_02_off_2,
+    &btlgrp_jon_jon_91_02_off_3,
+    &btlgrp_jon_jon_91_03_off_1,
+    &btlgrp_jon_jon_91_03_off_2,
+    &btlgrp_jon_jon_91_03_off_3,
+    &btlgrp_jon_jon_91_04_off_1,
+    &btlgrp_jon_jon_91_04_off_2,
+    &btlgrp_jon_jon_91_04_off_3,
+    &btlgrp_jon_jon_91_05_off_1,
+    &btlgrp_jon_jon_91_05_off_2,
+    &btlgrp_jon_jon_91_05_off_3,
+};
+
+static BattleGroupSetup* const ap_boss_groups[] = {
+    &btlgrp_jon_jon_100_01_off_1,
+};
+
+static NpcBattleSelect* const ap_boss_setups[] = {
+    btlgrpsel_jon_btlno_jon_100_zonbaba_off,
+};
+
+const ApAreaGroups ap_jon_area_groups = {ap_groups, 164, 313, ap_boss_groups, ap_boss_setups, 8, 8};
+/* AP: end of battle groups */

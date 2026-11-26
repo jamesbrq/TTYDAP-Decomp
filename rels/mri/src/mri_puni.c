@@ -327,6 +327,13 @@ static void puniAnimation(PuniData* p, PunidrvPose* t) {
     s32 f;
     s32 ofs;
 
+    // AP: ordinary Punis use frame tables the entry event fills in asynchronously; skip the animation until
+    // this one's table exists (NPC-backed Punis use their own pose path). The mod's PuniAnimationReady.
+    if (!(p->flags & PUNI_FLAG_SCRIPT_CONTROL) && !(p->flags & 0x1E0)) {
+        if (Punigp == NULL || p->anim >= 10 || Punigp->anim[(p->flags & PUNI_FLAG_SPRITE_TOGE) ? 1 : 0].table[p->anim] == NULL) {
+            return;
+        }
+    }
     if (!(p->flags & PUNI_FLAG_SCRIPT_CONTROL)) {
     if (p->flags & (PUNI_FLAG_NPC_GUIDE | PUNI_FLAG_NPC_GUIDE_SISTER | PUNI_FLAG_NPC_CHIBI_TOGE | PUNI_FLAG_NPC_RIVAL)) {
         if (p->flags & PUNI_FLAG_NPC_GUIDE) {
@@ -2228,6 +2235,9 @@ static void puniModeParentpre(PuniData* p) {
     searchParent(p);
     p->mode = PUNI_MODE_PARENT;
     p->flags |= (PUNI_FLAG_IN_CHAIN | PUNI_FLAG_COLLIDE);
+    if (p->parent == NULL) {
+        p->parent = p; // AP: a Puni without a parent follows itself instead of crashing (the mod's bPuniParentHeal)
+    }
     PSVECSubtract(&p->parent->pos, &p->pos, &v);
     p->prevParentDist = p->parentDist = PSVECMag(&v);
     p->timer = 0;
@@ -2277,6 +2287,9 @@ static void puniModeParent(PuniData* p) {
         return;
     }
     flag = 0;
+    if (p->parent == NULL) {
+        p->parent = p; // AP: as in puniModeParentpre (the mod's bPuniParentHeal)
+    }
     PSVECSubtract(&p->parent->pos, &p->pos, &v);
     p->parentDist = PSVECMag(&v);
     if (!(bero_get_BeroEXEC() & BERO_EXEC_BUSY)) {
@@ -6867,7 +6880,7 @@ static USER_FUNC(puni_disp_info_sub) {
  * then keeps the spider NPCs registered as Puni targets, every frame.
  */
 EVT_BEGIN(puni_piders_check)
-    CALL(evt_seq_wait, SEQ_GAME)
+    RETURN
     LOOP(0)
         CALL(puni_piders_check_func)
         WAIT_FRAMES(1)
@@ -6881,7 +6894,7 @@ EVT_END()
  * and the counter is no longer needed.
  */
 EVT_BEGIN(puni_disp_info)
-    IF_INT_GREATER_OR_EQUAL(4124967296, 118)
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 17)
         RETURN
     END_IF
     LOOP(0)
@@ -7052,12 +7065,22 @@ EVT_END()
  */
 EVT_BEGIN(mri_puni_init)
     CALL_CHILD(mri_puni_init_dvd)
-    SWITCH(4124967296)
-        CASE_LESS(STG2_10_SECRET_ENTRANCE_REVEALED)
-            RETURN
-        CASE_GREATER_OR_EQUAL(STG9_00_EPILOGUE)
-            RETURN
-        CASE_EQUAL(STG8_15_GRODUS)
+    // AP: the mod's chapter-8 progress byte, except that re-entering the boss scene (mri_01 with
+    // GSW(1713) 9..10) after the Palace still creates its Punis (the subrel decided this when the
+    // area loaded)
+    SET_VALUE(LW(13), GSW(1708))
+    CALL(evt_sub_get_mapname, LW(14))
+    IF_STR_EQUAL(LW(14), STRING("mri_01"))
+        IF_INT_GREATER_OR_EQUAL(GSW(1713), 9)
+            IF_INT_LESS_OR_EQUAL(GSW(1713), 10)
+                SET_VALUE(LW(13), 0)
+            END_IF
+        END_IF
+    END_IF
+    SWITCH(LW(13))
+    CASE_GREATER_OR_EQUAL(19)
+    RETURN
+    CASE_EQUAL(16)
             CALL(evt_sub_get_mapname, LW(0))
             IF_STR_NOT_EQUAL(LW(0), STRING("mri_00"))
                 RETURN

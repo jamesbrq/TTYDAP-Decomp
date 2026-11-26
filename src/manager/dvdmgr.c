@@ -157,7 +157,7 @@ void DVDMgrMain(void) {
  * Opens a disc file into a free queue entry with the given read priority;
  * NULL if the file does not exist, the queue is full or DVDOpen fails.
  */
-DVDEntry* DVDMgrOpen(const char* path, u8 priority, u16 unknown) {
+DVDEntry* ap_vanilla_DVDMgrOpen(const char* path, u8 priority, u16 unknown) {
     DVDEntry* entry;
     int i;
 
@@ -193,6 +193,17 @@ DVDEntry* DVDMgrOpen(const char* path, u8 priority, u16 unknown) {
         return NULL;
     }
     return entry;
+}
+
+/** AP: the mod's hook on DVDMgrOpen (ap/dol_hooks.txt; set by the mod, NULL before). */
+DVDEntry* (*ap_hook_DVDMgrOpen)(const char* path, u8 priority, u16 unknown) = NULL;
+
+/** AP: the mod's hook when it is set (DVDMgrOpenHook), else the game's DVDMgrOpen (ap_vanilla_DVDMgrOpen). */
+DVDEntry* DVDMgrOpen(const char* path, u8 priority, u16 unknown) {
+    if (ap_hook_DVDMgrOpen != NULL) {
+        return ap_hook_DVDMgrOpen(path, priority, unknown);
+    }
+    return ap_vanilla_DVDMgrOpen(path, priority, unknown);
 }
 
 /**

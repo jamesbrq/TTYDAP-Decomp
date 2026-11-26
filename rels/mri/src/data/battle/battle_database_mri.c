@@ -12,6 +12,7 @@
 #include "driver/npcdrv.h"
 #include "evt/evt_map.h"
 #include "driver/mapdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 extern BattleUnitKind unit_barriern;
 
@@ -181,7 +182,7 @@ static BattleStageData mri_btlstage_data[] = {
 
 static BattleUnitSetup btlparty_mri_mri_01_01[] = {
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_mri_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -191,7 +192,7 @@ static BattleUnitSetup btlparty_mri_mri_01_01[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_mri_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -214,7 +215,7 @@ static BattleGroupSetup btlgrp_mri_mri_01_01 = {
 
 static BattleUnitSetup btlparty_mri_mri_04_01[] = {
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_mri_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -237,7 +238,7 @@ static BattleGroupSetup btlgrp_mri_mri_04_01 = {
 
 static BattleUnitSetup btlparty_mri_mri_05_01[] = {
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_mri_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -247,7 +248,7 @@ static BattleUnitSetup btlparty_mri_mri_05_01[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_mri_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -271,7 +272,7 @@ static BattleGroupSetup btlgrp_mri_mri_05_01 = {
 
 static BattleUnitSetup btlparty_mri_mri_06_2F_02[] = {
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_mri_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -281,7 +282,7 @@ static BattleUnitSetup btlparty_mri_mri_06_2F_02[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_mri_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -291,7 +292,7 @@ static BattleUnitSetup btlparty_mri_mri_06_2F_02[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_mri_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -315,7 +316,7 @@ static BattleGroupSetup btlgrp_mri_mri_06_2F_02 = {
 
 static BattleUnitSetup btlparty_mri_mri_06_2F_03[] = {
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_mri_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -325,7 +326,7 @@ static BattleUnitSetup btlparty_mri_mri_06_2F_03[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_mri_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -335,7 +336,7 @@ static BattleUnitSetup btlparty_mri_mri_06_2F_03[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_mri_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -345,7 +346,7 @@ static BattleUnitSetup btlparty_mri_mri_06_2F_03[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_mri_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -369,7 +370,7 @@ static BattleGroupSetup btlgrp_mri_mri_06_2F_03 = {
 
 static BattleUnitSetup btlparty_mri_mri_12_01[] = {
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_mri_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -379,7 +380,7 @@ static BattleUnitSetup btlparty_mri_mri_12_01[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_mri_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -403,7 +404,7 @@ static BattleGroupSetup btlgrp_mri_mri_12_01 = {
 
 static BattleUnitSetup btlparty_mri_mri_12_02[] = {
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_mri_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -413,7 +414,7 @@ static BattleUnitSetup btlparty_mri_mri_12_02[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_mri_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -423,7 +424,7 @@ static BattleUnitSetup btlparty_mri_mri_12_02[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_mri_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -433,7 +434,7 @@ static BattleUnitSetup btlparty_mri_mri_12_02[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_mri_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -457,7 +458,7 @@ static BattleGroupSetup btlgrp_mri_mri_12_02 = {
 
 static BattleUnitSetup btlparty_mri_mri_15_01[] = {
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_mri_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -467,7 +468,7 @@ static BattleUnitSetup btlparty_mri_mri_15_01[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_mri_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -490,7 +491,7 @@ static BattleGroupSetup btlgrp_mri_mri_15_01 = {
 
 static BattleUnitSetup btlparty_mri_mri_17_01[] = {
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_mri_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -500,7 +501,7 @@ static BattleUnitSetup btlparty_mri_mri_17_01[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_mri_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -524,7 +525,7 @@ static BattleGroupSetup btlgrp_mri_mri_17_01 = {
 
 static BattleUnitSetup btlparty_mri_mri_18_02[] = {
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_mri_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -534,7 +535,7 @@ static BattleUnitSetup btlparty_mri_mri_18_02[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_mri_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -544,7 +545,7 @@ static BattleUnitSetup btlparty_mri_mri_18_02[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_barriern, // unitKindParams
+        AP_STUB_mri_unit_barriern, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -568,7 +569,7 @@ static BattleGroupSetup btlgrp_mri_mri_18_02 = {
 
 static BattleUnitSetup btlparty_mri_mri_18_03[] = {
     {
-        &unit_barriern, // unitKindParams
+        AP_STUB_mri_unit_barriern, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -582,7 +583,7 @@ static BattleUnitSetup btlparty_mri_mri_18_03[] = {
         battle_item_barriern, // itemDropTable
     },
     {
-        &unit_barriern, // unitKindParams
+        AP_STUB_mri_unit_barriern, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -596,7 +597,7 @@ static BattleUnitSetup btlparty_mri_mri_18_03[] = {
         battle_item_barriern, // itemDropTable
     },
     {
-        &unit_barriern, // unitKindParams
+        AP_STUB_mri_unit_barriern, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -624,7 +625,7 @@ static BattleGroupSetup btlgrp_mri_mri_18_03 = {
 
 static BattleUnitSetup btlparty_mri_mri_19_01[] = {
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_mri_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -634,7 +635,7 @@ static BattleUnitSetup btlparty_mri_mri_19_01[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_mri_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -658,7 +659,7 @@ static BattleGroupSetup btlgrp_mri_mri_19_01 = {
 
 static BattleUnitSetup btlparty_mri_mri_19_02[] = {
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_mri_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -668,7 +669,7 @@ static BattleUnitSetup btlparty_mri_mri_19_02[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_mri_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -692,7 +693,7 @@ static BattleGroupSetup btlgrp_mri_mri_19_02 = {
 
 static BattleUnitSetup btlparty_mri_mri_19_04[] = {
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_mri_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -702,7 +703,7 @@ static BattleUnitSetup btlparty_mri_mri_19_04[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_mri_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -712,7 +713,7 @@ static BattleUnitSetup btlparty_mri_mri_19_04[] = {
         battle_item_piders, // itemDropTable
     },
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_mri_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -722,7 +723,7 @@ static BattleUnitSetup btlparty_mri_mri_19_04[] = {
         battle_item_monochrome__pakkun, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_mri_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -746,7 +747,7 @@ static BattleGroupSetup btlgrp_mri_mri_19_04 = {
 
 static BattleUnitSetup btlparty_mri_mri_20_02[] = {
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_mri_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -756,7 +757,7 @@ static BattleUnitSetup btlparty_mri_mri_20_02[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_barriern, // unitKindParams
+        AP_STUB_mri_unit_barriern, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -780,7 +781,7 @@ static BattleGroupSetup btlgrp_mri_mri_20_02 = {
 
 static BattleUnitSetup btlparty_mri_mri_20_03[] = {
     {
-        &unit_barriern, // unitKindParams
+        AP_STUB_mri_unit_barriern, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -794,7 +795,7 @@ static BattleUnitSetup btlparty_mri_mri_20_03[] = {
         battle_item_barriern, // itemDropTable
     },
     {
-        &unit_barriern, // unitKindParams
+        AP_STUB_mri_unit_barriern, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -804,7 +805,7 @@ static BattleUnitSetup btlparty_mri_mri_20_03[] = {
         battle_item_barriern, // itemDropTable
     },
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_mri_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -828,7 +829,7 @@ static BattleGroupSetup btlgrp_mri_mri_20_03 = {
 
 static BattleUnitSetup btlparty_mri_mri_mb[] = {
     {
-        &unit_boss_magnum_battender, // unitKindParams
+        AP_STUB_mri_unit_boss_magnum_battender, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1210,3 +1211,37 @@ EVT_BEGIN(stg_02_1_init_evt)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ueki"), MAP_OBJ_FLAG_HIDDEN)
     RETURN
 EVT_END()
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "mri_ap.h"
+
+static BattleGroupSetup* const ap_groups[] = {
+    &btlgrp_mri_mri_01_01,
+    &btlgrp_mri_mri_04_01,
+    &btlgrp_mri_mri_05_01,
+    &btlgrp_mri_mri_06_2F_02,
+    &btlgrp_mri_mri_06_2F_03,
+    &btlgrp_mri_mri_12_01,
+    &btlgrp_mri_mri_12_02,
+    &btlgrp_mri_mri_15_01,
+    &btlgrp_mri_mri_17_01,
+    &btlgrp_mri_mri_18_02,
+    &btlgrp_mri_mri_18_03,
+    &btlgrp_mri_mri_19_01,
+    &btlgrp_mri_mri_19_02,
+    &btlgrp_mri_mri_19_04,
+    &btlgrp_mri_mri_20_02,
+    &btlgrp_mri_mri_20_03,
+};
+
+static BattleGroupSetup* const ap_boss_groups[] = {
+    &btlgrp_mri_mri_mb,
+};
+
+static NpcBattleSelect* const ap_boss_setups[] = {
+    btlgrpsel_mri_btlno_mri_mb_off,
+};
+
+const ApAreaGroups ap_mri_area_groups = {ap_groups, 390, 405, ap_boss_groups, ap_boss_setups, 15, 15};
+/* AP: end of battle groups */

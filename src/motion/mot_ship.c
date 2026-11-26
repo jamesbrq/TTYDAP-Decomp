@@ -103,7 +103,12 @@ EVT_END()
 static f32 shipData[6] = {-0.05f, -0.7f, 0.02f, 0.02f, 2.0f, 0.01f};
 #endif
 
+#ifdef AP_MOD
+// AP: Mario's own boat in every colour; the mod recolours it to the emblem
+static const char* paper_ship[4] = {"p_hune", "p_hune", "p_hune", "p_hune"};
+#else
 static const char* paper_ship[4] = {"p_hune", "p_hune_g", "p_hune_y", "p_hune_v"};
+#endif
 
 s32 getHarborType(HitEntry* hit);
 s32 getHarborDir(HitEntry* hit);

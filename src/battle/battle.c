@@ -76,7 +76,7 @@ BOOL battleSeqEndCheck(void) {
  * records the info and initialises the battle subsystems (pad, action-command help, icons, action commands,
  * after-reaction queue, display, units, partner info, stage, audience, Bingo).
  */
-void BattleInit(FieldBattleInfo* info) {
+void ap_vanilla_BattleInit(FieldBattleInfo* info) {
     BattleWork* wp;
 #if VERSION == VERSION_JP
     wp = _battleWorkPointer = (BattleWork*)_mapAlloc(sizeof(BattleWork));
@@ -129,6 +129,18 @@ void BattleInit(FieldBattleInfo* info) {
     BattleBreakSlot_Init();
 }
 
+/** AP: the mod's hook on BattleInit (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_BattleInit)(FieldBattleInfo* info) = NULL;
+
+/** AP: the mod's hook when it is set (BattleInit_Hook), else the game's BattleInit (ap_vanilla_BattleInit). */
+void BattleInit(FieldBattleInfo* info) {
+    if (ap_hook_BattleInit != NULL) {
+        ap_hook_BattleInit(info);
+        return;
+    }
+    ap_vanilla_BattleInit(info);
+}
+
 /**
  * Runs one battle frame: removes units marked for deletion, then the pad, sequence, action-command,
  * stage object, icon, stage, help, audience, Bingo and display managers.
@@ -167,7 +179,7 @@ static BOOL BattleMain(void) {
  * Tears a battle down: deletes every unit, ends the icon, menu, stage, audience and Bingo subsystems,
  * frees the command submenu and BattleWork, and clears _battleWorkPointer.
  */
-void BattleEnd(void) {
+void ap_vanilla_BattleEnd(void) {
     BattleWork* wp = _battleWorkPointer;
     BattleUnit* unit;
     int i;
@@ -194,6 +206,18 @@ void BattleEnd(void) {
     BattleFree(wp);
 #endif
     _battleWorkPointer = NULL;
+}
+
+/** AP: the mod's hook on BattleEnd (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_BattleEnd)(void) = NULL;
+
+/** AP: the mod's hook when it is set (BattleEnd_Hook), else the game's BattleEnd (ap_vanilla_BattleEnd). */
+void BattleEnd(void) {
+    if (ap_hook_BattleEnd != NULL) {
+        ap_hook_BattleEnd();
+        return;
+    }
+    ap_vanilla_BattleEnd();
 }
 
 extern BattleUnitSetup entryunit_party[7];

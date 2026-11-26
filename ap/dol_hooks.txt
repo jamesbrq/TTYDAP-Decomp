@@ -1,0 +1,79 @@
+# DOL functions the AP mod hooks, as direct edits (ap/tools/dol_hooks.py).
+#
+# Each function F becomes: if ap_hook_F is set, call it, else the game's body (renamed ap_vanilla_F).
+# Where the mod used to install the hook (patch::hookFunction) it now sets ap_hook_F to its hook and
+# its trampoline to ap_vanilla_F (AP_DOL_HOOK, TTYDAP include/ap_dol_hooks.h), so each hook turns on
+# at the same moment as before and calls the game's code the same way.
+#
+# <target>  <the hook as the mod's patch::hookFunction call names it (last argument)>
+# target: a decomp global name, lst:<mod lst name> or apdol:<unit>__<symbol> (as AP_DOL in the mod)
+animPoseDrawMtx                              DrawHook
+evt_npc_setup                                SetupHook
+npcExecAllInitEvt                            ExecInitHook
+npcWaitAllInitEvtEnd                         WaitInitHook
+evt_npc_set_tribe                            TribeHook
+evt_npc_slave_entry                          SlaveHook
+evt_npc_set_anim                             AnimHook
+npcDelete                                    DeleteHook
+npcDeleteGroup                               DeleteGroupHook
+apdol:imgdrv__imgDisp                        moonImageDispHook
+apdol:imgdrv__imgDisp_ProjPlane              moonImagePlaneHook
+apdol:imgdrv__imgCapture_Prim                moonCaptureHook
+apdol:__GXSetTexCopySrc                      moonTexCopySrcHook
+apdol:pmario_sound__calc3D                   sfxSpatialParamsHook
+apdol:__battleAcMain_ShotTarget              shotTargetHook
+camMain                                      camMainHook
+marioGetStick                                marioGetStickHook
+dispDraw                                     dispDrawHook
+GXSetCullMode                                GXSetCullModeHook
+lst:test_kururing_mapdisp                    testKururingMapdispHook
+camShiftMain                                 camShiftMainHook
+lst:mot_plane                                motPlaneHook
+lst:mot_plane_post                           motPlanePostHook
+lst:mot_roll                                 motRollHook
+btlevtcmd_BtlStageObjSetRotate               btlStageObjSetRotateHook
+btlevtcmd_BtlStageObjGetRotate               btlStageObjGetRotateHook
+apdol:evt_door__door_entry                   doorEntryHook
+apdol:__evt_door_param                       doorParamHook
+apdol:__smartAlloc                           Allocate
+apdol:__smartFree                            Free
+lst:main_mobj_kururing_floor                 mobjKururingFloorHook
+lst:_animPoseDrawMtx                         animPoseDrawMtxHook
+OSLink                                       OSLinkHook
+seq_logoMain                                 logoSkip
+seq_gameInit                                 seq_gameInitHook
+seqSetSeq                                    seqSetSeqHook
+msgSearch                                    msgSearchHook
+pouchGetItem                                 pouchGetItemHook
+partySetForceMove                            partySetForceMoveHook
+evt_mario_set_pose                           evtMarioSetPoseHook
+evt_party_jump_pos                           evtPartyJumpPosHook
+lst:statusWinDisp                            DisplayStarPowerNumber
+pouchGetStarStone                            SetMaxSP
+winItemMain                                  WinItemMainHook
+lst:main_winLogMain                          WinLogMainHook
+marioEntry                                   MarioEntryHook
+msgAnalize                                   MsgAnalizeHook
+msgWindow_Entry                              msgWindow_Entry_Hook
+lst:_load                                    _load_Hook
+BtlUnit_Entry                                BtlUnit_Entry_Hook
+lst:_ExecAllUnitBattleEndEvent               ExecAllUnitBattleEndEvent_Hook
+lst:main__psndSFXOn                          main__psndSFXOnHook
+psndSFXOff                                   psndSFXOffHook
+npcSetupBattleInfo                           npcSetupBattleInfoHook
+pouchRemoveItem                              pouchRemoveItemHook
+pouchCheckItem                               pouchCheckItemHook
+lst:main_sanders_get_bomb_hit_position       sandersBombHitPositionHook
+swSet                                        swSetHook
+apdol:battle_damage__BattleCalculateDamage   AlterDamageCalculation
+apdol:__btlevtcmd_InterruptStop              InterruptStopHook
+apdol:__BattleCheckConcluded                 BattleCheckConcludedHook
+apdol:battle_seq__btlseqFirstAct             btlseqFirstAct_Hook
+BattleInit                                   BattleInit_Hook
+BattleEnd                                    BattleEnd_Hook
+DVDMgrOpen                                   DVDMgrOpenHook
+lst:main_psndBGMOn_f_d                       psndBGMOn_f_d_Hook
+marioStMain                                  updateEarly
+npcNameToPtr                                 checkForNpcNameToPtrError
+animPoseMain                                 preventAnimPoseMainCrash
+animPoseAutoRelease                          animPoseAutoReleaseHook

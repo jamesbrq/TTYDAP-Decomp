@@ -38,6 +38,7 @@
 #include "driver/effdrv.h"
 #include "evt/evt_bero.h"
 #include "evt/evt_damage.h"
+#include "ap/mod.h"
 
 static BOOL _hitIsGroupSub(HitEntry* target, HitEntry* node, BOOL checkSibling);
 
@@ -637,6 +638,147 @@ static EVT_BEGIN(geso_battle)
     WAIT_MS(300)
     CALL(evt_snd_sfxon, STRING("SFX_STG0_GESO_LEG_MOVE1"), LW(8))
     CALL(evt_npc_set_anim, STRING("ゲッソー"), STRING("GSO_D_1"))
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    CALL(PTR(ap_SceneDialogue), 0, STRING("mac_0_125"), 0, STRING("ゲッソー"))
+    WAIT_MS(500)
+    CALL(evt_npc_set_anim, STRING("ゲッソー"), STRING("GSO_H_1"))
+    BEGIN_INLINE_EVENT
+    CALL(evt_party_set_dir, 0, 90, 200)
+    END_INLINE_EVENT
+    CALL(evt_mario_set_dir, 90, 200, 0)
+    BEGIN_INLINE_EVENT
+    SET_VALUE(LW(0), 0)
+    LOOP(10)
+    ADD(LW(0), -341)
+    CALL(evt_snd_sfx_pit, LW(8), LW(0))
+    WAIT_MS(60)
+    END_LOOP
+    END_INLINE_EVENT
+    WAIT_MS(600)
+    CALL(evt_snd_sfxoff, LW(8))
+    CALL(evt_snd_sfxon, STRING("SFX_STG0_GESO_LEG_MOVE2"), 0)
+    WAIT_MS(400)
+    CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, STRING(""), 0, 1, 0, 0, 0, 0, 0, 0, 60)
+    CALL(evt_eff_fukidashi, FUKIDASHI_AT_PARTNER, STRING(""), 0, 1, 0, 0, 0, 0, 0, 0, 60)
+    WAIT_MS(1000)
+    CALL(PTR(ap_SceneCamera), -580, 110, 241, -385, 40, 24, 500, EASING_SINE_IN_OUT)
+    WAIT_MS(500)
+    DELETE_EVENT(LW(12))
+    BEGIN_INLINE_EVENT
+    CALL(evt_party_move_pos2, 0, -435, 10, FLOAT(120.0f))
+    CALL(evt_party_set_dir, 0, 90, 200)
+    END_INLINE_EVENT
+    CALL(evt_mario_mov_pos2, -420, -20, FLOAT(120.0f))
+    CALL(evt_mario_set_dir, 90, 200, 0)
+    BEGIN_INLINE_EVENT
+    CALL(evt_snd_sfxon, STRING("SFX_STG0_GESO_APPEAR2"), 0)
+    CALL(evt_eff64, STRING("ripple00"), STRING("ripple_n64"), 0, -250, 0, -60, 0, 0, 0, 0, 0, 0, 0, 0)
+    CALL(ripple_scale_func, STRING("ripple00"), FLOAT(2.0f))
+    WAIT_MS(400)
+    CALL(evt_eff64, STRING("ripple01"), STRING("ripple_n64"), 0, -250, 0, -60, 0, 0, 0, 0, 0, 0, 0, 0)
+    CALL(ripple_scale_func, STRING("ripple01"), FLOAT(2.0f))
+    WAIT_MS(400)
+    END_INLINE_EVENT
+    WAIT_MS(1500)
+    CALL(evt_npc_set_anim, STRING("ゲッソー"), STRING("GSO_O_1"))
+    CALL(evt_npc_set_position, STRING("ゲッソー"), -250, -200, -60)
+    BEGIN_INLINE_EVENT
+    WAIT_MS(300)
+    CALL(evt_eff, 0, STRING("splash"), 3, -250, -20, -60, FLOAT(1.5f), 0, 0, 0, 0, 0, 0, 0)
+    END_INLINE_EVENT
+    CALL(evt_npc_get_position, STRING("ゲッソー"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG0_GESO_LANDING1"), LW(0), LW(1), LW(2), 0)
+    CALL(PTR(ap_SceneCamera), -719, 45, 395, -385, 75, 24, 300, EASING_SINE_IN_OUT)
+    CALL(evt_npc_jump_position_nohit, STRING("ゲッソー"), -250, 0, -60, 300, 30)
+    CALL(evt_npc_set_anim, STRING("ゲッソー"), STRING("GSO_O_2"))
+    BEGIN_INLINE_EVENT
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_SURPRISED1_2"), LW(0), LW(1), LW(2), 0)
+    END_INLINE_EVENT
+    CALL(evt_mario_set_pose, STRING("M_N_7"))
+    LOOP(8)
+    CALL(PTR(ap_SceneCamera), -635, 52, 302, -385, 75, 24, 50, EASING_SINE_IN_OUT)
+    WAIT_MS(50)
+    CALL(PTR(ap_SceneCamera), -719, 45, 395, -385, 75, 24, 50, EASING_SINE_IN_OUT)
+    WAIT_MS(50)
+    END_LOOP
+    CALL(PTR(ap_SceneCamera), -635, 52, 302, -385, 75, 24, 50, EASING_SINE_IN_OUT)
+    WAIT_MS(50)
+    CALL(evt_npc_flag_onoff, 1, STRING("ゲッソー"), NPC_FLAG_INSTANT_TURN)
+    CALL(evt_npc_set_battle_info, STRING("ゲッソー"), 3)
+    CALL(evt_npc_battle_start, STRING("ゲッソー"))
+    CALL(evt_npc_wait_battle_end)
+    BEGIN_INLINE_EVENT_GET_ID(LW(10))
+    CALL(tik_npc_buruburu, STRING("ゲッソー"), 1, FLOAT(1.0f), 10, 0)
+    END_INLINE_EVENT
+    CALL(evt_npc_get_position, STRING("ゲッソー"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG0_GESO_SHAKE1"), LW(0), LW(1), LW(2), LW(11))
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    CALL(PTR(ap_SceneCamera), -300, 213, 647, -300, 100, 7, 0, EASING_SINE_IN_OUT)
+    CALL(evt_npc_set_position, STRING("ゲッソー"), -250, -86, -60)
+    WAIT_MS(1000)
+    CALL(evt_npc_flag_onoff, 0, STRING("ゲッソー"), NPC_FLAG_INSTANT_TURN)
+    CALL(PTR(ap_SceneDialogue), 0, STRING("mac_0_126"), 0, STRING("ゲッソー"))
+    BEGIN_INLINE_EVENT
+    WAIT_MS(500)
+    CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.0f), FLOAT(0.029296875f), 500)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(200)
+    CALL(evt_eff, 0, STRING("splash"), 1, -250, -20, -60, FLOAT(3.0f), 0, 0, 0, 0, 0, 0, 0)
+    END_INLINE_EVENT
+    DELETE_EVENT(LW(10))
+    CALL(evt_snd_sfxoff, LW(11))
+    CALL(evt_npc_get_position, STRING("ゲッソー"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG0_GESO_JUMP1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_npc_glide_position, STRING("ゲッソー"), -250, 500, -60, 500, 0, 0, 1, 0)
+    CALL(evt_npc_set_position, STRING("ゲッソー"), 0, -1000, 0)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG0_GESO_CRASH1"), -250, 230, -60, 0)
+    CALL(evt_eff64, STRING("hokori00"), STRING("hokori_n64"), 0, -200, 230, -60, 60, 0, 0, 0, 0, 0, 0, 0)
+    CALL(evt_eff64, STRING("hokori01"), STRING("hokori_n64"), 0, -300, 230, -60, 60, 0, 0, 0, 0, 0, 0, 0)
+    CALL(hokori_color_func, STRING("hokori00"))
+    CALL(hokori_color_func, STRING("hokori01"))
+    WAIT_MS(2000)
+    BEGIN_INLINE_EVENT
+    CALL(evt_sub_intpl_msec_init, EASING_SINE_IN, -30, 0, 1600)
+    LOOP(100)
+    CALL(evt_sub_intpl_msec_get_value)
+    CALL(evt_mapobj_trans, 0, STRING("s_dokan_1"), 0, LW(0), 0)
+    CALL(evt_hit_bind_update, STRING("a_dokan_1"))
+    WAIT_FRAMES(1)
+    END_LOOP
+    CALL(evt_mapobj_trans, 0, STRING("s_dokan_1"), 0, 0, 0)
+    CALL(evt_hit_bind_update, STRING("a_dokan_1"))
+    END_INLINE_EVENT
+    CALL(evt_snd_sfxon, STRING("SFX_STG0_ROAD_APPEAR1"), 0)
+    CALL_CHILD(ukishima_apper)
+    WAIT_MS(500)
+    SET_VALUE(LW(4), STRING("ugo_yuka_1"))
+    SET_VALUE(LW(5), STRING("a_ugo_yuka_1"))
+#if VERSION >= VERSION_US
+    SET_FLOAT_VALUE(LW(6), 65)
+    SET_FLOAT_VALUE(LW(7), 32)
+#else
+    SET_FLOAT_VALUE(LW(6), 60)
+    SET_FLOAT_VALUE(LW(7), 36)
+#endif
+    SET_VALUE(LW(8), 1000)
+    SET_VALUE(LW(9), 2000)
+    SPAWN_EVENT(ukishima_move)
+    SET_VALUE(LW(4), STRING("ugo_yuka_2"))
+    SET_VALUE(LW(5), STRING("a_ugo_yuka_2"))
+#if VERSION >= VERSION_US
+    SET_FLOAT_VALUE(LW(6), -71)
+    SET_FLOAT_VALUE(LW(7), -34)
+#else
+    SET_FLOAT_VALUE(LW(6), -66)
+    SET_FLOAT_VALUE(LW(7), -40)
+#endif
+    SET_VALUE(LW(8), 1000)
+    SET_VALUE(LW(9), 2000)
+    SPAWN_EVENT(ukishima_move)
+    SET_VALUE(GSWF(6056), 1)
+#else
     CALL(evt_msg_print, 0, STRING("mac_0_125"), 0, STRING("ゲッソー"))
     WAIT_MS(500)
     CALL(evt_npc_set_anim, STRING("ゲッソー"), STRING("GSO_H_1"))
@@ -786,6 +928,7 @@ static EVT_BEGIN(geso_battle)
     SET_VALUE(LW(9), 2000)
     SPAWN_EVENT(ukishima_move)
     SET_VALUE(GSW_STORY_PROGRESS, STG0_19_BLOOPER_BATTLE)
+#endif
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
@@ -885,6 +1028,48 @@ EVT_BEGIN(tik_02_init_evt)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("bom_kabe_3"), MAP_OBJ_FLAG_HIDDEN)
     END_IF
     CALL(evt_mobj_powerupblk, STRING("pblk1"), 350, 60, 100, 0, GSWF_SHINE_06, 0)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_LESS(GSWF(6056), 1)
+    CALL(evt_hit_bind_mapobj, STRING("a_ugo_yuka_1"), STRING("ugo_yuka_1"))
+    CALL(evt_hit_bind_mapobj, STRING("a_ugo_yuka_2"), STRING("ugo_yuka_2"))
+    CALL(evt_mapobj_trans, 0, STRING("ugo_yuka_1"), 0, -100, 0)
+    CALL(evt_mapobj_trans, 0, STRING("ugo_yuka_2"), 0, -100, 0)
+    CALL(evt_hit_bind_update, STRING("a_ugo_yuka_1"))
+    CALL(evt_hit_bind_update, STRING("a_ugo_yuka_2"))
+    CALL(evt_hit_bind_mapobj, STRING("a_dokan_1"), STRING("s_dokan_1"))
+    CALL(evt_mapobj_trans, 0, STRING("s_dokan_1"), 0, -30, 0)
+    CALL(evt_hit_bind_update, STRING("a_dokan_1"))
+    ELSE
+    SET_VALUE(LW(4), STRING("ugo_yuka_1"))
+    SET_VALUE(LW(5), STRING("a_ugo_yuka_1"))
+#if VERSION >= VERSION_US
+    SET_FLOAT_VALUE(LW(6), 65)
+    SET_FLOAT_VALUE(LW(7), 32)
+#else
+    SET_FLOAT_VALUE(LW(6), 60)
+    SET_FLOAT_VALUE(LW(7), 36)
+#endif
+    SET_VALUE(LW(8), 1000)
+    SET_VALUE(LW(9), 2000)
+    SPAWN_EVENT(ukishima_move)
+    SET_VALUE(LW(4), STRING("ugo_yuka_2"))
+    SET_VALUE(LW(5), STRING("a_ugo_yuka_2"))
+#if VERSION >= VERSION_US
+    SET_FLOAT_VALUE(LW(6), -71)
+    SET_FLOAT_VALUE(LW(7), -34)
+#else
+    SET_FLOAT_VALUE(LW(6), -66)
+    SET_FLOAT_VALUE(LW(7), -40)
+#endif
+    SET_VALUE(LW(8), 1000)
+    SET_VALUE(LW(9), 2000)
+    SPAWN_EVENT(ukishima_move)
+    END_IF
+    IF_INT_EQUAL(GSWF(6056), 0)
+    SPAWN_EVENT(geso_battle)
+    END_IF
+    IF_INT_LESS(GSW(1701), 1)
+#else
     IF_INT_LESS(GSW_STORY_PROGRESS, STG0_19_BLOOPER_BATTLE)
         CALL(evt_hit_bind_mapobj, STRING("a_ugo_yuka_1"), STRING("ugo_yuka_1"))
         CALL(evt_hit_bind_mapobj, STRING("a_ugo_yuka_2"), STRING("ugo_yuka_2"))
@@ -925,6 +1110,7 @@ EVT_BEGIN(tik_02_init_evt)
         SPAWN_EVENT(geso_battle)
     END_IF
     IF_INT_LESS(GSW_STORY_PROGRESS, STG1_00_PETAL_MEADOWS)
+#endif
         SET_VALUE(LW(0), STRING("dokan"))
         CALL_CHILD(bero_case_switch_off)
         CALL(evt_bero_overwrite, STRING("dokan"), PTR(bero_entry_data2))

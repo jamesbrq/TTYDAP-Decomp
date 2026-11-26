@@ -166,7 +166,7 @@ static EVT_BEGIN(evt_hajimete)
     WAIT_MS(200)
     CALL(evt_msg_print_party, STRING("stg7_aji_00_00_01"))
     CALL(evt_party_run, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG7_07_01_INSIDE_THE_BUILDING)
+    SET_VALUE(GSW(1707), 8)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_telop_entry, 15)
     RETURN
@@ -192,7 +192,7 @@ EVT_BEGIN(aji_19_init_evt)
     BEGIN_INLINE_EVENT
         CALL(mario_chk)
     END_INLINE_EVENT
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG7_07_01_INSIDE_THE_BUILDING)
+    IF_INT_LESS(GSW(1707), 8)
         SPAWN_EVENT(evt_hajimete)
     END_IF
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("kanaami2"), MAP_OBJ_FLAG_CLIP)

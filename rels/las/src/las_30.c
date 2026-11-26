@@ -18,6 +18,8 @@
 #include "party/party_motion.h"
 #include "evt/evt_snd.h"
 #include "manager/evtmgr_cmd.h"
+#include "ap/ap.h"
+#include "ap/mod.h"
 
 #if VERSION >= VERSION_JP
 static char name[8];
@@ -30,6 +32,7 @@ static EvtWord w_door_open[22];
 static EvtWord e_door_close[22];
 static EvtWord e_door_open[22];
 static BeroEntry bero_entry_data[3];
+static BeroEntry ap_bero_entry_data_skip[3];
 static EvtWord rousoku_init[46];
 static EvtWord mobj_box01[34];
 static EvtWord mobj_box02[34];
@@ -37,7 +40,7 @@ static EvtWord mobj_box02[34];
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord las_30_init_evt[];
 #else
-EvtWord las_30_init_evt[70];
+EvtWord las_30_init_evt[81];
 #endif
 
 /**
@@ -131,6 +134,45 @@ static BeroEntry bero_entry_data[] = {
     {0},
 };
 
+/** AP: bero_entry_data with cutscene skip on: the east door leads to las_29's "sekai_yami2" entrance. */
+static BeroEntry ap_bero_entry_data_skip[] = {
+    {
+        "w_bero", // hitName
+        0, 0, // type..sfxId
+        BERO_DIR_AUTO, // directionId
+        BERO_POS_AUTO, // centerPosition
+        0, 0, // centerPositionY..centerPositionZ
+        -1, // length
+        NULL, // enterEvent
+        -1, // caseType
+        NULL, // exitEvent
+        "las_28", // nextMapName
+        "e_bero", // nextBeroName
+        1, // enterAnimeType
+        1, // exitAnimeType
+        0, 0, // enterAnimeArg..exitAnimeArg
+    },
+    {
+        "e_bero", // hitName
+        1, // type
+        6, // sfxId
+        BERO_DIR_AUTO, // directionId
+        BERO_POS_AUTO, // centerPosition
+        0, 0, // centerPositionY..centerPositionZ
+        -1, // length
+        NULL, // enterEvent
+        -1, // caseType
+        NULL, // exitEvent
+        "las_29", // nextMapName
+        "sekai_yami2", // nextBeroName (AP: vanilla "w_bero")
+        5, // enterAnimeType
+        5, // exitAnimeType
+        e_door_close, // enterAnimeArg
+        e_door_open, // exitAnimeArg
+    },
+    {0},
+};
+
 /** Script helper: builds the torch map-object name "hi<args[0]>" and returns it in args[1]. */
 static USER_FUNC(make_name) {
     EvtWord* args = event->args;
@@ -200,7 +242,7 @@ EVT_END()
  * a save block, a recovery block, two chests (an Ultra Shroom and a Jammin' Jelly) and the torches.
  */
 EVT_BEGIN(las_30_init_evt)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_15_GRODUS)
+    IF_INT_EQUAL(GSW(1708), 16)
         CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER2"))
 #if VERSION >= VERSION_JP
         CALL(evt_snd_envoff, PSND_FADEOUT)
@@ -217,6 +259,10 @@ EVT_BEGIN(las_30_init_evt)
     CALL(evt_snd_set_rev_mode, 2)
 #endif
     SET_VALUE(LW(0), PTR(bero_entry_data))
+    CALL(ap_evt_get_setting, AP_SETTING_CUTSCENE_SKIP, LW(15)) // AP
+    IF_INT_NOT_EQUAL(LW(15), 0)
+        SET_VALUE(LW(0), PTR(ap_bero_entry_data_skip))
+    END_IF
     CALL(evt_bero_get_info)
     CALL_CHILD(evt_bero_info_run)
     CALL(evt_mobj_save_blk, STRING("mobj_save"), 1150, 60, -125, 0, 0)

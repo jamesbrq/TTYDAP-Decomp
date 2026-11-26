@@ -51,6 +51,8 @@
 #include "mario/mario_pouch.h"
 #include "driver/seqdrv.h"
 #include "evt/evt_save_flags.h"
+#include "ap/mod.h"
+#include "mri_ap.h"
 
 static u8* bp;
 
@@ -61,11 +63,11 @@ USER_FUNC(elder_talk_sub_punicheck);
 static USER_FUNC(evtflash);
 static USER_FUNC(evt_countdown_stop);
 
-static EvtWord guide_init[29];
+static EvtWord guide_init[4];
 static EvtWord guide_talk[20];
-static EvtWord rival_init[30];
+static EvtWord rival_init[4];
 static EvtWord rival_talk[8];
-static EvtWord elder_init[39];
+static EvtWord elder_init[4];
 static s32 puni_return_data[204];
 
 #if VERSION <= VERSION_DEMO_JP
@@ -81,23 +83,23 @@ static s32 iri_17_item_tbl[2];
 #if VERSION <= VERSION_DEMO_JP
 static EvtWord elder_talk[173];
 #else
-static EvtWord elder_talk[177];
+static EvtWord elder_talk[102];
 #endif
 
-static EvtWord puni_1_init[24];
+static EvtWord puni_1_init[4];
 
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord puni_1_talk[];
 #else
-EvtWord puni_1_talk[43];
+EvtWord puni_1_talk[44];
 #endif
 
-static EvtWord puni_2_init[24];
+static EvtWord puni_2_init[4];
 static EvtWord puni_2_talk[20];
 static EvtWord puni_init[9];
 static EvtWord baba_init[9];
 static EvtWord baba_talk[8];
-static EvtWord sister_init[31];
+static EvtWord sister_init[4];
 static EvtWord sister_jump[48];
 static EvtWord sister_talk[230];
 static NpcSetupInfo npcEnt[9];
@@ -145,7 +147,7 @@ static KusaAccess ueki_access_data[5];
 static EvtWord puni_mario_wait[49];
 static EvtWord mri_01_koopa_first_evt[400];
 static EvtWord mri_01_koopa_second_evt[682];
-EvtWord mri_01_init_evt[464];
+EvtWord mri_01_init_evt[436];
 
 /** Screen flash: fades out over 20 ms, holds for 50 ms, then fades back in over 80 ms. */
 static USER_FUNC(evtflash) {
@@ -258,28 +260,139 @@ static USER_FUNC(elder_talk_sub_fadeoff) {
     return EVT_RETURN_DONE;
 }
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(guide_init_01_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 25)
+        IF_INT_LESS_OR_EQUAL(GSW(1703), 27)
+            CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 17)
+        IF_INT_EQUAL(GSWF(2884), 1)
+            CALL(evt_npc_set_position, STRING("me"), -20, 0, 40)
+            CALL(evt_npc_set_ry, STRING("me"), 270)
+            RETURN
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(mri_rival_init_01_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 3)
+        IF_INT_LESS_OR_EQUAL(GSWF(6019), 0)
+            CALL(evt_npc_set_position, STRING("me"), -5, 0, 70)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_LESS(GSW(1713), 5)
+        IF_INT_EQUAL(GSWF(6019), 1)
+            CALL(evt_npc_set_position, STRING("me"), -20, 0, 38)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 25)
+        IF_INT_LESS_OR_EQUAL(GSW(1703), 27)
+            CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
+            RETURN
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(mri_elder_init_01_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 25)
+        IF_INT_LESS_OR_EQUAL(GSW(1703), 27)
+            CALL(evt_npc_status_onoff, 1, STRING("me"), 2)
+            CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSWF(6019), 1)
+        IF_INT_LESS_OR_EQUAL(GSW(1713), 7)
+            CALL(evt_npc_set_position, STRING("me"), -78, 0, 38)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 17)
+        IF_INT_EQUAL(GSWF(2884), 1)
+            CALL(evt_npc_set_position, STRING("me"), -78, 0, 38)
+            RETURN
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(puni_1_init_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 25)
+        IF_INT_LESS_OR_EQUAL(GSW(1703), 27)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 17)
+        IF_INT_EQUAL(GSWF(2884), 1)
+            CALL(evt_npc_set_position, STRING("me"), -280, 0, 10)
+            CALL(evt_npc_set_ry, STRING("me"), 270)
+            RETURN
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(puni_2_init_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 25)
+        IF_INT_LESS_OR_EQUAL(GSW(1703), 27)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 17)
+        IF_INT_EQUAL(GSWF(2884), 1)
+            CALL(evt_npc_set_position, STRING("me"), 340, 0, 100)
+            CALL(evt_npc_set_ry, STRING("me"), 270)
+            RETURN
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(mri_sister_init_01_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 25)
+        IF_INT_LESS_OR_EQUAL(GSW(1703), 27)
+            CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
+            SET_VALUE(GF(10), 0)
+            SET_VALUE(GF(11), 0)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 17)
+        IF_INT_EQUAL(GSWF(2884), 1)
+            CALL(evt_npc_set_position, STRING("me"), 100, 0, -10)
+        END_IF
+    END_IF
+    SET_VALUE(GF(10), 0)
+    SET_VALUE(GF(11), 0)
+    RETURN
+EVT_END()
+
 /**
  * Init event of the guide Puni (ガイド, Punio): from STG3_33_04_PEACH_BACK_TO_TEC to
  * STG3_33_06_BOWSER_TREASURE its talk event is cleared; otherwise from STG2_26_PRAISE_FROM_THE_PUNI on,
  * once GSWF_MRI_LEFT_AFTER_BOSS_BATTLE is set, it stands at (-20, 0, 40) facing 270.
  */
 static EVT_BEGIN(guide_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG3_33_04_PEACH_BACK_TO_TEC, STG3_33_06_BOWSER_TREASURE)
-            CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
-        CASE_GREATER_OR_EQUAL(STG2_26_PRAISE_FROM_THE_PUNI)
-            IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
-                CALL(evt_npc_set_position, STRING("me"), -20, 0, 40)
-                CALL(evt_npc_set_ry, STRING("me"), 270)
-            END_IF
-    END_SWITCH
+    CALL_CHILD(guide_init_01_evt)
     RETURN
 EVT_END()
 
 /** Talk script of Punio: one line until the end of the game's last battle, another line after it. */
 static EVT_BEGIN(guide_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
+    SWITCH(GSW(1708))
+    CASE_LESS_OR_EQUAL(18)
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_002"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_002_1"), 0, STRING("me"))
@@ -293,14 +406,7 @@ EVT_END()
  * moved once the elder has been freed (STG2_14), and unable to talk during Bowser's visit.
  */
 static EVT_BEGIN(rival_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_12_RIVAL_ARRIVAL, STG2_13_MS_MOWZ)
-            CALL(evt_npc_set_position, STRING("me"), -5, 0, 70)
-        CASE_EQUAL(STG2_14_PUNI_ELDER_FREED)
-            CALL(evt_npc_set_position, STRING("me"), -20, 0, 38)
-        CASE_BETWEEN(STG3_33_04_PEACH_BACK_TO_TEC, STG3_33_06_BOWSER_TREASURE)
-            CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
-    END_SWITCH
+    CALL_CHILD(mri_rival_init_01_evt)
     RETURN
 EVT_END()
 
@@ -317,17 +423,7 @@ EVT_END()
  * During Bowser's visit she cannot talk and is set to face her movement direction.
  */
 static EVT_BEGIN(elder_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_14_PUNI_ELDER_FREED, STG2_22_LORD_CRUMP_APPEARS)
-            CALL(evt_npc_set_position, STRING("me"), -78, 0, 38)
-        CASE_BETWEEN(STG3_33_04_PEACH_BACK_TO_TEC, STG3_33_06_BOWSER_TREASURE)
-            CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
-            CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
-        CASE_GREATER_OR_EQUAL(STG2_26_PRAISE_FROM_THE_PUNI)
-            IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
-                CALL(evt_npc_set_position, STRING("me"), -78, 0, 38)
-            END_IF
-    END_SWITCH
+    CALL_CHILD(mri_elder_init_01_evt)
     RETURN
 EVT_END()
 
@@ -557,6 +653,77 @@ static s32 iri_17_item_tbl[] = {
     ITEM_ROUTING_SLIP, -1,
 };
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(elder_talk_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 17)
+        IF_INT_LESS_OR_EQUAL(GSW(1703), 18)
+            CALL(evt_msg_print, 0, STRING("stg2_mri_re_001"), 0, STRING("me"))
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 5)
+        IF_INT_LESS_OR_EQUAL(GSW(1713), 17)
+            IF_INT_EQUAL(GSWF(2829), 0)
+                CALL(evt_msg_print, 0, STRING("stg2_mri_e15_28"), 0, STRING("me"))
+                RETURN
+            ELSE
+                CALL_CHILD(&elder_talk_sub)
+                RETURN
+            END_IF
+        END_IF
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg2_mri_re_001_1"), 0, STRING("me"))
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(elder_routing_slip_evt)
+    CALL(evt_msg_print, 0, STRING("irai_17_00"), 0, 0)
+    CALL(evt_win_item_select, 0, PTR(ap_mri_routing_slip_tbl), LW(0), 0)
+    IF_INT_NOT_EQUAL(LW(0), -1)
+        CALL(evt_pouch_remove_item, 98, LW(0))
+        IF_INT_EQUAL(LW(0), 0)
+            CALL(evt_msg_print, 0, STRING("irai_17_01"), 0, 0)
+            CALL(evt_item_entry, STRING("kairanban"), 98, 0, -1000, 0, 17, -1, 0)
+            CALL(evt_item_get_item, STRING("kairanban"))
+            CALL(evt_item_get_item_end_wait, STRING("kairanban"))
+            SET_VALUE(GSW(1777), 2)
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(mri_01_init_evt_switch)
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 8)
+        IF_INT_LESS_OR_EQUAL(GSW(1713), 9)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_DANGER4"))
+            CALL(evt_snd_envon, 272, STRING("ENV_STG2_MRI9"))
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 25)
+        IF_INT_LESS_OR_EQUAL(GSW(1703), 26)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_STG2_PUNI1"))
+            CALL(evt_snd_envon, 512, STRING("ENV_STG2_MRI3"))
+            RETURN
+        END_IF
+    END_IF
+    CALL(evt_snd_bgmon, 512, STRING("BGM_STG2_MRI1"))
+    CALL(evt_snd_envon, 272, STRING("ENV_STG2_MRI3"))
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(mri_01_init_evt_evt)
+    IF_INT_LESS(GSW(1713), 5)
+        IF_INT_EQUAL(GSWF(6019), 1)
+            SPAWN_EVENT(&rival_nakama)
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
 /**
  * Talk script of the Puni elder.
  * Handles two of Rogueport's trouble-center requests first:
@@ -568,6 +735,46 @@ static s32 iri_17_item_tbl[] = {
  * and has a different line after the praise and after the game's end.
  */
 static EVT_BEGIN(elder_talk)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_EQUAL(GSW(1740), 1)
+    CALL(evt_pouch_check_item, ITEM_LIFE_SHROOM, LW(0))
+    IF_INT_GREATER_OR_EQUAL(LW(0), 1)
+    CALL(evt_msg_print, 0, STRING("irai_10_01"), 0, STRING("me"))
+    CALL(evt_win_item_select, 0, PTR(irai_item_tbl), LW(0), 0)
+    IF_INT_NOT_EQUAL(LW(0), -1)
+    CALL(evt_msg_print, 0, STRING("irai_10_02"), 0, STRING("me"))
+    CALL(PTR(ap_irai_complete_item_get), 60)
+    CALL(evt_pouch_remove_item, ITEM_LIFE_SHROOM, LW(0))
+    SET_VALUE(GSW_TROUBLE_ACCEPTED, TROUBLE_NONE)
+    SET_VALUE(GSW(1740), 2)
+    CALL(evt_msg_print, 0, STRING("sys_request_finish"), 0, 0)
+    END_IF
+    ELSE
+    CALL(evt_msg_print, 0, STRING("irai_10_00"), 0, STRING("me"))
+    END_IF
+    RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1747), 1)
+    IF_INT_EQUAL(GSW(1777), 0)
+    ELSE
+    IF_INT_EQUAL(GSW(1777), 1)
+    CALL_CHILD(elder_routing_slip_evt)
+    END_IF
+    RETURN
+    ELSE
+    IF_INT_EQUAL(GSW(1777), 2)
+    CALL(evt_msg_print, 0, STRING("irai_17_02"), 0, 0)
+    RETURN
+    ELSE
+    CALL(evt_msg_print, 0, STRING("irai_17_03"), 0, 0)
+    RETURN
+    END_IF
+    END_IF
+    END_IF
+    END_IF
+    CALL_CHILD(elder_talk_evt)
+    RETURN
+#else
     IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_EMERGENCY_SHROOM)
         CALL(evt_pouch_check_item, ITEM_LIFE_SHROOM, LW(0))
         IF_INT_GREATER_OR_EQUAL(LW(0), 1)
@@ -633,6 +840,7 @@ static EVT_BEGIN(elder_talk)
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_001_1"), 0, STRING("me"))
     END_SWITCH
     RETURN
+#endif
 EVT_END()
 
 /**
@@ -641,14 +849,7 @@ EVT_END()
  * GSWF_MRI_LEFT_AFTER_BOSS_BATTLE is set, it stands at (-280, 0, 10) facing 270.
  */
 static EVT_BEGIN(puni_1_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG3_33_04_PEACH_BACK_TO_TEC, STG3_33_06_BOWSER_TREASURE)
-        CASE_GREATER_OR_EQUAL(STG2_26_PRAISE_FROM_THE_PUNI)
-            IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
-                CALL(evt_npc_set_position, STRING("me"), -280, 0, 10)
-                CALL(evt_npc_set_ry, STRING("me"), 270)
-            END_IF
-    END_SWITCH
+    CALL_CHILD(puni_1_init_evt)
     RETURN
 EVT_END()
 
@@ -659,6 +860,24 @@ EVT_END()
  * otherwise it has a line that changes after the story.
  */
 EVT_BEGIN(puni_1_talk)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    // AP: the mod's own Puni 1 talk (by its per-chapter progress bytes; was a hook over the whole script)
+    IF_INT_EQUAL(GSW(1707), 3)
+        IF_INT_EQUAL(GSWF(3879), 0)
+            CALL(evt_msg_print, 0, STRING("stg2_mri_re_000"), 0, STRING("me"))
+        ELSE
+            CALL(evt_msg_print, 0, STRING("stg2_mri_re_000_1"), 0, STRING("me"))
+            SET_VALUE(GSWF(3889), 1)
+        END_IF
+        RETURN
+    END_IF
+    IF_INT_LESS_OR_EQUAL(GSW(1708), 18)
+        CALL(evt_msg_print, 0, STRING("stg2_mri_re_000"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg2_mri_re_000_1_1"), 0, STRING("me"))
+    RETURN
+#else
 #if VERSION <= VERSION_DEMO_JP
     SWITCH(GSW_STORY_PROGRESS)
         CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
@@ -681,25 +900,19 @@ EVT_BEGIN(puni_1_talk)
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_000_1_1"), 0, STRING("me"))
     END_SWITCH
     RETURN
+#endif
 EVT_END()
 
 /** Init for the second villager Puni NPC (same placement rules as puni_1_init). */
 static EVT_BEGIN(puni_2_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG3_33_04_PEACH_BACK_TO_TEC, STG3_33_06_BOWSER_TREASURE)
-        CASE_GREATER_OR_EQUAL(STG2_26_PRAISE_FROM_THE_PUNI)
-            IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
-                CALL(evt_npc_set_position, STRING("me"), 340, 0, 100)
-                CALL(evt_npc_set_ry, STRING("me"), 270)
-            END_IF
-    END_SWITCH
+    CALL_CHILD(puni_2_init_evt)
     RETURN
 EVT_END()
 
 /** Talk script of the second villager Puni: one line before the finale and a different one afterwards. */
 static EVT_BEGIN(puni_2_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
+    SWITCH(GSW(1708))
+    CASE_LESS_OR_EQUAL(18)
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_017"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_017_1"), 0, STRING("me"))
@@ -733,16 +946,7 @@ EVT_END()
  * and clears the hopping flags GF(10) and GF(11).
  */
 static EVT_BEGIN(sister_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG3_33_04_PEACH_BACK_TO_TEC, STG3_33_06_BOWSER_TREASURE)
-            CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
-        CASE_GREATER_OR_EQUAL(STG2_26_PRAISE_FROM_THE_PUNI)
-            IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
-                CALL(evt_npc_set_position, STRING("me"), 100, 0, -10)
-            END_IF
-    END_SWITCH
-    SET_VALUE(GF(10), 0)
-    SET_VALUE(GF(11), 0)
+    CALL_CHILD(mri_sister_init_01_evt)
     RETURN
 EVT_END()
 
@@ -781,55 +985,55 @@ static EVT_BEGIN(sister_talk)
         CALL(evt_msg_print, 0, STRING("stg2_mri_re_015"), 0, STRING("me"))
         RETURN
     END_IF
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg2_mri_re_003"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg2_mri_re_016_1"), 0, STRING("me"))
+    SWITCH(GSW(1708))
+    CASE_LESS_OR_EQUAL(18)
+    CALL(evt_msg_print, 0, STRING("stg2_mri_re_003"), 0, STRING("me"))
+    CASE_DEFAULT
+    CALL(evt_msg_print, 0, STRING("stg2_mri_re_016_1"), 0, STRING("me"))
     END_SWITCH
     CALL(evt_msg_select, 0, STRING("stg2_mri_re_004"))
     IF_INT_EQUAL(LW(0), 0)
-        CALL(evt_msg_print_add, 0, STRING("stg2_mri_re_005"))
-        CALL(evt_msg_toge, MSG_TOGE_NONE, 0, 0, 0)
-        CALL(evt_msg_print, 0, STRING("stg2_mri_re_006"), 0, 0)
-        CALL(evt_msg_select, 0, STRING("stg2_mri_re_007"))
-        SET_VALUE(LW(1), LW(0))
-        CALL(evt_msg_select, 0, STRING("stg2_mri_re_008"))
-        SET_VALUE(LW(2), LW(0))
-        CALL(evt_msg_select, 0, STRING("stg2_mri_re_009"))
-        SET_VALUE(LW(3), LW(0))
-        CALL(evt_msg_select, 0, STRING("stg2_mri_re_010"))
-        SET_VALUE(LW(4), LW(0))
-        CALL(evt_msg_continue)
-        SET_VALUE(LF(0), 0)
-        IF_INT_EQUAL(LW(1), 0)
-            IF_INT_EQUAL(LW(2), 1)
-                IF_INT_EQUAL(LW(3), 1)
-                    IF_INT_EQUAL(LW(4), 0)
-                        SET_VALUE(LF(0), 1)
-                    END_IF
-                END_IF
-            END_IF
-        END_IF
-        IF_INT_EQUAL(LF(0), 1)
-            CALL(evt_msg_print, 0, STRING("stg2_mri_re_011"), 0, STRING("me"))
-            CALL(evt_mario_set_pose, STRING("M_N_2"))
-            WAIT_MS(500)
-            CALL(evt_mario_set_pose, STRING("M_S_1"))
-            CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
-            BEGIN_INLINE_EVENT
-                CALL(evt_npc_get_position, STRING("me"), LW(10), LW(11), LW(12))
-                CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_PUNI_JUMP1"), LW(10), LW(11), LW(12), 0)
-            END_INLINE_EVENT
-            CALL(evt_npc_jump_position_nohit, STRING("me"), LW(0), LW(1), LW(2), 200, 18)
-            BEGIN_INLINE_EVENT
-                CALL(evt_npc_get_position, STRING("me"), LW(10), LW(11), LW(12))
-                CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_PUNI_JUMP1"), LW(10), LW(11), LW(12), 0)
-            END_INLINE_EVENT
-            CALL(evt_npc_jump_position_nohit, STRING("me"), LW(0), LW(1), LW(2), 200, 18)
-            CALL(evt_msg_print, 0, STRING("stg2_mri_re_012"), 0, STRING("me"))
-            CALL(evt_msg_print, 0, STRING("stg2_mri_re_014"), 0, STRING("me"))
-            CALL(evt_item_entry, STRING("puniko_item"), ITEM_MYSTIC_EGG, 0, -1000, 0, ITEM_TYPE_STILL, -1, 0)
+    CALL(evt_msg_print_add, 0, STRING("stg2_mri_re_005"))
+    CALL(evt_msg_toge, MSG_TOGE_NONE, 0, 0, 0)
+    CALL(evt_msg_print, 0, STRING("stg2_mri_re_006"), 0, 0)
+    CALL(evt_msg_select, 0, STRING("stg2_mri_re_007"))
+    SET_VALUE(LW(1), LW(0))
+    CALL(evt_msg_select, 0, STRING("stg2_mri_re_008"))
+    SET_VALUE(LW(2), LW(0))
+    CALL(evt_msg_select, 0, STRING("stg2_mri_re_009"))
+    SET_VALUE(LW(3), LW(0))
+    CALL(evt_msg_select, 0, STRING("stg2_mri_re_010"))
+    SET_VALUE(LW(4), LW(0))
+    CALL(evt_msg_continue)
+    SET_VALUE(LF(0), 0)
+    IF_INT_EQUAL(LW(1), 0)
+    IF_INT_EQUAL(LW(2), 1)
+    IF_INT_EQUAL(LW(3), 1)
+    IF_INT_EQUAL(LW(4), 0)
+    SET_VALUE(LF(0), 1)
+    END_IF
+    END_IF
+    END_IF
+    END_IF
+    IF_INT_EQUAL(LF(0), 1)
+    CALL(evt_msg_print, 0, STRING("stg2_mri_re_011"), 0, STRING("me"))
+    CALL(evt_mario_set_pose, STRING("M_N_2"))
+    WAIT_MS(500)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_get_position, STRING("me"), LW(10), LW(11), LW(12))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_PUNI_JUMP1"), LW(10), LW(11), LW(12), 0)
+    END_INLINE_EVENT
+    CALL(evt_npc_jump_position_nohit, STRING("me"), LW(0), LW(1), LW(2), 200, 18)
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_get_position, STRING("me"), LW(10), LW(11), LW(12))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_PUNI_JUMP1"), LW(10), LW(11), LW(12), 0)
+    END_INLINE_EVENT
+    CALL(evt_npc_jump_position_nohit, STRING("me"), LW(0), LW(1), LW(2), 200, 18)
+    CALL(evt_msg_print, 0, STRING("stg2_mri_re_012"), 0, STRING("me"))
+    CALL(evt_msg_print, 0, STRING("stg2_mri_re_014"), 0, STRING("me"))
+    CALL(evt_item_entry, STRING("puniko_item"), ITEM_MYSTIC_EGG, 0, -1000, 0, ITEM_TYPE_STILL, GSWF(6103), 0)
             CALL(evt_item_get_item, STRING("puniko_item"))
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_015"), 0, STRING("me"))
             SET_VALUE(GSWF_MRI_PETUNI_GAME_WON_THIS_VISIT, 1)
@@ -1081,6 +1285,138 @@ EVT_BEGIN(bigtree_firstbattle)
     CALL(evt_cam3d_evt_set, -28, 152, 548, -28, 57, 7, 1000, EASING_SINE_IN_OUT)
     WAIT_MS(1000)
     SET_VALUE(LW(10), STRING("ガイド"))
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    CALL(PTR(ap_mri_GuideStartPos), 1, LW(0), LW(1), LW(2))
+    CALL(evt_npc_set_position, STRING("ガイド"), LW(0), LW(1), LW(2))
+    CALL(evt_mario_clear_party, 1)
+    CALL(evt_npc_set_ry, LW(10), 90)
+    CALL(evt_npc_flag_onoff, 1, LW(10), NPC_FLAG_NO_HIT | NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM | NPC_FLAG_NO_WALL_COLLISION)
+    SET_VALUE(LW(0), LW(10))
+    SPAWN_EVENT_GET_ID(PTR(mri_puni_walk_se), LW(9))
+    CALL(evt_npc_move_position, LW(10), -20, 73, 0, FLOAT(120.0f), 0)
+    DELETE_EVENT(LW(9))
+    WAIT_MS(500)
+    CALL(evt_npc_set_ry, LW(10), 270)
+    WAIT_MS(400)
+    CALL(evt_npc_set_ry, LW(10), 90)
+    WAIT_MS(450)
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e11_00"), 0, LW(10))
+    SET_VALUE(LW(0), LW(10))
+    SPAWN_EVENT_GET_ID(PTR(mri_puni_walk_se), LW(9))
+    CALL(evt_npc_move_position, LW(10), 0, 73, 0, FLOAT(120.0f), 0)
+    DELETE_EVENT(LW(9))
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e11_01"), 0, LW(10))
+    CALL(evt_cam3d_evt_set, 350, 115, 400, 350, 45, 7, 500, EASING_SINE_IN_OUT)
+    CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    WAIT_MS(580)
+    CALL(evt_mapobj_get_position, STRING("S_lights_r"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_DOOR_UNLOCK"), LW(0), LW(1), LW(2), 0)
+    WAIT_MS(500)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_DOOR_LAMP"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_map_playanim, STRING("doalight01"), MAP_ANIM_PLAY_ONCE, 0)
+    WAIT_MS(580)
+    SET_VALUE(LW(9), 1)
+    SET_VALUE(LW(10), STRING("S_doa_r_a"))
+    SPAWN_EVENT(evt_mri_door_open_pure)
+    WAIT_MS(1580)
+    CALL(evt_npc_set_position, STRING("ガイド"), -20, 0, 50)
+    CALL(evt_mario_set_pos, -60, 0, 30)
+    CALL(evt_party_set_pos, 0, -100, 0, 20)
+    BEGIN_INLINE_EVENT
+    WAIT_MS(1500)
+    SET_VALUE(LW(9), 1)
+    SET_VALUE(LW(10), STRING("S_doa_r_a"))
+    SPAWN_EVENT(evt_mri_door_close_pure)
+    END_INLINE_EVENT
+    SET_VALUE(LW(10), STRING("第三勢力部下Ａ"))
+    SET_VALUE(LW(11), STRING("第三勢力部下Ｂ"))
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_flag_onoff, 1, LW(10), NPC_FLAG_NO_HIT | NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM | NPC_FLAG_NO_WALL_COLLISION)
+    CALL(evt_npc_set_position, LW(10), 445, 0, 30)
+    CALL(evt_npc_set_ry, LW(10), 270)
+    SET_VALUE(LW(0), LW(10))
+    SPAWN_EVENT_GET_ID(PTR(mri_puni_walk_se), LW(9))
+    CALL(evt_npc_move_position, LW(10), 307, 20, 0, FLOAT(120.0f), 0)
+    DELETE_EVENT(LW(9))
+    END_INLINE_EVENT
+    WAIT_MS(500)
+    CALL(evt_npc_flag_onoff, 1, LW(11), NPC_FLAG_NO_HIT | NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM | NPC_FLAG_NO_WALL_COLLISION)
+    CALL(evt_npc_set_position, LW(11), 445, 0, 30)
+    CALL(evt_npc_set_ry, LW(11), 270)
+    CALL(evt_npc_move_position, LW(11), 337, 50, 0, FLOAT(120.0f), 0)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER2"))
+    CALL(evt_snd_bgm_scope, 0, -1)
+    CALL(evt_eff_fukidashi, FUKIDASHI_AT_NPC, STRING(""), LW(10), 0, 0, 0, 0, 0, 0, 0, 60)
+    CALL(evt_eff_fukidashi, FUKIDASHI_AT_NPC, STRING(""), LW(11), 0, 0, 0, 0, 0, 0, 0, 60)
+    WAIT_MS(1000)
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_move_position, LW(10), 200, 20, 0, FLOAT(240.0f), 0)
+    CALL(evt_npc_set_position, LW(10), 0, -1000, 0)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_move_position, LW(11), 200, 50, 0, FLOAT(240.0f), 0)
+    CALL(evt_npc_set_position, LW(11), 0, -1000, 0)
+    END_INLINE_EVENT
+    WAIT_MS(500)
+    CALL(evt_cam3d_evt_set, -20, 130, 450, -20, 50, 7, 0, EASING_SINE_IN_OUT)
+    WAIT_MS(500)
+    BEGIN_INLINE_EVENT
+    WAIT_MS(600)
+    CALL(evt_npc_set_position, LW(10), 170, 0, 20)
+    CALL(evt_npc_move_position, LW(10), 40, 20, 0, FLOAT(240.0f), 0)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(600)
+    CALL(evt_npc_set_position, LW(11), 200, 0, 50)
+    CALL(evt_npc_move_position, LW(11), 70, 50, 0, FLOAT(240.0f), 0)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    SET_VALUE(LW(0), STRING("ガイド"))
+    SPAWN_EVENT_GET_ID(PTR(mri_puni_walk_se), LW(9))
+    CALL(evt_npc_move_position, STRING("ガイド"), -60, 50, 0, FLOAT(180.0f), 0)
+    DELETE_EVENT(LW(9))
+    END_INLINE_EVENT
+    WAIT_MS(1000)
+    BEGIN_INLINE_EVENT
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_FIND1_3"), LW(0), LW(1), LW(2), 0)
+    END_INLINE_EVENT
+    CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, STRING(""), 0, 0, 0, 0, 0, 0, 0, 0, 60)
+    CALL(evt_eff_fukidashi, FUKIDASHI_AT_PARTNER, STRING(""), 0, 0, 0, 0, 0, 0, 0, 0, 60)
+    CALL(evt_eff_fukidashi, FUKIDASHI_AT_NPC, STRING(""), STRING("ガイド"), 0, 0, 0, 0, 0, 0, 0, 60)
+    WAIT_MS(1000)
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e11_02"), 0, LW(10))
+    CALL(evt_eff_fukidashi, FUKIDASHI_AT_NPC, STRING(""), LW(11), 0, 0, 0, 0, 0, 0, 0, 60)
+    WAIT_MS(1000)
+    CALL(evt_cam3d_evt_set, 52, 85, 303, 50, 35, 7, 500, EASING_SINE_IN_OUT)
+    WAIT_MS(1000)
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e11_03"), 0, LW(11))
+    CALL(evt_npc_set_ry, LW(10), 90)
+    WAIT_MS(700)
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e11_04"), 0, LW(10))
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e11_05"), 0, LW(11))
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e11_06"), 0, LW(10))
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e11_07"), 0, LW(11))
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e11_08"), 0, LW(10))
+    CALL(evt_npc_set_ry, LW(10), 270)
+    CALL(evt_cam3d_evt_set, -20, 135, 500, -20, 50, 7, 500, EASING_SINE_IN_OUT)
+    WAIT_MS(500)
+    CALL(evt_cam3d_evt_set, -40, 135, 500, -40, 50, 7, 700, EASING_SINE_IN_OUT)
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_move_position, LW(10), -28, 20, 0, FLOAT(180.0f), 0)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_move_position, LW(11), -9, 50, 0, FLOAT(180.0f), 0)
+    END_INLINE_EVENT
+    WAIT_MS(250)
+    CALL(evt_npc_release_filednpc, 1)
+    CALL(evt_npc_set_battle_info, LW(10), 4)
+    CALL(evt_npc_battle_start, LW(10))
+    CALL(evt_npc_wait_battle_end)
+    CALL(evt_mario_key_onoff, 1)
+    CALL(evt_party_run, 0)
+    SET_VALUE(GSW(1713), 2)
+#else
     CALL(evt_party_get_pos, 1, LW(0), LW(1), LW(2))
     CALL(evt_npc_set_position, STRING("ガイド"), LW(0), LW(1), LW(2))
     CALL(evt_mario_clear_party, 1)
@@ -1222,6 +1558,7 @@ EVT_BEGIN(bigtree_firstbattle)
     CALL(evt_party_run, 0)
 #endif
     SET_VALUE(GSW_STORY_PROGRESS, STG2_11_X_NAUT_BATTLE)
+#endif
     SET_VALUE(LW(10), STRING("第三勢力部下Ａ"))
     SET_VALUE(LW(11), STRING("第三勢力部下Ｂ"))
     CALL(evt_npc_set_position, STRING("ガイド"), -80, 0, 50)
@@ -1791,7 +2128,7 @@ static EVT_BEGIN(meet_rival)
     CALL(evt_puni_set_mode, 12, PUNI_MODE_STOP)
     CALL(evt_puni_set_mode, 13, PUNI_MODE_STOP)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_12_RIVAL_ARRIVAL)
+    SET_VALUE(GSW(1713), 3)
     CALL(evt_mario_key_onoff, 1)
     WAIT_MS(2000)
     BEGIN_INLINE_EVENT
@@ -2113,7 +2450,7 @@ static EVT_BEGIN(rival_nakama)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
     CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI3"))
     SET_VALUE(GSWF_MRI_PUNIPER_JOINED, 1)
-    SET_VALUE(GSW_MRI_PUNI_FOLLOWER_COUNT, 9)
+    ADD(GSW_MRI_PUNI_FOLLOWER_COUNT, 9)
     CALL(evt_npc_get_position, STRING("ライバル"), LW(0), LW(1), LW(2))
     CALL(evt_npc_set_position, STRING("ライバル"), 0, -1000, 0)
     CALL(evt_puni_init_puni, 4, 1, LW(0), LW(1), LW(2), 0)
@@ -2121,7 +2458,7 @@ static EVT_BEGIN(rival_nakama)
     CALL(evt_npc_set_position, STRING("ガイド"), 0, -1000, 0)
     CALL(evt_puni_init_puni, 1, 1, LW(0), LW(1), LW(2), 0)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_15_11_PUNIES)
+    SET_VALUE(GSW(1713), 5)
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
     SPAWN_EVENT(elder_kaisetsu)
@@ -2683,7 +3020,7 @@ static EVT_BEGIN(boss_battle)
     CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_BOMB_TIMER_SET1"), LW(0), LW(1), LW(2), 0)
     CALL(evt_npc_set_anim, STRING("第三勢力幹部"), STRING("I_7"))
     WAIT_MS(1000)
-    CALL(evt_cam3d_evt_set, 150, 186, 549, 150, 90, 7, 500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_MagnusTransformCamera), 150, 186, 549, 150, 90, 7, 500, EASING_SINE_IN_OUT)
     CALL(evt_npc_get_position, STRING("第三勢力幹部"), LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_BOMB_SWITCH_AWAY1"), LW(0), LW(1), LW(2), 0)
     CALL(evt_npc_set_anim, STRING("第三勢力幹部"), STRING("I_8"))
@@ -2718,8 +3055,6 @@ static EVT_BEGIN(boss_battle)
     WAIT_MS(1000)
     CALL(evt_npc_set_anim, LW(10), STRING("S_1"))
     CALL(evt_npc_sound_data_reset, LW(10))
-
-    // Magnus von Grapple lands in the village to the sound of its entrance theme.
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_MAGNUM_APP1"))
     CALL(evt_snd_bgm_scope, 0, 1)
     CALL(evt_snd_sfxon, STRING("SFX_STG2_BOSS_APPEAR2"), LW(9))
@@ -2730,45 +3065,45 @@ static EVT_BEGIN(boss_battle)
     CALL_CHILD(boss_robot_pera_after)
     CALL(evt_snd_sfxoff, LW(9))
     WAIT_MS(1000)
-    CALL(evt_cam3d_evt_set, 150, 185, 400, 150, 115, 7, 500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_MagnusTransformCamera), 150, 185, 400, 150, 115, 7, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
-    CALL(evt_msg_print, 0, STRING("stg2_mri_e24_08"), 0, STRING("ボスロボット"))
-    CALL(evt_cam3d_evt_set, 145, 186, 549, 145, 90, 7, 500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg2_mri_e24_08"), 0, STRING("ボスロボット"))
+    CALL(PTR(ap_MagnusTransformCamera), 145, 186, 549, 145, 90, 7, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
     CALL(evt_snd_sfxon, STRING("SFX_STG2_BOSS_LIGHT1"), 0)
     CALL(evtflash)
     BEGIN_INLINE_EVENT
-        WAIT_MS(750)
-        CALL(evt_snd_sfxon, STRING("SFX_STG2_BOSS_SET1"), 0)
-        WAIT_MS(933)
-        CALL(evt_snd_sfxon, STRING("SFX_STG2_BOSS_SET1"), 0)
-        WAIT_MS(366)
-        CALL(evt_snd_sfxon, STRING("SFX_STG2_BOSS_SET1"), 0)
-        WAIT_MS(200)
-        CALL(evt_snd_sfxon, STRING("SFX_STG2_BOSS_SET2"), 0)
-        WAIT_MS(2416)
-        CALL(evt_snd_sfxon, STRING("SFX_STG2_BOSS_LANDING1"), 0)
+    WAIT_MS(750)
+    CALL(evt_snd_sfxon, STRING("SFX_STG2_BOSS_SET1"), 0)
+    WAIT_MS(933)
+    CALL(evt_snd_sfxon, STRING("SFX_STG2_BOSS_SET1"), 0)
+    WAIT_MS(366)
+    CALL(evt_snd_sfxon, STRING("SFX_STG2_BOSS_SET1"), 0)
+    WAIT_MS(200)
+    CALL(evt_snd_sfxon, STRING("SFX_STG2_BOSS_SET2"), 0)
+    WAIT_MS(2416)
+    CALL(evt_snd_sfxon, STRING("SFX_STG2_BOSS_LANDING1"), 0)
     END_INLINE_EVENT
     CALL(evt_npc_set_anim, LW(10), STRING("C_1"))
     BEGIN_INLINE_EVENT
-        WAIT_MS(3830)
-        CALL(evt_sub_intpl_msec_init, EASING_LINEAR, 0, 255, 666)
-        LOOP(0)
-            CALL(evt_sub_intpl_msec_get_value)
-            SET_VALUE(GW(10), LW(0))
-            IF_INT_EQUAL(LW(1), 0)
-                BREAK_LOOP
-            END_IF
-            WAIT_FRAMES(1)
-        END_LOOP
+    WAIT_MS(3830)
+    CALL(evt_sub_intpl_msec_init, EASING_LINEAR, 0, 255, 666)
+    LOOP(0)
+    CALL(evt_sub_intpl_msec_get_value)
+    SET_VALUE(GW(10), LW(0))
+    IF_INT_EQUAL(LW(1), 0)
+    BREAK_LOOP
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT
-        WAIT_MS(4400)
-        CALL(evt_cam3d_evt_set, 145, 167, 549, 150, 71, 7, 500, EASING_SINE_IN_OUT)
+    WAIT_MS(4400)
+    CALL(PTR(ap_MagnusTransformCamera), 145, 167, 549, 150, 71, 7, 500, EASING_SINE_IN_OUT)
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT
-        WAIT_MS(4600)
-        CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.0f), FLOAT(0.029296875f), 500)
+    WAIT_MS(4600)
+    CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.0f), FLOAT(0.029296875f), 500)
     END_INLINE_EVENT
     WAIT_MS(1500)
     CALL(evt_npc_glide_position, LW(10), 150, 150, 30, 1500, 0, 0, 0, 0)
@@ -2776,14 +3111,14 @@ static EVT_BEGIN(boss_battle)
     CALL(evt_npc_set_position, LW(10), 150, 0, 30)
     CALL(evt_npc_set_anim, LW(10), STRING("S_3"))
     WAIT_MS(1000)
-    CALL(evt_cam3d_evt_set, -20, 167, 549, -20, 71, 7, 1500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_MagnusTransformCamera), -20, 167, 549, -20, 71, 7, 1500, EASING_SINE_IN_OUT)
     CALL(evt_npc_flag_onoff, 1, STRING("ボスロボット"), NPC_FLAG_AUTO_MOVE_ANIM)
     BEGIN_INLINE_EVENT_GET_ID(LW(12))
-        CALL(evt_npc_move_position, LW(10), -20, 30, 1500, 0, 0)
+    CALL(evt_npc_move_position, LW(10), -20, 30, 1500, 0, 0)
     END_INLINE_EVENT
     WAIT_MS(1300)
     CALL(evt_snd_bgmoff, PSND_FADEOUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_24_BOSS_BATTLE)
+    SET_VALUE(GSW(1713), 10)
     CALL(evt_npc_release_filednpc, 1)
     CALL(evt_npc_set_battle_info, STRING("ボスロボット"), 20)
     CALL(evt_npc_battle_start, STRING("ボスロボット"))
@@ -2802,7 +3137,7 @@ static EVT_BEGIN(boss_battle)
     CALL(evt_npc_set_ry, STRING("プニ族長老"), 90)
     CALL(evt_npc_set_position, STRING("プニ族長老"), -100, 0, 30)
     CALL(evt_npc_set_position, STRING("ボスロボット"), 90, 0, 30)
-    CALL(evt_cam3d_evt_set, 70, 156, 549, 70, 60, 7, 0, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneCamera), 70, 156, 549, 70, 60, 7, 0, EASING_SINE_IN_OUT)
     SET_VALUE(LW(0), 0)
 
     // The cast is reset with controls disabled, then the victory scene begins.
@@ -2886,6 +3221,402 @@ EVT_END()
  * Sets the story to STG2_25_AFTER_THE_BOSS_BATTLE and runs the Star Stone sequence.
  */
 EVT_BEGIN(boss_battle_win)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    CALL(PTR(ap_SceneCamera), 70, 156, 549, 70, 60, 7, 0, EASING_SINE_IN_OUT)
+    CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    IF_INT_EQUAL(LW(0), 1)
+    CALL(evt_party_stop, 0)
+    CALL(evt_snd_envoff, PSND_FADEOUT)
+    CALL(evt_puni_wait_systemmode, 2)
+    CALL(evt_puni_puninum_onoff, 0)
+    SET_VALUE(GW(10), 255)
+    END_IF
+    SET_VALUE(LW(10), 5)
+    SET_VALUE(LW(11), -15)
+    SET_VALUE(LW(14), 0)
+    LOOP(0)
+    CALL(evt_puni_set_mode, LW(10), PUNI_MODE_INERT)
+    SET_VALUE(LW(13), -10)
+    ADD(LW(13), LW(14))
+    IF_INT_EQUAL(LW(14), 0)
+    SET_VALUE(LW(14), 1)
+    ELSE
+    SET_VALUE(LW(14), 0)
+    END_IF
+    CALL(evt_puni_set_position, LW(10), LW(11), 0, LW(13))
+    CALL(evt_puni_set_anim, LW(10), 0)
+    CALL(evt_puni_set_dir, LW(10), 90)
+    ADD(LW(10), 1)
+    ADD(LW(11), -15)
+    IF_INT_EQUAL(LW(10), 28)
+    BREAK_LOOP
+    END_IF
+    END_LOOP
+    SET_VALUE(LW(11), -30)
+    LOOP(0)
+    CALL(evt_puni_set_mode, LW(10), PUNI_MODE_INERT)
+    SET_VALUE(LW(13), -20)
+    ADD(LW(13), LW(14))
+    IF_INT_EQUAL(LW(14), 0)
+    SET_VALUE(LW(14), 1)
+    ELSE
+    SET_VALUE(LW(14), 0)
+    END_IF
+    CALL(evt_puni_set_position, LW(10), LW(11), 0, LW(13))
+    CALL(evt_puni_set_anim, LW(10), 0)
+    CALL(evt_puni_set_dir, LW(10), 90)
+    ADD(LW(10), 1)
+    ADD(LW(11), -15)
+    IF_INT_EQUAL(LW(10), 51)
+    BREAK_LOOP
+    END_IF
+    END_LOOP
+    SET_VALUE(LW(11), -40)
+    LOOP(0)
+    CALL(evt_puni_set_mode, LW(10), PUNI_MODE_INERT)
+    SET_VALUE(LW(13), -30)
+    ADD(LW(13), LW(14))
+    IF_INT_EQUAL(LW(14), 0)
+    SET_VALUE(LW(14), 1)
+    ELSE
+    SET_VALUE(LW(14), 0)
+    END_IF
+    CALL(evt_puni_set_position, LW(10), LW(11), 0, LW(13))
+    CALL(evt_puni_set_anim, LW(10), 0)
+    CALL(evt_puni_set_dir, LW(10), 90)
+    ADD(LW(10), 1)
+    ADD(LW(11), -15)
+    IF_INT_EQUAL(LW(10), 71)
+    BREAK_LOOP
+    END_IF
+    END_LOOP
+    SET_VALUE(LW(11), -55)
+    LOOP(0)
+    CALL(evt_puni_set_mode, LW(10), PUNI_MODE_INERT)
+    SET_VALUE(LW(13), -40)
+    ADD(LW(13), LW(14))
+    IF_INT_EQUAL(LW(14), 0)
+    SET_VALUE(LW(14), 1)
+    ELSE
+    SET_VALUE(LW(14), 0)
+    END_IF
+    CALL(evt_puni_set_position, LW(10), LW(11), 0, LW(13))
+    CALL(evt_puni_set_anim, LW(10), 0)
+    CALL(evt_puni_set_dir, LW(10), 90)
+    ADD(LW(10), 1)
+    ADD(LW(11), -15)
+    IF_INT_EQUAL(LW(10), 91)
+    BREAK_LOOP
+    END_IF
+    END_LOOP
+    SET_VALUE(LW(11), -150)
+    LOOP(0)
+    CALL(evt_puni_set_mode, LW(10), PUNI_MODE_INERT)
+    SET_VALUE(LW(13), -50)
+    ADD(LW(13), LW(14))
+    IF_INT_EQUAL(LW(14), 0)
+    SET_VALUE(LW(14), 1)
+    ELSE
+    SET_VALUE(LW(14), 0)
+    END_IF
+    CALL(evt_puni_set_position, LW(10), LW(11), 0, LW(13))
+    CALL(evt_puni_set_anim, LW(10), 0)
+    CALL(evt_puni_set_dir, LW(10), 90)
+    ADD(LW(10), 1)
+    ADD(LW(11), -15)
+    IF_INT_EQUAL(LW(10), 103)
+    BREAK_LOOP
+    END_IF
+    END_LOOP
+    IF_INT_EQUAL(GSWF_MRI_JABBLE_JOINED, 1)
+    CALL(evt_puni_set_mode, 3, PUNI_MODE_INERT)
+    CALL(evt_puni_set_position, 3, -120, 0, 10)
+    CALL(evt_puni_set_anim, 3, 0)
+    CALL(evt_puni_set_dir, 3, 90)
+    END_IF
+    CALL(evt_puni_flag_onoff, 1, 0, PUNI_FLAG_SCRIPT_CONTROL)
+    CALL(evt_puni_set_mode, 1, PUNI_MODE_INERT)
+    CALL(evt_puni_set_anim, 1, 0)
+    CALL(evt_npc_set_position, STRING("ガイドsp"), -90, 0, 10)
+    CALL(evt_npc_set_ry, STRING("ガイドsp"), 90)
+    CALL(evt_npc_set_anim, STRING("ガイドsp"), STRING("S_1"))
+    CALL(evt_puni_flag_onoff, 2, 0, PUNI_FLAG_SCRIPT_CONTROL)
+    CALL(evt_puni_set_mode, 2, PUNI_MODE_INERT)
+    CALL(evt_puni_set_anim, 2, 0)
+    CALL(evt_npc_set_position, STRING("ガイド妹sp"), -80, 0, 50)
+    CALL(evt_npc_set_ry, STRING("ガイド妹sp"), 90)
+    CALL(evt_npc_set_anim, STRING("ガイド妹sp"), STRING("S_1"))
+    CALL(evt_puni_flag_onoff, 4, 0, PUNI_FLAG_SCRIPT_CONTROL)
+    CALL(evt_puni_set_mode, 4, PUNI_MODE_INERT)
+    CALL(evt_puni_set_anim, 4, 0)
+    CALL(evt_npc_set_position, STRING("ライバルsp"), -20, 0, 50)
+    CALL(evt_npc_set_ry, STRING("ライバルsp"), 90)
+    CALL(evt_npc_set_anim, STRING("ライバルsp"), STRING("S_1"))
+    CALL(evt_mario_cont_onoff, 1)
+    CALL(evt_party_cont_onoff, 0, 1)
+    SET_VALUE(LW(10), STRING("ボスロボット"))
+    SPAWN_EVENT_GET_ID(PTR(boss_robot_electro), LW(15))
+    CALL(evt_seq_wait, SEQ_GAME)
+    SET_VALUE(GF(0), 0)
+    BEGIN_INLINE_EVENT
+    LOOP(0)
+    CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.0048828125f), FLOAT(0.0f), 100)
+    IF_INT_EQUAL(GF(0), 1)
+    BREAK_LOOP
+    END_IF
+    END_LOOP
+    END_INLINE_EVENT
+    WAIT_MS(2000)
+    DELETE_EVENT(LW(15))
+    CALL(evt_npc_get_position, STRING("ボスロボット"), LW(0), LW(1), LW(2))
+    ADD(LW(1), 90)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_3RD_EXPLSION2"), LW(0), LW(1), LW(2), LW(9))
+    CALL(evt_eff64, STRING("eff_hikari"), STRING("radiation_n64"), 2, LW(0), LW(1), LW(2), FLOAT(1.0f), 0, 0, 0, 0, 0, 0, 0)
+    WAIT_MS(2000)
+    SET_VALUE(LW(10), STRING("ボスロボット"))
+    SPAWN_EVENT_GET_ID(PTR(boss_robot_kemuri), LW(15))
+    WAIT_MS(500)
+    CALL(evt_snd_sfxoff, LW(9))
+    CALL(evt_eff_softdelete, STRING("eff_hikari"))
+    SET_VALUE(GF(0), 1)
+    WAIT_MS(1300)
+    BEGIN_INLINE_EVENT
+    WAIT_MS(1700)
+    DELETE_EVENT(LW(15))
+    END_INLINE_EVENT
+    DELETE_EVENT(GW(11))
+    CALL(evt_npc_set_position, STRING("ボスロボット"), 0, -1000, 0)
+    CALL(evt_npc_set_position, STRING("ボスロボットマル"), 0, -1000, 0)
+    CALL(evt_npc_set_position, STRING("ボスロボットバツ"), 0, -1000, 0)
+    SET_VALUE(LW(10), STRING("第三勢力幹部"))
+    CALL(evt_npc_set_position, LW(10), 100, 40, 20)
+    CALL(evt_npc_set_ry, LW(10), 270)
+    CALL(evt_npc_flag_onoff, 1, LW(10), NPC_FLAG_NO_HIT | NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM | NPC_FLAG_NO_WALL_COLLISION)
+    BEGIN_INLINE_EVENT
+    WAIT_MS(300)
+    CALL(evt_mario_set_dir, 270, 200, 0)
+    CALL(evt_party_set_dir, 0, 270, 200)
+    CALL(evt_npc_set_ry, STRING("ガイドsp"), 270)
+    CALL(evt_npc_set_ry, STRING("ガイド妹sp"), 270)
+    CALL(evt_npc_set_ry, STRING("ライバルsp"), 270)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_set_rotate_offset, STRING("第三勢力幹部"), 0, 25, 0)
+    CALL(evt_sub_intpl_msec_init, EASING_LINEAR, 1800, 855, 700)
+    LOOP(0)
+    CALL(evt_sub_intpl_msec_get_value_para, LW(0), LW(1))
+    CALL(evt_npc_set_rotate, STRING("第三勢力幹部"), 0, 0, LW(0))
+    IF_INT_EQUAL(LW(1), 0)
+    BREAK_LOOP
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    END_INLINE_EVENT
+    CALL(evt_cam3d_evt_set, -200, 153, 549, -200, 57, 7, 1000, EASING_SINE_IN_OUT)
+    SET_VALUE(LW(10), STRING("第三勢力幹部"))
+    CALL(evt_npc_get_position, LW(10), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_KANBU_ROUND1"), LW(0), LW(1), LW(2), 0)
+    BEGIN_INLINE_EVENT
+    WAIT_MS(550)
+    CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.0f), FLOAT(0.009765625f), 500)
+    END_INLINE_EVENT
+    CALL(evt_npc_jump_position_nohit, LW(10), -200, 0, 20, 700, 70)
+    CALL(evt_npc_get_position, LW(10), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_KANBU_STICK1"), LW(0), LW(1), LW(2), 0)
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_get_position, STRING("第三勢力幹部"), LW(0), LW(1), LW(2))
+    SET_VALUE(LW(14), -50)
+    SET_VALUE(LW(10), LW(14))
+    SUBTRACT(LW(10), LW(0))
+    DIVIDE(LW(10), 10)
+    SET_VALUE(LW(11), LW(10))
+    MULTIPLY(LW(11), 5)
+    ADD(LW(11), LW(0))
+    SET_VALUE(LW(12), LW(10))
+    MULTIPLY(LW(12), 7)
+    ADD(LW(12), LW(0))
+    SET_VALUE(LW(13), LW(10))
+    MULTIPLY(LW(13), 9)
+    ADD(LW(13), LW(0))
+    CALL(evt_npc_set_position, STRING("ダミー"), LW(0), LW(1), LW(2))
+    CALL(evt_item_entry, STRING("item00"), ITEM_EMERALD_STAR, 0, -1000, 0, ITEM_TYPE_STILL, -1, 0)
+    SET_VALUE(LW(8), STRING("ダミー"))
+    SET_VALUE(LW(9), STRING("item00"))
+    SPAWN_EVENT_GET_ID(PTR(starstone_item), LW(15))
+    CALL(evt_npc_jump_position_nohit, STRING("ダミー"), LW(11), 0, LW(2), 625, FLOAT(30.0f))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_EVT_STARSTONE_JUMP1"), LW(11), 0, LW(2), 0)
+    CALL(evt_npc_jump_position_nohit, STRING("ダミー"), LW(12), 0, LW(2), 250, FLOAT(15.0f))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_EVT_STARSTONE_JUMP1"), LW(12), 0, LW(2), 0)
+    CALL(evt_npc_jump_position_nohit, STRING("ダミー"), LW(13), 0, LW(2), 250, FLOAT(7.5f))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_EVT_STARSTONE_JUMP1"), LW(13), 0, LW(2), 0)
+    CALL(evt_npc_jump_position_nohit, STRING("ダミー"), LW(14), 0, LW(2), 125, FLOAT(3.25f))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_EVT_STARSTONE_JUMP1"), LW(14), 0, LW(2), 0)
+    DELETE_EVENT(LW(15))
+    CALL(evt_npc_set_position, STRING("ダミー"), 0, -1000, 0)
+    CALL(evt_item_flag_off, STRING("item00"), ITEM_FLAG_NO_TOUCH_GET)
+    CALL(evt_item_set_position, STRING("item00"), LW(14), 0, LW(2))
+    END_INLINE_EVENT
+    WAIT_MS(800)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_HAPPY1"))
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e25_00_00"), 0, LW(10))
+    WAIT_MS(500)
+    CALL(evt_npc_set_rotate, LW(10), 0, 0, 0)
+    CALL(evt_npc_get_position, LW(10), LW(0), LW(1), LW(2))
+    CALL(evt_npc_jump_position_nohit, LW(10), LW(0), LW(1), LW(2), 225, 30)
+    CALL(evt_cam3d_evt_set, -200, 88, 253, -200, 45, 7, 500, EASING_SINE_IN_OUT)
+    WAIT_MS(500)
+    CALL(evt_npc_set_ry, LW(10), 90)
+    WAIT_MS(833)
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e25_00_01"), 0, LW(10))
+    SET_VALUE(GF(0), 1)
+    CALL(evt_npc_set_ry, LW(10), 270)
+    WAIT_MS(600)
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_get_position, LW(10), LW(0), LW(1), LW(2))
+    CALL(evt_npc_move_position, LW(10), -400, LW(2), 0, FLOAT(180.0f), 0)
+    CALL(evt_npc_set_position, LW(10), 0, -1000, 0)
+    SET_VALUE(GF(0), 0)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_get_position, LW(10), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_KANBU_ESCAPE1"), LW(0), LW(1), LW(2), 0)
+    END_INLINE_EVENT
+    WAIT_MS(1000)
+    CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
+    WAIT_MS(1000)
+    SET_VALUE(LW(10), STRING("部下１"))
+    SET_VALUE(LW(11), STRING("部下２"))
+    SET_VALUE(LW(12), STRING("部下３"))
+    SET_VALUE(LW(13), STRING("部下４"))
+    SET_VALUE(LW(14), STRING("部下５"))
+    CALL(evt_npc_set_position, LW(10), 200, 0, 80)
+    CALL(evt_npc_set_position, LW(11), 200, 0, 65)
+    CALL(evt_npc_set_position, LW(12), 200, 0, 50)
+    CALL(evt_npc_set_position, LW(13), 200, 0, 35)
+    CALL(evt_npc_set_position, LW(14), 200, 0, 20)
+    WAIT_FRAMES(1)
+    BEGIN_INLINE_EVENT
+    WAIT_MS(300)
+    CALL(evt_mario_set_dir, 90, 200, 0)
+    CALL(evt_party_set_dir, 0, 90, 200)
+    CALL(evt_npc_set_ry, STRING("ガイドsp"), 90)
+    CALL(evt_npc_set_ry, STRING("ガイド妹sp"), 90)
+    CALL(evt_npc_set_ry, STRING("ライバルsp"), 90)
+    END_INLINE_EVENT
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e25_00_02"), 0, LW(10))
+    WAIT_MS(500)
+    BEGIN_INLINE_EVENT
+    WAIT_MS(500)
+    CALL(evt_npc_get_position, LW(11), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_KANBU_ESCAPE1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_npc_move_position, LW(11), -400, LW(2), 0, FLOAT(180.0f), 0)
+    CALL(evt_npc_set_position, LW(11), 0, -1000, 0)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(100)
+    CALL(evt_npc_get_position, LW(12), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_KANBU_ESCAPE1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_npc_move_position, LW(12), -400, LW(2), 0, FLOAT(180.0f), 0)
+    CALL(evt_npc_set_position, LW(12), 0, -1000, 0)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(1000)
+    CALL(evt_npc_get_position, LW(13), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_KANBU_ESCAPE1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_npc_move_position, LW(13), -400, LW(2), 0, FLOAT(180.0f), 0)
+    CALL(evt_npc_set_position, LW(13), 0, -1000, 0)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(800)
+    CALL(evt_npc_get_position, LW(14), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_KANBU_ESCAPE1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_npc_move_position, LW(14), -400, LW(2), 0, FLOAT(180.0f), 0)
+    CALL(evt_npc_set_position, LW(14), 0, -1000, 0)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(600)
+    CALL(evt_npc_get_position, LW(11), LW(0), LW(1), LW(2))
+    ADD(LW(0), -80)
+    ADD(LW(1), 30)
+    CALL(evt_msg_toge, MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e25_00_03"), 0, 0)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(600)
+    CALL(evt_npc_get_position, LW(12), LW(0), LW(1), LW(2))
+    ADD(LW(0), -80)
+    ADD(LW(1), 30)
+    CALL(evt_msg_toge, MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e25_00_04"), 0, 0)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(1200)
+    CALL(evt_npc_get_position, LW(13), LW(0), LW(1), LW(2))
+    ADD(LW(0), -80)
+    ADD(LW(1), 30)
+    CALL(evt_msg_toge, MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e25_00_05"), 0, 0)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(1500)
+    CALL(evt_npc_get_position, LW(14), LW(0), LW(1), LW(2))
+    ADD(LW(0), -80)
+    ADD(LW(1), 30)
+    CALL(evt_msg_toge, MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e25_00_06"), 0, 0)
+    END_INLINE_EVENT
+    WAIT_MS(3000)
+    CALL(evt_npc_get_position, LW(10), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_KANBU_ESCAPE1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_npc_move_position, LW(10), 30, LW(2), 0, FLOAT(180.0f), 0)
+    CALL(evt_npc_flag_onoff, 0, LW(10), NPC_FLAG_AUTO_MOVE_ANIM)
+    CALL(evt_npc_set_anim, LW(10), STRING("D_4"))
+    CALL(evt_npc_jump_position_nohit, LW(10), 0, 0, LW(2), 200, 15)
+    BEGIN_INLINE_EVENT
+    CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.0f), FLOAT(0.009765625f), 500)
+    END_INLINE_EVENT
+    CALL(evt_npc_get_position, LW(10), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_3RD1_MISS1"), LW(0), LW(1), LW(2), 0)
+    WAIT_MS(1000)
+    CALL(evt_npc_flag_onoff, 1, LW(10), NPC_FLAG_AUTO_MOVE_ANIM)
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_get_position, LW(10), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_KANBU_ESCAPE1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_npc_move_position, LW(10), -400, LW(2), 0, FLOAT(180.0f), 0)
+    CALL(evt_npc_set_position, LW(10), 0, -1000, 0)
+    END_INLINE_EVENT
+    WAIT_MS(1000)
+    CALL(evt_mario_set_dir, 270, 200, 0)
+    CALL(evt_party_set_dir, 0, 270, -1)
+    CALL(evt_npc_set_ry, STRING("ガイドsp"), 270)
+    CALL(evt_npc_set_ry, STRING("ガイド妹sp"), 270)
+    CALL(evt_npc_set_ry, STRING("ライバルsp"), 270)
+    WAIT_MS(1000)
+    CALL(evt_cam3d_evt_set, -50, 115, 400, -50, 45, 7, 0, EASING_SINE_IN_OUT)
+    WAIT_MS(500)
+    CALL(evt_party_set_dir, 0, 90, -1)
+    CALL(evt_npc_set_ry, STRING("ガイドsp"), 90)
+    CALL(evt_npc_set_ry, STRING("ガイド妹sp"), 90)
+    CALL(evt_npc_set_ry, STRING("ライバルsp"), 90)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_HAPPY1"))
+    CALL(evt_msg_print_party, STRING("stg2_mri_e25_00"))
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e25_01"), 0, STRING("ガイドsp"))
+    WAIT_MS(500)
+    BEGIN_INLINE_EVENT
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_NOD1_2"), LW(0), LW(1), LW(2), 0)
+    END_INLINE_EVENT
+    CALL(evt_mario_set_pose, STRING("M_N_2"))
+    WAIT_MS(500)
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e25_02"), 0, STRING("プニ族長老"))
+    BEGIN_INLINE_EVENT
+    WAIT_MS(200)
+    CALL(evt_party_set_dir, 0, 270, 200)
+    END_INLINE_EVENT
+    CALL(evt_npc_set_ry_lr, STRING("ライバルsp"), 0)
+    CALL(evt_mario_mov_pos, -50, 60, 500)
+    SET_VALUE(GSW(1713), 11)
+#else
     CALL(evt_cam3d_evt_set, 70, 156, 549, 70, 60, 7, 0, EASING_SINE_IN_OUT)
 
     // The robot sparks and breaks down; the Punies come out of hiding.
@@ -3326,6 +4057,7 @@ EVT_BEGIN(boss_battle_win)
 
     // The story advances and the Emerald Star is held up for the Star Stone sequence.
     SET_VALUE(GSW_STORY_PROGRESS, STG2_25_AFTER_THE_BOSS_BATTLE)
+#endif
     CALL(evt_item_get_position, STRING("item00"), LW(0), LW(1), LW(2))
     CALL(evt_item_set_position, STRING("item00"), 0, -1000, 0)
     SET_VALUE(LW(10), STRING("item01"))
@@ -3389,7 +4121,7 @@ EVT_END()
 
 /** Planter hit script 1: during Bowser's visit the rival Puni speaks a line from a planter. */
 static EVT_BEGIN(evt_ueki_01)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_05_BOWSER_THE_GREAT_TREE)
+    IF_INT_EQUAL(GSW(1703), 26)
         CALL(evt_mario_key_onoff, 0)
         CALL(evt_msg_print, 0, STRING("kpa_stg3_005"), 0, STRING("ライバル"))
         CALL(evt_mario_key_onoff, 1)
@@ -3402,7 +4134,7 @@ EVT_END()
  * when Bowser hits it.
  */
 static EVT_BEGIN(evt_ueki_02)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_05_BOWSER_THE_GREAT_TREE)
+    IF_INT_EQUAL(GSW(1703), 26)
         CALL(evt_mario_key_onoff, 0)
         CALL(evt_msg_print, 0, STRING("kpa_stg3_003"), 0, STRING("ガイド妹"))
         CALL(evt_msg_print, 0, STRING("kpa_stg3_004"), 0, STRING("ガイド"))
@@ -3417,7 +4149,7 @@ EVT_END()
  * is not already out.
  */
 static EVT_BEGIN(evt_ueki_03)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_05_BOWSER_THE_GREAT_TREE)
+    IF_INT_EQUAL(GSW(1703), 26)
         IF_INT_EQUAL(GSWF_MRI_01_BOWSER_PLANT_SCENE_SEEN, 0)
             CALL(evt_mario_key_onoff, 0)
             SET_VALUE(LW(0), -245)
@@ -3441,7 +4173,7 @@ EVT_END()
  * (mri_01_koopa_second_evt).
  */
 static EVT_BEGIN(evt_ueki_08)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_05_BOWSER_THE_GREAT_TREE)
+    IF_INT_EQUAL(GSW(1703), 26)
         SPAWN_EVENT(mri_01_koopa_second_evt)
     END_IF
     RETURN
@@ -3572,7 +4304,7 @@ static EVT_BEGIN(mri_01_koopa_first_evt)
     CALL(evt_mario_set_dir, 90, 300, 0)
 
     // The story advances and Bowser gets his controls back.
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_33_05_BOWSER_THE_GREAT_TREE)
+    SET_VALUE(GSW(1703), 26)
     CALL(evt_npc_set_position, STRING("ライバル"), -198, -5, 53)
     CALL(evt_npc_set_ry, STRING("ライバル"), 270)
     CALL(evt_npc_flag_onoff, 1, STRING("ライバル"), NPC_FLAG_NO_HIT)
@@ -3768,7 +4500,7 @@ static EVT_BEGIN(mri_01_koopa_second_evt)
 
     // The story advances, the screen closes to a spot, the game is saved and the scene ends in the Glitz Pit lobby
     // (tou_02).
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_33_06_BOWSER_TREASURE)
+    SET_VALUE(GSW(1703), 27)
     WAIT_MS(2000)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_fade_entry, FADE_OUT_SPOT_3D, 300, 0, 0, 0)
@@ -3787,6 +4519,19 @@ static EVT_BEGIN(mri_01_koopa_second_evt)
     RETURN
 EVT_END()
 
+/** AP: Mario's first Bowser-free visit (GSW(1713) 1) starts the big tree's first battle (the subrel's evt2). */
+static EVT_BEGIN(ap_mri_01_init_evt_evt2)
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 25)
+        IF_INT_LESS_OR_EQUAL(GSW(1703), 27)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_EQUAL(GSW(1713), 1)
+        SPAWN_EVENT(bigtree_firstbattle)
+    END_IF
+    RETURN
+EVT_END()
+
 /**
  * Map init script of mri_01, the Puni village: sets up the NPCs, doors, planters and Puni,
  * starts the bomb countdown and the story scenes (X-Nauts, rival, elder, boss and Bowser's visit) according to
@@ -3796,26 +4541,26 @@ EVT_BEGIN(mri_01_init_evt)
     SET_VALUE(LF(0), 0)
 
     // Start the Puni system unless Bowser's interlude is running; doors and planters are registered below in either case.
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG3_33_04_PEACH_BACK_TO_TEC)
-        IF_INT_LESS_OR_EQUAL(GSW_STORY_PROGRESS, STG3_33_05_BOWSER_THE_GREAT_TREE)
-            SET_VALUE(LF(0), 1)
-        END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 25)
+    IF_INT_LESS_OR_EQUAL(GSW(1703), 26)
+    SET_VALUE(LF(0), 1)
+    END_IF
     END_IF
     IF_INT_EQUAL(LF(0), 0)
-        CALL(evt_puni_mem_init)
-        CALL(evt_puni_set_yuka, 1, 0, -310, -1000, -1000, 0, 0)
-        CALL(evt_puni_set_hamari, 0, 0, 0, 2, -2, -1000, -1000)
-        SET_VALUE(LW(6), 0)
-        SET_VALUE(LW(7), 0)
-        SET_VALUE(LW(8), 0)
-        SET_VALUE(LW(9), 0)
-        CALL_CHILD(mri_puni_init)
+    CALL(evt_puni_mem_init)
+    CALL(evt_puni_set_yuka, 1, 0, -310, -1000, -1000, 0, 0)
+    CALL(evt_puni_set_hamari, 0, 0, 0, 2, -2, -1000, -1000)
+    SET_VALUE(LW(6), 0)
+    SET_VALUE(LW(7), 0)
+    SET_VALUE(LW(8), 0)
+    SET_VALUE(LW(9), 0)
+    CALL_CHILD(mri_puni_init)
     END_IF
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
     CALL_CHILD(evt_bero_info_run)
     IF_INT_EQUAL(LF(0), 0)
-        SPAWN_EVENT(puni_disp_info)
+    SPAWN_EVENT(puni_disp_info)
     END_IF
     SPAWN_EVENT(mri_countdown)
     SET_VALUE(LW(0), PTR(ueki_access_data))
@@ -3833,68 +4578,59 @@ EVT_BEGIN(mri_01_init_evt)
     SET_VALUE(LW(2), -45)
     SET_FLOAT_VALUE(LW(3), FLOAT(1.0f))
     SPAWN_EVENT(mri_waterfall_effect)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_23_TIME_BOMB_ACTIVATED, STG2_23_01_X_NAUT_BATTLE)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI9"))
-        CASE_BETWEEN(STG3_33_04_PEACH_BACK_TO_TEC, STG3_33_05_BOWSER_THE_GREAT_TREE)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_STG2_PUNI1"))
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("ENV_STG2_MRI3"))
-        CASE_DEFAULT
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI3"))
-    END_SWITCH
+    CALL_CHILD(mri_01_init_evt_switch)
     IF_INT_EQUAL(LF(0), 0)
-        CALL(evt_mobj_save_blk, STRING("mobj_save"), 330, 60, -25, PTR(mri_puni_save), 0)
-        CALL(evt_mobj_recovery_blk, STRING("mobj_recover"), 8, 260, 60, -25, 0, 0)
+    CALL(evt_mobj_save_blk, STRING("mobj_save"), 330, 60, -25, PTR(mri_puni_save), 0)
+    CALL(evt_mobj_recovery_blk, STRING("mobj_recover"), 8, 260, 60, -25, 0, 0)
     END_IF
     CALL(evt_npc_setup, PTR(npcEnt))
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_10_SECRET_ENTRANCE_REVEALED)
-        SPAWN_EVENT(bigtree_firstbattle)
+    // AP: the mod's story checks (the subrel's hook3): Bowser has no Puni work allocated, so his visit
+    // (GSW(1703) 25..27) skips Mario's remaining story events, including puni_mario_wait
+    CALL_CHILD(ap_mri_01_init_evt_evt2)
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 25)
+        IF_INT_LESS_OR_EQUAL(GSW(1703), 27)
+            GOTO(110)
+        END_IF
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_11_X_NAUT_BATTLE)
-        SPAWN_EVENT(meet_rival)
+    IF_INT_EQUAL(GSW(1713), 2)
+    SPAWN_EVENT(meet_rival)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_14_PUNI_ELDER_FREED)
-        SPAWN_EVENT(rival_nakama)
+    CALL_CHILD(mri_01_init_evt_evt)
+    IF_INT_EQUAL(GSW(1713), 9)
+    CALL_CHILD(boss_battle_init)
+    SPAWN_EVENT(boss_battle)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_23_01_X_NAUT_BATTLE)
-        CALL_CHILD(boss_battle_init)
-        SPAWN_EVENT(boss_battle)
-    END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_24_BOSS_BATTLE)
-        CALL_CHILD(boss_battle_init)
-        SET_VALUE(LW(0), 1)
-        CALL_CHILD(boss_battle_win_init)
-        SPAWN_EVENT(boss_battle_win)
+    IF_INT_EQUAL(GSW(1713), 10)
+    CALL_CHILD(boss_battle_init)
+    SET_VALUE(LW(0), 1)
+    CALL_CHILD(boss_battle_win_init)
+    SPAWN_EVENT(boss_battle_win)
     END_IF
     SPAWN_EVENT(door_switch_init)
     IF_INT_EQUAL(GSW_MRI_PUNI_ROOM, 2)
-        IF_INT_EQUAL(GSW_MRI_PUNI_PREV_ROOM, 1)
-            SPAWN_EVENT(puni_mario_wait)
-        END_IF
+    IF_INT_EQUAL(GSW_MRI_PUNI_PREV_ROOM, 1)
+    SPAWN_EVENT(puni_mario_wait)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_15_11_PUNIES)
-        IF_INT_EQUAL(GSWF_MRI_01_ELDER_TIP_SEEN, 0)
-            // Once the Puni group exists, the Elder gives her call-back tip if she has not yet.
-            SPAWN_EVENT(elder_kaisetsu)
-        END_IF
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_04_PEACH_BACK_TO_TEC)
-        CALL(evt_mario_set_mode, 2)
-        CALL(evt_mario_kill_party, 0)
-
-        // Bowser's visit: Kammy is created and the first (or, later, second) part of the interlude plays.
-        CALL(evt_npc_entry, STRING("ババ"), STRING("c_kamek_be")) // Kammy Koopa
-        CALL(evt_npc_set_tribe, STRING("ババ"), STRING("カメックババ（地上）"))
-        CALL(evt_npc_flag_onoff, 1, STRING("ババ"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM | NPC_FLAG_NO_WALL_COLLISION)
-        CALL(evt_npc_status_onoff, 1, STRING("ババ"), NPC_STATUS_FACE_MOVE_DIR)
-        CALL(evt_npc_set_position, STRING("ババ"), 0, -1000, 0)
-        CALL(evt_npc_set_ry, STRING("ババ"), 90)
-        CALL(evt_npc_change_interrupt, STRING("ババ"), 6, PTR(baba_talk))
-        SPAWN_EVENT(mri_01_koopa_first_evt)
+    IF_INT_EQUAL(GSW(1713), 5)
+    IF_INT_EQUAL(GSWF_MRI_01_ELDER_TIP_SEEN, 0)
+    SPAWN_EVENT(elder_kaisetsu)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_05_BOWSER_THE_GREAT_TREE)
+    END_IF
+    LABEL(110) // AP
+    IF_INT_EQUAL(GSW(1703), 25)
+    CALL(evt_mario_set_mode, 2)
+    CALL(evt_mario_kill_party, 0)
+    CALL(evt_npc_entry, STRING("ババ"), STRING("c_kamek_be"))
+    CALL(evt_npc_set_tribe, STRING("ババ"), STRING("カメックババ（地上）"))
+    CALL(evt_npc_flag_onoff, 1, STRING("ババ"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM | NPC_FLAG_NO_WALL_COLLISION)
+    CALL(evt_npc_status_onoff, 1, STRING("ババ"), NPC_STATUS_FACE_MOVE_DIR)
+    CALL(evt_npc_set_position, STRING("ババ"), 0, -1000, 0)
+    CALL(evt_npc_set_ry, STRING("ババ"), 90)
+    CALL(evt_npc_change_interrupt, STRING("ババ"), 6, PTR(baba_talk))
+    SPAWN_EVENT(mri_01_koopa_first_evt)
+    END_IF
+    IF_INT_EQUAL(GSW(1703), 26)
         CALL(evt_mario_set_mode, 2)
         CALL(evt_npc_entry, STRING("ババ"), STRING("c_kamek_be"))
         CALL(evt_npc_set_tribe, STRING("ババ"), STRING("カメックババ（地上）"))

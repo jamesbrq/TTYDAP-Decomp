@@ -671,7 +671,7 @@ EVT_END()
 static EVT_BEGIN(evt_zenmai)
     CALL(evt_snd_sfxon, STRING("SFX_STG7_AMB_GEAR1"), 0)
     LOOP(0)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG7_19_THE_DOOR_TO_LORD_CRUMP)
+        IF_INT_LESS(GSW(1707), 15)
             CALL(evt_sub_intpl_msec_init, EASING_LINEAR, 0, 36000, 2000)
         ELSE
             CALL(evt_sub_intpl_msec_init, EASING_LINEAR, 0, 36000, 1000)
@@ -1316,18 +1316,18 @@ EVT_BEGIN(aji_03_init_evt)
     END_IF
 
     // The prizes sit in a grid: coins, and the Feeling Fine badges and a Star Piece if not yet taken.
-    CALL(evt_item_entry, STRING("keihin00"), ITEM_COIN, -150, 50, 100, ITEM_TYPE_STILL, -1, 0)
-    CALL(evt_item_entry, STRING("keihin01"), ITEM_COIN, -100, 50, 100, ITEM_TYPE_STILL, -1, 0)
-    CALL(evt_item_entry, STRING("keihin02"), ITEM_COIN, -50, 50, 100, ITEM_TYPE_STILL, -1, 0)
-    CALL(evt_item_entry, STRING("keihin03"), ITEM_COIN, -150, 50, 0, ITEM_TYPE_STILL, -1, 0)
+    CALL(evt_item_entry, STRING("keihin00"), ITEM_COIN, -150, 50, 100, ITEM_TYPE_STILL, GSWF(6093), 0)
+    CALL(evt_item_entry, STRING("keihin01"), ITEM_COIN, -100, 50, 100, ITEM_TYPE_STILL, GSWF(6094), 0)
+    CALL(evt_item_entry, STRING("keihin02"), ITEM_COIN, -50, 50, 100, ITEM_TYPE_STILL, GSWF(6095), 0)
+    CALL(evt_item_entry, STRING("keihin03"), ITEM_COIN, -150, 50, 0, ITEM_TYPE_STILL, GSWF(6096), 0)
     IF_INT_EQUAL(GSWF_AJI_03_FEELING_FINE, 0)
-        CALL(evt_item_entry, STRING("keihin04"), ITEM_FEELING_FINE, -100, 50, 0, ITEM_TYPE_STILL, -1, PTR(badge_evt))
+    CALL(evt_item_entry, STRING("keihin04"), ITEM_FEELING_FINE, -100, 50, 0, ITEM_TYPE_STILL, -1, PTR(badge_evt))
     END_IF
-    CALL(evt_item_entry, STRING("keihin05"), ITEM_COIN, -50, 50, 0, ITEM_TYPE_STILL, -1, 0)
+    CALL(evt_item_entry, STRING("keihin05"), ITEM_COIN, -50, 50, 0, ITEM_TYPE_STILL, GSWF(6097), 0)
     IF_INT_EQUAL(GSWF_AJI_03_FEELING_FINE_P, 0)
-        CALL(evt_item_entry, STRING("keihin06"), ITEM_FEELING_FINE_P, -150, 50, -100, ITEM_TYPE_STILL, -1, PTR(badge_evt2))
+    CALL(evt_item_entry, STRING("keihin06"), ITEM_FEELING_FINE_P, -150, 50, -100, ITEM_TYPE_STILL, -1, PTR(badge_evt2))
     END_IF
-    CALL(evt_item_entry, STRING("keihin07"), ITEM_COIN, -100, 50, -100, ITEM_TYPE_STILL, -1, 0)
+    CALL(evt_item_entry, STRING("keihin07"), ITEM_COIN, -100, 50, -100, ITEM_TYPE_STILL, GSWF(6098), 0)
     IF_INT_EQUAL(GSWF_STARPIECE_98, 0)
         CALL(evt_item_entry, STRING("keihin08"), ITEM_STAR_PIECE, -50, 50, -100, ITEM_TYPE_STILL, -1, PTR(badge_evt3))
     END_IF

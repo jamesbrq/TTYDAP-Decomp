@@ -15,6 +15,7 @@
 #include "libc_decls.h"
 #include "driver/mapdrv.h"
 #include "sdk/DEMOInit.h"
+#include "ap/mod.h"
 
 //.sbss
 static ImageWork work;
@@ -100,7 +101,7 @@ static void zFill(void) {
  * textures, advances the animation, and draws the pose as a flat screen-space quad sized to the capture,
  * scaled by distance when it has a virtual point. JP and later flag the entry when no capture is ready.
  */
-static void imgDisp(CameraId camId, void* param) {
+void ap_vanilla_imgDisp(CameraId camId, void* param) {
     ImageEntry* entry = param;
     ImageShadow* sh;
     GXTexObj* texs[3];
@@ -156,7 +157,7 @@ static void imgDisp(CameraId camId, void* param) {
 #if VERSION >= VERSION_JP
     entry->flags &= ~IMAGE_FLAG_NO_CAPTURE;
 #endif
-    animSetPaperTexMtx(mp[0], mp[1], mp[2]);
+    ap_moonPaperTexMtxHook(mp[0], mp[1], mp[2]); // AP: mirror mode (gra_00's moon tear)
     animSetPaperTexObj(texs[0], texs[1], texs[2], datas[0], datas[1], datas[2],
                        entry->shadows[0].offscreenId != -1 ? 1 : 0, entry->shadows[1].offscreenId != -1 ? 1 : 0);
     if (entry->animName != NULL) {
@@ -235,11 +236,23 @@ static void imgDisp(CameraId camId, void* param) {
 #endif
 }
 
+/** AP: the mod's hook on imgDisp (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_imgDisp)(CameraId camId, void* param) = NULL;
+
+/** AP: the mod's hook when it is set (moonImageDispHook), else the game's imgDisp (ap_vanilla_imgDisp). */
+static void imgDisp(CameraId camId, void* param) {
+    if (ap_hook_imgDisp != NULL) {
+        ap_hook_imgDisp(camId, param);
+        return;
+    }
+    ap_vanilla_imgDisp(camId, param);
+}
+
 /**
  * Draw callback for an image's shadow: shadowId 1 blends
  * and 2 subtracts the projected shadow over a full-screen quad on the image camera; 0 draws nothing.
  */
-static void imgDisp_ProjPlane(CameraId camId, void* param) {
+void ap_vanilla_imgDisp_ProjPlane(CameraId camId, void* param) {
     ImageEntry* entry = param;
     Mtx mtx;
     Mtx mtx2;
@@ -290,6 +303,18 @@ static void imgDisp_ProjPlane(CameraId camId, void* param) {
     GXColor4u8(0, 0, 0, 0);
 }
 
+/** AP: the mod's hook on imgDisp_ProjPlane (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_imgDisp_ProjPlane)(CameraId camId, void* param) = NULL;
+
+/** AP: the mod's hook when it is set (moonImagePlaneHook), else the game's imgDisp_ProjPlane (ap_vanilla_imgDisp_ProjPlane). */
+static void imgDisp_ProjPlane(CameraId camId, void* param) {
+    if (ap_hook_imgDisp_ProjPlane != NULL) {
+        ap_hook_imgDisp_ProjPlane(camId, param);
+        return;
+    }
+    ap_vanilla_imgDisp_ProjPlane(camId, param);
+}
+
 /**
  * Copies capture slot sh's rectangle (sh->rect, set by the caller) of the frame buffer into a texture,
  * allocating the buffer from the smart heap (allocMode 1 or 2 pick the heap kind)
@@ -325,7 +350,7 @@ static void capture(ImageShadow* sh) {
  * own buffer once when it keeps the capture) or copies its rectangle straight from the frame buffer.
  * The early demos read the offscreen texture's address into a local first; the copy is the same.
  */
-static void imgCapture_Prim(ImageEntry* entry, s32 id) {
+void ap_vanilla_imgCapture_Prim(ImageEntry* entry, s32 id) {
     ImageShadow* sh = &entry->shadows[id];
 #if VERSION <= VERSION_DEMO_JP
     void* src;
@@ -403,6 +428,18 @@ static void imgCapture_Prim(ImageEntry* entry, s32 id) {
         capture(sh);
         sh->flags &= ~IMG_SHADOW_PENDING;
     }
+}
+
+/** AP: the mod's hook on imgCapture_Prim (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_imgCapture_Prim)(ImageEntry* entry, s32 id) = NULL;
+
+/** AP: the mod's hook when it is set (moonCaptureHook), else the game's imgCapture_Prim (ap_vanilla_imgCapture_Prim). */
+static void imgCapture_Prim(ImageEntry* entry, s32 id) {
+    if (ap_hook_imgCapture_Prim != NULL) {
+        ap_hook_imgCapture_Prim(entry, id);
+        return;
+    }
+    ap_vanilla_imgCapture_Prim(entry, id);
 }
 
 /**

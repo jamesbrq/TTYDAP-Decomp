@@ -204,7 +204,9 @@ USER_FUNC(evt_item_get_item) {
     EvtWord* args = event->args;
     ItemEntry* item = itemNameToPtr((char*)evtGetValue(event, args[0]));
     if (isFirstCall) {
-        itemForceGet(item);
+        if (item != NULL) { // AP: no item by that name (yet) is no crash
+            itemForceGet(item);
+        }
         return EVT_RETURN_BLOCK;
     }
     if (item == NULL) {

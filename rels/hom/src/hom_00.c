@@ -61,7 +61,7 @@ static EvtWord talk_gurume[8];
 static EvtWord talk_papa[8];
 static EvtWord talk_konari[8];
 static EvtWord init_ekiin1[2];
-static EvtWord talk_ekiin1[32];
+static EvtWord talk_ekiin1[4];
 static EvtWord init_ekiin2[13];
 static EvtWord talk_ekiin2[28];
 static NpcSetupInfo npc_data[9];
@@ -76,13 +76,13 @@ static EvtWord evt_chk[23];
 
 static EvtWord evt_lock[10];
 static EvtWord evt_train_door[13];
-static EvtWord evt_train[262];
+static EvtWord evt_train[259];
 static EvtWord evt_train_nidome[307];
 static EvtWord evt_hom_touchaku[460];
 static EvtWord evt_hom_touchaku_nidome[56];
 
 #if VERSION >= VERSION_US
-EvtWord hom_00_init_evt[259];
+EvtWord hom_00_init_evt[230];
 #elif VERSION == VERSION_DEMO_JP
 EvtWord hom_00_init_evt[223];
 #else
@@ -207,7 +207,7 @@ static EVT_BEGIN(evt_carry_up_bridge)
         CALL(evt_item_get_item, STRING("a"))
         CALL(evt_item_get_item_end_wait, STRING("a"))
         CALL(evt_msg_print, 0, STRING("stg6_hom_08"), 0, STRING("me"))
-        SET_VALUE(GSW_STORY_PROGRESS, STG6_28_STATION_KEY_OBTAINED)
+        SET_VALUE(GSWF(6118), 1)
     ELSE
         CALL(evt_msg_print_add, 0, STRING("stg6_hom_09"))
     END_IF
@@ -220,11 +220,11 @@ EVT_END()
  * and the fake Zip Toad once the station has been reached (story STG6_27_RIVERSIDE_STATION).
  */
 static EVT_BEGIN(init_powan_toron_konari_papa_gurume)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG6_42_DRAWBRIDGE_DOWN)
-            CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
+    SWITCH(GSW(1720))
+    CASE_GREATER_OR_EQUAL(8)
+    CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
     END_SWITCH
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG6_27_RIVERSIDE_STATION)
+    IF_INT_GREATER_OR_EQUAL(GSW(1720), 1)
         CALL(evt_npc_set_position, STRING("トロン"), 0, -1000, 0)
     END_IF
     RETURN
@@ -265,21 +265,40 @@ static EVT_BEGIN(init_ekiin1)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(hom_talk_ekiin1_evt)
+    IF_INT_LESS(GSWF(6118), 1)
+        CALL_CHILD(&evt_carry_up_bridge)
+        RETURN
+    END_IF
+    SWITCH(GSW(1720))
+        CASE_LESS(8)
+            CALL(evt_msg_print, 0, STRING("stg6_hom_11"), 0, STRING("me"))
+        CASE_END
+        CASE_LESS(9)
+            CALL(evt_msg_print, 0, STRING("stg6_hom_12"), 0, STRING("me"))
+        CASE_END
+        CASE_DEFAULT
+            CALL(evt_msg_print, 0, STRING("stg6_hom_13"), 0, STRING("me"))
+        CASE_END
+    END_SWITCH
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(hom_evt_train_evt)
+    SET_VALUE(GSW(1720), 9)
+    SET_VALUE(GSW(1706), 30)
+    WAIT_FRAMES(1)
+    RETURN
+EVT_END()
+
 /**
  * Talk script of station attendant 1: before the key is obtained, runs evt_carry_up_bridge;
  * then gives the drawbridge, waiting-for-the-train and after-departure lines by story progress.
  */
 static EVT_BEGIN(talk_ekiin1)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_28_STATION_KEY_OBTAINED)
-            CALL_CHILD(evt_carry_up_bridge)
-        CASE_LESS(STG6_42_DRAWBRIDGE_DOWN)
-            CALL(evt_msg_print, 0, STRING("stg6_hom_11"), 0, 0)
-        CASE_LESS(STG6_43_CONDUCTOR_APPEARS)
-            CALL(evt_msg_print, 0, STRING("stg6_hom_12"), 0, 0)
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg6_hom_13"), 0, 0)
-    END_SWITCH
+    CALL_CHILD(hom_talk_ekiin1_evt)
     RETURN
 EVT_END()
 
@@ -288,8 +307,8 @@ EVT_END()
  * moves him to the gate at (-865, 80, 100).
  */
 static EVT_BEGIN(init_ekiin2)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG6_42_DRAWBRIDGE_DOWN)
+    SWITCH(GSW(1720))
+    CASE_GREATER_OR_EQUAL(8)
             CALL(evt_npc_set_position, STRING("me"), -865, 80, 100)
     END_SWITCH
     RETURN
@@ -300,10 +319,10 @@ EVT_END()
  * different lines before the drawbridge is down, while waiting for the conductor, and afterwards.
  */
 static EVT_BEGIN(talk_ekiin2)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_42_DRAWBRIDGE_DOWN)
-            CALL(evt_msg_print, 0, STRING("stg6_eki_03"), 0, 0)
-        CASE_LESS(STG6_43_CONDUCTOR_APPEARS)
+    SWITCH(GSW(1720))
+    CASE_LESS(8)
+    CALL(evt_msg_print, 0, STRING("stg6_eki_03"), 0, 0)
+    CASE_LESS(9)
             CALL(evt_msg_print, 0, STRING("stg6_eki_04"), 0, 0)
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg6_hom_16"), 0, 0)
@@ -488,7 +507,7 @@ EVT_END()
 static EVT_BEGIN(evt_lock)
     SET_VALUE(LW(0), 1)
     CALL_CHILD(bero_case_switch_on)
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_29_STATION_DOOR_UNLOCKED)
+    SET_VALUE(GSW(1720), 3)
     RETURN
 EVT_END()
 
@@ -497,7 +516,9 @@ EVT_END()
  * so the door can be used just then.
  */
 static EVT_BEGIN(evt_train_door)
-    IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG6_42_DRAWBRIDGE_DOWN)
+    // AP: the mod's chapter-6 progress byte (vanilla: GSW_STORY_PROGRESS != STG6_42_DRAWBRIDGE_DOWN). The
+    // subrel wrote the 8 one word too far, into the next command's header (see ap/port/hom.accept).
+    IF_INT_NOT_EQUAL(GSW(1720), 8)
         SET_VALUE(LW(0), 0)
         RETURN
     END_IF
@@ -573,8 +594,7 @@ static EVT_BEGIN(evt_train)
     WAIT_MS(4000)
     SET_VALUE(GSWF_HOM_TRAIN_BOARDED_UNUSED, 1)
     SET_VALUE(GSWF_HOM_BOARDED_AT_RIVERSIDE_UNUSED, 1)
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_43_CONDUCTOR_APPEARS)
-    WAIT_FRAMES(1)
+    CALL_CHILD(hom_evt_train_evt)
     CALL(evt_bero_mapchange, STRING("rsh_02_c"), STRING("hom_hassya"))
     RETURN
 EVT_END()
@@ -810,7 +830,7 @@ static EVT_BEGIN(evt_hom_touchaku)
     CALL(evt_snd_bgm_scope, 0, 0)
 
     // The story advances to Riverside Station and the map changes to rsh_02_b.
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_27_RIVERSIDE_STATION)
+    SET_VALUE(GSW(1720), 1)
     CALL(evt_bero_mapchange, STRING("rsh_02_b"), STRING("hom_touchaku"))
     RETURN
 EVT_END()
@@ -837,6 +857,20 @@ static EVT_BEGIN(evt_hom_touchaku_nidome)
     WAIT_MS(1000)
     SET_VALUE(GSWF_HOM_TRAIN_STOPPED_AT_RIVERSIDE, 1)
     CALL(evt_bero_mapchange, STRING("rsh_02_b"), STRING("hom_touchaku"))
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(hom_00_init_evt_evt)
+    IF_INT_EQUAL(GSW(1720), 8)
+        IF_INT_LESS(GSW(1706), 30)
+            CALL(evt_hitobj_attr_onoff, 0, 1, STRING("n_bero_1"), 8388608)
+            CALL(evt_run_case_evt, 8, 1, STRING("n_bero_1"), 0, PTR(evt_train), 0)
+            CALL(evt_map_playanim, STRING("n_1_door_open"), 2, 0)
+        END_IF
+    END_IF
+    SPAWN_EVENT(&evt_sub_mail_event)
+    CALL(evt_mapobj_flag_onoff, 1, 0, STRING("train_2"), 2)
     RETURN
 EVT_END()
 
@@ -879,6 +913,65 @@ EVT_BEGIN(hom_00_init_evt)
     END_IF
 
     // Late in the story the crossing barrier is shown in its open position.
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 43)
+    CALL(evt_bero_get_entername, LW(0))
+    CALL(evt_sub_get_system_flag, LW(1))
+    IF_STR_NOT_EQUAL(LW(0), STRING("n_bero_1"))
+    IF_STR_NOT_EQUAL(LW(0), STRING("n_bero_2"))
+    IF_BITS_CLEAR(LW(1), 1)
+    CALL(evt_map_playanim, STRING("shadanki"), MAP_ANIM_PLAY_AT_END, 0)
+    END_IF
+    END_IF
+    END_IF
+    END_IF
+    CALL(evt_map_set_tevcallback, 2, PTR(sun_tev))
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("sun"), MAP_OBJ_TEV_CALLBACK(2))
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("sun"), MAP_OBJ_FLAG_DISPLAY_LIST)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("sun"), MAP_OBJ_FLAG_NO_COLOR_STAGE)
+    BEGIN_INLINE_EVENT
+    CALL(test_glare)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    LOOP(0)
+    CALL(tokei)
+    CALL(evt_mapobj_rotate, 1, STRING("short"), 0, LW(0), 0)
+    CALL(evt_mapobj_rotate, 0, STRING("long"), 0, LW(1), 0)
+    WAIT_FRAMES(1)
+    END_LOOP
+    END_INLINE_EVENT
+    IF_INT_EQUAL(GSWF_EKI_BRIDGE_LOWERING_IN_PROGRESS, 1)
+    SPAWN_EVENT(evt_bridge_down)
+    RETURN
+    END_IF
+    SET_VALUE(LW(0), PTR(bero_data))
+    CALL(evt_bero_get_info)
+    CALL_CHILD(evt_bero_info_run)
+    IF_INT_LESS(GSW(1720), 1)
+    SPAWN_EVENT(evt_hom_touchaku)
+    END_IF
+    CALL(evt_bero_get_entername, LW(0))
+    IF_STR_EQUAL(LW(0), STRING("nidome"))
+    SPAWN_EVENT(evt_hom_touchaku_nidome)
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 44)
+    SET_VALUE(LW(0), STRING("n_bero_1"))
+    CALL_CHILD(bero_case_switch_off)
+    CALL(evt_bero_overwrite, STRING("n_bero_1"), PTR(bero_data_nidome))
+    SET_VALUE(LW(0), STRING("n_bero_1"))
+    CALL_CHILD(bero_case_switch_on)
+    END_IF
+    IF_INT_LESS(GSW(1720), 3)
+    CALL(evt_mobj_lock, STRING("lock"), 24, -260, 90, -190, 0, PTR(evt_chk), PTR(evt_lock), GSWF_HOM_00_STATION_DOOR_LOCK)
+    SET_VALUE(LW(0), 1)
+    CALL_CHILD(bero_case_switch_off)
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1720), 8)
+    CALL(evt_map_playanim, STRING("hasi"), MAP_ANIM_PLAY_AT_END, 0)
+    END_IF
+    CALL_CHILD(hom_00_init_evt_evt)
+    RETURN
+#else
     IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG6_54_WELCOME_BACK)
 #if VERSION <= VERSION_DEMO_JP
         CALL(evt_map_playanim, STRING("shadanki"), MAP_ANIM_PLAY_AT_END, 0)
@@ -956,6 +1049,7 @@ EVT_BEGIN(hom_00_init_evt)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("train_2"), MAP_OBJ_FLAG_CLIP)
 #endif
     RETURN
+#endif
 EVT_END()
 
 /**

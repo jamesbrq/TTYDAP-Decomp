@@ -7,7 +7,19 @@
 .global gTRKInterruptVectorTable
 gTRKInterruptVectorTable:
 	.asciz "Metrowerks Target Resident Kernel for PowerPC"
+.ifdef AP_MOD
+	# AP: the mod's block sits in this table (the retail game never runs the TRK): the protocol version at
+	# 0x800031F8 and the settings from 0x80003220 (ttyd-decomp include/ap/ap.h, TTYDAP StateManager.h).
+	# The static values are here; the apworld writes each seed's (worlds/ttyd/Rom.py).
+	.skip 0x800031F8 - 0x80003182
+	.4byte 3           # 0x800031F8: mod protocol version (the client checks it)
+	.skip 0x80003223 - 0x800031FC
+	.byte 1            # 0x80003223: APSettings.apEnabled
+	.4byte 0x80003260  # 0x80003224: APSettings.yoshiName -> yoshiNameBuffer (0x80003260)
+	.skip 0x80003254 - 0x80003228
+.else
 	.skip 0xD2
+.endif
 .L_rfi_0:
 	b __TRK_reset
 	.skip 0xFC

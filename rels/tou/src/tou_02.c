@@ -161,7 +161,7 @@ static NpcSetupInfo npcEnt[17];
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord evt_tougi2[];
 #else
-EvtWord evt_tougi2[285];
+EvtWord evt_tougi2[230];
 #endif
 
 static ExtTexInfo ext_fan_data[28];
@@ -181,10 +181,10 @@ static EvtWord evt_poster_4[5];
 static EvtWord evt_poster_5[5];
 static EvtWord evt_poster_6[5];
 static EvtWord evt_poster_7[5];
-static EvtWord evt_poster_8[VERSION_PICK(46, 60)];
+static EvtWord evt_poster_8[60];
 static EvtWord evt_poster_9[5];
 static EvtWord evt_after_peach[188];
-EvtWord tou_02_init_evt[VERSION_PICK(576, 919)];
+EvtWord tou_02_init_evt[919];
 
 /**
  * Door animation script of the automatic double door, LW(0) the swing angle 0 to 180: at 0 it plays the
@@ -425,8 +425,8 @@ static EVT_BEGIN(evt_move_g)
     CALL_CHILD(bero_case_switch_on)
     SET_VALUE(LW(0), 4)
     CALL_CHILD(bero_case_switch_on)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_02_THE_GUARD_BACKS_OFF)
-        SET_VALUE(GSW_STORY_PROGRESS, STG3_02_THE_GUARD_BACKS_OFF)
+    IF_INT_LESS(GSW(1703), 3)
+    SET_VALUE(GSW(1703), 3)
     ELSE
         SET_VALUE(GSWF_TOU_02_GUARD_STEPPED_ASIDE, 1)
     END_IF
@@ -438,10 +438,10 @@ EVT_END()
  * at or after STG3_33_06_BOWSER_TREASURE, GSWF_TOU_02_GUARD_STEPPED_ASIDE selects between those positions.
  */
 static EVT_BEGIN(init_gard1)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_02_THE_GUARD_BACKS_OFF)
-            CALL(evt_npc_set_position, STRING("me"), -470, 0, -185)
-        CASE_LESS(STG3_33_06_BOWSER_TREASURE)
+    SWITCH(GSW(1703))
+    CASE_LESS(3)
+    CALL(evt_npc_set_position, STRING("me"), -470, 0, -185)
+    CASE_LESS(27)
             CALL(evt_npc_set_position, STRING("me"), -530, 0, -185)
         CASE_DEFAULT
             IF_INT_EQUAL(GSWF_TOU_02_GUARD_STEPPED_ASIDE, 0)
@@ -459,15 +459,15 @@ EVT_END()
  * GSWF_TOU_02_GUARD_STEPPED_ASIDE choose the line).
  */
 static EVT_BEGIN(talk_gard1)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_01_ARENA_INTRO_1F)
-            CALL(evt_msg_print, 0, STRING("stg3_tou_24"), 0, 0)
-        CASE_LESS(STG3_02_THE_GUARD_BACKS_OFF)
-            CALL(evt_msg_print, 0, STRING("stg3_tou_37"), 0, 0)
-            CALL_CHILD(evt_move_g)
-        CASE_LESS(STG3_04_GONZALES_IS_BORN)
-            CALL(evt_msg_print, 0, STRING("stg3_tou_37_01"), 0, 0)
-        CASE_LESS(STG3_33_06_BOWSER_TREASURE)
+    SWITCH(GSW(1703))
+    CASE_LESS(2)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_24"), 0, 0)
+    CASE_LESS(3)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_37"), 0, 0)
+    CALL_CHILD(evt_move_g)
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_37_01"), 0, 0)
+    CASE_LESS(27)
             CALL(evt_msg_print, 0, STRING("stg3_tou_37_02"), 0, 0)
         CASE_DEFAULT
             IF_INT_EQUAL(GSWF_TOU_LEFT_AFTER_CHAPTER, 0)
@@ -486,10 +486,10 @@ EVT_END()
 
 /** NPC init for the right guard: stands at x = 470 until the guards step aside, then at 530. */
 static EVT_BEGIN(init_gard2)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_02_THE_GUARD_BACKS_OFF)
-            CALL(evt_npc_set_position, STRING("me"), 470, 0, -185)
-        CASE_LESS(STG3_33_06_BOWSER_TREASURE)
+    SWITCH(GSW(1703))
+    CASE_LESS(3)
+    CALL(evt_npc_set_position, STRING("me"), 470, 0, -185)
+    CASE_LESS(27)
             CALL(evt_npc_set_position, STRING("me"), 530, 0, -185)
         CASE_DEFAULT
             IF_INT_EQUAL(GSWF_TOU_02_GUARD_STEPPED_ASIDE, 0)
@@ -503,15 +503,15 @@ EVT_END()
 
 /** Talk script of the right guard: same lines as talk_gard1. */
 static EVT_BEGIN(talk_gard2)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_01_ARENA_INTRO_1F)
-            CALL(evt_msg_print, 0, STRING("stg3_tou_24"), 0, 0)
-        CASE_LESS(STG3_02_THE_GUARD_BACKS_OFF)
-            CALL(evt_msg_print, 0, STRING("stg3_tou_37"), 0, 0)
-            CALL_CHILD(evt_move_g)
-        CASE_LESS(STG3_04_GONZALES_IS_BORN)
-            CALL(evt_msg_print, 0, STRING("stg3_tou_37_01"), 0, 0)
-        CASE_LESS(STG3_33_06_BOWSER_TREASURE)
+    SWITCH(GSW(1703))
+    CASE_LESS(2)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_24"), 0, 0)
+    CASE_LESS(3)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_37"), 0, 0)
+    CALL_CHILD(evt_move_g)
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_37_01"), 0, 0)
+    CASE_LESS(27)
             CALL(evt_msg_print, 0, STRING("stg3_tou_37_02"), 0, 0)
         CASE_DEFAULT
             IF_INT_EQUAL(GSWF_TOU_LEFT_AFTER_CHAPTER, 0)
@@ -534,10 +534,10 @@ EVT_END()
  * and is hidden below the map afterwards.
  */
 static EVT_BEGIN(init_madam)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_34_RETURN_TO_ROGUEPORT)
-            CALL(evt_npc_set_position, STRING("me"), 525, 0, 0)
-        CASE_EQUAL(STG3_34_RETURN_TO_ROGUEPORT)
+    SWITCH(GSW(1703))
+    CASE_LESS(28)
+    CALL(evt_npc_set_position, STRING("me"), 525, 0, 0)
+    CASE_EQUAL(28)
             IF_INT_EQUAL(GSWF_TOU_LEFT_AFTER_CHAPTER, 0)
                 CALL(evt_npc_set_position, STRING("me"), 525, 0, 0)
             ELSE
@@ -555,10 +555,10 @@ EVT_END()
  * and one line afterwards.
  */
 static EVT_BEGIN(talk_madam)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_04_GONZALES_IS_BORN)
-            CALL(evt_msg_print, 0, STRING("stg3_npc_02_01_01"), 0, 0)
-        CASE_LESS(STG3_32_BOSS_BATTLE)
+    SWITCH(GSW(1703))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_02_01_01"), 0, 0)
+    CASE_LESS(20)
             CALL(evt_tou_get_ranking, LW(0))
             SWITCH(LW(0))
                 CASE_GREATER(15)
@@ -589,10 +589,10 @@ EVT_END()
  * then at or after STG3_32_BOSS_BATTLE, with rematch flags selecting further lines).
  */
 static EVT_BEGIN(talk_repo)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_04_GONZALES_IS_BORN)
-            CALL(evt_msg_print, 0, STRING("stg3_npc_02_02_01"), 0, 0)
-        CASE_LESS(STG3_32_BOSS_BATTLE)
+    SWITCH(GSW(1703))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_02_02_01"), 0, 0)
+    CASE_LESS(20)
             CALL(evt_tou_get_ranking, LW(0))
             SWITCH(LW(0))
                 CASE_GREATER(15)
@@ -636,10 +636,10 @@ EVT_END()
 
 /** Talk script of the first camera operator: story-dependent lines. */
 static EVT_BEGIN(talk_cam1)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_04_GONZALES_IS_BORN)
-            CALL(evt_msg_print, 0, STRING("stg3_npc_02_03_01"), 0, 0)
-        CASE_LESS(STG3_32_BOSS_BATTLE)
+    SWITCH(GSW(1703))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_02_03_01"), 0, 0)
+    CASE_LESS(20)
             CALL(evt_tou_get_ranking, LW(0))
             SWITCH(LW(0))
                 CASE_GREATER(15)
@@ -680,7 +680,7 @@ EVT_BEGIN(init_cam2)
 #if VERSION <= VERSION_DEMO_JP
     CALL(evt_npc_set_position, STRING("me"), 80, 200, -125)
 #else
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_01_ARENA_INTRO_1F)
+    IF_INT_LESS(GSW(1703), 2)
         CALL(evt_npc_set_position, STRING("me"), 80, 200, -125)
     ELSE
         CALL(evt_npc_set_position, STRING("me"), 30, 200, -60)
@@ -691,10 +691,10 @@ EVT_END()
 
 /** Talk script of the second camera operator: story-dependent lines. */
 static EVT_BEGIN(talk_cam2)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_04_GONZALES_IS_BORN)
-            CALL(evt_msg_print, 0, STRING("stg3_npc_02_04_01"), 0, 0)
-        CASE_LESS(STG3_32_BOSS_BATTLE)
+    SWITCH(GSW(1703))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_02_04_01"), 0, 0)
+    CASE_LESS(20)
             CALL(evt_tou_get_ranking, LW(0))
             SWITCH(LW(0))
                 CASE_GREATER(15)
@@ -752,10 +752,10 @@ EVT_END()
 
 /** Talk script of the fourth Toad: story-dependent lines. */
 static EVT_BEGIN(talk_kino4)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_04_GONZALES_IS_BORN)
-            CALL(evt_msg_print, 0, STRING("stg3_npc_02_05_01"), 0, 0)
-        CASE_LESS(STG3_32_BOSS_BATTLE)
+    SWITCH(GSW(1703))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_02_05_01"), 0, 0)
+    CASE_LESS(20)
             CALL(evt_tou_get_ranking, LW(0))
             SWITCH(LW(0))
                 CASE_GREATER(15)
@@ -807,12 +807,10 @@ EVT_END()
  */
 EVT_BEGIN(talk_kino5)
     CALL(evt_pouch_get_yoshiname, LW(10))
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_04_GONZALES_IS_BORN)
-
-            // Before Gonzales debuts the son is a fan of Prince Mush.
-            CALL(evt_msg_print, 0, STRING("stg3_npc_02_06_01"), 0, 0)
-        CASE_LESS(STG3_32_BOSS_BATTLE)
+    SWITCH(GSW(1703))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_02_06_01"), 0, 0)
+    CASE_LESS(20)
 
             // Up to the title match the line follows Mario's rank, naming the Yoshi when he is the partner.
             CALL(evt_tou_get_ranking, LW(0))
@@ -919,10 +917,10 @@ EVT_END()
 
 /** Talk script of キノピコ: story-dependent lines. */
 static EVT_BEGIN(talk_kinopiko)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_04_GONZALES_IS_BORN)
-            CALL(evt_msg_print, 0, STRING("stg3_npc_02_07_01"), 0, 0)
-        CASE_LESS(STG3_32_BOSS_BATTLE)
+    SWITCH(GSW(1703))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_02_07_01"), 0, 0)
+    CASE_LESS(20)
             CALL(evt_tou_get_ranking, LW(0))
             SWITCH(LW(0))
                 CASE_GREATER(15)
@@ -967,10 +965,10 @@ EVT_END()
 
 /** Talk script of the female Toad: story-dependent lines. */
 static EVT_BEGIN(talk_kinopio_f)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_04_GONZALES_IS_BORN)
-            CALL(evt_msg_print, 0, STRING("stg3_npc_02_08_01"), 0, 0)
-        CASE_LESS(STG3_32_BOSS_BATTLE)
+    SWITCH(GSW(1703))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_02_08_01"), 0, 0)
+    CASE_LESS(20)
             CALL(evt_tou_get_ranking, LW(0))
             SWITCH(LW(0))
                 CASE_GREATER(15)
@@ -1016,8 +1014,8 @@ static EVT_BEGIN(init_chu)
         CASE_LESS(STG3_20_08_MS_MOWZ)
             CALL(evt_npc_set_position, STRING("me"), 245, 0, 125)
 #else
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_20_05_MAJORS_4TH_PL)
+    SWITCH(GSW(1703))
+    CASE_LESS(13)
             CALL(evt_npc_set_position, STRING("me"), 245, 0, 125)
 #endif
         CASE_DEFAULT
@@ -1028,10 +1026,10 @@ EVT_END()
 
 /** Talk script of the mouse (chu): story-dependent lines. */
 static EVT_BEGIN(talk_chu)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_04_GONZALES_IS_BORN)
-            CALL(evt_msg_print, 0, STRING("stg3_npc_02_10_01"), 0, 0)
-        CASE_LESS(STG3_32_BOSS_BATTLE)
+    SWITCH(GSW(1703))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("stg3_npc_02_10_01"), 0, 0)
+    CASE_LESS(20)
             CALL(evt_tou_get_ranking, LW(0))
             SWITCH(LW(0))
                 CASE_GREATER(15)
@@ -1057,8 +1055,8 @@ EVT_END()
  * he stands at (-15, 0, 25), with NPC_FLAG_INSTANT_TURN set until the sequence is SEQ_GAME.
  */
 static EVT_BEGIN(init_champ)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG3_33_06_BOWSER_TREASURE)
+    SWITCH(GSW(1703))
+    CASE_EQUAL(27)
             IF_INT_EQUAL(GSWF_TOU_LEFT_AFTER_CHAPTER, 0)
                 CALL(evt_npc_set_position, STRING("me"), -15, 0, 25)
                 CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_INSTANT_TURN)
@@ -1139,8 +1137,8 @@ EVT_END()
 
 /** Champion talk: before STG3_33_06_BOWSER_TREASURE, stg3_tou_190_01 if the fan count is zero, otherwise stg3_tou_190; later stg3_tou_479_02. */
 static EVT_BEGIN(talk_champ)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_33_06_BOWSER_TREASURE)
+    SWITCH(GSW(1703))
+    CASE_LESS(27)
             CALL(evt_end_count, LW(0))
             IF_INT_EQUAL(LW(0), 0)
                 CALL(evt_msg_print, 0, STRING("stg3_tou_190_01"), 0, STRING("me"))
@@ -1158,8 +1156,8 @@ EVT_END()
  * Mario leaves Glitzville) she is placed at (-25, 0, 75) unless GSWF_TOU_LEFT_AFTER_CHAPTER is set.
  */
 static EVT_BEGIN(init_shikowa)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG3_33_06_BOWSER_TREASURE)
+    SWITCH(GSW(1703))
+    CASE_EQUAL(27)
             IF_INT_EQUAL(GSWF_TOU_LEFT_AFTER_CHAPTER, 0)
                 CALL(evt_npc_set_position, STRING("me"), -25, 0, 75)
                 CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_INSTANT_TURN)
@@ -1174,8 +1172,8 @@ EVT_END()
 
 /** Talk script of キノシコワ: stg3_tou_479_01 at STG3_33_06_BOWSER_TREASURE; otherwise nothing. */
 static EVT_BEGIN(talk_shikowa)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG3_33_06_BOWSER_TREASURE)
+    SWITCH(GSW(1703))
+    CASE_EQUAL(27)
             CALL(evt_msg_print, 0, STRING("stg3_tou_479_01"), 0, STRING("me"))
     END_SWITCH
     RETURN
@@ -1187,8 +1185,8 @@ EVT_END()
  * he stands at (-75, 0, 50), with NPC_FLAG_INSTANT_TURN set until the sequence is SEQ_GAME.
  */
 static EVT_BEGIN(init_uranoko)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG3_33_06_BOWSER_TREASURE)
+    SWITCH(GSW(1703))
+    CASE_EQUAL(27)
             IF_INT_EQUAL(GSWF_TOU_LEFT_AFTER_CHAPTER, 0)
                 CALL(evt_npc_set_position, STRING("me"), -75, 0, 50)
                 CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_INSTANT_TURN)
@@ -1206,8 +1204,8 @@ EVT_END()
  * otherwise nothing.
  */
 static EVT_BEGIN(talk_uranoko)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG3_33_06_BOWSER_TREASURE)
+    SWITCH(GSW(1703))
+    CASE_EQUAL(27)
             CALL(evt_msg_print, 0, STRING("stg3_tou_479_03"), 0, STRING("me"))
     END_SWITCH
     RETURN
@@ -1219,8 +1217,8 @@ EVT_END()
  */
 static EVT_BEGIN(init_ironA)
     CALL(evt_npc_set_scale, STRING("me"), FLOAT(1.5f), FLOAT(1.5f), FLOAT(1.0f))
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG3_33_06_BOWSER_TREASURE)
+    SWITCH(GSW(1703))
+    CASE_EQUAL(27)
             IF_INT_EQUAL(GSWF_TOU_LEFT_AFTER_CHAPTER, 0)
                 CALL(evt_npc_set_position, STRING("me"), -30, 0, -50)
                 CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_INSTANT_TURN)
@@ -1235,8 +1233,8 @@ EVT_END()
 
 /** Talk script of アイアンＡ: stg3_tou_479_04 at STG3_33_06_BOWSER_TREASURE, otherwise nothing. */
 static EVT_BEGIN(talk_ironA)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG3_33_06_BOWSER_TREASURE)
+    SWITCH(GSW(1703))
+    CASE_EQUAL(27)
             CALL(evt_msg_print, 0, STRING("stg3_tou_479_04"), 0, STRING("me"))
     END_SWITCH
     RETURN
@@ -1248,8 +1246,8 @@ EVT_END()
  */
 static EVT_BEGIN(init_ironB)
     CALL(evt_npc_set_scale, STRING("me"), FLOAT(1.5f), FLOAT(1.5f), FLOAT(1.0f))
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG3_33_06_BOWSER_TREASURE)
+    SWITCH(GSW(1703))
+    CASE_EQUAL(27)
             IF_INT_EQUAL(GSWF_TOU_LEFT_AFTER_CHAPTER, 0)
                 CALL(evt_npc_set_position, STRING("me"), -60, 0, -25)
                 CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_INSTANT_TURN)
@@ -1264,8 +1262,8 @@ EVT_END()
 
 /** Talk script of アイアンＢ: stg3_tou_479_05 at STG3_33_06_BOWSER_TREASURE, otherwise nothing. */
 static EVT_BEGIN(talk_ironB)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG3_33_06_BOWSER_TREASURE)
+    SWITCH(GSW(1703))
+    CASE_EQUAL(27)
             CALL(evt_msg_print, 0, STRING("stg3_tou_479_05"), 0, STRING("me"))
     END_SWITCH
     RETURN
@@ -1273,8 +1271,8 @@ EVT_END()
 
 /** NPC init for ボロドー: placed at (-100, 0, 100) in the late Chapter 3 scene. */
 static EVT_BEGIN(init_borodo)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG3_33_06_BOWSER_TREASURE)
+    SWITCH(GSW(1703))
+    CASE_EQUAL(27)
             IF_INT_EQUAL(GSWF_TOU_LEFT_AFTER_CHAPTER, 0)
                 CALL(evt_npc_set_position, STRING("me"), -100, 0, 100)
                 CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_INSTANT_TURN)
@@ -1289,8 +1287,8 @@ EVT_END()
 
 /** Talk script of ボロドー in the late Chapter 3 scene (stg3_tou_479_06). */
 static EVT_BEGIN(talk_borodo)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG3_33_06_BOWSER_TREASURE)
+    SWITCH(GSW(1703))
+    CASE_EQUAL(27)
             CALL(evt_msg_print, 0, STRING("stg3_tou_479_06"), 0, STRING("me"))
     END_SWITCH
     RETURN
@@ -1495,6 +1493,37 @@ static NpcSetupInfo npcEnt[] = {
     {0},
 };
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(tou_evt_tougi2_evt)
+    CALL(evt_msg_select, 0, STRING("stg3_tou_33_yn"))
+    IF_INT_EQUAL(LW(0), 0)
+        CALL(evt_mario_get_party, LW(0))
+        SWITCH(LW(0))
+            CASE_EQUAL(1)
+                CALL(evt_msg_print_add, 0, STRING("stg3_tou_34_kur"))
+            CASE_EQUAL(2)
+                CALL(evt_msg_print_add, 0, STRING("stg3_tou_34_nok"))
+            CASE_EQUAL(5)
+                CALL(evt_msg_print_add, 0, STRING("stg3_tou_34_win"))
+            CASE_DEFAULT
+                CALL(evt_msg_print_add, 0, STRING("stg3_tou_34_kur"))
+        END_SWITCH
+    ELSE
+        CALL(evt_mario_get_party, LW(0))
+        SWITCH(LW(0))
+            CASE_EQUAL(1)
+                CALL(evt_msg_print_add, 0, STRING("stg3_tou_34_kur"))
+            CASE_EQUAL(2)
+                CALL(evt_msg_print_add, 0, STRING("stg3_tou_34_nok"))
+            CASE_EQUAL(5)
+                CALL(evt_msg_print_add, 0, STRING("stg3_tou_34_win"))
+            CASE_DEFAULT
+                CALL(evt_msg_print_add, 0, STRING("stg3_tou_34_kur"))
+        END_SWITCH
+    END_IF
+    RETURN
+EVT_END()
+
 /**
  * Lobby scene after the arena intro in tou_03 (which sets GSWF_TOU_02_ARENA_TOUR_RETURN): Mario and the partner
  * come in through door n_bero_1, or n_bero_2 on the upper floor; the partner asks how to get the Crystal Star
@@ -1570,30 +1599,7 @@ EVT_BEGIN(evt_tougi2)
 
     // The partner asks how to get the Crystal Star, steal it or fight to the top, and answers Mario's choice.
     CALL(evt_msg_print_party, STRING("stg3_tou_33"))
-    CALL(evt_msg_select, 0, STRING("stg3_tou_33_yn"))
-    IF_INT_EQUAL(LW(0), 0)
-        CALL(evt_mario_get_party, LW(0))
-        SWITCH(LW(0))
-            CASE_EQUAL(PARTY_GOOMBELLA)
-                CALL(evt_msg_print_add, 0, STRING("stg3_tou_34_kur"))
-            CASE_EQUAL(PARTY_KOOPS)
-                CALL(evt_msg_print_add, 0, STRING("stg3_tou_34_nok"))
-            CASE_EQUAL(PARTY_FLURRIE)
-                CALL(evt_msg_print_add, 0, STRING("stg3_tou_34_win"))
-        END_SWITCH
-    ELSE
-        CALL(evt_mario_get_party, LW(0))
-        SWITCH(LW(0))
-            CASE_EQUAL(PARTY_GOOMBELLA)
-                CALL(evt_msg_print_add, 0, STRING("stg3_tou_35_kur"))
-            CASE_EQUAL(PARTY_KOOPS)
-                CALL(evt_msg_print_add, 0, STRING("stg3_tou_35_nok"))
-            CASE_EQUAL(PARTY_FLURRIE)
-                CALL(evt_msg_print_add, 0, STRING("stg3_tou_35_win"))
-        END_SWITCH
-    END_IF
-
-    // Mario nods, the partner sums up and the story moves on.
+    CALL_CHILD(tou_evt_tougi2_evt)
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_NOD1_4"), LW(0), LW(1), LW(2), 0)
     CALL(evt_mario_set_pose, STRING("M_N_2"))
@@ -1603,7 +1609,7 @@ EVT_BEGIN(evt_tougi2)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
     SET_VALUE(GSWF_TOU_02_ARENA_TOUR_RETURN, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_01_ARENA_INTRO_1F)
+    SET_VALUE(GSW(1703), 2)
 #if VERSION >= VERSION_JP
     CALL(evt_bero_set_mario_bottomless_respawn_pos_to_current_mario_pos)
 #endif
@@ -2233,7 +2239,7 @@ EVT_END()
 static EVT_BEGIN(evt_momikucha)
     SET_VALUE(LF(0), 0)
     SET_VALUE(GF(10), 0)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG3_06_1ST_MATCH)
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 7)
         IF_INT_EQUAL(GSWF_TOU_02_FANS_MOB_RAWK_HAWK_SEEN, 0)
             SET_VALUE(GSWF_TOU_02_FANS_MOB_RAWK_HAWK_SEEN, 1)
             SET_VALUE(LF(0), 1)
@@ -2279,7 +2285,7 @@ static EVT_BEGIN(evt_key)
     CALL(evt_mario_key_onoff, 0)
     CALL(evt_mario_normalize)
     CALL(evt_party_yoshi_ride, 0, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_20_14_LOBBY_POSTER)
+    SET_VALUE(GSWF(6028), 1)
     CALL(evt_item_get_item_end_wait, STRING("key"))
     CALL(evt_party_stop, 0)
     WAIT_MS(500)
@@ -2470,7 +2476,7 @@ EVT_END()
  */
 static EVT_BEGIN(evt_poster_8)
     SET_VALUE(GSWF_TOU_02_POSTER_8_REMOVED, 1)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_20_13_MAJORS_1ST_PL)
+    IF_INT_EQUAL(GSWF(6028), 0)
 #if VERSION >= VERSION_US
         CALL(evt_sub_get_language, LW(0))
         IF_INT_EQUAL(LW(0), 0)
@@ -2558,6 +2564,273 @@ EVT_END()
  */
 EVT_BEGIN(tou_02_init_evt)
     // Music: BGM_STG3_TOU2 from STG3_00 to STG3_12 and from STG3_33_PEACH_THE_SECRET_WEAPON on, BGM_STG3_TOU1 in between.
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SWITCH(GSW(1703))
+    CASE_BETWEEN(1, 11)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU2"))
+    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
+    CASE_GREATER_OR_EQUAL(21)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU2"))
+    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
+    CASE_DEFAULT
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU1"))
+    CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_UNSILENT, 0)
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU2"))
+    END_SWITCH
+    SET_VALUE(LW(0), PTR(bero_data))
+    CALL(evt_bero_get_info)
+    IF_INT_EQUAL(GSWF_TOU_02_ARENA_TOUR_RETURN, 1)
+    CALL_CHILD(bero_case_entry)
+    SPAWN_EVENT(evt_tougi2)
+    ELSE
+    CALL_CHILD(evt_bero_info_run)
+    END_IF
+    CALL(evt_npc_setup, PTR(npcEnt))
+    CALL_CHILD(init_kinopio_f)
+    CALL(evt_npc_change_interrupt, STRING("キノピオ女"), 6, PTR(talk_kinopio_f))
+    CALL(evt_mobj_kururing_floor, STRING("kururin1"), -260, 0, -120, STRING("sita"), 125, GSWF_STARPIECE_56)
+    IF_INT_LESS(GSW(1703), 3)
+    SET_VALUE(LW(0), 3)
+    CALL_CHILD(bero_case_switch_off)
+    SET_VALUE(LW(0), 4)
+    CALL_CHILD(bero_case_switch_off)
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 28)
+    IF_INT_EQUAL(GSWF_TOU_02_GUARD_STEPPED_ASIDE, 0)
+    SET_VALUE(LW(0), 3)
+    CALL_CHILD(bero_case_switch_off)
+    SET_VALUE(LW(0), 4)
+    CALL_CHILD(bero_case_switch_off)
+    END_IF
+    END_IF
+    IF_INT_EQUAL(GSW(1703), 27)
+    IF_INT_EQUAL(GSWF_TOU_LEFT_AFTER_CHAPTER, 0)
+    CALL(evt_npc_set_position, STRING("キノピオ女"), 0, -1000, 0)
+    CALL(evt_npc_set_position, STRING("キノピオ４"), 0, -1000, 0)
+    END_IF
+    END_IF
+    IF_INT_EQUAL(GSW(1703), 27)
+    CALL(evt_mario_get_party, LW(15))
+    IF_INT_EQUAL(LW(15), 0)
+    CALL(evt_mario_set_party, 0, 1)
+    CALL(evt_party_run, 0)
+#if VERSION >= VERSION_US
+    END_IF
+    CALL(evt_pouch_mario_recovery)
+    CALL(evt_pouch_all_party_recovery)
+    CALL(evt_sub_status_gauge_force_update)
+#else
+        CALL(evt_pouch_mario_recovery)
+        CALL(evt_pouch_all_party_recovery)
+    END_IF
+#endif
+    CALL(evt_pouch_remove_item, ITEM_CHAMPS_BELT, LW(0))
+    SPAWN_EVENT(evt_after_peach)
+    SET_VALUE(GSWF_TOU_02_FANS_MOB_RAWK_HAWK_SEEN, 1)
+    SET_VALUE(GSWF_TOU_02_FANS_MOB_MARIO_SEEN, 1)
+    END_IF
+    CALL(evt_map_playanim, STRING("anm_paneru"), MAP_ANIM_PLAY_LOOP, 0)
+    BEGIN_INLINE_EVENT
+    LOOP(0)
+    LOOP(0)
+    CALL(evt_map_checkanim, STRING("anm_paneru"), LW(0), LW(1))
+    IF_INT_LESS(LW(1), 5333)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG3_AMB_OBJ_SCREEN2"), 178, 0, -98, 0)
+    BREAK_LOOP
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    WAIT_FRAMES(10)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG3_AMB_OBJ_SCREEN1"), 178, 0, -98, 0)
+    LOOP(0)
+    CALL(evt_map_checkanim, STRING("anm_paneru"), LW(0), LW(1))
+    IF_INT_LESS(LW(1), 2000)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG3_AMB_OBJ_SCREEN2"), 178, 0, -98, 0)
+    BREAK_LOOP
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    WAIT_FRAMES(5)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG3_AMB_OBJ_SCREEN1"), 178, 0, -98, 0)
+    LOOP(0)
+    CALL(evt_map_checkanim, STRING("anm_paneru"), LW(0), LW(1))
+    IF_INT_GREATER(LW(1), 6333)
+    BREAK_LOOP
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    END_LOOP
+    END_INLINE_EVENT
+    CALL_CHILD(evt_momikucha)
+    CALL(evt_sub_get_language, LW(0))
+    IF_INT_EQUAL(LW(0), 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_1_e"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_2_e"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_3_e"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_tou_get_ranking, LW(0))
+    SWITCH(GSWF(6028))
+    CASE_LESS(1)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_1"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_2"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("p_p_3"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_p_2"), 1, 0)
+    CALL(evt_hitobj_onoff, STRING("a_p_p_3"), 1, 1)
+    CALL(evt_cloud_init)
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_2_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_2"), STRING("a_p_m_2"), PTR(evt_poster_2))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_2"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_2"), 1, 0)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_3_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_3"), STRING("a_p_m_3"), PTR(evt_poster_3))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_3"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_3"), 1, 0)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_4_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_4"), STRING("a_p_m_4"), PTR(evt_poster_4))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_4"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_4"), 1, 0)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_5_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_5"), STRING("a_p_m_5"), PTR(evt_poster_5))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_5"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_5"), 1, 0)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_6_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_6"), STRING("a_p_m_6"), PTR(evt_poster_6))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_6"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_6"), 1, 0)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_7_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_7"), STRING("a_p_m_7"), PTR(evt_poster_7))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_7"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_7"), 1, 0)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_8_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_8"), STRING("a_p_m_8"), PTR(evt_poster_8))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_8"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_8"), 1, 0)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_9_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_9"), STRING("a_p_m_9"), PTR(evt_poster_9))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_9"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_9"), 1, 0)
+    END_IF
+    CASE_LESS(11)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_1"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("p_p_2"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_3"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_p_2"), 1, 1)
+    CALL(evt_hitobj_onoff, STRING("a_p_p_3"), 1, 0)
+    CALL(evt_cloud_init)
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_1_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_1"), STRING("a_p_m_1"), PTR(evt_poster_1))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_1"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_1"), 1, 0)
+    END_IF
+    CASE_DEFAULT
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("p_p_1"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_2"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_3"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_p_2"), 1, 0)
+    CALL(evt_hitobj_onoff, STRING("a_p_p_3"), 1, 0)
+    END_SWITCH
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_1"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_2"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_3"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_tou_get_ranking, LW(0))
+    SWITCH(GSWF(6028))
+    CASE_LESS(1)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_1_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_2_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("p_p_3_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_p_2"), 1, 0)
+    CALL(evt_hitobj_onoff, STRING("a_p_p_3"), 1, 1)
+    CALL(evt_cloud_init)
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_2_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_2_e"), STRING("a_p_m_2"), PTR(evt_poster_2))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_2_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_2"), 1, 0)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_3_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_3_e"), STRING("a_p_m_3"), PTR(evt_poster_3))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_3_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_3"), 1, 0)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_4_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_4_e"), STRING("a_p_m_4"), PTR(evt_poster_4))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_4_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_4"), 1, 0)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_5_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_5_e"), STRING("a_p_m_5"), PTR(evt_poster_5))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_5_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_5"), 1, 0)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_6_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_6_e"), STRING("a_p_m_6"), PTR(evt_poster_6))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_6_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_6"), 1, 0)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_7_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_7_e"), STRING("a_p_m_7"), PTR(evt_poster_7))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_7_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_7"), 1, 0)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_8_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_8_e"), STRING("a_p_m_8"), PTR(evt_poster_8))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_8_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_8"), 1, 0)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_9_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_9_e"), STRING("a_p_m_9"), PTR(evt_poster_9))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_9_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_9"), 1, 0)
+    END_IF
+    CASE_LESS(11)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_1_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("p_p_2_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_3_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_p_2"), 1, 1)
+    CALL(evt_hitobj_onoff, STRING("a_p_p_3"), 1, 0)
+    CALL(evt_cloud_init)
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_1_REMOVED, 0)
+    CALL(evt_cloud_ent, 0, STRING("p_m_1_e"), STRING("a_p_m_1"), PTR(evt_poster_1))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("p_m_1_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_m_1"), 1, 0)
+    END_IF
+    CASE_DEFAULT
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("p_p_1_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_2_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("p_p_3_e"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_p_p_2"), 1, 0)
+    CALL(evt_hitobj_onoff, STRING("a_p_p_3"), 1, 0)
+    END_SWITCH
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_02_POSTER_8_REMOVED, 1)
+    IF_INT_EQUAL(GSWF(6028), 0)
+#else
     SWITCH(GSW_STORY_PROGRESS)
         CASE_BETWEEN(STG3_00_WELCOME_TO_GLITZVILLE, STG3_12_THE_MINI_YOSHI_EGG)
             CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
@@ -2911,6 +3184,7 @@ EVT_BEGIN(tou_02_init_evt)
 #endif
     IF_INT_EQUAL(GSWF_TOU_02_POSTER_8_REMOVED, 1)
         IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_20_13_MAJORS_1ST_PL)
+#endif
             CALL(evt_item_entry, STRING("key"), ITEM_STORAGE_KEY_0x13, -110, 200, -180, ITEM_TYPE_STILL, -1, PTR(evt_key))
         END_IF
     END_IF

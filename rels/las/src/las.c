@@ -18,6 +18,7 @@
 #include "driver/animdrv.h"
 #include "manager/evtmgr_cmd.h"
 #include "las.h"
+#include "las_ap.h"
 
 typedef void (*voidfunctionptr)(void);
 extern voidfunctionptr _ctors[];
@@ -42,6 +43,8 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
+    ap_apply_area_groups(&ap_las_area_groups); // AP: the randomizers' battle groups
+    ap_las_link(TRUE); // AP: las_17's groups for the mod
     relSetEvtAddr("las_00", las_00_init_evt);
     relSetEvtAddr("las_01", las_01_init_evt);
     relSetEvtAddr("las_02", las_02_init_evt);
@@ -83,6 +86,7 @@ void _epilog(void) {
     for (dtor = _dtors; *dtor != NULL; dtor++) {
         (*dtor)();
     }
+    ap_las_link(FALSE); // AP
 }
 
 /** Stub the linker points unresolved relocations at; does nothing. */

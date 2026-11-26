@@ -664,42 +664,40 @@ static EVT_BEGIN(a_sekizou_1)
 #else
                     CALL(evt_snd_bgmoff, PSND_QUICK | PSND_SILENT | PSND_SILENT_LEVEL(1))
 #endif
-                    SET_VALUE(GSW_STORY_PROGRESS, STG1_06_QUIZ)
+                    SET_VALUE(GSW(1701), 8)
                     CALL(evt_exit_case_evt)
                     RETURN
-            END_SWITCH
-            CALL_CHILD(seikai_anime_stop)
-        ELSE
-            // A wrong answer plays a buzzer; the third wrong answer summons four Clefts that attack, and after
-            // the fight the statue moves aside as well.
-            IF_INT_EQUAL(LW(13), 2)
-                CALL(evt_snd_sfxon, STRING("SFX_BAD_SOUND2"), 0)
-            ELSE
-                CALL(evt_snd_sfxon, STRING("SFX_BAD_SOUND1"), 0)
-            END_IF
-            CALL_CHILD(fuseikai_anime)
-            ADD(LW(13), 1)
-            SWITCH(LW(13))
-                CASE_EQUAL(1)
+                    END_SWITCH
+                    CALL_CHILD(seikai_anime_stop)
+                    ELSE
+                    IF_INT_EQUAL(LW(13), 2)
+                    CALL(evt_snd_sfxon, STRING("SFX_BAD_SOUND2"), 0)
+                    ELSE
+                    CALL(evt_snd_sfxon, STRING("SFX_BAD_SOUND1"), 0)
+                    END_IF
+                    CALL_CHILD(fuseikai_anime)
+                    ADD(LW(13), 1)
+                    SWITCH(LW(13))
+                    CASE_EQUAL(1)
                     CALL(evt_cam3d_evt_set, -189, 72, 207, 219, 69, -80, 0, EASING_SINE_IN_OUT)
                     WAIT_MS(300)
                     SET_VALUE(LW(15), 1)
                     CALL(evt_msg_print, 0, STRING("stg1_hei_36"), PTR(callback), 0)
-                CASE_EQUAL(2)
+                    CASE_EQUAL(2)
                     CALL(evt_cam3d_evt_set, -189, 72, 207, 219, 69, -80, 0, EASING_SINE_IN_OUT)
                     WAIT_MS(300)
                     SET_VALUE(LW(15), 2)
                     CALL(evt_msg_print, 0, STRING("stg1_hei_37"), PTR(callback), 0)
                     SET_VALUE(LF(0), 1)
-                CASE_EQUAL(3)
+                    CASE_EQUAL(3)
                     CALL(evt_cam3d_evt_set, -189, 72, 207, 219, 69, -80, 0, EASING_SINE_IN_OUT)
                     WAIT_MS(300)
                     SET_VALUE(LW(15), 1)
                     CALL(evt_msg_print, 0, STRING("stg1_hei_38"), PTR(callback), 0)
                     BEGIN_INLINE_EVENT
-                        WAIT_MS(700)
-                        SET_VALUE(LW(0), STRING("anm_kaiten1"))
-                        CALL_CHILD(animation_wait)
+                    WAIT_MS(700)
+                    SET_VALUE(LW(0), STRING("anm_kaiten1"))
+                    CALL_CHILD(animation_wait)
                     END_INLINE_EVENT
                     CALL_CHILD(offscreen_to_normal)
                     CALL(evt_snd_bgmoff, PSND_FADEOUT)
@@ -733,19 +731,19 @@ static EVT_BEGIN(a_sekizou_1)
                     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
                     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
                     BEGIN_INLINE_EVENT
-                        CALL(evt_npc_move_position, STRING("シンエモン1"), LW(0), LW(2), 1000, 0, 0)
+                    CALL(evt_npc_move_position, STRING("シンエモン1"), LW(0), LW(2), 1000, 0, 0)
                     END_INLINE_EVENT
                     WAIT_MS(100)
                     BEGIN_INLINE_EVENT
-                        CALL(evt_npc_move_position, STRING("シンエモン2"), LW(0), LW(2), 1000, 0, 0)
+                    CALL(evt_npc_move_position, STRING("シンエモン2"), LW(0), LW(2), 1000, 0, 0)
                     END_INLINE_EVENT
                     WAIT_MS(100)
                     BEGIN_INLINE_EVENT
-                        CALL(evt_npc_move_position, STRING("シンエモン3"), LW(0), LW(2), 1000, 0, 0)
+                    CALL(evt_npc_move_position, STRING("シンエモン3"), LW(0), LW(2), 1000, 0, 0)
                     END_INLINE_EVENT
                     WAIT_MS(100)
                     BEGIN_INLINE_EVENT
-                        CALL(evt_npc_move_position, STRING("シンエモン4"), LW(0), LW(2), 1000, 0, 0)
+                    CALL(evt_npc_move_position, STRING("シンエモン4"), LW(0), LW(2), 1000, 0, 0)
                     END_INLINE_EVENT
                     WAIT_MS(100)
                     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
@@ -783,7 +781,7 @@ static EVT_BEGIN(a_sekizou_1)
                     CALL(evt_mario_key_onoff, 1)
                     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG1_HEI1"))
                     CALL(evt_snd_bgmoff, PSND_QUICK | PSND_SILENT | PSND_SILENT_LEVEL(1))
-                    SET_VALUE(GSW_STORY_PROGRESS, STG1_06_QUIZ)
+                    SET_VALUE(GSW(1701), 8)
                     CALL(evt_exit_case_evt)
                     RETURN
             END_SWITCH
@@ -820,7 +818,7 @@ EVT_BEGIN(hei_07_init_evt)
     CALL(evt_map_playanim, STRING("anm_hokori"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_mapobj_trans, 1, STRING("hei_07_2"), 0, -1000, 0)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("hei_07_2"), MAP_OBJ_FLAG_HIDDEN)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_06_QUIZ)
+    IF_INT_LESS(GSW(1701), 8)
         CALL(evt_hitobj_onoff, STRING("a_sekizou_2"), 0, 0)
         CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_sekizou_1_a"), 0, PTR(a_sekizou_1), 0)
         SET_VALUE(GW(0), 0)

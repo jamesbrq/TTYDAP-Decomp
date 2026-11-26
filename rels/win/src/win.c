@@ -14,6 +14,7 @@
 
 #include "data/mapdata.h"
 #include "win.h"
+#include "win_ap.h"
 
 typedef void (*voidfunctionptr)(void);
 extern voidfunctionptr _ctors[];
@@ -200,6 +201,7 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
+    ap_apply_area_groups(&ap_win_area_groups); // AP: the randomizers' battle groups
     relSetEvtAddr("win_00", win_00_init_evt);
     relSetEvtAddr("win_01", win_01_init_evt);
     relSetEvtAddr("win_02", win_02_init_evt);

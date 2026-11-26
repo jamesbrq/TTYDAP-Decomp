@@ -2347,6 +2347,9 @@ USER_FUNC(btlevtcmd_GetUnitWork) {
     slot = evtGetValue(event, args[1]);
     outVar = args[2];
     unit = BattleGetUnitPtr(_battleWorkPointer, id);
+    if (unit == NULL) { // AP: as btlevtcmd_SetUnitWork
+        return EVT_RETURN_DONE;
+    }
     evtSetValue(event, outVar, unit->work[slot]);
     return EVT_RETURN_DONE;
 }
@@ -2364,7 +2367,9 @@ USER_FUNC(btlevtcmd_SetUnitWork) {
     slot = evtGetValue(event, args[1]);
     value = evtGetValue(event, args[2]);
     unit = BattleGetUnitPtr(_battleWorkPointer, id);
-    unit->work[slot] = value;
+    if (unit != NULL) { // AP: no unit (Blooper's body and tentacle defeated at once) is no crash
+        unit->work[slot] = value;
+    }
     return EVT_RETURN_DONE;
 }
 
@@ -7428,7 +7433,7 @@ USER_FUNC(btlevtcmd_GetGuardKouraId) {
 }
 
 /** Script: ends the battle early: args[0] 0 = Mario ran away, 1 = interrupted by a script. */
-USER_FUNC(btlevtcmd_InterruptStop) {
+USER_FUNC(ap_vanilla_btlevtcmd_InterruptStop) {
     s32 type = evtGetValue(event, event->args[0]);
     BattleWork* wp = _battleWorkPointer;
 
@@ -7443,6 +7448,17 @@ USER_FUNC(btlevtcmd_InterruptStop) {
         }
     }
     return EVT_RETURN_DONE;
+}
+
+/** AP: the mod's hook on btlevtcmd_InterruptStop (ap/dol_hooks.txt; set by the mod, NULL before). */
+s32 (*ap_hook_btlevtcmd_InterruptStop)(EventEntry* event, BOOL isFirstCall) = NULL;
+
+/** AP: the mod's hook when it is set (InterruptStopHook), else the game's btlevtcmd_InterruptStop (ap_vanilla_btlevtcmd_InterruptStop). */
+s32 btlevtcmd_InterruptStop(EventEntry* event, BOOL isFirstCall) {
+    if (ap_hook_btlevtcmd_InterruptStop != NULL) {
+        return ap_hook_btlevtcmd_InterruptStop(event, isFirstCall);
+    }
+    return ap_vanilla_btlevtcmd_InterruptStop(event, isFirstCall);
 }
 
 /** Script: re-sorts the order in which units act (after a partner switch or a swap of positions). */
@@ -8073,7 +8089,7 @@ USER_FUNC(btlevtcmd_BtlStageObjFlagOnOff) {
  * Script: sets the rotation of the battle stage object named args[0] to (args[1..3]) in degrees;
  * EVT_NULLPTR leaves an axis unchanged.
  */
-USER_FUNC(btlevtcmd_BtlStageObjSetRotate) {
+USER_FUNC(ap_vanilla_btlevtcmd_BtlStageObjSetRotate) {
     EvtWord* args = event->args;
     BattleWork* wp = _battleWorkPointer;
     s32 i;
@@ -8106,8 +8122,19 @@ USER_FUNC(btlevtcmd_BtlStageObjSetRotate) {
     return EVT_RETURN_DONE;
 }
 
+/** AP: the mod's hook on btlevtcmd_BtlStageObjSetRotate (ap/dol_hooks.txt; set by the mod, NULL before). */
+s32 (*ap_hook_btlevtcmd_BtlStageObjSetRotate)(EventEntry* event, BOOL isFirstCall) = NULL;
+
+/** AP: the mod's hook when it is set (btlStageObjSetRotateHook), else the game's btlevtcmd_BtlStageObjSetRotate (ap_vanilla_btlevtcmd_BtlStageObjSetRotate). */
+s32 btlevtcmd_BtlStageObjSetRotate(EventEntry* event, BOOL isFirstCall) {
+    if (ap_hook_btlevtcmd_BtlStageObjSetRotate != NULL) {
+        return ap_hook_btlevtcmd_BtlStageObjSetRotate(event, isFirstCall);
+    }
+    return ap_vanilla_btlevtcmd_BtlStageObjSetRotate(event, isFirstCall);
+}
+
 /** Script: returns the rotation of the battle stage object named args[0] in args[1..3]; EVT_NULLPTR skips an axis. */
-USER_FUNC(btlevtcmd_BtlStageObjGetRotate) {
+USER_FUNC(ap_vanilla_btlevtcmd_BtlStageObjGetRotate) {
     EvtWord* args = event->args;
     BattleWork* wp = _battleWorkPointer;
     s32 i;
@@ -8135,6 +8162,17 @@ USER_FUNC(btlevtcmd_BtlStageObjGetRotate) {
         }
     }
     return EVT_RETURN_DONE;
+}
+
+/** AP: the mod's hook on btlevtcmd_BtlStageObjGetRotate (ap/dol_hooks.txt; set by the mod, NULL before). */
+s32 (*ap_hook_btlevtcmd_BtlStageObjGetRotate)(EventEntry* event, BOOL isFirstCall) = NULL;
+
+/** AP: the mod's hook when it is set (btlStageObjGetRotateHook), else the game's btlevtcmd_BtlStageObjGetRotate (ap_vanilla_btlevtcmd_BtlStageObjGetRotate). */
+s32 btlevtcmd_BtlStageObjGetRotate(EventEntry* event, BOOL isFirstCall) {
+    if (ap_hook_btlevtcmd_BtlStageObjGetRotate != NULL) {
+        return ap_hook_btlevtcmd_BtlStageObjGetRotate(event, isFirstCall);
+    }
+    return ap_vanilla_btlevtcmd_BtlStageObjGetRotate(event, isFirstCall);
 }
 
 /**

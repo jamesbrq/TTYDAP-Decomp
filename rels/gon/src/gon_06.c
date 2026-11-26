@@ -57,7 +57,7 @@ static EvtWord evt_majin[404];
 static EvtWord evt_majin2[243];
 #else
 static EvtWord evt_majin[409];
-static EvtWord evt_majin2[241];
+static EvtWord evt_majin2[55];
 #endif
 
 EvtWord gon_06_init_evt[340];
@@ -238,7 +238,7 @@ EVT_BEGIN(tsuritenjo_event)
     CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG1_GON1"))
     CALL(evt_snd_set_rev_mode, 2)
     CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_UNSILENT, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_13_01_50_SECONDS_TO_ESCAPE)
+    SET_VALUE(GSWF(6010), 1)
     CALL(evt_npc_change_fbat_mode, FBAT_MODE_FIELD)
     CALL(evt_npc_start_for_event)
 #if VERSION >= VERSION_JP
@@ -423,6 +423,24 @@ static USER_FUNC(bgm_start_wait) {
  * The story is set to STG1_13_01_01_PAPER_MAGE_2 and the opened-chest flag is set.
  */
 static EVT_BEGIN(evt_majin2)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SET_VALUE(LW(3), FBAT_MODE_EVENT)
+    CALL(evt_npc_change_fbat_mode, 7)
+    CALL(evt_npc_stop_for_event)
+    CALL(evt_mario_key_onoff, 0)
+    CALL(evt_mobj_wait_animation_end, STRING("box"))
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_item_entry, STRING("item02"), LW(3), LW(0), LW(1), LW(2), 16, -1, 0)
+    CALL(evt_item_get_item, STRING("item02"))
+    WAIT_MS(800)
+    SET_VALUE(GSWF(6011), 1)
+    SET_VALUE(GSWF(1493), 1)
+    CALL(evt_mario_key_onoff, 1)
+    CALL(evt_cam3d_evt_off, 500, 11)
+    CALL(evt_npc_change_fbat_mode, 1)
+    CALL(evt_npc_start_for_event)
+    RETURN
+#else
     CALL(evt_npc_change_fbat_mode, FBAT_MODE_EVENT)
     CALL(evt_npc_stop_for_event)
     CALL(evt_mario_key_onoff, 0)
@@ -497,6 +515,7 @@ static EVT_BEGIN(evt_majin2)
     CALL(evt_npc_change_fbat_mode, FBAT_MODE_FIELD)
     CALL(evt_npc_start_for_event)
     RETURN
+#endif
 EVT_END()
 
 /**
@@ -507,17 +526,17 @@ EVT_END()
 EVT_BEGIN(gon_06_init_evt)
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG1_13_A_SUSPICIOUS_ROOM)
-        SPAWN_EVENT(bero_case_entry)
-        SPAWN_EVENT(tsuritenjo_event)
+    IF_INT_EQUAL(GSW(1711), 99)
+    SPAWN_EVENT(bero_case_entry)
+    SPAWN_EVENT(tsuritenjo_event)
     ELSE
-        CALL_CHILD(evt_bero_info_run)
-        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG1_GON1"))
-        CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG1_GON1"))
-        CALL(evt_snd_set_rev_mode, 2)
-        CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_UNSILENT, 0)
+    CALL_CHILD(evt_bero_info_run)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG1_GON1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG1_GON1"))
+    CALL(evt_snd_set_rev_mode, 2)
+    CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_UNSILENT, 0)
     END_IF
-    CALL(evt_npc_entry, STRING("\"カロン00\""), STRING("c_karon_g")) // a Dull Bones lying as a bone pile
+    CALL(evt_npc_entry, STRING("\"カロン00\""), STRING("c_karon_g"))
     CALL(evt_npc_set_position, STRING("\"カロン00\""), -467, 0, 76)
     CALL(evt_npc_set_rotate, STRING("\"カロン00\""), 0, 0, 0)
     CALL(evt_npc_set_anim, STRING("\"カロン00\""), STRING("KRN_Z_2"))
@@ -526,7 +545,7 @@ EVT_BEGIN(gon_06_init_evt)
     CALL(evt_npc_flag_onoff, 1, STRING("\"カロン00\""), NPC_FLAG_NO_VIEW_CORRECTION)
     CALL(evt_npc_set_width, STRING("\"カロン00\""), 30)
     CALL(evt_npc_set_height, STRING("\"カロン00\""), 7)
-    CALL(evt_npc_entry, STRING("\"カロン01\""), STRING("c_karon_g")) // a Dull Bones lying as a bone pile
+    CALL(evt_npc_entry, STRING("\"カロン01\""), STRING("c_karon_g"))
     CALL(evt_npc_set_position, STRING("\"カロン01\""), -361, 0, -83)
     CALL(evt_npc_set_rotate, STRING("\"カロン01\""), 0, 180, 0)
     CALL(evt_npc_set_anim, STRING("\"カロン01\""), STRING("KRN_Z_2"))
@@ -535,7 +554,7 @@ EVT_BEGIN(gon_06_init_evt)
     CALL(evt_npc_flag_onoff, 1, STRING("\"カロン01\""), NPC_FLAG_NO_VIEW_CORRECTION)
     CALL(evt_npc_set_width, STRING("\"カロン01\""), 30)
     CALL(evt_npc_set_height, STRING("\"カロン01\""), 7)
-    CALL(evt_npc_entry, STRING("\"カロン02\""), STRING("c_karon_g")) // a Dull Bones lying as a bone pile
+    CALL(evt_npc_entry, STRING("\"カロン02\""), STRING("c_karon_g"))
     CALL(evt_npc_set_position, STRING("\"カロン02\""), -222, 0, 52)
     CALL(evt_npc_set_rotate, STRING("\"カロン02\""), 0, 0, 0)
     CALL(evt_npc_set_anim, STRING("\"カロン02\""), STRING("KRN_Z_2"))
@@ -544,7 +563,7 @@ EVT_BEGIN(gon_06_init_evt)
     CALL(evt_npc_flag_onoff, 1, STRING("\"カロン02\""), NPC_FLAG_NO_VIEW_CORRECTION)
     CALL(evt_npc_set_width, STRING("\"カロン02\""), 30)
     CALL(evt_npc_set_height, STRING("\"カロン02\""), 7)
-    CALL(evt_npc_entry, STRING("\"カロン03\""), STRING("c_karon_g")) // a Dull Bones lying as a bone pile
+    CALL(evt_npc_entry, STRING("\"カロン03\""), STRING("c_karon_g"))
     CALL(evt_npc_set_position, STRING("\"カロン03\""), 8, 0, -115)
     CALL(evt_npc_set_rotate, STRING("\"カロン03\""), 0, 180, 0)
     CALL(evt_npc_set_anim, STRING("\"カロン03\""), STRING("KRN_Z_2"))
@@ -553,7 +572,7 @@ EVT_BEGIN(gon_06_init_evt)
     CALL(evt_npc_flag_onoff, 1, STRING("\"カロン03\""), NPC_FLAG_NO_VIEW_CORRECTION)
     CALL(evt_npc_set_width, STRING("\"カロン03\""), 30)
     CALL(evt_npc_set_height, STRING("\"カロン03\""), 7)
-    CALL(evt_npc_entry, STRING("\"カロン04\""), STRING("c_karon_g")) // a Dull Bones lying as a bone pile
+    CALL(evt_npc_entry, STRING("\"カロン04\""), STRING("c_karon_g"))
     CALL(evt_npc_set_position, STRING("\"カロン04\""), 343, 0, -49)
     CALL(evt_npc_set_rotate, STRING("\"カロン04\""), 0, 0, 0)
     CALL(evt_npc_set_anim, STRING("\"カロン04\""), STRING("KRN_Z_2"))
@@ -562,7 +581,7 @@ EVT_BEGIN(gon_06_init_evt)
     CALL(evt_npc_flag_onoff, 1, STRING("\"カロン04\""), NPC_FLAG_NO_VIEW_CORRECTION)
     CALL(evt_npc_set_width, STRING("\"カロン04\""), 30)
     CALL(evt_npc_set_height, STRING("\"カロン04\""), 7)
-    CALL(evt_npc_entry, STRING("\"カロン05\""), STRING("c_karon_g")) // a Dull Bones lying as a bone pile
+    CALL(evt_npc_entry, STRING("\"カロン05\""), STRING("c_karon_g"))
     CALL(evt_npc_set_position, STRING("\"カロン05\""), 541, 0, 96)
     CALL(evt_npc_set_rotate, STRING("\"カロン05\""), 0, 180, 0)
     CALL(evt_npc_set_anim, STRING("\"カロン05\""), STRING("KRN_Z_2"))
@@ -577,7 +596,7 @@ EVT_BEGIN(gon_06_init_evt)
     WAIT_FRAMES(1)
     CALL(evt_npc_change_fbat_mode, FBAT_MODE_FIELD)
     CALL(evt_map_playanim, STRING("hokori"), MAP_ANIM_PLAY_LOOP, 0)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG1_13_01_01_PAPER_MAGE_2)
+    IF_INT_GREATER_OR_EQUAL(GSWF(6011), 1)
         SET_VALUE(GSWF_GON_06_BLACK_CHEST_OPENED, 1)
     END_IF
     CALL(evt_mobj_itembox, STRING("box"), 380, 0, 0, MOBJ_ITEMBOX_BLACK, PTR(evt_majin), PTR(evt_majin2), GSWF_GON_06_BLACK_CHEST_OPENED)

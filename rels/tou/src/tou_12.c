@@ -146,7 +146,7 @@ static EVT_BEGIN(evt_block_broken)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_party_run, 0)
     SPAWN_EVENT(evt_kinoshikowa)
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_20_16_FLATTENED)
+    SET_VALUE(GSWF(6038), 1)
     RETURN
 EVT_END()
 
@@ -155,7 +155,7 @@ EVT_END()
  * -20) in the "NKT_Z_1" pose, rotated -80 degrees about X.
  */
 static EVT_BEGIN(init_michel)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_32_BOSS_BATTLE)
+    IF_INT_LESS(GSW(1703), 20)
         CALL(evt_npc_set_anim, STRING("マイケル"), STRING("NKT_Z_1"))
         CALL(evt_npc_set_position, STRING("マイケル"), 175, 0, -20)
         CALL(evt_npc_set_rotate, STRING("マイケル"), -80, 0, 0)
@@ -169,7 +169,7 @@ EVT_END()
  * so talking there reaches him.
  */
 static EVT_BEGIN(init_michel_dummy)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_32_BOSS_BATTLE)
+    IF_INT_LESS(GSW(1703), 20)
         CALL(evt_npc_set_position, STRING("マイケルダミー"), 175, 0, -20)
     END_IF
     RETURN
@@ -186,7 +186,7 @@ EVT_END()
  * or "X_1" once Mario has talked to him (GSWF_TOU_12_BANDY_ANDY_WARNING_HEARD).
  */
 static EVT_BEGIN(init_brots)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_32_BOSS_BATTLE)
+    IF_INT_LESS(GSW(1703), 20)
         CALL(evt_npc_set_position, STRING("ブロッツ"), 110, 3, -60)
         CALL(evt_npc_set_rotate, STRING("ブロッツ"), -70, 0, -80)
         CALL(evt_npc_flag_onoff, 0, STRING("ブロッツ"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
@@ -204,7 +204,7 @@ EVT_END()
  * so talking there reaches him.
  */
 static EVT_BEGIN(init_brots_dummy)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_32_BOSS_BATTLE)
+    IF_INT_LESS(GSW(1703), 20)
         CALL(evt_npc_set_position, STRING("ブロッツダミー"), 125, 4, -60)
     END_IF
     RETURN
@@ -318,6 +318,36 @@ static NpcSetupInfo npcEnt[] = {
  * music by story stage, NPCs, a Star Piece, and the big block created only before STG3_20_16_FLATTENED.
  */
 EVT_BEGIN(tou_12_init_evt)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_EQUAL(GSW(1703), 19)
+    CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    CALL(evt_snd_envoff, PSND_FADEOUT)
+    ELSE
+    SWITCH(GSW(1703))
+    CASE_BETWEEN(1, 11)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU6"))
+    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
+    CASE_GREATER_OR_EQUAL(21)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU6"))
+    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
+    CASE_DEFAULT
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU6"))
+    END_SWITCH
+    END_IF
+    SET_VALUE(LW(0), PTR(bero_data))
+    CALL(evt_bero_get_info)
+    CALL_CHILD(evt_bero_info_run)
+    CALL(evt_npc_setup, PTR(npcEnt))
+    CALL(evt_item_entry, STRING("item01"), ITEM_STAR_PIECE, 190, 0, 30, ITEM_TYPE_STILL, GSWF_STARPIECE_60, 0)
+    IF_INT_LESS(GSWF(6038), 1)
+    CALL(evt_mobj_lv_blk, STRING("aa"), 125, 0, 0, PTR(evt_block_broken), GSWF_TOU_12_BIG_BIG_BLOCK_BROKEN, STRING("MOBJ_Lv1BigBigBlock"))
+    CALL(evt_mobj_flag_onoff, 0, STRING("aa"), MOBJ_FLAG_GRAVITY)
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 20)
+#else
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_31_GRUBBAS_PLANS)
         CALL(evt_snd_bgmoff, PSND_FADEOUT)
         CALL(evt_snd_envoff, PSND_FADEOUT)
@@ -354,6 +384,7 @@ EVT_BEGIN(tou_12_init_evt)
         CALL(evt_mobj_flag_onoff, 0, STRING("aa"), MOBJ_FLAG_GRAVITY)
     END_IF
     IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG3_32_BOSS_BATTLE)
+#endif
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("gor_hae"), MAP_OBJ_FLAG_HIDDEN)
     ELSE
         CALL(evt_map_playanim, STRING("anm_hae"), MAP_ANIM_PLAY_LOOP, 0)

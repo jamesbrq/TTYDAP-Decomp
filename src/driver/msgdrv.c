@@ -271,6 +271,15 @@ void msgLoad(const char* filename, s32 index) {
                 break;
             case 1:
                 break;
+            default:
+                // AP: the mod's tables (2 to 15) in the default heap, each replacing its previous file. In the map
+                // heap, one loaded during a battle (a randomized boss's messages, table 15) stayed there past the
+                // battle and split the space bmapUnLoad needs to copy the field map back.
+                if (entry->address) {
+                    __memFree(HEAP_DEFAULT, entry->address);
+                }
+                entry->address = __memAlloc(HEAP_DEFAULT, OSRoundUp32B(entry->length));
+                break;
         }
         DVDMgrRead(dvd, entry->address, OSRoundUp32B(entry->length), 0);
         DVDMgrClose(dvd);
@@ -279,7 +288,11 @@ void msgLoad(const char* filename, s32 index) {
     sprintf(filepath, "./%s/%s.txt", language_dir[gp->language], filename);
 
     if (entry->address) {
+#ifdef AP_MOD
+        if (index >= 1) { // AP: the mod's tables (2 to 15) are in the default heap too (as US/EU)
+#else
         if (index == 1) {
+#endif
             __memFree(HEAP_DEFAULT, entry->address);
         }
         entry->address = NULL;
@@ -296,6 +309,9 @@ void msgLoad(const char* filename, s32 index) {
                     entry->address = _mapAlloc(OSRoundUp32B(entry->length));
                     break;
                 case 1:
+#ifdef AP_MOD
+                default: // AP: the mod's tables (2 to 15) in the default heap (as US/EU)
+#endif
                     entry->address = __memAlloc(HEAP_DEFAULT, OSRoundUp32B(entry->length));
                     break;
             }
@@ -399,6 +415,26 @@ static s32 getMsgButton(smartEntry* smart) {
 }
 
 /** Lets A or B (and X after <keyxon>) speed up the printing, unless <dkey> turned that off. */
+/** AP: holding B mashes through text (B pressed every frame), else the buttons pressed this frame. */
+static u32 ap_msgButtonTrg(void) {
+    if ((keyGetButton(0) & PAD_BUTTON_B) == PAD_BUTTON_B) {
+        return PAD_BUTTON_B;
+    }
+    return keyGetButtonTrg(0);
+}
+
+/** AP: msgCheckSkip with ap_msgButtonTrg (held B mashes). */
+static inline void msgCheckSkipMash(smartEntry* smart, MsgWinData* data) {
+    s32 btn, trgv;
+    if (!(data->flags & MSG_WIN_FLAG_NO_SKIP)) {
+        btn = getMsgButton(smart);
+        trgv = ap_msgButtonTrg();
+        if (trgv & (btn | PAD_BUTTON_B)) {
+            data->flags |= MSG_WIN_FLAG_FAST;
+        }
+    }
+}
+
 static inline void msgCheckSkip(smartEntry* smart, MsgWinData* data) {
     s32 btn, trgv;
     if (!(data->flags & MSG_WIN_FLAG_NO_SKIP)) {
@@ -458,7 +494,7 @@ static s32 msgMain(smartEntry* smart) {
             break;
         default:
             ms = OSTicksToMilliseconds(gp->renderTime - data->lastUpdateTime);
-            msgCheckSkip(smart, data);
+            msgCheckSkipMash(smart, data); // AP
             if (!(data->flags & MSG_WIN_FLAG_SMALL) && (data->flags & MSG_WIN_FLAG_FAST)) {
                 ms *= 100;
             }
@@ -860,7 +896,7 @@ void msgAnalize(smartEntry* smart, const char* msg) {
     s32 gz;
 
 #else
-void msgAnalize(smartEntry* smart, char* msg) {
+void ap_vanilla_msgAnalize(smartEntry* smart, char* msg) {
 #endif
     u16 glyphD;
     s32 wwD;
@@ -1708,6 +1744,18 @@ void msgAnalize(smartEntry* smart, char* msg) {
         }
     }
 }
+
+/** AP: the mod's hook on msgAnalize (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_msgAnalize)(smartEntry* smart, char* msg) = NULL;
+
+/** AP: the mod's hook when it is set (MsgAnalizeHook), else the game's msgAnalize (ap_vanilla_msgAnalize). */
+void msgAnalize(smartEntry* smart, char* msg) {
+    if (ap_hook_msgAnalize != NULL) {
+        ap_hook_msgAnalize(smart, msg);
+        return;
+    }
+    ap_vanilla_msgAnalize(smart, msg);
+}
 #pragma opt_lifetimes reset
 
 /** Returns the message driver's work (loaded files and the key-wait star pose). */
@@ -1745,14 +1793,15 @@ static void msgSort(MessageEntry* entry) {
  * Returns the text of the message with this tag, looking in the area file then the global file;
  * if neither has it, a per-language error string.
  */
-const char* msgSearch(const char* tag) {
+const char* ap_vanilla_msgSearch(const char* tag) {
     MessageEntry* entry;
     MsgLookupEntry* lookup;
     smartEntry* smart;
     s32 i, high, low, index;
     s32 result;
 
-    for (i = 0; i < 2; i++) { // map messages (entry 0), then the global ones (entry 1)
+    // map messages (entry 0), then the global ones (entry 1); AP: then the mod's tables (2 to 15)
+    for (i = 0; i < 16; i++) {
         entry = &msgw->entries[i];
         smart = entry->lookup;
         if (smart) {
@@ -1778,6 +1827,22 @@ const char* msgSearch(const char* tag) {
         }
     }
     return ErrMessage[gp->language];
+}
+
+/** AP: the mod's hook on msgSearch (ap/dol_hooks.txt; set by the mod, NULL before). */
+const char* (*ap_hook_msgSearch)(const char* tag) = NULL;
+
+/** AP: the mod's hook when it is set (msgSearchHook), else the game's msgSearch (ap_vanilla_msgSearch). */
+const char* msgSearch(const char* tag) {
+    if (ap_hook_msgSearch != NULL) {
+        return ap_hook_msgSearch(tag);
+    }
+    return ap_vanilla_msgSearch(tag);
+}
+
+/** AP: TRUE if msgSearch finds a message for tag (it returns ErrMessage when it doesn't). */
+BOOL ap_msgFound(const char* tag) {
+    return msgSearch(tag) != ErrMessage[gp->language];
 }
 
 /**
@@ -1945,7 +2010,7 @@ static void msgSetStayPose(smartEntry* smart) {
  * parses the text and sizes the window for its type; returns the window id.
  * callback is a function (s32 event, smartEntry*) the window notifies, 0 for none.
  */
-s32 msgWindow_Entry(const char* msg, s32 callback, s16 priority) {
+s32 ap_vanilla_msgWindow_Entry(const char* msg, s32 callback, s16 priority) {
     WindowEntry* window;
     char* copy;
     MsgWinData* data;
@@ -1963,7 +2028,7 @@ s32 msgWindow_Entry(const char* msg, s32 callback, s16 priority) {
     window->flags |= WINDOW_FLAG_BUSY;
 
     // BUG: the copy gets strlen(msg) bytes, so strcpy writes the terminator one byte past the requested size
-    copy = __memAlloc(HEAP_DEFAULT, strlen(msg));
+    copy = __memAlloc(HEAP_DEFAULT, strlen(msg) + 1); // AP: room for the terminator
     strcpy(copy, msg);
     smart = smartAlloc(sizeof(MsgWinData), SMART_GROUP_MAP);
     data = smart->address;
@@ -2031,6 +2096,17 @@ s32 msgWindow_Entry(const char* msg, s32 callback, s16 priority) {
             break;
     }
     return id;
+}
+
+/** AP: the mod's hook on msgWindow_Entry (ap/dol_hooks.txt; set by the mod, NULL before). */
+s32 (*ap_hook_msgWindow_Entry)(const char* msg, s32 callback, s16 priority) = NULL;
+
+/** AP: the mod's hook when it is set (msgWindow_Entry_Hook), else the game's msgWindow_Entry (ap_vanilla_msgWindow_Entry). */
+s32 msgWindow_Entry(const char* msg, s32 callback, s16 priority) {
+    if (ap_hook_msgWindow_Entry != NULL) {
+        return ap_hook_msgWindow_Entry(msg, callback, priority);
+    }
+    return ap_vanilla_msgWindow_Entry(msg, callback, priority);
 }
 
 /** Window delete callback: frees the message window's parsed text. */
@@ -2170,11 +2246,11 @@ static void msgWindow_Main(WindowEntry* window) {
             break;
         case MSG_WIN_STATE_KEY_WAIT:
             target = getMsgButton(window->userdata);
-            trg = keyGetButtonTrg(0);
+            trg = ap_msgButtonTrg(); // AP: held B mashes
             if (trg & (target | PAD_BUTTON_B)) {
                 window->state = MSG_WIN_STATE_PRINT;
                 data->pageState = 2;
-                if (keyGetButtonTrg(0) & PAD_BUTTON_B) {
+                if (ap_msgButtonTrg() & PAD_BUTTON_B) {
                     if (!(data->flags & MSG_WIN_FLAG_NO_SKIP)) {
                         data->flags |= MSG_WIN_FLAG_FAST;
                     }

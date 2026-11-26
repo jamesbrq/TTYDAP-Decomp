@@ -42,6 +42,7 @@
 #include "evt/evt_npc.h"
 #include "evt/evt_shop.h"
 #include "data_tables.h"
+#include "ap/mod.h"
 
 static USER_FUNC(fire);
 static USER_FUNC(iri_22_make_item_tbl);
@@ -68,14 +69,14 @@ static EvtWord init_waitless[29];
 static s32 item_tbl_waitless[2];
 
 #if VERSION >= VERSION_US
-static EvtWord talk_waitless_pias_return[158];
+static EvtWord talk_waitless_pias_return[140];
 #elif VERSION == VERSION_DEMO_JP
 static EvtWord talk_waitless_pias_return[110];
 #else
 static EvtWord talk_waitless_pias_return[112];
 #endif
 
-static EvtWord talk_waitless[268];
+static EvtWord talk_waitless[250];
 static EvtWord move_waitless[49];
 static NpcSetupInfo npc_data[4];
 static EvtWord talk_toron[20];
@@ -127,7 +128,7 @@ static EvtWord evt_access[25];
 static EvtWord evt_access_entry[24];
 #endif
 
-static EvtWord rsh_03_init_evt[269];
+static EvtWord rsh_03_init_evt[127];
 
 #if VERSION >= VERSION_US
 EvtWord rsh_03_a_init_evt[141];
@@ -346,8 +347,8 @@ static BeroEntry bero_data_c[] = {
  * when his Y coordinate is negative.
  */
 static EVT_BEGIN(init_cook)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_45_DAY_3_STARTS, STG6_48_SMORG_MIASMA)
+    SWITCH(GSW(1706))
+    CASE_BETWEEN(32, 36)
             CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
     END_SWITCH
     CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
@@ -399,6 +400,120 @@ static s32 iri_22_item_tbl[] = {
  * he takes the Galley Pot back when Mario has it (talk_cook_nabe_return), or says a line by story stage.
  */
 EVT_BEGIN(talk_cook)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_EQUAL(GSW(1752), 1)
+    CALL(iri_22_make_item_tbl, LW(0), LW(1))
+    IF_INT_EQUAL(GSW(1782), 0)
+    SET_VALUE(GSW(1782), 1)
+    IF_INT_EQUAL(LW(1), 0)
+    CALL(evt_msg_print, 0, STRING("irai_22_00"), 0, 0)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("irai_22_01"), 0, 0)
+    GOTO(0)
+    END_IF
+    ELSE
+    IF_INT_EQUAL(LW(1), 0)
+    SWITCH(GSW_TROUBLE_WORK(0))
+    CASE_EQUAL(0)
+    CALL(evt_msg_print, 0, STRING("irai_22_02"), 0, 0)
+    CASE_EQUAL(1)
+    CALL(evt_msg_print, 0, STRING("irai_22_05"), 0, 0)
+    CASE_EQUAL(2)
+    CALL(evt_msg_print, 0, STRING("irai_22_04"), 0, 0)
+    CASE_EQUAL(4)
+    CALL(evt_msg_print, 0, STRING("irai_22_03"), 0, 0)
+    CASE_EQUAL(3)
+    CALL(evt_msg_print, 0, STRING("irai_22_08"), 0, 0)
+    CASE_EQUAL(5)
+    CALL(evt_msg_print, 0, STRING("irai_22_07"), 0, 0)
+    CASE_EQUAL(6)
+    CALL(evt_msg_print, 0, STRING("irai_22_06"), 0, 0)
+    CASE_DEFAULT
+    DEBUG_PUT_MSG(STRING("iri_22 status ???"))
+    END_SWITCH
+    ELSE
+    CALL(evt_msg_print, 0, STRING("irai_22_09"), 0, 0)
+    GOTO(0)
+    END_IF
+    END_IF
+    RETURN
+    LABEL(0)
+    CALL(evt_win_item_select, 0, LW(0), LW(1), 0)
+    SWITCH(LW(1))
+    CASE_EQUAL(ITEM_GOLDEN_LEAF)
+    CALL(evt_pouch_remove_item, ITEM_GOLDEN_LEAF, LW(0))
+    CALL(evt_msg_print, 0, STRING("irai_22_10"), 0, 0)
+    OR(GSW_TROUBLE_WORK(0), 1)
+    CASE_EQUAL(ITEM_MYSTIC_EGG)
+    CALL(evt_pouch_remove_item, ITEM_MYSTIC_EGG, LW(0))
+    CALL(evt_msg_print, 0, STRING("irai_22_11"), 0, 0)
+    OR(GSW_TROUBLE_WORK(0), 2)
+    CASE_EQUAL(ITEM_KEEL_MANGO)
+    CALL(evt_pouch_remove_item, ITEM_KEEL_MANGO, LW(0))
+    CALL(evt_msg_print, 0, STRING("irai_22_12"), 0, 0)
+    OR(GSW_TROUBLE_WORK(0), 4)
+    END_SWITCH
+    IF_INT_EQUAL(GSW_TROUBLE_WORK(0), 7)
+    CALL(evt_msg_print_add, 0, STRING("irai_22_13"))
+    CALL(PTR(ap_irai_complete_item_get), 40)
+    SET_VALUE(GSW_TROUBLE_ACCEPTED, TROUBLE_NONE)
+    SET_VALUE(GSW(1752), 2)
+    CALL(evt_msg_print, 0, STRING("sys_request_finish"), 0, 0)
+    ELSE
+    IF_INT_NOT_EQUAL(LW(1), -1)
+    CALL(evt_msg_continue)
+    END_IF
+    END_IF
+    RETURN
+    END_IF
+    CALL(evt_pouch_check_item, ITEM_GALLEY_POT, LW(0))
+    IF_INT_GREATER_OR_EQUAL(LW(0), 1)
+    CALL_CHILD(talk_cook_nabe_return)
+    RETURN
+    END_IF
+    SWITCH(GSW(1706))
+    CASE_LESS(3)
+    IF_INT_EQUAL(LSWF_RSH_03_CHEF_FIRST_TALKED, 0)
+    SET_VALUE(LSWF_RSH_03_CHEF_FIRST_TALKED, 1)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_04"), 0, 0)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_05"), 0, 0)
+    END_IF
+    CASE_LESS(4)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_19"), 0, 0)
+    CASE_LESS(7)
+    IF_INT_EQUAL(GSWF_RSH_PENNINGTON_ACCUSED_MARIO, 0)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_40"), 0, 0)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_50_1"), 0, 0)
+    END_IF
+    CASE_LESS(14)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_72"), 0, 0)
+    CASE_LESS(21)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_72_01"), 0, 0)
+    CASE_LESS(22)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_147_07"), 0, 0)
+    CASE_LESS(29)
+    IF_INT_EQUAL(LSWF_RSH_03_CHEF_DAY2_TALKED, 0)
+    SET_VALUE(LSWF_RSH_03_CHEF_DAY2_TALKED, 1)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_156"), 0, 0)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_157"), 0, 0)
+    END_IF
+    CASE_LESS(30)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_212"), 0, 0)
+    CASE_LESS(31)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_219"), 0, 0)
+#if VERSION >= VERSION_DEMO_EU
+    CALL(evt_party_stop, 0)
+    WAIT_MS(300)
+    CALL(evt_msg_print_party, STRING("stg6_rsh_219_2"))
+    CALL(evt_party_run, 0)
+#else
+    CALL(evt_msg_print_party, STRING("stg6_rsh_219_2"))
+#endif
+    CASE_LESS(50)
+#else
     IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_GET_THESE_INGREDIENTS)
         CALL(iri_22_make_item_tbl, LW(0), LW(1))
         IF_INT_EQUAL(GSWF_TROUBLE_WORK(0), 0)
@@ -527,6 +642,7 @@ EVT_BEGIN(talk_cook)
             CALL(evt_msg_print_party, STRING("stg6_rsh_219_2"))
 #endif
         CASE_LESS(STG6_57_A_MAIL_FROM_PEACH)
+#endif
             CALL(evt_msg_print, 0, STRING("stg6_rsh_257"), 0, 0)
         CASE_LESS(STG8_END_AFTER_THE_BATTLE)
             CALL(evt_msg_print, 0, STRING("stg6_rsh_c_12"), 0, 0)
@@ -541,8 +657,8 @@ EVT_END()
  * disables gravity when her Y coordinate is negative.
  */
 static EVT_BEGIN(init_waitless)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_45_DAY_3_STARTS, STG6_48_SMORG_MIASMA)
+    SWITCH(GSW(1706))
+    CASE_BETWEEN(32, 36)
             CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
     END_SWITCH
     CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
@@ -556,6 +672,93 @@ EVT_END()
 static s32 item_tbl_waitless[] = {
     ITEM_SHELL_EARRINGS, -1,
 };
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(talk_waitless_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1720), 1)
+        IF_INT_LESS(GSW(1720), 9)
+            CALL(evt_snd_bgmoff, 26624)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 38)
+        IF_INT_LESS_OR_EQUAL(GSW(1706), 48)
+            CALL(evt_snd_bgmoff, 26624)
+            RETURN
+        END_IF
+    END_IF
+    CALL(evt_snd_bgmon, 160, 0)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(rsh_04_init_evt_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1720), 1)
+        IF_INT_LESS(GSW(1720), 9)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 37)
+        RETURN
+    END_IF
+    CALL(evt_map_playanim, STRING("yure"), 1, 0)
+    CALL(evt_map_playanim, STRING("hai_sora"), 1, 0)
+    CALL(evt_map_playanim, STRING("hai_yama"), 1, 0)
+    CALL(evt_map_playanim, STRING("hai_iwayama"), 1, 0)
+    CALL(evt_map_playanim, STRING("hai_saboten"), 1, 0)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(rsh_03_init_evt_music)
+    IF_INT_GREATER_OR_EQUAL(GSW(1720), 1)
+        IF_INT_LESS(GSW(1720), 9)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_HOM1"))
+            CALL(evt_snd_envoff, 512)
+            CALL(evt_snd_bgmoff, 26624)
+            RETURN
+        END_IF
+    END_IF
+    SWITCH(GSW(1706))
+        CASE_BETWEEN(4, 6)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_POWAN1"))
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(24, 29)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_POWAN1"))
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(31, 32)
+            CALL(evt_snd_bgmoff, 512)
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(33, 35)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_DANGER4"))
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(38, 48)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_PIK1"))
+            CALL(evt_snd_envoff, 512)
+            CALL(evt_snd_bgmoff, 26624)
+        CASE_END
+        CASE_DEFAULT
+            CALL(evt_sub_get_mapname, LW(0))
+            IF_STR_EQUAL(LW(0), STRING("rsh_03_a"))
+                CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_RSH1"))
+                CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_2"))
+            END_IF
+            IF_STR_EQUAL(LW(0), STRING("rsh_03_b"))
+                CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_RSH3"))
+                CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_2"))
+            END_IF
+            IF_STR_EQUAL(LW(0), STRING("rsh_03_c"))
+                CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_RSH2"))
+                CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_2"))
+            END_IF
+        CASE_END
+    END_SWITCH
+    RETURN
+EVT_END()
 
 /**
  * Talk script used when Mario returns the waitress's Shell Earrings: she asks for the item; unless Mario cancels
@@ -615,14 +818,7 @@ static EVT_BEGIN(talk_waitless_pias_return)
         CALL(evt_msg_print, 0, STRING("stg6_rsh_196_2"), 0, STRING("ウェイトレス"))
     END_IF
     CALL(evt_npc_restart_regular_event, STRING("ウェイトレス"))
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_27_RIVERSIDE_STATION, STG6_42_DRAWBRIDGE_DOWN)
-            CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
-        CASE_BETWEEN(STG6_49_POSHLEY_HEIGHTS, STG6_55_04_BOWSER_RAWK_HAWK)
-            CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
-        CASE_DEFAULT
-            CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_UNSILENT, 0)
-    END_SWITCH
+    CALL_CHILD(talk_waitless_evt)
     RETURN
 EVT_END()
 
@@ -633,82 +829,73 @@ EVT_END()
  */
 static EVT_BEGIN(talk_waitless)
     // From Pennington's assistant on, the waitress asks Mario for help.
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG6_06_PENNINGTONS_ASSISTANT)
-        IF_INT_EQUAL(GSWF_RSH_WAITRESS_REQUEST_ACCEPTED, 0)
-            CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(4))
-            IF_INT_EQUAL(GSWF_RSH_WAITRESS_REQUEST_HEARD, 0)
-                SET_VALUE(GSWF_RSH_WAITRESS_REQUEST_HEARD, 1)
-                CALL(evt_msg_print, 0, STRING("stg6_rsh_74"), 0, 0)
-            ELSE
-                CALL(evt_msg_print, 0, STRING("stg6_rsh_77"), 0, 0)
-            END_IF
-            CALL(evt_msg_select, 0, STRING("stg6_rsh_77_yn"))
-            IF_INT_EQUAL(LW(0), 0)
-                CALL(evt_msg_print_add, 0, STRING("stg6_rsh_75"))
-                SET_VALUE(GSWF_RSH_WAITRESS_REQUEST_ACCEPTED, 1)
-            ELSE
-                CALL(evt_msg_print_add, 0, STRING("stg6_rsh_76"))
-            END_IF
-            SWITCH(GSW_STORY_PROGRESS)
-                CASE_BETWEEN(STG6_27_RIVERSIDE_STATION, STG6_42_DRAWBRIDGE_DOWN)
-                    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
-                CASE_BETWEEN(STG6_49_POSHLEY_HEIGHTS, STG6_55_04_BOWSER_RAWK_HAWK)
-                    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
-                CASE_DEFAULT
-                    CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_UNSILENT, 0)
-            END_SWITCH
-            RETURN
-        END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 8)
+    IF_INT_EQUAL(GSWF_RSH_WAITRESS_REQUEST_ACCEPTED, 0)
+    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(4))
+    IF_INT_EQUAL(GSWF_RSH_WAITRESS_REQUEST_HEARD, 0)
+    SET_VALUE(GSWF_RSH_WAITRESS_REQUEST_HEARD, 1)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_74"), 0, 0)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_77"), 0, 0)
     END_IF
-
-    // If Mario has the Shell Earrings, he can return them.
+    CALL(evt_msg_select, 0, STRING("stg6_rsh_77_yn"))
+    IF_INT_EQUAL(LW(0), 0)
+    CALL(evt_msg_print_add, 0, STRING("stg6_rsh_75"))
+    SET_VALUE(GSWF_RSH_WAITRESS_REQUEST_ACCEPTED, 1)
+    ELSE
+    CALL(evt_msg_print_add, 0, STRING("stg6_rsh_76"))
+    END_IF
+    CALL_CHILD(talk_waitless_evt)
+    RETURN
+    END_IF
+    END_IF
     CALL(evt_pouch_check_item, ITEM_SHELL_EARRINGS, LW(0))
     IF_INT_GREATER_OR_EQUAL(LW(0), 1)
-        CALL_CHILD(talk_waitless_pias_return)
-        RETURN
+    CALL_CHILD(talk_waitless_pias_return)
+    RETURN
     END_IF
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_01_THE_CONDUCTOR)
-            IF_INT_EQUAL(LSWF_RSH_03_WAITRESS_FIRST_TALKED, 0)
-                SET_VALUE(LSWF_RSH_03_WAITRESS_FIRST_TALKED, 1)
-                CALL(evt_msg_print, 0, STRING("stg6_rsh_02"), 0, 0)
-            ELSE
-                CALL(evt_msg_print, 0, STRING("stg6_rsh_03"), 0, 0)
-            END_IF
-        CASE_LESS(STG6_02_A_CASE_OF_LOST_STEW)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_22"), 0, 0)
-        CASE_LESS(STG6_05_GALLEY_KETTLE_DISCOVERED)
-            IF_INT_EQUAL(GSWF_RSH_PENNINGTON_ACCUSED_MARIO, 0)
-                CALL(evt_msg_print, 0, STRING("stg6_rsh_41"), 0, 0)
-            ELSE
-                CALL(evt_msg_print, 0, STRING("stg6_rsh_47"), 0, 0)
-                WAIT_MS(500)
-                CALL(evt_msg_print, 0, STRING("stg6_rsh_48"), 0, STRING("トロン"))
-                WAIT_MS(500)
-                CALL(evt_msg_print, 0, STRING("stg6_rsh_49"), 0, 0)
-            END_IF
-        CASE_LESS(STG6_06_PENNINGTONS_ASSISTANT)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_73"), 0, 0)
-        CASE_LESS(STG6_19_GIVE_BLANKET)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_78"), 0, 0)
-        CASE_LESS(STG6_20_END_OF_DAY_1)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_147_06"), 0, 0)
-        CASE_LESS(STG6_27_RIVERSIDE_STATION)
-            IF_INT_EQUAL(LSWF_RSH_03_WAITRESS_DAY2_TALKED, 0)
-                SET_VALUE(LSWF_RSH_03_WAITRESS_DAY2_TALKED, 1)
-                CALL(evt_msg_print, 0, STRING("stg6_rsh_154"), 0, 0)
-            ELSE
-                CALL(evt_npc_set_autotalkpose, STRING("me"), STRING("H_1"), STRING("T_4"))
-                CALL(evt_msg_print, 0, STRING("stg6_rsh_155"), 0, 0)
-                CALL(evt_npc_set_autotalkpose, STRING("me"), STRING("S_1"), STRING("T_1"))
-            END_IF
-        CASE_LESS(STG6_43_CONDUCTOR_APPEARS)
-            CALL(evt_npc_set_autotalkpose, STRING("me"), STRING("P_1"), STRING("T_5"))
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_199"), 0, 0)
-            CALL(evt_npc_set_autotalkpose, STRING("me"), STRING("S_1"), STRING("T_1"))
-        CASE_LESS(STG6_44_END_OF_DAY_2)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_218"), 0, 0)
-        CASE_LESS(STG6_57_A_MAIL_FROM_PEACH)
+    SWITCH(GSW(1706))
+    CASE_LESS(3)
+    IF_INT_EQUAL(LSWF_RSH_03_WAITRESS_FIRST_TALKED, 0)
+    SET_VALUE(LSWF_RSH_03_WAITRESS_FIRST_TALKED, 1)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_02"), 0, 0)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_03"), 0, 0)
+    END_IF
+    CASE_LESS(4)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_22"), 0, 0)
+    CASE_LESS(7)
+    IF_INT_EQUAL(GSWF_RSH_PENNINGTON_ACCUSED_MARIO, 0)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_41"), 0, 0)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_47"), 0, 0)
+    WAIT_MS(500)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_48"), 0, STRING("トロン"))
+    WAIT_MS(500)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_49"), 0, 0)
+    END_IF
+    CASE_LESS(8)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_73"), 0, 0)
+    CASE_LESS(21)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_78"), 0, 0)
+    CASE_LESS(22)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_147_06"), 0, 0)
+    CASE_LESS(29)
+    IF_INT_EQUAL(LSWF_RSH_03_WAITRESS_DAY2_TALKED, 0)
+    SET_VALUE(LSWF_RSH_03_WAITRESS_DAY2_TALKED, 1)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_154"), 0, 0)
+    ELSE
+    CALL(evt_npc_set_autotalkpose, STRING("me"), STRING("H_1"), STRING("T_4"))
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_155"), 0, 0)
+    CALL(evt_npc_set_autotalkpose, STRING("me"), STRING("S_1"), STRING("T_1"))
+    END_IF
+    CASE_LESS(30)
+    CALL(evt_npc_set_autotalkpose, STRING("me"), STRING("P_1"), STRING("T_5"))
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_199"), 0, 0)
+    CALL(evt_npc_set_autotalkpose, STRING("me"), STRING("S_1"), STRING("T_1"))
+    CASE_LESS(31)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_218"), 0, 0)
+    CASE_LESS(50)
             CALL(evt_npc_set_autotalkpose, STRING("me"), STRING("S_1"), STRING("T_4"))
             CALL(evt_msg_print, 0, STRING("stg6_rsh_256"), 0, 0)
             CALL(evt_npc_set_autotalkpose, STRING("me"), STRING("S_1"), STRING("T_1"))
@@ -725,8 +912,8 @@ EVT_END()
  * STG6_05_GALLEY_KETTLE_DISCOVERED (exclusive); otherwise she paces back and forth between two points of the dining car at 24 units per second.
  */
 static EVT_BEGIN(move_waitless)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG6_01_THE_CONDUCTOR)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG6_05_GALLEY_KETTLE_DISCOVERED)
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 3)
+    IF_INT_LESS(GSW(1706), 7)
             RETURN
         END_IF
     END_IF
@@ -784,8 +971,8 @@ static NpcSetupInfo npc_data[] = {
 
 /** Talk script of Zip Toad in the dining car: lines stg6_rsh_20 and 42 depending on the story stage. */
 static EVT_BEGIN(talk_toron)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_02_A_CASE_OF_LOST_STEW)
+    SWITCH(GSW(1706))
+    CASE_LESS(4)
             CALL(evt_msg_print, 0, STRING("stg6_rsh_20"), 0, 0)
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg6_rsh_42"), 0, 0)
@@ -795,8 +982,8 @@ EVT_END()
 
 /** Talk script of the salaryman in the dining car: lines stg6_rsh_21, 43 and 50 depending on the story stage. */
 static EVT_BEGIN(talk_sarary)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_02_A_CASE_OF_LOST_STEW)
+    SWITCH(GSW(1706))
+    CASE_LESS(4)
             CALL(evt_msg_print, 0, STRING("stg6_rsh_21"), 0, 0)
         CASE_DEFAULT
             IF_INT_EQUAL(GSWF_RSH_PENNINGTON_ACCUSED_MARIO, 0)
@@ -1031,7 +1218,7 @@ static EVT_BEGIN(evt_lanch_missing)
     CALL(evt_npc_set_autotalkpose, STRING("ウェイトレス"), STRING("S_1"), STRING("T_1"))
     CALL(evt_npc_set_anim, STRING("ウェイトレス"), STRING("S_1"))
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_02_A_CASE_OF_LOST_STEW)
+    SET_VALUE(GSW(1706), 4)
     CALL(evt_run_case_evt, CASE_STAND_ON_A, 1, STRING("a_yuka_simi"), 0, PTR(evt_yuka_simi), 0)
     CALL(evt_snd_envoff, PSND_FADEOUT | PSND_SLOT(1))
     CALL(evt_snd_envon, PSND_CONTINUE | PSND_FADEIN, 0)
@@ -1047,8 +1234,8 @@ EVT_END()
  * (GSWF_RSH_PENNINGTON_ACCUSED_MARIO), and later talks print stg6_rsh_46.
  */
 static EVT_BEGIN(talk_powan)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_02_A_CASE_OF_LOST_STEW)
+    SWITCH(GSW(1706))
+    CASE_LESS(4)
             CALL_CHILD(evt_lanch_missing)
         CASE_DEFAULT
             IF_INT_EQUAL(GSWF_RSH_PENNINGTON_ACCUSED_MARIO, 0)
@@ -1252,13 +1439,13 @@ EVT_END()
  * stg6_rsh_236_01. LW(0) is 0 in the other cases.
  */
 static EVT_BEGIN(evt_shop_moamoa_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_45_DAY_3_STARTS)
-            SET_VALUE(LW(0), 0)
-        CASE_LESS(STG6_46_ENGINEER)
-            CALL(evt_msg_print, 0, STRING("stg6_rsh_236_00"), 0, STRING("店員"))
-            SET_VALUE(LW(0), -1)
-        CASE_LESS(STG6_48_SMORG_MIASMA)
+    SWITCH(GSW(1706))
+    CASE_LESS(32)
+    SET_VALUE(LW(0), 0)
+    CASE_LESS(33)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_236_00"), 0, STRING("店員"))
+    SET_VALUE(LW(0), -1)
+    CASE_LESS(36)
             IF_INT_EQUAL(GSWF_RSH_03_SHOP_CLERK_REVIVED, 0)
                 CALL(evt_npc_set_anim, STRING("店員"), STRING("O_1"))
                 WAIT_MS(500)
@@ -1562,8 +1749,8 @@ static EVT_BEGIN(evt_shop_close)
 #endif
     CALL(evt_sub_get_mapname, LW(10))
     IF_STR_EQUAL(LW(10), STRING("rsh_03_a"))
-        SWITCH(GSW_STORY_PROGRESS)
-            CASE_BETWEEN(STG6_01_THE_CONDUCTOR, STG6_20_END_OF_DAY_1)
+        SWITCH(GSW(1706))
+        CASE_BETWEEN(3, 22)
                 CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("s_yuka"), MAP_OBJ_FLAG_HIDDEN)
                 CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("s_yuka_simi"), MAP_OBJ_FLAG_HIDDEN)
             CASE_DEFAULT
@@ -1624,9 +1811,9 @@ EVT_END()
  */
 static EVT_BEGIN(evt_shop_door_init)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("omise_masuku"), MAP_OBJ_FLAG_HIDDEN)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_OR_EQUAL(STG6_19_GIVE_BLANKET)
-        CASE_OR_EQUAL(STG6_43_CONDUCTOR_APPEARS)
+    SWITCH(GSW(1706))
+    CASE_OR_EQUAL(21)
+    CASE_OR_EQUAL(30)
         CASE_END
         CASE_DEFAULT
             CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("tobira_omise"), 0, PTR(evt_shop_open), 0)
@@ -1646,16 +1833,13 @@ static EVT_BEGIN(evt_yuka_simi)
     CALL(evt_snd_sfxon_3d, STRING("SFX_STG6_DOUBTFUL_POINT1"), LW(0), LW(1), LW(2), 0)
     CALL(evt_mario_key_onoff, 0)
     CALL(evt_msg_print, 0, STRING("stg6_rsh_51"), 0, 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_03_STAINED_CARPET)
-        CALL(evt_party_stop, 0)
-        WAIT_MS(300)
-        CALL(evt_msg_print_party, STRING("stg6_rsh_52"))
-        CALL(evt_party_run, 0)
+    IF_INT_LESS(GSW(1706), 5)
+    CALL(evt_party_stop, 0)
+    WAIT_MS(300)
+    CALL(evt_msg_print_party, STRING("stg6_rsh_52"))
+    CALL(evt_party_run, 0)
     END_IF
-
-    // BUG: as in rsh_02's copy, this write is unconditional, so checking the stain again after the story has
-    // passed STG6_03 sets it back to STG6_03.
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_03_STAINED_CARPET)
+    SET_VALUE(GSW(1706), 5)
     CALL(evt_mario_key_onoff, 1)
     RETURN
 EVT_END()
@@ -1696,7 +1880,7 @@ static const char* access_tbl[] = {
 static EVT_BEGIN(evt_access)
     CALL(evt_mario_key_onoff, 0)
 #if VERSION >= VERSION_JP
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_56_ROGUEPORT_STATION)
+    IF_INT_LESS(GSW(1706), 49)
         CALL(evt_msg_print, 0, LW(1), 0, 0)
     ELSE
         CALL(evt_msg_print, 0, LW(2), 0, 0)
@@ -1732,95 +1916,45 @@ EVT_END()
  * the shop door and the Smorg shop, the shelf signs, and the music for the story stage.
  */
 static EVT_BEGIN(rsh_03_init_evt)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_27_RIVERSIDE_STATION, STG6_42_DRAWBRIDGE_DOWN)
-        CASE_GREATER_OR_EQUAL(STG6_49_00_TRAIN_ARRIVAL)
-        CASE_DEFAULT
-            CALL(evt_map_playanim, STRING("yure"), MAP_ANIM_PLAY_LOOP, 0)
-            CALL(evt_map_playanim, STRING("hai_sora"), MAP_ANIM_PLAY_LOOP, 0)
-            CALL(evt_map_playanim, STRING("hai_yama"), MAP_ANIM_PLAY_LOOP, 0)
-            CALL(evt_map_playanim, STRING("hai_iwayama"), MAP_ANIM_PLAY_LOOP, 0)
-            CALL(evt_map_playanim, STRING("hai_saboten"), MAP_ANIM_PLAY_LOOP, 0)
+    CALL_CHILD(rsh_04_init_evt_evt)
+    SWITCH(GSW(1706))
+    CASE_BETWEEN(3, 6)
+    CALL(evt_npc_setup, PTR(npc_data_lunch))
+    CALL(evt_npc_set_position, STRING("コック"), 25, 1, -180)
+    CALL(evt_npc_set_ry, STRING("コック"), 270)
+    CALL(evt_npc_set_position, STRING("ウェイトレス"), -20, 1, -205)
+    CALL(evt_npc_set_ry, STRING("ウェイトレス"), 90)
+    CALL(evt_npc_set_position, STRING("トロン"), -50, 1, -170)
+    CALL(evt_npc_set_ry, STRING("トロン"), 90)
+    CALL(evt_npc_set_position, STRING("サラリーマン"), -65, 0, -120)
+    CALL(evt_npc_set_ry, STRING("サラリーマン"), 90)
+    CALL(evt_npc_set_position, STRING("ポワン探偵"), 45, 1, -135)
+    CALL(evt_npc_set_ry, STRING("ポワン探偵"), 270)
+    SPAWN_EVENT(evt_lunch_talk)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("nabe"), MAP_OBJ_FLAG_HIDDEN)
+    CASE_LESS(3)
+    CALL(evt_npc_setup, PTR(npc_data))
+    CASE_BETWEEN(7, 40)
+    CALL(evt_npc_setup, PTR(npc_data))
     END_SWITCH
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_01_THE_CONDUCTOR, STG6_04_GRILLING_HEFF_T)
-            CALL(evt_npc_setup, PTR(npc_data_lunch))
-            CALL(evt_npc_set_position, STRING("コック"), 25, 1, -180)
-            CALL(evt_npc_set_ry, STRING("コック"), 270)
-            CALL(evt_npc_set_position, STRING("ウェイトレス"), -20, 1, -205)
-            CALL(evt_npc_set_ry, STRING("ウェイトレス"), 90)
-            CALL(evt_npc_set_position, STRING("トロン"), -50, 1, -170)
-            CALL(evt_npc_set_ry, STRING("トロン"), 90)
-            CALL(evt_npc_set_position, STRING("サラリーマン"), -65, 0, -120)
-            CALL(evt_npc_set_ry, STRING("サラリーマン"), 90)
-            CALL(evt_npc_set_position, STRING("ポワン探偵"), 45, 1, -135)
-            CALL(evt_npc_set_ry, STRING("ポワン探偵"), 270)
-            SPAWN_EVENT(evt_lunch_talk)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("nabe"), MAP_OBJ_FLAG_HIDDEN)
-        CASE_LESS(STG6_01_THE_CONDUCTOR)
-            CALL(evt_npc_setup, PTR(npc_data))
-        CASE_BETWEEN(STG6_05_GALLEY_KETTLE_DISCOVERED, STG7_00_START)
-            CALL(evt_npc_setup, PTR(npc_data))
-    END_SWITCH
-
-    // Set up the shop door and the Smorg shop.
     CALL_CHILD(evt_shop_door_init)
     CALL(evt_shop_setup, PTR(obj_list), PTR(goods_list), PTR(&shopper_data), PTR(trade_list))
     BEGIN_INLINE_EVENT
-        LOOP(10)
-            IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG6_45_DAY_3_STARTS)
-                IF_INT_LESS(GSW_STORY_PROGRESS, STG6_48_SMORG_MIASMA)
-                    IF_INT_EQUAL(GSWF_RSH_03_SHOP_CLERK_REVIVED, 0)
-                        CALL(evt_npc_flag_onoff, 1, STRING("店員"), NPC_FLAG_NO_TALK_TURN)
-                        CALL(evt_npc_flag_onoff, 0, STRING("店員"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-                        CALL(evt_npc_set_anim, STRING("店員"), STRING("D_1"))
-                    END_IF
-                END_IF
-            END_IF
-            WAIT_FRAMES(1)
-        END_LOOP
+    LOOP(10)
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 32)
+    IF_INT_LESS(GSW(1706), 36)
+    IF_INT_EQUAL(GSWF_RSH_03_SHOP_CLERK_REVIVED, 0)
+    CALL(evt_npc_flag_onoff, 1, STRING("店員"), NPC_FLAG_NO_TALK_TURN)
+    CALL(evt_npc_flag_onoff, 0, STRING("店員"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
+    CALL(evt_npc_set_anim, STRING("店員"), STRING("D_1"))
+    END_IF
+    END_IF
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
     END_INLINE_EVENT
-
-    // Set up the shelf signs.
     CALL_CHILD(evt_access_entry)
-
-    // Pick the music for the story stage.
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_02_A_CASE_OF_LOST_STEW, STG6_04_GRILLING_HEFF_T)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_POWAN1"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_3"))
-        CASE_BETWEEN(STG6_22_DOCUMENT, STG6_26_ZIP_TOAD_CAUGHT)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_POWAN1"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_3"))
-        CASE_BETWEEN(STG6_27_RIVERSIDE_STATION, STG6_42_DRAWBRIDGE_DOWN)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG6_HOM1"))
-            CALL(evt_snd_envoff, PSND_FADEOUT)
-            CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
-        CASE_BETWEEN(STG6_44_END_OF_DAY_2, STG6_45_DAY_3_STARTS)
-            CALL(evt_snd_bgmoff, PSND_FADEOUT)
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_3"))
-        CASE_BETWEEN(STG6_46_ENGINEER, STG6_47_ESCAPING_THE_SMORGS)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_3"))
-        CASE_BETWEEN(STG6_49_POSHLEY_HEIGHTS, STG6_55_04_BOWSER_RAWK_HAWK)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG6_PIK1"))
-            CALL(evt_snd_envoff, PSND_FADEOUT)
-            CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
-        CASE_DEFAULT
-            CALL(evt_sub_get_mapname, LW(0))
-            IF_STR_EQUAL(LW(0), STRING("rsh_03_a"))
-                CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG6_RSH1"))
-                CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_2"))
-            END_IF
-            IF_STR_EQUAL(LW(0), STRING("rsh_03_b"))
-                CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG6_RSH3"))
-                CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_2"))
-            END_IF
-            IF_STR_EQUAL(LW(0), STRING("rsh_03_c"))
-                CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG6_RSH2"))
-                CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_2"))
-            END_IF
-    END_SWITCH
+    CALL_CHILD(rsh_03_init_evt_music)
     RETURN
 EVT_END()
 
@@ -1834,12 +1968,12 @@ EVT_BEGIN(rsh_03_a_init_evt)
     CALL_CHILD(evt_bero_info_run)
     CALL_CHILD(rsh_03_init_evt)
     CALL_CHILD(evt_rsh_moamoa_on_window)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_01_THE_CONDUCTOR, STG6_20_END_OF_DAY_1)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("s_yuka"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("s_yuka_simi"), MAP_OBJ_FLAG_HIDDEN)
-            IF_INT_GREATER(GSW_STORY_PROGRESS, STG6_01_THE_CONDUCTOR)
-                IF_INT_LESS(GSW_STORY_PROGRESS, STG6_05_GALLEY_KETTLE_DISCOVERED)
+    SWITCH(GSW(1706))
+    CASE_BETWEEN(3, 22)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("s_yuka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("s_yuka_simi"), MAP_OBJ_FLAG_HIDDEN)
+    IF_INT_GREATER(GSW(1706), 3)
+    IF_INT_LESS(GSW(1706), 7)
                     CALL(evt_run_case_evt, CASE_STAND_ON_A, 1, STRING("a_yuka_simi"), 0, PTR(evt_yuka_simi), 0)
                 END_IF
             END_IF
@@ -1955,9 +2089,9 @@ EVT_BEGIN(rsh_03_c_init_evt)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("I_open"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("Sp_open"), MAP_OBJ_FLAG_HIDDEN)
 #endif
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_OR_EQUAL(STG6_19_GIVE_BLANKET)
-        CASE_OR_EQUAL(STG6_43_CONDUCTOR_APPEARS)
+    SWITCH(GSW(1706))
+    CASE_OR_EQUAL(21)
+    CASE_OR_EQUAL(30)
             CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("shop_open_yuka"), MAP_OBJ_FLAG_HIDDEN)
 #if VERSION >= VERSION_US
             CALL(evt_sub_get_language, LW(0))

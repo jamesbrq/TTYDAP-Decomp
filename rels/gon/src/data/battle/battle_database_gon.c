@@ -8,6 +8,7 @@
 #include "battle/battle_stage.h"
 #include "battle/battle_stage_object.h"
 #include "driver/npcdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 extern BattleUnitKind unit_red_honenoko;
 
@@ -931,7 +932,7 @@ static BattleStageData gon_btlstage_data[] = {
 
 static BattleUnitSetup btlparty_gon_gon_02_02_off_1[] = {
     {
-        &unit_patapata, // unitKindParams
+        AP_STUB_gon_unit_patapata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -941,7 +942,7 @@ static BattleUnitSetup btlparty_gon_gon_02_02_off_1[] = {
         battle_item_patapata, // itemDropTable
     },
     {
-        &unit_patapata, // unitKindParams
+        AP_STUB_gon_unit_patapata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -951,7 +952,7 @@ static BattleUnitSetup btlparty_gon_gon_02_02_off_1[] = {
         battle_item_patapata, // itemDropTable
     },
     {
-        &unit_patapata, // unitKindParams
+        AP_STUB_gon_unit_patapata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -975,7 +976,7 @@ static BattleGroupSetup btlgrp_gon_gon_02_02_off_1 = {
 
 static BattleUnitSetup btlparty_gon_gon_02_03_off_1[] = {
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_gon_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -985,7 +986,7 @@ static BattleUnitSetup btlparty_gon_gon_02_03_off_1[] = {
         battle_item_nokonoko, // itemDropTable
     },
     {
-        &unit_patapata, // unitKindParams
+        AP_STUB_gon_unit_patapata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1009,7 +1010,7 @@ static BattleGroupSetup btlgrp_gon_gon_02_03_off_1 = {
 
 static BattleUnitSetup btlparty_gon_gon_02_04_off_1[] = {
     {
-        &unit_patapata, // unitKindParams
+        AP_STUB_gon_unit_patapata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1019,7 +1020,7 @@ static BattleUnitSetup btlparty_gon_gon_02_04_off_1[] = {
         battle_item_patapata, // itemDropTable
     },
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_gon_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1029,7 +1030,7 @@ static BattleUnitSetup btlparty_gon_gon_02_04_off_1[] = {
         battle_item_nokonoko, // itemDropTable
     },
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_gon_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1053,7 +1054,7 @@ static BattleGroupSetup btlgrp_gon_gon_02_04_off_1 = {
 
 static BattleUnitSetup btlparty_gon_gon_03_01_off_1[] = {
     {
-        &unit_red_honenoko, // unitKindParams
+        AP_STUB_gon_unit_red_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1063,7 +1064,7 @@ static BattleUnitSetup btlparty_gon_gon_03_01_off_1[] = {
         battle_item_red_honenoko, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1073,7 +1074,7 @@ static BattleUnitSetup btlparty_gon_gon_03_01_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1083,7 +1084,7 @@ static BattleUnitSetup btlparty_gon_gon_03_01_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1093,7 +1094,7 @@ static BattleUnitSetup btlparty_gon_gon_03_01_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1116,7 +1117,7 @@ static BattleGroupSetup btlgrp_gon_gon_03_01_off_1 = {
 
 static BattleUnitSetup btlparty_gon_gon_04_01_off_1[] = {
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1126,7 +1127,7 @@ static BattleUnitSetup btlparty_gon_gon_04_01_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1150,7 +1151,7 @@ static BattleGroupSetup btlgrp_gon_gon_04_01_off_1 = {
 
 static BattleUnitSetup btlparty_gon_gon_04_02_off_1[] = {
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1160,7 +1161,7 @@ static BattleUnitSetup btlparty_gon_gon_04_02_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1170,7 +1171,7 @@ static BattleUnitSetup btlparty_gon_gon_04_02_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1180,7 +1181,7 @@ static BattleUnitSetup btlparty_gon_gon_04_02_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1204,7 +1205,7 @@ static BattleGroupSetup btlgrp_gon_gon_04_02_off_1 = {
 
 static BattleUnitSetup btlparty_gon_gon_04_03_off_1[] = {
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1214,7 +1215,7 @@ static BattleUnitSetup btlparty_gon_gon_04_03_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1224,7 +1225,7 @@ static BattleUnitSetup btlparty_gon_gon_04_03_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1248,7 +1249,7 @@ static BattleGroupSetup btlgrp_gon_gon_04_03_off_1 = {
 
 static BattleUnitSetup btlparty_gon_gon_06_03_off_1[] = {
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_gon_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1258,7 +1259,7 @@ static BattleUnitSetup btlparty_gon_gon_06_03_off_1[] = {
         battle_item_patakuri, // itemDropTable
     },
     {
-        &unit_patapata, // unitKindParams
+        AP_STUB_gon_unit_patapata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1268,7 +1269,7 @@ static BattleUnitSetup btlparty_gon_gon_06_03_off_1[] = {
         battle_item_patapata, // itemDropTable
     },
     {
-        &unit_patapata, // unitKindParams
+        AP_STUB_gon_unit_patapata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1293,7 +1294,7 @@ static BattleGroupSetup btlgrp_gon_gon_06_03_off_1 = {
 // The third unit below is a Paragoomba with the Paratroopa item-drop table.
 static BattleUnitSetup btlparty_gon_gon_06_04_off_1[] = {
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1303,7 +1304,7 @@ static BattleUnitSetup btlparty_gon_gon_06_04_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_gon_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1313,7 +1314,7 @@ static BattleUnitSetup btlparty_gon_gon_06_04_off_1[] = {
         battle_item_patakuri, // itemDropTable
     },
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_gon_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1337,7 +1338,7 @@ static BattleGroupSetup btlgrp_gon_gon_06_04_off_1 = {
 
 static BattleUnitSetup btlparty_gon_gon_08_01_off_1[] = {
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1347,7 +1348,7 @@ static BattleUnitSetup btlparty_gon_gon_08_01_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1371,7 +1372,7 @@ static BattleGroupSetup btlgrp_gon_gon_08_01_off_1 = {
 
 static BattleUnitSetup btlparty_gon_gon_08_03_off_1[] = {
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1381,7 +1382,7 @@ static BattleUnitSetup btlparty_gon_gon_08_03_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_gon_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1405,7 +1406,7 @@ static BattleGroupSetup btlgrp_gon_gon_08_03_off_1 = {
 
 static BattleUnitSetup btlparty_gon_gon_08_05_off_1[] = {
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_gon_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1415,7 +1416,7 @@ static BattleUnitSetup btlparty_gon_gon_08_05_off_1[] = {
         battle_item_patakuri, // itemDropTable
     },
     {
-        &unit_patapata, // unitKindParams
+        AP_STUB_gon_unit_patapata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1439,7 +1440,7 @@ static BattleGroupSetup btlgrp_gon_gon_08_05_off_1 = {
 
 static BattleUnitSetup btlparty_gon_gon_09_01_off_1[] = {
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_gon_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1449,7 +1450,7 @@ static BattleUnitSetup btlparty_gon_gon_09_01_off_1[] = {
         battle_item_nokonoko, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1459,7 +1460,7 @@ static BattleUnitSetup btlparty_gon_gon_09_01_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_gon_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1483,7 +1484,7 @@ static BattleGroupSetup btlgrp_gon_gon_09_01_off_1 = {
 
 static BattleUnitSetup btlparty_gon_gon_09_02_off_1[] = {
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1493,7 +1494,7 @@ static BattleUnitSetup btlparty_gon_gon_09_02_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_gon_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1503,7 +1504,7 @@ static BattleUnitSetup btlparty_gon_gon_09_02_off_1[] = {
         battle_item_nokonoko, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1527,7 +1528,7 @@ static BattleGroupSetup btlgrp_gon_gon_09_02_off_1 = {
 
 static BattleUnitSetup btlparty_gon_gon_09_04_off_1[] = {
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1537,7 +1538,7 @@ static BattleUnitSetup btlparty_gon_gon_09_04_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_gon_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1547,7 +1548,7 @@ static BattleUnitSetup btlparty_gon_gon_09_04_off_1[] = {
         battle_item_honenoko, // itemDropTable
     },
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_gon_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1557,7 +1558,7 @@ static BattleUnitSetup btlparty_gon_gon_09_04_off_1[] = {
         battle_item_nokonoko, // itemDropTable
     },
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_gon_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1581,7 +1582,7 @@ static BattleGroupSetup btlgrp_gon_gon_09_04_off_1 = {
 
 static BattleUnitSetup btlparty_gon_gon_10_01_off_1[] = {
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_gon_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1591,7 +1592,7 @@ static BattleUnitSetup btlparty_gon_gon_10_01_off_1[] = {
         battle_item_togekuri, // itemDropTable
     },
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_gon_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1601,7 +1602,7 @@ static BattleUnitSetup btlparty_gon_gon_10_01_off_1[] = {
         battle_item_nokonoko, // itemDropTable
     },
     {
-        &unit_patapata, // unitKindParams
+        AP_STUB_gon_unit_patapata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1611,7 +1612,7 @@ static BattleUnitSetup btlparty_gon_gon_10_01_off_1[] = {
         battle_item_patapata, // itemDropTable
     },
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_gon_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1635,7 +1636,7 @@ static BattleGroupSetup btlgrp_gon_gon_10_01_off_1 = {
 
 static BattleUnitSetup btlparty_gon_gon_10_02_off_1[] = {
     {
-        &unit_patapata, // unitKindParams
+        AP_STUB_gon_unit_patapata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1645,7 +1646,7 @@ static BattleUnitSetup btlparty_gon_gon_10_02_off_1[] = {
         battle_item_patapata, // itemDropTable
     },
     {
-        &unit_patapata, // unitKindParams
+        AP_STUB_gon_unit_patapata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1655,7 +1656,7 @@ static BattleUnitSetup btlparty_gon_gon_10_02_off_1[] = {
         battle_item_patapata, // itemDropTable
     },
     {
-        &unit_patapata, // unitKindParams
+        AP_STUB_gon_unit_patapata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1679,7 +1680,7 @@ static BattleGroupSetup btlgrp_gon_gon_10_02_off_1 = {
 
 static BattleUnitSetup btlparty_gon_gon_10_03_off_1[] = {
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_gon_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1689,7 +1690,7 @@ static BattleUnitSetup btlparty_gon_gon_10_03_off_1[] = {
         battle_item_nokonoko, // itemDropTable
     },
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_gon_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1699,7 +1700,7 @@ static BattleUnitSetup btlparty_gon_gon_10_03_off_1[] = {
         battle_item_togekuri, // itemDropTable
     },
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_gon_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1709,7 +1710,7 @@ static BattleUnitSetup btlparty_gon_gon_10_03_off_1[] = {
         battle_item_patakuri, // itemDropTable
     },
     {
-        &unit_patapata, // unitKindParams
+        AP_STUB_gon_unit_patapata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1733,7 +1734,7 @@ static BattleGroupSetup btlgrp_gon_gon_10_03_off_1 = {
 
 static BattleUnitSetup btlparty_gon_gon_11_01_off_1[] = {
     {
-        &unit_boss_gonbaba, // unitKindParams
+        AP_STUB_gon_unit_boss_gonbaba, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2105,3 +2106,39 @@ NpcTerritoryInfo btl_gon_setup_no_tbl[] = {
     {"BTLNO_GON_11_01", 20},
     {0},
 };
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "gon_ap.h"
+
+static BattleGroupSetup* const ap_groups[] = {
+    &btlgrp_gon_gon_02_02_off_1,
+    &btlgrp_gon_gon_02_03_off_1,
+    &btlgrp_gon_gon_02_04_off_1,
+    &btlgrp_gon_gon_03_01_off_1,
+    &btlgrp_gon_gon_04_01_off_1,
+    &btlgrp_gon_gon_04_02_off_1,
+    &btlgrp_gon_gon_04_03_off_1,
+    &btlgrp_gon_gon_06_03_off_1,
+    &btlgrp_gon_gon_06_04_off_1,
+    &btlgrp_gon_gon_08_01_off_1,
+    &btlgrp_gon_gon_08_03_off_1,
+    &btlgrp_gon_gon_08_05_off_1,
+    &btlgrp_gon_gon_09_01_off_1,
+    &btlgrp_gon_gon_09_02_off_1,
+    &btlgrp_gon_gon_09_04_off_1,
+    &btlgrp_gon_gon_10_01_off_1,
+    &btlgrp_gon_gon_10_02_off_1,
+    &btlgrp_gon_gon_10_03_off_1,
+};
+
+static BattleGroupSetup* const ap_boss_groups[] = {
+    &btlgrp_gon_gon_11_01_off_1,
+};
+
+static NpcBattleSelect* const ap_boss_setups[] = {
+    btlgrpsel_gon_btlno_gon_11_01_off,
+};
+
+const ApAreaGroups ap_gon_area_groups = {ap_groups, 61, 78, ap_boss_groups, ap_boss_setups, 1, 1};
+/* AP: end of battle groups */

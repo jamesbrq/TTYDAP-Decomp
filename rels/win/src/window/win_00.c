@@ -32,16 +32,18 @@
 #include "evt/evt_npc.h"
 #include "data_tables.h"
 #include "driver/seqdrv.h"
+#include "ap/mod.h"
+#include "win_ap.h"
 
 static USER_FUNC(item_check_necklace_exist);
 static USER_FUNC(win_item_move_3d_position);
 static USER_FUNC(mariowalk_wait);
 
-static EvtWord vivian_init[37];
+static EvtWord vivian_init[9];
 static EvtWord vivian_talk[8];
-static EvtWord maririn_init[19];
+static EvtWord maririn_init[9];
 static EvtWord maririn_talk[8];
-static EvtWord majorin_init[19];
+static EvtWord majorin_init[9];
 static EvtWord majorin_talk[8];
 static EvtWord fabio_init[21];
 static EvtWord fabio_talk[26];
@@ -53,7 +55,7 @@ static BeroEntry bero_entry_data[3];
 static EvtWord witchtrio_momeru[880];
 static EvtWord majorin_have_picture[25];
 static EvtWord witchtrio_picture[533];
-static EvtWord mario_vs_witchtrio[554];
+static EvtWord mario_vs_witchtrio[576];
 static EvtWord get_necklace[115];
 static EvtWord witchtrio_lose_item[19];
 static EvtWord witchtrio_mess_vivi[8];
@@ -68,8 +70,52 @@ static EvtWord iri_28_init[60];
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord win_00_init_evt[];
 #else
-EvtWord win_00_init_evt[85];
+EvtWord win_00_init_evt[81];
 #endif
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(win_vivian_init_evt)
+    IF_INT_LESS_OR_EQUAL(GSW(1702), 12)
+        IF_INT_GREATER_OR_EQUAL(GSW(1712), 1)
+            CALL(evt_npc_set_position, STRING("me"), -535, 0, -30)
+            CALL(evt_npc_set_force_regl_anim, STRING("me"), STRING("PTR_S_3"))
+            CALL(evt_npc_set_autotalkpose, STRING("me"), STRING("PTR_S_3"), STRING("PTR_T_3"))
+            RETURN
+        END_IF
+    ELSE
+        IF_INT_LESS_OR_EQUAL(GSW(1712), 2)
+            CALL(evt_npc_set_position, STRING("me"), -535, 0, -30)
+            RETURN
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(maririn_init_evt)
+    IF_INT_LESS(GSW(1712), 3)
+        CALL(evt_npc_set_position, STRING("me"), -495, 0, -60)
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(majorin_init_evt)
+    IF_INT_LESS(GSW(1712), 3)
+        CALL(evt_npc_set_position, STRING("me"), -455, 0, -30)
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(win_00_init_evt_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1702), 13)
+        IF_INT_LESS(GSW(1712), 2)
+            SPAWN_EVENT(&mario_vs_witchtrio)
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
 
 /**
  * Init script of Vivian in Boggly Woods: clears her battle-info flag.
@@ -79,14 +125,7 @@ EvtWord win_00_init_evt[85];
  */
 static EVT_BEGIN(vivian_init)
     CALL(evt_npc_flag_onoff, 0, STRING("me"), NPC_FLAG_STOP_FOR_EVENT)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_01_A_SIREN_ARGUMENT, STG2_05_02_FLURRIE_REQUEST)
-            CALL(evt_npc_set_position, STRING("me"), -535, 0, -30)
-            CALL(evt_npc_set_force_regl_anim, STRING("me"), STRING("PTR_S_3"))
-            CALL(evt_npc_set_autotalkpose, STRING("me"), STRING("PTR_S_3"), STRING("PTR_T_3"))
-        CASE_BETWEEN(STG2_06_THE_SKETCH, STG2_07_MARIO_VS_SHADOW_SIRENS)
-            CALL(evt_npc_set_position, STRING("me"), -535, 0, -30)
-    END_SWITCH
+    CALL_CHILD(win_vivian_init_evt)
     RETURN
 EVT_END()
 
@@ -102,10 +141,7 @@ EVT_END()
  */
 static EVT_BEGIN(maririn_init)
     CALL(evt_npc_flag_onoff, 0, STRING("me"), NPC_FLAG_STOP_FOR_EVENT)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_01_A_SIREN_ARGUMENT, STG2_07_MARIO_VS_SHADOW_SIRENS)
-            CALL(evt_npc_set_position, STRING("me"), -495, 0, -60)
-    END_SWITCH
+    CALL_CHILD(maririn_init_evt)
     RETURN
 EVT_END()
 
@@ -122,10 +158,7 @@ EVT_END()
  */
 static EVT_BEGIN(majorin_init)
     CALL(evt_npc_flag_onoff, 0, STRING("me"), NPC_FLAG_STOP_FOR_EVENT)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_01_A_SIREN_ARGUMENT, STG2_07_MARIO_VS_SHADOW_SIRENS)
-            CALL(evt_npc_set_position, STRING("me"), -455, 0, -30)
-    END_SWITCH
+    CALL_CHILD(majorin_init_evt)
     RETURN
 EVT_END()
 
@@ -140,7 +173,7 @@ EVT_END()
  * while the request is active he is placed at (-455, 0, -30), facing west.
  */
 static EVT_BEGIN(fabio_init)
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_ROUST_THESE_CADS)
+    IF_INT_EQUAL(GSW(1758), 1)
         CALL(evt_npc_set_position, STRING("me"), -455, 0, -30)
         CALL(evt_npc_set_ry, STRING("me"), 270)
         CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
@@ -153,10 +186,10 @@ EVT_END()
  * and sets GSWF_TROUBLE_WORK_BASE; later talks remind Mario ("irai_28_002").
  */
 static EVT_BEGIN(fabio_talk)
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_ROUST_THESE_CADS)
-        IF_INT_EQUAL(GSWF_TROUBLE_WORK(0), 0)
-            CALL(evt_msg_print, 0, STRING("irai_28_001"), 0, STRING("me"))
-            SET_VALUE(GSWF_TROUBLE_WORK(0), 1)
+    IF_INT_EQUAL(GSW(1758), 1)
+    IF_INT_EQUAL(GSW(1788), 0)
+    CALL(evt_msg_print, 0, STRING("irai_28_001"), 0, STRING("me"))
+    SET_VALUE(GSW(1788), 1)
         ELSE
             CALL(evt_msg_print, 0, STRING("irai_28_002"), 0, STRING("me"))
         END_IF
@@ -524,7 +557,7 @@ static EVT_BEGIN(witchtrio_momeru)
     CALL(evt_npc_flag_onoff, 0, STRING("マリリン"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_WALL_COLLISION)
     CALL(evt_npc_flag_onoff, 0, STRING("マジョリン"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_WALL_COLLISION)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_01_A_SIREN_ARGUMENT)
+    SET_VALUE(GSW(1712), 1)
     CALL(evt_party_run, 0)
     CALL(evt_party_run, 1)
     CALL(evt_mario_key_onoff, 1)
@@ -599,7 +632,7 @@ static EVT_BEGIN(witchtrio_picture)
 
     // Beldam holds up the sketch of Mario and the three gather round;
     // Beldam admires the mustached man and thinks she has seen him before.
-    CALL(evt_item_entry, STRING("picture"), ITEM_MARIO_POSTER, 0, -1000, 0, ITEM_TYPE_STILL, -1, 0)
+    CALL(evt_item_entry, STRING("picture"), 335, 0, -1000, 0, ITEM_TYPE_STILL, -1, 0)
     CALL(evt_item_flag_on, STRING("picture"), ITEM_FLAG_NO_TOUCH_GET)
     SPAWN_EVENT_GET_ID(PTR(majorin_have_picture), LW(10))
     CALL(evt_npc_set_anim, STRING("マジョリン"), STRING("MJR_I_1"))
@@ -612,12 +645,12 @@ static EVT_BEGIN(witchtrio_picture)
     CALL(evt_item_set_position, STRING("picture"), LW(0), LW(1), LW(2))
     WAIT_MS(500)
     BEGIN_INLINE_EVENT
-        CALL(evt_npc_get_position, STRING("ビビアン"), LW(0), LW(1), LW(2))
-        CALL(evt_npc_jump_position_nohit, STRING("ビビアン"), LW(0), LW(1), LW(2), 225, 30)
+    CALL(evt_npc_get_position, STRING("ビビアン"), LW(0), LW(1), LW(2))
+    CALL(evt_npc_jump_position_nohit, STRING("ビビアン"), LW(0), LW(1), LW(2), 225, 30)
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT
-        CALL(evt_npc_get_position, STRING("マリリン"), LW(0), LW(1), LW(2))
-        CALL(evt_npc_jump_position_nohit, STRING("マリリン"), LW(0), LW(1), LW(2), 225, 30)
+    CALL(evt_npc_get_position, STRING("マリリン"), LW(0), LW(1), LW(2))
+    CALL(evt_npc_jump_position_nohit, STRING("マリリン"), LW(0), LW(1), LW(2), 225, 30)
     END_INLINE_EVENT
     CALL(evt_npc_get_position, STRING("マジョリン"), LW(0), LW(1), LW(2))
     CALL(evt_npc_jump_position_nohit, STRING("マジョリン"), LW(0), LW(1), LW(2), 225, 30)
@@ -626,12 +659,10 @@ static EVT_BEGIN(witchtrio_picture)
     CALL(evt_eff_fukidashi, FUKIDASHI_AT_NPC, STRING(""), STRING("マジョリン"), 0, 0, 0, 0, 0, 0, 0, 60)
     WAIT_MS(1000)
     CALL(evt_msg_print, 0, STRING("stg2_win_e06_03"), 0, STRING("マジョリン"))
-
-    // Marilyn jumps up and down; Beldam blames Vivian and promises punishment.
     BEGIN_INLINE_EVENT
-        CALL(evt_npc_get_position, STRING("マリリン"), LW(0), LW(1), LW(2))
-        CALL(evt_npc_jump_position_nohit, STRING("マリリン"), LW(0), LW(1), LW(2), 225, 30)
-        CALL(evt_npc_jump_position_nohit, STRING("マリリン"), LW(0), LW(1), LW(2), 225, 30)
+    CALL(evt_npc_get_position, STRING("マリリン"), LW(0), LW(1), LW(2))
+    CALL(evt_npc_jump_position_nohit, STRING("マリリン"), LW(0), LW(1), LW(2), 225, 30)
+    CALL(evt_npc_jump_position_nohit, STRING("マリリン"), LW(0), LW(1), LW(2), 225, 30)
     END_INLINE_EVENT
     WAIT_FRAMES(1)
     CALL(evt_msg_print, 0, STRING("stg2_win_e06_04"), 0, STRING("マリリン"))
@@ -655,19 +686,15 @@ static EVT_BEGIN(witchtrio_picture)
     CALL(evt_npc_set_ry, STRING("マリリン"), 270)
     CALL(evt_msg_print, 0, STRING("stg2_win_e06_08"), 0, STRING("ビビアン"))
     CALL(evt_npc_set_ry, STRING("マリリン"), 90)
-
-    // Beldam refuses to give the necklace back and orders Vivian to find Mario.
     CALL(evt_msg_print, 0, STRING("stg2_win_e06_09"), 0, STRING("マジョリン"))
     CALL(evt_npc_set_autotalkpose, STRING("ビビアン"), STRING("PTR_S_3"), STRING("PTR_T_3"))
     WAIT_FRAMES(1)
     CALL(evt_msg_print, 0, STRING("stg2_win_e06_10"), 0, STRING("ビビアン"))
     CALL(evt_msg_print, 0, STRING("stg2_win_e06_11"), 0, STRING("マジョリン"))
     CALL(evt_msg_print, 0, STRING("stg2_win_e06_12"), 0, STRING("マリリン"))
-
-    // The camera pulls back, the story advances and the scene ends with a change to win_03.
     CALL(evt_cam3d_evt_set, -495, 165, 582, -495, 45, -108, 1500, EASING_SINE_IN_OUT)
     WAIT_MS(1200)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_06_THE_SKETCH)
+    SET_VALUE(GSW(1702), 13)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_fade_set_mapchange_type, 0, FADE_OUT_IRIS, 500, FADE_IN_IRIS, 500)
     CALL(evt_bero_mapchange, STRING("win_03"), STRING("n_bero"))
@@ -720,10 +747,10 @@ static EVT_BEGIN(mario_vs_witchtrio)
     WAIT_MS(500)
 
     // Beldam taunts Mario, the partner recognizes the Sirens, and Beldam says she will take the map.
-    CALL(evt_cam3d_evt_set, -495, 93, 252, -495, 45, -19, 500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneCamera), -495, 93, 252, -495, 45, -19, 500, EASING_SINE_IN_OUT)
     WAIT_MS(600)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_WITCH1"))
-    CALL(evt_msg_print, 0, STRING("stg2_win_e07_00"), 0, STRING("マジョリン"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg2_win_e07_00"), 0, STRING("マジョリン"))
     CALL(evt_mario_set_pos, -325, 0, -10)
     CALL(evt_party_set_pos, 0, -277, 0, -10)
     CALL(evt_party_set_pos, 1, -300, 0, 0)
@@ -732,110 +759,112 @@ static EVT_BEGIN(mario_vs_witchtrio)
     WAIT_MS(500)
     CALL(evt_msg_print_party, STRING("stg2_win_e07_01"))
     WAIT_MS(200)
-    CALL(evt_cam3d_evt_set, -400, 155, 572, -400, 50, -19, 0, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneCamera), -400, 155, 572, -400, 50, -19, 0, EASING_SINE_IN_OUT)
     WAIT_MS(500)
-    CALL(evt_msg_print, 0, STRING("stg2_win_e07_02"), 0, STRING("マジョリン"))
+    // AP: a randomized boss skips the trio's banter up to Marilyn's line (the subrel cleared those words).
+    // evt_mario_cont_onoff(0) stays: its pair runs after the battle.
+    CALL(ap_win_BossReplaced, LW(13))
+    IF_INT_NOT_EQUAL(LW(13), 0)
+        CALL(evt_mario_cont_onoff, 0)
+        GOTO(100)
+    END_IF
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg2_win_e07_02"), 0, STRING("マジョリン"))
     WAIT_MS(200)
     CALL(evt_npc_set_autotalkpose, STRING("ビビアン"), STRING("PTR_S_1"), STRING("PTR_T_1"))
     WAIT_FRAMES(1)
     CALL(evt_msg_print_party, STRING("stg2_win_e07_02_01"))
     WAIT_MS(200)
-
-    // Beldam introduces the trio, but Vivian finishes the line as "Shadow Beauties".
-    CALL(evt_cam3d_evt_set, -451, FLOAT(88.59961f), FLOAT(274.0f), -451, FLOAT(35.5f), FLOAT(-19.0f), 0, EASING_LINEAR)
+    CALL(PTR(ap_SceneCamera), -451, FLOAT(88.59961f), FLOAT(274.0f), -451, FLOAT(35.5f), FLOAT(-19.0f), 0, EASING_LINEAR)
     WAIT_MS(300)
-    CALL(evt_msg_print, 0, STRING("stg2_win_e07_02_02"), 0, STRING("マジョリン"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg2_win_e07_02_02"), 0, STRING("マジョリン"))
     WAIT_MS(200)
-    CALL(evt_cam3d_evt_set, -495, FLOAT(105.09961f), FLOAT(274.8994f), -495, FLOAT(52.69922f), FLOAT(-19.299805f), 200, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneCamera), -495, FLOAT(105.09961f), FLOAT(274.8994f), -495, FLOAT(52.69922f), FLOAT(-19.299805f), 200, EASING_SINE_IN_OUT)
     WAIT_MS(300)
-    CALL(evt_msg_print, 0, STRING("stg2_win_e07_02_03"), 0, STRING("マリリン"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg2_win_e07_02_03"), 0, STRING("マリリン"))
     WAIT_MS(200)
-    CALL(evt_cam3d_evt_set, -528, FLOAT(95.5f), FLOAT(274.8994f), -528, FLOAT(42.5f), FLOAT(-19.299805f), 200, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneCamera), -528, FLOAT(95.5f), FLOAT(274.8994f), -528, FLOAT(42.5f), FLOAT(-19.299805f), 200, EASING_SINE_IN_OUT)
     WAIT_MS(300)
     CALL(evt_mario_cont_onoff, 0)
     CALL(evt_mario_set_pose, STRING("M_I_Y"))
-    CALL(evt_msg_print, 0, STRING("stg2_win_e07_02_04"), 0, STRING("ビビアン"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg2_win_e07_02_04"), 0, STRING("ビビアン"))
     WAIT_MS(200)
     CALL(evt_cam3d_evt_set, -307, FLOAT(86.399414f), FLOAT(226.19922f), -307, FLOAT(42.0f), FLOAT(-19.0f), 0, EASING_LINEAR)
     WAIT_MS(300)
     CALL(evt_msg_print_party, STRING("stg2_win_e07_02_05"))
     WAIT_MS(500)
-
-    // Beldam corrects her (Shadow SIRENS), calls her ugly and promises punishment; Vivian sulks.
     CALL(evt_npc_set_ry, STRING("マジョリン"), 270)
     WAIT_MS(300)
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_FIND1"), LW(0), LW(1), LW(2), 0)
     CALL(evt_mario_set_pose, STRING("M_I_N"))
-    CALL(evt_msg_print, 0, STRING("stg2_win_e07_02_06"), 0, STRING("マジョリン"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg2_win_e07_02_06"), 0, STRING("マジョリン"))
     CALL(evt_npc_set_anim, STRING("ビビアン"), STRING("PTR_H_1"))
     WAIT_MS(200)
-    CALL(evt_cam3d_evt_set, -495, 103, 276, -495, 50, -19, 500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneCamera), -495, 103, 276, -495, 50, -19, 500, EASING_SINE_IN_OUT)
     WAIT_MS(300)
-    CALL(evt_msg_print, 0, STRING("stg2_win_e07_02_07"), 0, STRING("マジョリン"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg2_win_e07_02_07"), 0, STRING("マジョリン"))
     WAIT_MS(200)
     CALL(evt_npc_set_autotalkpose, STRING("ビビアン"), STRING("PTR_S_3"), STRING("PTR_T_3"))
     WAIT_FRAMES(1)
-    CALL(evt_msg_print, 0, STRING("stg2_win_e07_02_08"), 0, STRING("ビビアン"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg2_win_e07_02_08"), 0, STRING("ビビアン"))
     WAIT_MS(200)
-    CALL(evt_msg_print, 0, STRING("stg2_win_e07_02_09"), 0, STRING("マジョリン"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg2_win_e07_02_09"), 0, STRING("マジョリン"))
     WAIT_MS(200)
     CALL(evt_npc_set_anim, STRING("ビビアン"), STRING("PTR_B_1"))
     WAIT_MS(200)
     CALL(evt_npc_set_anim, STRING("ビビアン"), STRING("PTR_B_2"))
     CALL(evt_npc_set_autotalkpose, STRING("ビビアン"), STRING("PTR_B_2"), STRING("PTR_T_4"))
     WAIT_MS(500)
-    CALL(evt_msg_print, 0, STRING("stg2_win_e07_02_10"), 0, STRING("ビビアン"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg2_win_e07_02_10"), 0, STRING("ビビアン"))
     WAIT_MS(200)
-
-    // Beldam rallies her sisters to deal with Mario first.
     CALL(evt_npc_set_ry, STRING("マジョリン"), 90)
     WAIT_MS(300)
-    CALL(evt_msg_print, 0, STRING("stg2_win_e07_06"), 0, STRING("マジョリン"))
+    LABEL(100) // AP
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg2_win_e07_06"), 0, STRING("マジョリン"))
+    IF_INT_NOT_EQUAL(LW(13), 0) // AP: and skips Vivian's and Marilyn's next lines
+        GOTO(101)
+    END_IF
     WAIT_MS(200)
     WAIT_FRAMES(1)
     BEGIN_INLINE_EVENT
-        CALL(evt_msg_print, 0, STRING("stg2_win_e07_08"), 0, STRING("ビビアン"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg2_win_e07_08"), 0, STRING("ビビアン"))
     END_INLINE_EVENT
     WAIT_MS(500)
-    CALL(evt_msg_print, 0, STRING("stg2_win_e07_07"), 0, STRING("マリリン"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg2_win_e07_07"), 0, STRING("マリリン"))
+    LABEL(101) // AP
     WAIT_MS(200)
     CALL(evt_mario_set_pose, STRING("M_I_Y"))
-
-    // The three Sirens charge at Mario and the battle against them starts.
     BEGIN_INLINE_EVENT_GET_ID(LW(10))
-        WAIT_MS(400)
-        CALL(evt_npc_get_position, STRING("マジョリン"), LW(0), LW(1), LW(2))
-        ADD(LW(0), 160)
-        CALL(evt_npc_move_position, STRING("マジョリン"), LW(0), LW(2), 0, 200, 0)
+    WAIT_MS(400)
+    CALL(evt_npc_get_position, STRING("マジョリン"), LW(0), LW(1), LW(2))
+    ADD(LW(0), 160)
+    CALL(evt_npc_move_position, STRING("マジョリン"), LW(0), LW(2), 0, 200, 0)
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT_GET_ID(LW(11))
-        WAIT_MS(200)
-        CALL(evt_npc_get_position, STRING("マリリン"), LW(0), LW(1), LW(2))
-        ADD(LW(0), 160)
-        CALL(evt_npc_move_position, STRING("マリリン"), LW(0), LW(2), 0, 200, 0)
+    WAIT_MS(200)
+    CALL(evt_npc_get_position, STRING("マリリン"), LW(0), LW(1), LW(2))
+    ADD(LW(0), 160)
+    CALL(evt_npc_move_position, STRING("マリリン"), LW(0), LW(2), 0, 200, 0)
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT_GET_ID(LW(12))
-        CALL(evt_npc_flag_onoff, 0, STRING("ビビアン"), NPC_FLAG_AUTO_MOVE_ANIM)
-        WAIT_FRAMES(1)
-        CALL(evt_npc_set_anim, STRING("ビビアン"), STRING("PTR_R_3"))
-        CALL(evt_npc_get_position, STRING("ビビアン"), LW(0), LW(1), LW(2))
-        ADD(LW(0), 160)
-        CALL(evt_npc_move_position, STRING("ビビアン"), LW(0), LW(2), 0, 200, 0)
+    CALL(evt_npc_flag_onoff, 0, STRING("ビビアン"), NPC_FLAG_AUTO_MOVE_ANIM)
+    WAIT_FRAMES(1)
+    CALL(evt_npc_set_anim, STRING("ビビアン"), STRING("PTR_R_3"))
+    CALL(evt_npc_get_position, STRING("ビビアン"), LW(0), LW(1), LW(2))
+    ADD(LW(0), 160)
+    CALL(evt_npc_move_position, STRING("ビビアン"), LW(0), LW(2), 0, 200, 0)
     END_INLINE_EVENT
-    CALL(evt_cam3d_evt_set, -375, 144, 533, -375, 40, -58, 750, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneCamera), -375, 144, 533, -375, 40, -58, 750, EASING_SINE_IN_OUT)
     WAIT_MS(600)
     CALL(evt_npc_set_battle_info, STRING("マジョリン"), 4)
     CALL(evt_npc_battle_start, STRING("マジョリン"))
     CALL(evt_npc_wait_battle_end)
-
-    // After the battle Mario can move again, and witchtrio_lose plays the Sirens' defeat.
     DELETE_EVENT(LW(10))
     DELETE_EVENT(LW(11))
     DELETE_EVENT(LW(12))
     CALL(evt_mario_cont_onoff, 1)
     CALL(evt_mario_key_onoff, 1)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_07_MARIO_VS_SHADOW_SIRENS)
+    SET_VALUE(GSW(1712), 2)
     SPAWN_EVENT(witchtrio_lose)
     RETURN
 EVT_END()
@@ -941,7 +970,7 @@ static EVT_BEGIN(witchtrio_lose)
 
     // The necklace is created out of sight; Marilyn and Vivian are left dizzy.
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_WITCH1"))
-    CALL(evt_cam3d_evt_set, -375, 144, 533, -375, 40, -58, 0, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneCamera), -375, 144, 533, -375, 40, -58, 0, EASING_SINE_IN_OUT)
     CALL(evt_item_entry, STRING("necklace"), ITEM_NECKLACE, 0, -1000, 0, ITEM_TYPE_STILL, GSWF_WIN_00_NECKLACE, PTR(get_necklace))
     CALL(evt_item_flag_on, STRING("necklace"), ITEM_FLAG_NO_TOUCH_GET)
     CALL(evt_npc_get_position, STRING("マリリン"), LW(0), LW(1), LW(2))
@@ -952,95 +981,87 @@ static EVT_BEGIN(witchtrio_lose)
     CALL(evt_eff_fukidashi, FUKIDASHI_AT_NPC, STRING("effvivian"), STRING("ビビアン"), 2, 0, 0, 0, 0, 0, 0, -1)
     CALL(evt_seq_wait, SEQ_GAME)
     WAIT_MS(500)
-
-    // Beldam blames her sisters and flees west; the necklace falls from her and bounces toward Mario.
     CALL(evt_npc_get_position, STRING("マジョリン"), LW(0), LW(1), LW(2))
     CALL(evt_npc_jump_position_nohit, STRING("マジョリン"), LW(0), LW(1), LW(2), 225, 30)
-    CALL(evt_msg_print, 0, STRING("stg2_win_e08_00"), 0, STRING("マジョリン"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg2_win_e08_00"), 0, STRING("マジョリン"))
     BEGIN_INLINE_EVENT
-        CALL(evt_npc_set_ry, STRING("マジョリン"), 270)
-        CALL(evt_npc_get_position, STRING("マジョリン"), LW(0), LW(1), LW(2))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_SISTERS_ESCAPE1"), LW(0), LW(1), LW(2), 0)
-        ADD(LW(0), -100)
-        CALL(evt_npc_move_position, STRING("マジョリン"), LW(0), LW(2), 0, FLOAT(240.0f), 0)
-        CALL(evt_npc_set_position, STRING("マジョリン"), 0, -1000, 0)
+    CALL(evt_npc_set_ry, STRING("マジョリン"), 270)
+    CALL(evt_npc_get_position, STRING("マジョリン"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_SISTERS_ESCAPE1"), LW(0), LW(1), LW(2), 0)
+    ADD(LW(0), -100)
+    CALL(evt_npc_move_position, STRING("マジョリン"), LW(0), LW(2), 0, FLOAT(240.0f), 0)
+    CALL(evt_npc_set_position, STRING("マジョリン"), 0, -1000, 0)
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT
-        CALL(evt_npc_get_position, STRING("マジョリン"), LW(0), LW(1), LW(2))
-        SET_VALUE(LW(10), -361)
-        SUBTRACT(LW(10), LW(0))
-        DIVIDE(LW(10), 10)
-        SET_VALUE(LW(11), LW(10))
-        MULTIPLY(LW(11), 5)
-        ADD(LW(11), LW(0))
-        SET_VALUE(LW(12), LW(10))
-        MULTIPLY(LW(12), 7)
-        ADD(LW(12), LW(0))
-        SET_VALUE(LW(13), LW(10))
-        MULTIPLY(LW(13), 9)
-        ADD(LW(13), LW(0))
-        CALL(evt_npc_set_position, STRING("ダミー"), LW(0), LW(1), LW(2))
-        SPAWN_EVENT_GET_ID(PTR(witchtrio_lose_item), LW(15))
-        CALL(evt_npc_jump_position_nohit, STRING("ダミー"), LW(11), 0, LW(2), 625, FLOAT(30.0f))
-        CALL(evt_npc_jump_position_nohit, STRING("ダミー"), LW(12), 0, LW(2), 250, FLOAT(15.0f))
-        CALL(evt_npc_jump_position_nohit, STRING("ダミー"), LW(13), 0, LW(2), 250, FLOAT(7.5f))
-        DELETE_EVENT(LW(15))
-        CALL(evt_npc_set_position, STRING("ダミー"), 0, -1000, 0)
-        CALL(evt_item_flag_off, STRING("necklace"), ITEM_FLAG_NO_TOUCH_GET)
-        CALL(evt_item_set_position, STRING("necklace"), LW(13), 0, LW(2))
+    CALL(evt_npc_get_position, STRING("マジョリン"), LW(0), LW(1), LW(2))
+    SET_VALUE(LW(10), -361)
+    SUBTRACT(LW(10), LW(0))
+    DIVIDE(LW(10), 10)
+    SET_VALUE(LW(11), LW(10))
+    MULTIPLY(LW(11), 5)
+    ADD(LW(11), LW(0))
+    SET_VALUE(LW(12), LW(10))
+    MULTIPLY(LW(12), 7)
+    ADD(LW(12), LW(0))
+    SET_VALUE(LW(13), LW(10))
+    MULTIPLY(LW(13), 9)
+    ADD(LW(13), LW(0))
+    CALL(evt_npc_set_position, STRING("ダミー"), LW(0), LW(1), LW(2))
+    SPAWN_EVENT_GET_ID(PTR(witchtrio_lose_item), LW(15))
+    CALL(evt_npc_jump_position_nohit, STRING("ダミー"), LW(11), 0, LW(2), 625, FLOAT(30.0f))
+    CALL(evt_npc_jump_position_nohit, STRING("ダミー"), LW(12), 0, LW(2), 250, FLOAT(15.0f))
+    CALL(evt_npc_jump_position_nohit, STRING("ダミー"), LW(13), 0, LW(2), 250, FLOAT(7.5f))
+    DELETE_EVENT(LW(15))
+    CALL(evt_npc_set_position, STRING("ダミー"), 0, -1000, 0)
+    CALL(evt_item_flag_off, STRING("necklace"), ITEM_FLAG_NO_TOUCH_GET)
+    CALL(evt_item_set_position, STRING("necklace"), LW(13), 0, LW(2))
     END_INLINE_EVENT
-
-    // Marilyn comes to and runs off after her.
     BEGIN_INLINE_EVENT
-        CALL(evt_eff_softdelete, STRING("effmaririn"))
-        CALL(evt_npc_get_position, STRING("マリリン"), LW(0), LW(1), LW(2))
-        CALL(evt_npc_jump_position_nohit, STRING("マリリン"), LW(0), LW(1), LW(2), 225, 30)
-        SPAWN_EVENT(witchtrio_mess_mari)
-        CALL(evt_npc_set_ry, STRING("マリリン"), 270)
-        CALL(evt_npc_get_position, STRING("マリリン"), LW(0), LW(1), LW(2))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_SISTERS_ESCAPE1"), LW(0), LW(1), LW(2), 0)
-        ADD(LW(0), -100)
-        CALL(evt_npc_move_position, STRING("マリリン"), LW(0), LW(2), 0, FLOAT(240.0f), 0)
-        CALL(evt_npc_set_position, STRING("マリリン"), 0, -1000, 0)
+    CALL(evt_eff_softdelete, STRING("effmaririn"))
+    CALL(evt_npc_get_position, STRING("マリリン"), LW(0), LW(1), LW(2))
+    CALL(evt_npc_jump_position_nohit, STRING("マリリン"), LW(0), LW(1), LW(2), 225, 30)
+    SPAWN_EVENT(witchtrio_mess_mari)
+    CALL(evt_npc_set_ry, STRING("マリリン"), 270)
+    CALL(evt_npc_get_position, STRING("マリリン"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_SISTERS_ESCAPE1"), LW(0), LW(1), LW(2), 0)
+    ADD(LW(0), -100)
+    CALL(evt_npc_move_position, STRING("マリリン"), LW(0), LW(2), 0, FLOAT(240.0f), 0)
+    CALL(evt_npc_set_position, STRING("マリリン"), 0, -1000, 0)
     END_INLINE_EVENT
-
-    // Vivian comes to, starts to run, stops to look back at Mario, then flees too.
     WAIT_MS(425)
     SET_VALUE(GF(0), 1)
     BEGIN_INLINE_EVENT
-        CALL(evt_eff_softdelete, STRING("effvivian"))
-        CALL(evt_npc_get_position, STRING("ビビアン"), LW(0), LW(1), LW(2))
-        CALL(evt_npc_jump_position_nohit, STRING("ビビアン"), LW(0), LW(1), LW(2), 225, 30)
-        SPAWN_EVENT(witchtrio_mess_vivi)
-        WAIT_MS(500)
-        CALL(evt_npc_set_ry, STRING("ビビアン"), 270)
-        CALL(evt_npc_get_position, STRING("ビビアン"), LW(0), LW(1), LW(2))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_SISTERS_ESCAPE1"), LW(0), LW(1), LW(2), 0)
-        ADD(LW(0), -25)
-        CALL(evt_npc_move_position, STRING("ビビアン"), LW(0), LW(2), 0, FLOAT(240.0f), 0)
-        CALL(evt_npc_get_position, STRING("ビビアン"), LW(0), LW(1), LW(2))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_SISTERS_ESCAPE2"), LW(0), LW(1), LW(2), 0)
-        CALL(evt_npc_set_anim, STRING("ビビアン"), STRING("PTR_F_1"))
-        WAIT_MS(500)
-        CALL(evt_npc_set_anim, STRING("ビビアン"), STRING("PTR_S_4"))
-        CALL(evt_npc_set_ry, STRING("ビビアン"), 90)
-        WAIT_MS(200)
-        CALL(evt_npc_get_position, STRING("ビビアン"), LW(0), LW(1), LW(2))
-        CALL(evt_npc_jump_position_nohit, STRING("ビビアン"), LW(0), LW(1), LW(2), 225, 30)
-        CALL(evt_npc_set_ry, STRING("ビビアン"), 270)
-        WAIT_MS(500)
-        CALL(evt_npc_get_position, STRING("ビビアン"), LW(0), LW(1), LW(2))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_SISTERS_ESCAPE1"), LW(0), LW(1), LW(2), 0)
-        ADD(LW(0), -100)
-        CALL(evt_npc_move_position, STRING("ビビアン"), LW(0), LW(2), 0, FLOAT(240.0f), 0)
-        CALL(evt_npc_set_position, STRING("ビビアン"), 0, -1000, 0)
-        SET_VALUE(GF(0), 0)
+    CALL(evt_eff_softdelete, STRING("effvivian"))
+    CALL(evt_npc_get_position, STRING("ビビアン"), LW(0), LW(1), LW(2))
+    CALL(evt_npc_jump_position_nohit, STRING("ビビアン"), LW(0), LW(1), LW(2), 225, 30)
+    SPAWN_EVENT(witchtrio_mess_vivi)
+    WAIT_MS(500)
+    CALL(evt_npc_set_ry, STRING("ビビアン"), 270)
+    CALL(evt_npc_get_position, STRING("ビビアン"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_SISTERS_ESCAPE1"), LW(0), LW(1), LW(2), 0)
+    ADD(LW(0), -25)
+    CALL(evt_npc_move_position, STRING("ビビアン"), LW(0), LW(2), 0, FLOAT(240.0f), 0)
+    CALL(evt_npc_get_position, STRING("ビビアン"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_SISTERS_ESCAPE2"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_npc_set_anim, STRING("ビビアン"), STRING("PTR_F_1"))
+    WAIT_MS(500)
+    CALL(evt_npc_set_anim, STRING("ビビアン"), STRING("PTR_S_4"))
+    CALL(evt_npc_set_ry, STRING("ビビアン"), 90)
+    WAIT_MS(200)
+    CALL(evt_npc_get_position, STRING("ビビアン"), LW(0), LW(1), LW(2))
+    CALL(evt_npc_jump_position_nohit, STRING("ビビアン"), LW(0), LW(1), LW(2), 225, 30)
+    CALL(evt_npc_set_ry, STRING("ビビアン"), 270)
+    WAIT_MS(500)
+    CALL(evt_npc_get_position, STRING("ビビアン"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_SISTERS_ESCAPE1"), LW(0), LW(1), LW(2), 0)
+    ADD(LW(0), -100)
+    CALL(evt_npc_move_position, STRING("ビビアン"), LW(0), LW(2), 0, FLOAT(240.0f), 0)
+    CALL(evt_npc_set_position, STRING("ビビアン"), 0, -1000, 0)
+    SET_VALUE(GF(0), 0)
     END_INLINE_EVENT
     WAIT_WHILE(GF(0))
-
-    // Once all three are gone the Boggly Woods music returns, the story advances and Mario can move again.
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_WIN1"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_08_SHADOW_SIRENS_LOSE)
+    SET_VALUE(GSW(1712), 3)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     CALL(evt_party_run, 0)
     CALL(evt_party_run, 1)
@@ -1097,27 +1118,27 @@ static EVT_BEGIN(iri_28_enemy_all_dead)
     CALL(evt_mario_set_dir_npc, STRING("ファビオ"))
     WAIT_MS(300)
     CALL(evt_msg_print, 0, STRING("irai_28_003"), 0, STRING("ファビオ"))
-    CALL(evt_sub_get_coin, 20)
+    CALL(PTR(ap_irai_complete_item_get), 20)
     WAIT_MS(300)
     CALL(evt_msg_print, 0, STRING("irai_28_005"), 0, STRING("ファビオ"))
     WAIT_MS(200)
     CALL(evt_npc_flag_onoff, 1, STRING("ファビオ"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_WALL_COLLISION)
     BEGIN_INLINE_EVENT
-        WAIT_MS(400)
-        CALL(evt_mario_set_dir, 90, 300, 0)
+    WAIT_MS(400)
+    CALL(evt_mario_set_dir, 90, 300, 0)
     END_INLINE_EVENT
     CALL(evt_npc_get_position, STRING("ファビオ"), LW(0), LW(1), LW(2))
     IF_INT_GREATER(LW(0), 500)
-        CALL(evt_npc_move_position, STRING("ファビオ"), 780, 0, 0, 150, 0)
-        CALL(evt_npc_move_position, STRING("ファビオ"), 950, 0, 0, 150, 0)
-        CALL(evt_npc_set_position, STRING("ファビオ"), 0, -1000, 0)
+    CALL(evt_npc_move_position, STRING("ファビオ"), 780, 0, 0, 150, 0)
+    CALL(evt_npc_move_position, STRING("ファビオ"), 950, 0, 0, 150, 0)
+    CALL(evt_npc_set_position, STRING("ファビオ"), 0, -1000, 0)
     ELSE
-        ADD(LW(0), 300)
-        CALL(evt_npc_move_position, STRING("ファビオ"), LW(0), LW(2), 0, 150, 0)
-        CALL(evt_npc_set_position, STRING("ファビオ"), 0, -1000, 0)
+    ADD(LW(0), 300)
+    CALL(evt_npc_move_position, STRING("ファビオ"), LW(0), LW(2), 0, 150, 0)
+    CALL(evt_npc_set_position, STRING("ファビオ"), 0, -1000, 0)
     END_IF
     SET_VALUE(GSW_TROUBLE_ACCEPTED, TROUBLE_NONE)
-    SET_VALUE(GSWF_TROUBLE_DONE(TROUBLE_ROUST_THESE_CADS), 1)
+    SET_VALUE(GSW(1758), 2)
     CALL(evt_msg_print, 0, STRING("sys_request_finish"), 0, 0)
     CALL(evt_mario_key_onoff, 1)
     RETURN
@@ -1142,7 +1163,7 @@ EVT_END()
  * Piranha Plants and a Cleft; in the early demos two Poison Puffs and a monochrome Cleft); run by the map init.
  */
 static EVT_BEGIN(iri_28_init)
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_ROUST_THESE_CADS)
+    IF_INT_EQUAL(GSW(1758), 1)
         SET_VALUE(GSW_TROUBLE_WORK(0), 0)
 #if VERSION <= VERSION_DEMO_JP
         CALL(evt_npc_check, STRING("ドクガッスン１"), LW(0))
@@ -1203,6 +1224,25 @@ EVT_BEGIN(win_00_init_evt)
     CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_WIN1"))
     CALL(evt_npc_setup, PTR(npcEnt))
     IF_INT_EQUAL(GSWF_WIN_00_NECKLACE, 1)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+        IF_INT_LESS_OR_EQUAL(GSW(1713), 11)
+        CALL_CHILD(kizayarou_init)
+        END_IF
+        END_IF
+        SET_VALUE(LW(0), PTR(tree_access_data))
+        CALL_CHILD(evt_sub_tree_access_entry)
+        IF_INT_LESS_OR_EQUAL(GSW(1712), 0)
+        SPAWN_EVENT(witchtrio_momeru)
+        END_IF
+        IF_INT_EQUAL(GSW(1702), 12)
+        SPAWN_EVENT(witchtrio_picture)
+        END_IF
+        CALL_CHILD(win_00_init_evt_evt)
+        IF_INT_EQUAL(GSW(1712), 2)
+        SPAWN_EVENT(witchtrio_lose)
+        END_IF
+        IF_INT_EQUAL(GSW(1712), 3)
+#else
         IF_INT_LESS_OR_EQUAL(GSW_STORY_PROGRESS, STG2_25_AFTER_THE_BOSS_BATTLE)
             CALL_CHILD(kizayarou_init)
         END_IF
@@ -1227,6 +1267,7 @@ EVT_BEGIN(win_00_init_evt)
         SPAWN_EVENT(witchtrio_lose)
     END_IF
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_08_SHADOW_SIRENS_LOSE)
+#endif
         CALL(evt_item_entry, STRING("necklace"), ITEM_NECKLACE, -361, 0, -22, ITEM_TYPE_STILL, GSWF_WIN_00_NECKLACE, PTR(get_necklace))
     END_IF
     CALL(evt_item_entry, STRING("i"), ITEM_HONEY_SYRUP, 385, 0, -115, ITEM_TYPE_GROUND, GSWF_WIN_00_HONEY_SYRUP, 0)

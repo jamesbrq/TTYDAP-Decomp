@@ -25,6 +25,7 @@
 #include "dolphin/mtx.h"
 #include "system.h"
 #include "pmario_sound.h"
+#include "gor_ap.h"
 
 typedef void (*voidfunctionptr)(void);
 extern voidfunctionptr _ctors[];
@@ -62,14 +63,20 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
-    relSetEvtAddr("gor_00", gor_00_init_evt);
-    relSetEvtAddr("gor_01", gor_01_init_evt);
+    ap_apply_area_groups(&ap_gor_area_groups); // AP: the randomizers' battle groups
+#if defined(AP_GOR2)
+    // AP: Rogueport is two RELs (ap/rel_splits.json: the REL buffer is sized by the largest area REL, and
+    // gor was 100 KiB larger than the next one): gor2.rel has gor_02 and gor_03 (seq_mapchange getAreaName)
     relSetEvtAddr("gor_02", gor_02_init_evt);
     relSetEvtAddr("gor_03", gor_03_init_evt);
+#else
+    relSetEvtAddr("gor_00", gor_00_init_evt);
+    relSetEvtAddr("gor_01", gor_01_init_evt);
     relSetEvtAddr("gor_04", gor_04_init_evt);
     relSetEvtAddr("gor_10", gor_10_init_evt);
     relSetEvtAddr("gor_11", gor_11_init_evt);
     relSetEvtAddr("gor_12", gor_12_init_evt);
+#endif
     relSetBtlAddr("gor", btlsetup_gor_tbl, btl_gor_setup_no_tbl);
 }
 
@@ -80,9 +87,11 @@ void _prolog(void) {
 void _epilog(void) {
     voidfunctionptr* dtor;
 
+#if !defined(AP_GOR2) // AP: gor_10 (tegami_delete) is in gor.rel, not gor2.rel
     if (strcmp(gp->currentMapName, "gor_10") == 0) {
         tegami_delete();
     }
+#endif
     for (dtor = _dtors; *dtor != NULL; dtor++) {
         (*dtor)();
     }
@@ -404,7 +413,7 @@ EVT_BEGIN(luigi_gor_first_talk)
         CALL(evt_msg_print, 0, STRING("gor_luigi_00"), 0, STRING("me"))
         CALL(evt_mario_set_pose, STRING("M_I_2"))
         WAIT_MS(500)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG8_16_THE_RETURN_OF_THE_QUEEN)
+        IF_INT_LESS(GSW(1708), 17) // AP: the mod's progress bytes
 #if VERSION <= VERSION_DEMO_JP
             CALL(evt_msg_print, 0, STRING("gor_luigi_01"), 0, STRING("me"))
 #else
@@ -424,8 +433,8 @@ EVT_BEGIN(luigi_gor_first_talk)
         WAIT_MS(500)
         SET_VALUE(GSWF_GOR_LUIGI_FIRST_TALK_DONE, 1)
     END_IF
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG1_17_FATHER_SON_REUNITED, STG2_24_BOSS_BATTLE)
+    SWITCH(GSW(1700)) // AP: the mod's progress bytes
+        CASE_BETWEEN(1, 1) // AP: the mod's progress bytes
 #if VERSION <= VERSION_DEMO_JP
             CALL(evt_msg_print, 0, STRING("gor_luigi_02"), 0, STRING("me"))
         CASE_BETWEEN(STG2_25_AFTER_THE_BOSS_BATTLE, STG3_31_GRUBBAS_PLANS)
@@ -445,19 +454,19 @@ EVT_BEGIN(luigi_gor_first_talk)
     END_SWITCH
 #else
             SET_VALUE(LW(2), STRING("gor_luigi_02"))
-        CASE_BETWEEN(STG2_25_AFTER_THE_BOSS_BATTLE, STG3_31_GRUBBAS_PLANS)
+        CASE_BETWEEN(2, 2) // AP: the mod's progress bytes
             SET_VALUE(LW(2), STRING("gor_luigi_03"))
-        CASE_BETWEEN(STG3_32_BOSS_BATTLE, STG4_15_04_SHADOW_SIRENS_DOOPLISS)
+        CASE_BETWEEN(3, 3) // AP: the mod's progress bytes
             SET_VALUE(LW(2), STRING("gor_luigi_04"))
-        CASE_BETWEEN(STG4_15_05_PEACH_X_NAUT_PHD_REPORT, STG5_42_PIRATES_VS_X_NAUTS)
+        CASE_BETWEEN(4, 4) // AP: the mod's progress bytes
             SET_VALUE(LW(2), STRING("gor_luigi_05"))
-        CASE_BETWEEN(STG5_43_X_NAUTS_RETREAT, STG6_53_THE_REAL_GARNET_STAR)
+        CASE_BETWEEN(5, 5) // AP: the mod's progress bytes
             SET_VALUE(LW(2), STRING("gor_luigi_06"))
-        CASE_BETWEEN(STG6_54_WELCOME_BACK, STG7_19_THE_DOOR_TO_LORD_CRUMP)
+        CASE_BETWEEN(6, 6) // AP: the mod's progress bytes
             SET_VALUE(LW(2), STRING("gor_luigi_07"))
-        CASE_BETWEEN(STG7_20_LORD_CRUMP_DEFEATED, STG8_15_GRODUS)
+        CASE_BETWEEN(7, 7) // AP: the mod's progress bytes
             SET_VALUE(LW(2), STRING("gor_luigi_08"))
-        CASE_GREATER_OR_EQUAL(STG8_16_THE_RETURN_OF_THE_QUEEN)
+        CASE_GREATER_OR_EQUAL(8) // AP: the mod's progress bytes
             SET_VALUE(LW(2), STRING("gor_luigi_09"))
     END_SWITCH
     CALL(evt_msg_print, 0, LW(2), 0, STRING("me"))

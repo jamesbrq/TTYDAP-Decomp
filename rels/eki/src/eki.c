@@ -5,6 +5,7 @@
 
 #include "data/mapdata.h"
 #include "eki.h"
+#include "eki_ap.h"
 
 typedef void (*voidfunctionptr)(void);
 extern voidfunctionptr _ctors[];
@@ -25,6 +26,7 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
+    ap_apply_area_groups(&ap_eki_area_groups); // AP: the randomizers' battle groups
     relSetEvtAddr("eki_00", eki_00_init_evt);
     relSetEvtAddr("eki_01", eki_01_init_evt);
     relSetEvtAddr("eki_02", eki_02_init_evt);

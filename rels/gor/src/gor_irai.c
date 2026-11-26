@@ -34,6 +34,7 @@
 #include <dolphin/pad.h>
 #include <demo/DEMOPad.h>
 #include "icon_ids.h"
+#include "gor_ap.h"
 
 typedef struct IraiWork {
     s32 state;
@@ -95,8 +96,8 @@ EvtWord irai_end_event19[15];
 static EvtWord* irai_end_event[30];
 EvtWord gor_irai_init[18];
 static EvtWord gor_irai_lecture[40];
-static EvtWord gor_irai_main[VERSION_PICK(105, 126)];
-static EvtWord gor_irai_tenshu_main[VERSION_PICK(258, 261)];
+static EvtWord gor_irai_main[126];
+static EvtWord gor_irai_tenshu_main[261];
 
 /** Message keys of the client names, one for each Trouble Center job. */
 static const char* irai_msg_client[] = {
@@ -373,6 +374,48 @@ static EVT_BEGIN(gor_irai_lecture)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(irai_cancel_check_evt)
+    IF_INT_EQUAL(LW(0), -1)
+        SET_VALUE(LW(15), 1)
+        RETURN
+    END_IF
+    CALL(ap_gor_iraiGetStartFlag, LW(11), LW(15))
+    IF_INT_EQUAL(LW(15), 1)
+#if VERSION == VERSION_JP // AP: the Japanese text
+        CALL(evt_msg_print, 1, STRING("この　いらいを\nとりけしますか？\n<o>"), 0, 0)
+#else
+        CALL(evt_msg_print, 1, STRING("Do you want to cancel\nthis request?\n<o>"), 0, 0)
+#endif
+#if VERSION == VERSION_JP // AP: the Japanese text; a JP select box takes its width from the tag (vanilla JP yes/no: 150, 0 collapses it)
+        CALL(evt_msg_select, 1, STRING("<select 0 2 150 60>\nは　い\nいいえ"))
+#else
+        CALL(evt_msg_select, 1, STRING("<select 0 2 0 60>\nYes\nNo"))
+#endif
+        IF_INT_NOT_EQUAL(LW(0), 0)
+            CALL(evt_msg_continue)
+        ELSE
+            CALL(evt_msg_print_add, 0, STRING("irai_09"))
+            CALL(evt_msg_select, 0, STRING("irai_01"))
+            IF_INT_EQUAL(LW(0), 0)
+                CALL(evt_pouch_get_coin, LW(2))
+                IF_INT_GREATER_OR_EQUAL(LW(2), 30)
+                    CALL(evt_msg_print_add, 0, STRING("irai_10"))
+                    CALL(evt_pouch_add_coin, -30)
+                    CALL(ap_gor_iraiClearStartFlag, LW(11))
+                ELSE
+                    CALL(evt_msg_print_add, 0, STRING("irai_11"))
+                END_IF
+            ELSE
+                CALL(evt_msg_print_add, 0, STRING("irai_12"))
+            END_IF
+        END_IF
+    END_IF
+    SET_VALUE(LW(0), LW(11))
+    ADD(LW(0), -1)
+    RETURN
+EVT_END()
+
 /**
  * The Trouble Center board: until GSWF_TROUBLE_BOARD_EXPLAINED is set it runs gor_irai_lecture (from the US
  * release on Mario and the partners turn to the board first). Then it opens the request window
@@ -401,12 +444,13 @@ static EVT_BEGIN(gor_irai_main)
     LABEL(10)
     CALL(irai_main_func)
     CALL(irai_check_func)
-    IF_INT_EQUAL(LW(0), -1)
-        GOTO(100)
+    CALL_CHILD(irai_cancel_check_evt)
+    IF_INT_EQUAL(LW(15), 1)
+    CALL(irai_end_func)
+    CALL(evt_mario_key_onoff, 1)
+    RETURN
     END_IF
     SET_INT_READ_ADDR(PTR(&irai_msg_exposition))
-    SET_VALUE(LW(0), LW(11))
-    ADD(LW(0), -1)
     READ_INT_INDEXED(LW(1), LW(0))
     CALL(evt_msg_toge, MSG_TOGE_NONE, 0, 0, 0)
     CALL(evt_msg_print, 0, LW(1), 0, 0)
@@ -414,14 +458,14 @@ static EVT_BEGIN(gor_irai_main)
     CALL(evt_msg_print, 0, LW(12), 0, 0)
     CALL(evt_msg_select, 0, STRING("irai_01"))
     IF_INT_EQUAL(LW(0), 0)
-        CALL(evt_msg_print_add, 0, STRING("irai_73"))
-        CALL(irai_start_func)
-        SET_INT_READ_ADDR(PTR(irai_start_event))
-        SET_VALUE(LW(0), LW(11))
-        ADD(LW(0), -1)
-        READ_INT_INDEXED(LW(1), LW(0))
-        SPAWN_EVENT(LW(1))
-        SET_VALUE(GSW_TROUBLE_ACCEPTED, LW(11))
+    CALL(evt_msg_print_add, 0, STRING("irai_73"))
+    CALL(irai_start_func)
+    SET_INT_READ_ADDR(PTR(irai_start_event))
+    SET_VALUE(LW(0), LW(11))
+    ADD(LW(0), -1)
+    READ_INT_INDEXED(LW(1), LW(0))
+    SPAWN_EVENT(LW(1))
+    CALL(ap_gor_iraiSetStartFlag, LW(11))
         DEBUG_PUT_REG(GSW_TROUBLE_ACCEPTED)
     ELSE
         CALL(evt_msg_continue)
@@ -527,7 +571,7 @@ static EVT_BEGIN(gor_irai_tenshu_main)
                     CALL(evt_pouch_add_coin, -30)
                     SET_VALUE(LW(11), GSW_TROUBLE_ACCEPTED)
                     CALL(irai_cancel_func, GSW_TROUBLE_ACCEPTED)
-                    SET_VALUE(GSW_TROUBLE_ACCEPTED, TROUBLE_NONE)
+                    CALL(ap_gor_iraiClearStartFlag, LW(11))
                     SET_INT_READ_ADDR(PTR(irai_end_event))
                     SET_VALUE(LW(0), LW(11))
                     ADD(LW(0), -1)
@@ -646,47 +690,57 @@ static USER_FUNC(irai_init_func) {
     wp->list[3] = 4;
     wp->list[4] = 5;
     wp->list[5] = 6;
-    if (seq >= STG1_17_FATHER_SON_REUNITED) {
+    if (swByteGet(1711) >= 8) { // AP: the mod's chapter byte (vanilla: seq >= STG1_17_FATHER_SON_REUNITED)
         wp->list[6] = 7;
         wp->list[7] = 8;
         wp->list[8] = 9;
     }
-    if (seq >= STG2_25_AFTER_THE_BOSS_BATTLE) {
+    if (swByteGet(1713) >= 11) { // AP: the mod's chapter byte (vanilla: seq >= STG2_25_AFTER_THE_BOSS_BATTLE)
         wp->list[9] = 10;
         wp->list[10] = 11;
         wp->list[11] = 12;
     }
-    if (seq >= STG3_32_BOSS_BATTLE) {
+    if (swByteGet(1703) >= 20) { // AP: the mod's chapter byte (vanilla: seq >= STG3_32_BOSS_BATTLE)
         wp->list[12] = 13;
         wp->list[13] = 14;
         wp->list[14] = 15;
     }
-    if (seq >= STG4_15_05_PEACH_X_NAUT_PHD_REPORT) {
+    if (swByteGet(1715) >= 8) { // AP: the mod's chapter byte (vanilla: seq >= STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
         wp->list[15] = 16;
         wp->list[16] = 17;
         wp->list[17] = 18;
     }
-    if (seq >= STG5_43_X_NAUTS_RETREAT) {
+    if (swByteGet(1717) >= 18) { // AP: the mod's chapter byte (vanilla: seq >= STG5_43_X_NAUTS_RETREAT)
         wp->list[18] = 20;
         wp->list[19] = 21;
     }
-    if (seq >= STG5_END_THE_TRAIN_LEAVES) {
+    if (swByteGet(1706) >= 1) { // AP: the mod's chapter byte (vanilla: seq >= STG5_END_THE_TRAIN_LEAVES)
         wp->list[20] = 19;
     }
-    if (seq >= STG6_54_WELCOME_BACK) {
+    if (swByteGet(1706) >= 43) { // AP: the mod's chapter byte (vanilla: seq >= STG6_54_WELCOME_BACK)
         wp->list[21] = 22;
         wp->list[22] = 23;
         wp->list[23] = 24;
     }
-    if (seq >= STG7_20_LORD_CRUMP_DEFEATED) {
+    if (swByteGet(1707) >= 16) { // AP: the mod's chapter byte (vanilla: seq >= STG7_20_LORD_CRUMP_DEFEATED)
         wp->list[24] = 25;
         wp->list[25] = 26;
         wp->list[26] = 27;
     }
-    if (seq >= STG8_16_THE_RETURN_OF_THE_QUEEN) {
+    if (swByteGet(1708) >= 17) { // AP: the mod's chapter byte (vanilla: seq >= STG8_16_THE_RETURN_OF_THE_QUEEN)
         wp->list[27] = 28;
         wp->list[28] = 29;
         wp->list[29] = 30;
+    }
+    // AP: pack the board (troubles of chapters not reached leave gaps; the mod's bIraiCompact)
+    n = 0;
+    for (i = 0; i < 30; i++) {
+        if (wp->list[i] != 0) {
+            wp->list[n++] = wp->list[i];
+        }
+    }
+    for (i = n; i < 30; i++) {
+        wp->list[i] = 0;
     }
     n = 0;
     for (i = 0; i < 30; i++) {
@@ -744,7 +798,7 @@ static USER_FUNC(irai_main_func) {
             psndSFXOn(SFX_NAME_WORD(PSND_SFX_STATUS_WINDOW_OPEN1));
             break;
         case 1:
-            if ((keyGetButtonTrg(0) & PAD_BUTTON_A) && swByteGet(SW_TROUBLE_ACCEPTED) == 0 && !swGet(SWF_TROUBLE_DONE(wp->list[wp->cursor]))) {
+            if ((keyGetButtonTrg(0) & PAD_BUTTON_A) && swByteGet(1730 + wp->list[wp->cursor]) != 2) { // AP: per-trouble start bytes (vanilla: none accepted and not done)
                 psndSFXOn(SFX_NAME_WORD(PSND_SFX_CURSOR_OK1));
                 wp->state = 100;
                 break;
@@ -1001,12 +1055,12 @@ static void irai_window_disp(CameraId camera, void* param) {
     FontDrawColor((GXColor){0x00, 0x00, 0x00, 0xFF});
     FontDrawScale(0.85f);
     for (i = 0; i < wp->count; i++) {
-        if (swGet(SWF_TROUBLE_DONE(wp->list[i]))) {
+        if (swByteGet(1730 + wp->list[i]) == 2) { // AP: done = start byte 2 (vanilla: SWF_TROUBLE_DONE)
             FontDrawColor((GXColor){0x80, 0x80, 0x80, 0xFF});
         } else {
             FontDrawColor((GXColor){0x00, 0x00, 0x00, 0xFF});
         }
-        if (wp->list[i] == swByteGet(SW_TROUBLE_ACCEPTED)) {
+        if (swByteGet(1730 + wp->list[i]) == 1) { // AP: taken = start byte 1 (vanilla: the accepted trouble)
             FontDrawColor((GXColor){0xFF, 0x00, 0x00, 0xFF});
         }
         no = wp->list[i] - 1;

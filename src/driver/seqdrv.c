@@ -53,10 +53,22 @@ void seqMain(void) {
  * Requests a switch to sequence seq (game, battle, game over, ...) with a map name
  * and entrance (bero) name for the new sequence; the switch happens at the next seqMain.
  */
-void seqSetSeq(SequenceType seq, const char* map, const char* bero) {
+void ap_vanilla_seqSetSeq(SequenceType seq, const char* map, const char* bero) {
     next_seq = seq;
     next_p0 = map;
     next_p1 = bero;
+}
+
+/** AP: the mod's hook on seqSetSeq (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_seqSetSeq)(SequenceType seq, const char* map, const char* bero) = NULL;
+
+/** AP: the mod's hook when it is set (seqSetSeqHook), else the game's seqSetSeq (ap_vanilla_seqSetSeq). */
+void seqSetSeq(SequenceType seq, const char* map, const char* bero) {
+    if (ap_hook_seqSetSeq != NULL) {
+        ap_hook_seqSetSeq(seq, map, bero);
+        return;
+    }
+    ap_vanilla_seqSetSeq(seq, map, bero);
 }
 
 /** Returns the sequence running now (e.g. SEQ_GAME while Mario walks around a map, SEQ_BATTLE in a fight). */

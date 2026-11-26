@@ -7,6 +7,7 @@
 #include "system.h"
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
+#include "ap/mod.h"
 static void effMissStarDisp(CameraId cameraId, EffectEntry* effect);
 static void effMissStarMain(EffectEntry* effect);
 
@@ -209,7 +210,7 @@ static void effMissStarDisp(CameraId cameraId, EffectEntry* effect) {
         PSMTXConcat(mtx, rotZ, mtx);
         PSMTXConcat(mtx, scale, mtx);
         PSMTXConcat(camGetPtr(CAMERA_3D)->view, mtx, mtx);
-        GXLoadPosMtxImm(mtx, GX_PNMTX0);
+        ap_mirrorEffLoadPosMtx(mtx, GX_PNMTX0); // AP: mirror mode
         GXSetCurrentMtx(GX_PNMTX0);
         polygon(-16.0f, 16.0f, 32.0f, 32.0f, 1.0f, 1.0f);
     }

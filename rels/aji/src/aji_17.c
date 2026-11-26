@@ -171,7 +171,7 @@ static EvtWord tec_talk[36];
 #if VERSION == VERSION_DEMO_JP
 EvtWord aji_17_init_evt[250];
 #else
-EvtWord aji_17_init_evt[VERSION_PICK(253, 255)];
+EvtWord aji_17_init_evt[245];
 #endif
 
 #pragma defer_codegen off
@@ -389,9 +389,9 @@ static s32 noise(EventEntry* event, BOOL isFirstCall) {
  * one second and keeps it. Already at that story point it sets the tint at once.
  */
 EVT_BEGIN(evt_emergency)
-    IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG7_25_THE_LAST_MAIL)
-        LOOP(0)
-            IF_INT_EQUAL(GSW_STORY_PROGRESS, STG7_25_THE_LAST_MAIL)
+    IF_INT_NOT_EQUAL(GSW(1707), 19)
+    LOOP(0)
+    IF_INT_EQUAL(GSW(1707), 19)
                 BREAK_LOOP
             END_IF
             WAIT_FRAMES(1)
@@ -750,7 +750,7 @@ static EVT_BEGIN(evt_last2)
     SPAWN_EVENT(evt_emergency)
     CALL(evt_msg_print, 0, STRING("stg7_aji_61"), 0, 0)
     WAIT_MS(300)
-    SET_VALUE(GSW_STORY_PROGRESS, STG7_25_THE_LAST_MAIL)
+    SET_VALUE(GSW(1707), 19)
     CALL(evt_cam3d_evt_set, 0, 92, 320, 0, 40, 24, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
     CALL(evt_msg_print_party, STRING("stg7_aji_62"))
@@ -1124,7 +1124,7 @@ static EVT_BEGIN(peach_evt_stg1)
     WAIT_MS(2000)
 
     // The story advances to Peach's meeting with TEC, a save is offered and the map changes to kpa_00.
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_19_PEACH_TEC)
+    SET_VALUE(GSW(1711), 11)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_snd_envoff_f, PSND_FADEOUT, 1000)
     CALL(evt_fade_entry, FADE_OUT_BLACK_3D, 300, 0, 0, 0)
@@ -2419,7 +2419,7 @@ static EVT_BEGIN(peach_evt_stg2)
     END_LOOP
     WAIT_MS(2000)
     CALL(evt_peach_set_condition, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_25_02_PEACH_SHALL_WE_DANCE)
+    SET_VALUE(GSW(1713), 13)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_snd_envoff_f, PSND_FADEOUT, 1000)
     CALL(evt_fade_entry, FADE_OUT_BLACK_3D, 300, 0, 0, 0)
@@ -2714,7 +2714,7 @@ static EVT_BEGIN(peach_evt_stg3_1)
     WAIT_MS(2000)
 
     // The story advances, a save is offered and the map changes to mri_01.
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_33_04_PEACH_BACK_TO_TEC)
+    SET_VALUE(GSW(1703), 25)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_snd_envoff_f, PSND_FADEOUT, 1000)
     CALL(evt_fade_entry, FADE_OUT_BLACK_3D, 300, 0, 0, 0)
@@ -3014,7 +3014,7 @@ static EVT_BEGIN(peach_evt_stg4)
     END_LOOP
     WAIT_MS(2000)
     CALL(evt_peach_set_condition, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
+    SET_VALUE(GSW(1715), 10)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_snd_envoff_f, PSND_FADEOUT, 1000)
     CALL(evt_fade_entry, FADE_OUT_BLACK_3D, 300, 0, 0, 0)
@@ -3145,7 +3145,7 @@ static EVT_BEGIN(peach_evt_stg5)
     CALL(evt_msg_print, 0, STRING("peach_aji_217"), 0, 0)
     CALL(evt_map_pauseanim, 0, STRING("moza"))
     CALL(evt_cam3d_evt_off, 1000, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_44_PEACH_TECS_REQUEST_2)
+    SET_VALUE(GSW(1717), 19)
     CALL(evt_mario_key_onoff, 1)
     RETURN
 EVT_END()
@@ -3296,7 +3296,7 @@ static EVT_BEGIN(peach_evt_stg5_1)
     WAIT_MS(2000)
 
     // The story advances, a save is offered and the map changes to usu_00.
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_47_PEACH_TEC_TALK)
+    SET_VALUE(GSW(1717), 22)
     CALL(evt_peach_set_condition, 0)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_snd_envoff_f, PSND_FADEOUT, 1000)
@@ -3673,7 +3673,7 @@ static EVT_BEGIN(peach_evt_stg6)
     CALL(evt_cam3d_evt_set, -35, 100, 184, -35, 65, -13, 800, EASING_SINE_IN_OUT)
     WAIT_MS(800)
     CALL(evt_msg_print, 0, STRING("peach_aji_321"), 0, STRING("シュリョー"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_55_01_PEACH_TEC_DELETED)
+    SET_VALUE(GSW(1706), 45)
     WAIT_MS(2000)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_snd_envoff_f, PSND_FADEOUT, 1000)
@@ -3766,6 +3766,21 @@ static EVT_BEGIN(tec_talk)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(aji_17_init_evt_evt)
+    IF_INT_EQUAL(GSW(1711), 10)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1703), 24)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1715), 9)
+        RETURN
+    END_IF
+    CALL_CHILD(evt_bero_info_run)
+    RETURN
+EVT_END()
+
 /**
  * Init script of aji_17, TEC's room: starts the camera map-object rotations and, for Peach,
  * the scene of her current story point (peach_evt_stg1 at STG1_18_01, stg2 at STG2_25_01,
@@ -3793,6 +3808,74 @@ EVT_BEGIN(aji_17_init_evt)
     CALL(evt_mapobj_scale, 0, STRING("ren2"), 5, 5, 1)
 
     // Peach's scenes: each story point from chapter 1 to chapter 6 starts its own conversation with TEC.
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_EQUAL(GSW(1711), 10)
+    SPAWN_EVENT(peach_evt_stg1)
+    END_IF
+    IF_INT_EQUAL(GSW(1713), 12)
+    SPAWN_EVENT(peach_evt_stg2)
+    END_IF
+    IF_INT_EQUAL(GSW(1703), 21)
+    SPAWN_EVENT(peach_evt_stg3)
+    END_IF
+    IF_INT_EQUAL(GSW(1703), 24)
+    SPAWN_EVENT(peach_evt_stg3_1)
+    CALL(evt_mario_kill_party, 0)
+    END_IF
+    IF_INT_EQUAL(GSW(1715), 9)
+    SPAWN_EVENT(peach_evt_stg4)
+    END_IF
+    IF_INT_EQUAL(GSW(1717), 18)
+    SPAWN_EVENT(peach_evt_stg5)
+    END_IF
+    IF_INT_EQUAL(GSW(1717), 21)
+    SPAWN_EVENT(peach_evt_stg5_1)
+    END_IF
+    IF_INT_EQUAL(GSW(1706), 44)
+    CALL(evt_npc_setup, PTR(npcEnt))
+    CALL(evt_shuryolight_init, STRING("シュリョー"))
+    CALL(evt_shuryolight_run_evt, PTR(shuryolight_pow_normal), PTR(shuryolight_head_normal), PTR(shuryolight_tue_normal))
+    SPAWN_EVENT(peach_evt_stg6)
+    END_IF
+    IF_INT_EQUAL(GSW(1707), 99)
+    IF_INT_EQUAL(GSWF_AJI_17_LAST_SCENE_SEEN, 0)
+    CALL(evt_mario_get_party, LW(15))
+    IF_INT_EQUAL(LW(15), 0)
+    CALL(evt_mario_set_party, 0, 1)
+    CALL(evt_party_run, 0)
+#if VERSION >= VERSION_US
+    END_IF
+    CALL(evt_pouch_mario_recovery)
+    CALL(evt_pouch_all_party_recovery)
+    CALL(evt_sub_status_gauge_force_update)
+#else
+    CALL(evt_pouch_mario_recovery)
+    CALL(evt_pouch_all_party_recovery)
+END_IF
+#endif
+    SET_VALUE(GSWF_AJI_17_LAST_SCENE_SEEN, 1)
+    SPAWN_EVENT(evt_last)
+    ELSE
+    SPAWN_EVENT(evt_last2)
+    SET_VALUE(LW(0), PTR(bero_entry_data))
+    CALL(evt_bero_get_info)
+    CALL_CHILD(bero_case_entry)
+    RETURN
+    END_IF
+    END_IF
+    SPAWN_EVENT(evt_emergency)
+    SET_VALUE(LW(0), PTR(bero_entry_data))
+    CALL(evt_bero_get_info)
+    CALL_CHILD(aji_17_init_evt_evt)
+    CALL(evt_mario_get_mode, LW(0))
+    IF_INT_EQUAL(LW(0), 1)
+    CALL(evt_mario_kill_party, 0)
+    ELSE
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG7_DUN2"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG7_AJI4"))
+    END_IF
+    IF_INT_GREATER(GSW(1708), 18)
+#else
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG1_18_01_PEACH_AN_OPEN_DOOR)
         SPAWN_EVENT(peach_evt_stg1)
     END_IF
@@ -3876,6 +3959,7 @@ EVT_BEGIN(aji_17_init_evt)
     // After the final battle the room's machine runs again and the keyboard can be used to talk to TEC
     // (tec_talk).
     IF_INT_GREATER(GSW_STORY_PROGRESS, STG8_END_AFTER_THE_BATTLE)
+#endif
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_kurai"), MAP_OBJ_FLAG_HIDDEN)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_kikai"), MAP_OBJ_FLAG_HIDDEN)
         CALL(evt_map_playanim, STRING("kika_1"), MAP_ANIM_PLAY_LOOP, 0)

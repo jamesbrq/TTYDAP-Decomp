@@ -12,6 +12,7 @@
 #include "aji.h"
 #include "battle/battle_stage.h"
 #include "driver/npcdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 static USER_FUNC(_space_rotate);
 extern BattleUnitKind unit_barriern;
@@ -195,7 +196,7 @@ static BattleStageData aji_btlstage_data[] = {
 /** Enemy of the boss fight in the boss room: Magnus von Grapple 2.0. */
 static BattleUnitSetup btlparty_aji_aji_mbmkII[] = {
     {
-        &unit_boss_magnum_battender_mkII, // unitKindParams
+        AP_STUB_aji_unit_boss_magnum_battender_mkII, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -220,7 +221,7 @@ static BattleGroupSetup btlgrp_aji_aji_mbmkII = {
 /** Enemies of the generic fortress group, used by the debug battle entries: 2 Elite X-Naut. */
 static BattleUnitSetup btlparty_aji_aji_zako[] = {
     {
-        &unit_gundan_zako_elite, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_elite, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -230,7 +231,7 @@ static BattleUnitSetup btlparty_aji_aji_zako[] = {
         battle_item_gundan_zako_elite, // itemDropTable
     },
     {
-        &unit_gundan_zako_elite, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_elite, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -256,7 +257,7 @@ static BattleGroupSetup btlgrp_aji_aji_zako = {
 
 static BattleUnitSetup btlparty_aji_aji_01_01_off_1[] = {
     {
-        &unit_gundan_zako_elite, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_elite, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -266,7 +267,7 @@ static BattleUnitSetup btlparty_aji_aji_01_01_off_1[] = {
         battle_item_gundan_zako_elite, // itemDropTable
     },
     {
-        &unit_gundan_zako_elite, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_elite, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -290,7 +291,7 @@ static BattleGroupSetup btlgrp_aji_aji_01_01_off_1 = {
 
 static BattleUnitSetup btlparty_aji_aji_01_02_off_1[] = {
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -300,7 +301,7 @@ static BattleUnitSetup btlparty_aji_aji_01_02_off_1[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -310,7 +311,7 @@ static BattleUnitSetup btlparty_aji_aji_01_02_off_1[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_gundan_zako_elite, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_elite, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -334,7 +335,7 @@ static BattleGroupSetup btlgrp_aji_aji_01_02_off_1 = {
 
 static BattleUnitSetup btlparty_aji_aji_01_03_off_1[] = {
     {
-        &unit_gundan_zako_elite, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_elite, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -344,7 +345,7 @@ static BattleUnitSetup btlparty_aji_aji_01_03_off_1[] = {
         battle_item_gundan_zako_elite, // itemDropTable
     },
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -354,7 +355,7 @@ static BattleUnitSetup btlparty_aji_aji_01_03_off_1[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -364,7 +365,7 @@ static BattleUnitSetup btlparty_aji_aji_01_03_off_1[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -388,7 +389,7 @@ static BattleGroupSetup btlgrp_aji_aji_01_03_off_1 = {
 
 static BattleUnitSetup btlparty_aji_aji_01_04_off_1[] = {
     {
-        &unit_gundan_zako_magician, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_magician, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -398,7 +399,7 @@ static BattleUnitSetup btlparty_aji_aji_01_04_off_1[] = {
         battle_item_gundan_zako_magician, // itemDropTable
     },
     {
-        &unit_gundan_zako_elite, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_elite, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -422,7 +423,7 @@ static BattleGroupSetup btlgrp_aji_aji_01_04_off_1 = {
 
 static BattleUnitSetup btlparty_aji_aji_01_05_off_1[] = {
     {
-        &unit_barriern_z, // unitKindParams
+        AP_STUB_aji_unit_barriern_z, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -432,7 +433,7 @@ static BattleUnitSetup btlparty_aji_aji_01_05_off_1[] = {
         battle_item_barriern_z, // itemDropTable
     },
     {
-        &unit_gundan_zako_magician, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_magician, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -456,7 +457,7 @@ static BattleGroupSetup btlgrp_aji_aji_01_05_off_1 = {
 
 static BattleUnitSetup btlparty_aji_aji_01_06_off_1[] = {
     {
-        &unit_gundan_zako_elite, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_elite, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -466,7 +467,7 @@ static BattleUnitSetup btlparty_aji_aji_01_06_off_1[] = {
         battle_item_gundan_zako_elite, // itemDropTable
     },
     {
-        &unit_gundan_zako_elite, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_elite, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -476,7 +477,7 @@ static BattleUnitSetup btlparty_aji_aji_01_06_off_1[] = {
         battle_item_gundan_zako_elite, // itemDropTable
     },
     {
-        &unit_gundan_zako_elite, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_elite, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -486,7 +487,7 @@ static BattleUnitSetup btlparty_aji_aji_01_06_off_1[] = {
         battle_item_gundan_zako_elite, // itemDropTable
     },
     {
-        &unit_gundan_zako_elite, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_elite, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -510,7 +511,7 @@ static BattleGroupSetup btlgrp_aji_aji_01_06_off_1 = {
 
 static BattleUnitSetup btlparty_aji_aji_01_07_off_1[] = {
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -524,7 +525,7 @@ static BattleUnitSetup btlparty_aji_aji_01_07_off_1[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_barriern_z, // unitKindParams
+        AP_STUB_aji_unit_barriern_z, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -538,7 +539,7 @@ static BattleUnitSetup btlparty_aji_aji_01_07_off_1[] = {
         battle_item_barriern_z, // itemDropTable
     },
     {
-        &unit_barriern_z, // unitKindParams
+        AP_STUB_aji_unit_barriern_z, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -566,7 +567,7 @@ static BattleGroupSetup btlgrp_aji_aji_01_07_off_1 = {
 
 static BattleUnitSetup btlparty_aji_aji_01_08_off_1[] = {
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -576,7 +577,7 @@ static BattleUnitSetup btlparty_aji_aji_01_08_off_1[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -586,7 +587,7 @@ static BattleUnitSetup btlparty_aji_aji_01_08_off_1[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_gundan_zako_magician, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_magician, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -596,7 +597,7 @@ static BattleUnitSetup btlparty_aji_aji_01_08_off_1[] = {
         battle_item_gundan_zako_magician, // itemDropTable
     },
     {
-        &unit_gundan_zako_elite, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_elite, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -620,7 +621,7 @@ static BattleGroupSetup btlgrp_aji_aji_01_08_off_1 = {
 
 static BattleUnitSetup btlparty_aji_aji_04_01_off_1[] = {
     {
-        &unit_barriern_custom, // unitKindParams
+        AP_STUB_aji_unit_barriern_custom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -634,7 +635,7 @@ static BattleUnitSetup btlparty_aji_aji_04_01_off_1[] = {
         battle_item_barriern_custom, // itemDropTable
     },
     {
-        &unit_barriern_custom, // unitKindParams
+        AP_STUB_aji_unit_barriern_custom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -661,7 +662,7 @@ static BattleGroupSetup btlgrp_aji_aji_04_01_off_1 = {
 
 static BattleUnitSetup btlparty_aji_aji_06_01_off_1[] = {
     {
-        &unit_gundan_zako_magician, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_magician, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -671,7 +672,7 @@ static BattleUnitSetup btlparty_aji_aji_06_01_off_1[] = {
         battle_item_gundan_zako_magician, // itemDropTable
     },
     {
-        &unit_gundan_zako_magician, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_magician, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -695,7 +696,7 @@ static BattleGroupSetup btlgrp_aji_aji_06_01_off_1 = {
 
 static BattleUnitSetup btlparty_aji_aji_08_01_off_1[] = {
     {
-        &unit_gundan_zako_magician, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_magician, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -709,7 +710,7 @@ static BattleUnitSetup btlparty_aji_aji_08_01_off_1[] = {
         battle_item_gundan_zako_magician, // itemDropTable
     },
     {
-        &unit_barriern, // unitKindParams
+        AP_STUB_aji_unit_barriern, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -723,7 +724,7 @@ static BattleUnitSetup btlparty_aji_aji_08_01_off_1[] = {
         battle_item_barriern, // itemDropTable
     },
     {
-        &unit_barriern_z, // unitKindParams
+        AP_STUB_aji_unit_barriern_z, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -751,7 +752,7 @@ static BattleGroupSetup btlgrp_aji_aji_08_01_off_1 = {
 
 static BattleUnitSetup btlparty_aji_aji_09_01_off_1[] = {
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -761,7 +762,7 @@ static BattleUnitSetup btlparty_aji_aji_09_01_off_1[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -771,7 +772,7 @@ static BattleUnitSetup btlparty_aji_aji_09_01_off_1[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -781,7 +782,7 @@ static BattleUnitSetup btlparty_aji_aji_09_01_off_1[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_gundan_zako, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -791,7 +792,7 @@ static BattleUnitSetup btlparty_aji_aji_09_01_off_1[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_gundan_zako_magician, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_magician, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -815,7 +816,7 @@ static BattleGroupSetup btlgrp_aji_aji_09_01_off_1 = {
 
 static BattleUnitSetup btlparty_aji_aji_10_01_off_1[] = {
     {
-        &unit_barriern_custom, // unitKindParams
+        AP_STUB_aji_unit_barriern_custom, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -838,7 +839,7 @@ static BattleGroupSetup btlgrp_aji_aji_10_01_off_1 = {
 
 static BattleUnitSetup btlparty_aji_aji_13_01_off_1[] = {
     {
-        &unit_gundan_zako_magician, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_magician, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -848,7 +849,7 @@ static BattleUnitSetup btlparty_aji_aji_13_01_off_1[] = {
         battle_item_gundan_zako_magician, // itemDropTable
     },
     {
-        &unit_gundan_zako_magician, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_magician, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -858,7 +859,7 @@ static BattleUnitSetup btlparty_aji_aji_13_01_off_1[] = {
         battle_item_gundan_zako_magician, // itemDropTable
     },
     {
-        &unit_gundan_zako_magician, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_magician, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -868,7 +869,7 @@ static BattleUnitSetup btlparty_aji_aji_13_01_off_1[] = {
         battle_item_gundan_zako_magician, // itemDropTable
     },
     {
-        &unit_gundan_zako_magician, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_magician, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -892,7 +893,7 @@ static BattleGroupSetup btlgrp_aji_aji_13_01_off_1 = {
 
 static BattleUnitSetup btlparty_aji_aji_13_02_off_1[] = {
     {
-        &unit_barriern_z, // unitKindParams
+        AP_STUB_aji_unit_barriern_z, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -906,7 +907,7 @@ static BattleUnitSetup btlparty_aji_aji_13_02_off_1[] = {
         battle_item_barriern_z, // itemDropTable
     },
     {
-        &unit_barriern_z, // unitKindParams
+        AP_STUB_aji_unit_barriern_z, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -934,7 +935,7 @@ static BattleGroupSetup btlgrp_aji_aji_13_02_off_1 = {
 
 static BattleUnitSetup btlparty_aji_aji_15_01_off_1[] = {
     {
-        &unit_gundan_zako_elite, // unitKindParams
+        AP_STUB_aji_unit_gundan_zako_elite, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1402,3 +1403,38 @@ static USER_FUNC(_space_rotate) {
     evtSetValue(event, outVar, step);
     return EVT_RETURN_DONE;
 }
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "aji_ap.h"
+
+static BattleGroupSetup* const ap_groups[] = {
+    &btlgrp_aji_aji_zako,
+    &btlgrp_aji_aji_01_01_off_1,
+    &btlgrp_aji_aji_01_02_off_1,
+    &btlgrp_aji_aji_01_03_off_1,
+    &btlgrp_aji_aji_01_04_off_1,
+    &btlgrp_aji_aji_01_05_off_1,
+    &btlgrp_aji_aji_01_06_off_1,
+    &btlgrp_aji_aji_01_07_off_1,
+    &btlgrp_aji_aji_01_08_off_1,
+    &btlgrp_aji_aji_04_01_off_1,
+    &btlgrp_aji_aji_06_01_off_1,
+    &btlgrp_aji_aji_08_01_off_1,
+    &btlgrp_aji_aji_09_01_off_1,
+    &btlgrp_aji_aji_10_01_off_1,
+    &btlgrp_aji_aji_13_01_off_1,
+    &btlgrp_aji_aji_13_02_off_1,
+    &btlgrp_aji_aji_15_01_off_1,
+};
+
+static BattleGroupSetup* const ap_boss_groups[] = {
+    &btlgrp_aji_aji_mbmkII,
+};
+
+static NpcBattleSelect* const ap_boss_setups[] = {
+    btlgrpsel_aji_btlno_aji_mbmkii_off,
+};
+
+const ApAreaGroups ap_aji_area_groups = {ap_groups, 0, 16, ap_boss_groups, ap_boss_setups, 0, 0};
+/* AP: end of battle groups */

@@ -69,8 +69,8 @@ static EVT_BEGIN(evt_dakuto)
     CALL(evt_hitobj_onoff, STRING("deguti"), 1, 0)
     SET_VALUE(LW(0), 1)
     CALL_CHILD(bero_case_switch_on)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_30_04_AIR_DUCT_EXIT)
-        SET_VALUE(GSW_STORY_PROGRESS, STG3_30_04_AIR_DUCT_EXIT)
+    IF_INT_LESS(GSW(1703), 18)
+    SET_VALUE(GSW(1703), 18)
     ELSE
         SET_VALUE(GSWF_TOU_13_DUCT_EXIT_REOPENED, 1)
     END_IF
@@ -126,7 +126,7 @@ static EVT_BEGIN(evt_nusumi)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_30_03_EAVESDROPPING)
+    SET_VALUE(GSW(1703), 17)
     RETURN
 EVT_END()
 
@@ -149,7 +149,7 @@ static EVT_BEGIN(evt_first)
     CALL(evt_msg_print_party, STRING("stg3_tou_455"))
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_30_02_AIR_DUCT_1ST_TIME)
+    SET_VALUE(GSW(1703), 16)
     RETURN
 EVT_END()
 
@@ -159,6 +159,49 @@ EVT_END()
  * and the entry scenes by story progress.
  */
 EVT_BEGIN(tou_13_init_evt)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SWITCH(GSW(1703))
+    CASE_BETWEEN(2, 11)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU7"))
+    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
+    CASE_GREATER_OR_EQUAL(21)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU7"))
+    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
+    CASE_DEFAULT
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU7"))
+    CALL(evt_snd_set_rev_mode, 2)
+    END_SWITCH
+    SET_VALUE(LW(0), PTR(bero_data))
+    CALL(evt_bero_get_info)
+    CALL_CHILD(evt_bero_info_run)
+    SWITCH(GSW(1703))
+    CASE_LESS(18)
+    SET_VALUE(LF(0), 0)
+    CASE_LESS(28)
+    SET_VALUE(LF(0), 1)
+    CASE_DEFAULT
+    IF_INT_EQUAL(GSWF_TOU_13_DUCT_EXIT_REOPENED, 0)
+    SET_VALUE(LF(0), 0)
+    ELSE
+    SET_VALUE(LF(0), 1)
+    END_IF
+    END_SWITCH
+    IF_INT_EQUAL(LF(0), 0)
+    CALL(evt_run_case_evt, CASE_HAMMER_2, 1, STRING("deguti"), 0, PTR(evt_dakuto), 0)
+    SET_VALUE(LW(0), 1)
+    CALL_CHILD(bero_case_switch_off)
+    ELSE
+    CALL(evt_hitobj_onoff, STRING("deguti"), 1, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("s_deguti"), MAP_OBJ_FLAG_HIDDEN)
+    END_IF
+    IF_INT_LESS(GSW(1703), 17)
+    SPAWN_EVENT(evt_nusumi)
+    END_IF
+    IF_INT_LESS(GSW(1703), 16)
+#else
     SWITCH(GSW_STORY_PROGRESS)
         CASE_BETWEEN(STG3_00_WELCOME_TO_GLITZVILLE, STG3_12_THE_MINI_YOSHI_EGG)
             CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
@@ -208,6 +251,7 @@ EVT_BEGIN(tou_13_init_evt)
         SPAWN_EVENT(evt_nusumi)
     END_IF
     IF_INT_LESS(GSW_STORY_PROGRESS, STG3_30_02_AIR_DUCT_1ST_TIME)
+#endif
         SPAWN_EVENT(evt_first)
     END_IF
     RETURN

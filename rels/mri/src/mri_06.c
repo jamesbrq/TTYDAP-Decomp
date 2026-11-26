@@ -63,8 +63,8 @@ EvtWord mri_06_init_evt[207];
  * once Mario has left the tree after the Puni praise he stands on the east side.
  */
 static EVT_BEGIN(rival_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG2_26_PRAISE_FROM_THE_PUNI)
+    SWITCH(GSW(1713))
+    CASE_GREATER_OR_EQUAL(17)
             IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
                 CALL(evt_npc_set_position, STRING("me"), 390, 0, 15)
                 CALL(evt_npc_set_ry_lr, STRING("me"), 0)
@@ -75,8 +75,8 @@ EVT_END()
 
 /** Talk script of the rival Puni: one line until the end of the game's last battle, another after it. */
 static EVT_BEGIN(rival_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
+    SWITCH(GSW(1708))
+    CASE_LESS_OR_EQUAL(18)
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_021"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_021_1"), 0, STRING("me"))
@@ -89,8 +89,8 @@ EVT_END()
  * and Mario has left the tree (GSWF_MRI_LEFT_AFTER_BOSS_BATTLE), moves it to (390, 0, -35) and sets its facing.
  */
 static EVT_BEGIN(puni_6_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG2_26_PRAISE_FROM_THE_PUNI)
+    SWITCH(GSW(1713))
+    CASE_GREATER_OR_EQUAL(17)
             IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
                 CALL(evt_npc_set_position, STRING("me"), 390, 0, -35)
                 CALL(evt_npc_set_ry_lr, STRING("me"), 0)
@@ -101,8 +101,8 @@ EVT_END()
 
 /** Talk script of villager Puni 6: one line until the chapter 8 finale is over and another after it. */
 static EVT_BEGIN(puni_6_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
+    SWITCH(GSW(1708))
+    CASE_LESS_OR_EQUAL(18)
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_022"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_022_1"), 0, STRING("me"))
@@ -115,8 +115,8 @@ EVT_END()
  * and Mario has left the tree (GSWF_MRI_LEFT_AFTER_BOSS_BATTLE), moves it to (-350, -310, 100).
  */
 static EVT_BEGIN(puni_7_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG2_26_PRAISE_FROM_THE_PUNI)
+    SWITCH(GSW(1713))
+    CASE_GREATER_OR_EQUAL(17)
             IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
                 CALL(evt_npc_set_position, STRING("me"), -350, -310, 100)
                 CALL(evt_npc_set_ry, STRING("me"), 90)
@@ -127,8 +127,8 @@ EVT_END()
 
 /** Talk script of villager Puni 7: one line until the chapter 8 finale is over and another after it. */
 static EVT_BEGIN(puni_7_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
+    SWITCH(GSW(1708))
+    CASE_LESS_OR_EQUAL(18)
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_023"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_023_1"), 0, STRING("me"))
@@ -141,8 +141,8 @@ EVT_END()
  * and Mario has left the tree (GSWF_MRI_LEFT_AFTER_BOSS_BATTLE), moves it to (-380, 0, 10).
  */
 static EVT_BEGIN(puni_8_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG2_26_PRAISE_FROM_THE_PUNI)
+    SWITCH(GSW(1713))
+    CASE_GREATER_OR_EQUAL(17)
             IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
                 CALL(evt_npc_set_position, STRING("me"), -380, 0, 10)
             END_IF
@@ -152,8 +152,8 @@ EVT_END()
 
 /** Talk script of villager Puni 8: one line until the chapter 8 finale is over and another after it. */
 static EVT_BEGIN(puni_8_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
+    SWITCH(GSW(1708))
+    CASE_LESS_OR_EQUAL(18)
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_024"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_024_1"), 0, STRING("me"))
@@ -166,8 +166,8 @@ EVT_END()
  * and Mario has left the tree (GSWF_MRI_LEFT_AFTER_BOSS_BATTLE), moves it to (330, -310, 45) and sets its facing.
  */
 static EVT_BEGIN(puni_9_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG2_26_PRAISE_FROM_THE_PUNI)
+    SWITCH(GSW(1713))
+    CASE_GREATER_OR_EQUAL(17)
             IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
                 CALL(evt_npc_set_position, STRING("me"), 330, -310, 45)
                 CALL(evt_npc_set_ry_lr, STRING("me"), 0)
@@ -178,8 +178,8 @@ EVT_END()
 
 /** Talk script of villager Puni 9: one line until the chapter 8 finale is over and another after it. */
 static EVT_BEGIN(puni_9_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
+    SWITCH(GSW(1708))
+    CASE_LESS_OR_EQUAL(18)
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_025"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_025_1"), 0, STRING("me"))
@@ -192,8 +192,8 @@ EVT_END()
  * and Mario has left the tree (GSWF_MRI_LEFT_AFTER_BOSS_BATTLE), moves it to (-120, -310, 50).
  */
 static EVT_BEGIN(puni_10_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG2_26_PRAISE_FROM_THE_PUNI)
+    SWITCH(GSW(1713))
+    CASE_GREATER_OR_EQUAL(17)
             IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
                 CALL(evt_npc_set_position, STRING("me"), -120, -310, 50)
             END_IF
@@ -214,8 +214,8 @@ EVT_END()
 
 /** Talk script of villager Puni 10: one line until the chapter 8 finale is over and another after it. */
 static EVT_BEGIN(puni_10_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
+    SWITCH(GSW(1708))
+    CASE_LESS_OR_EQUAL(18)
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_026"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_026_1"), 0, STRING("me"))
@@ -228,8 +228,8 @@ EVT_END()
  * and Mario has left the tree (GSWF_MRI_LEFT_AFTER_BOSS_BATTLE), moves it to (-190, -310, 125).
  */
 static EVT_BEGIN(puni_11_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG2_26_PRAISE_FROM_THE_PUNI)
+    SWITCH(GSW(1713))
+    CASE_GREATER_OR_EQUAL(17)
             IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
                 CALL(evt_npc_set_position, STRING("me"), -190, -310, 125)
             END_IF
@@ -250,8 +250,8 @@ EVT_END()
 
 /** Talk script of villager Puni 11: one line until the chapter 8 finale is over and another after it. */
 static EVT_BEGIN(puni_11_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
+    SWITCH(GSW(1708))
+    CASE_LESS_OR_EQUAL(18)
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_027"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_027_1"), 0, STRING("me"))
@@ -678,7 +678,7 @@ static EVT_BEGIN(apper_toge)
     CALL(evt_puni_set_position, 1, LW(0), LW(1), LW(2))
     CALL(evt_puni_set_mode, 1, PUNI_MODE_JOIN)
     CALL(evt_puni_flag_onoff, 1, 1, PUNI_FLAG_SCRIPT_CONTROL)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_17_BUBBLES)
+    SET_VALUE(GSWF(6023), 1)
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
     RETURN
@@ -725,13 +725,13 @@ EVT_BEGIN(mri_06_init_evt)
     SPAWN_EVENT(mri_countdown)
     SET_VALUE(LW(0), PTR(ueki_access_data))
     CALL_CHILD(evt_sub_kusa_access_entry)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_23_TIME_BOMB_ACTIVATED, STG2_23_01_X_NAUT_BATTLE)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI9"))
-        CASE_DEFAULT
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI1"))
+    SWITCH(GSW(1713))
+    CASE_BETWEEN(8, 9)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI9"))
+    CASE_DEFAULT
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI1"))
     END_SWITCH
     CALL(evt_mobj_save_blk, STRING("mobj_save"), -250, -249, -100, PTR(mri_puni_save), 0)
     CALL(evt_map_playanim, STRING("mizu_01"), MAP_ANIM_PLAY_LOOP, 0)
@@ -741,12 +741,12 @@ EVT_BEGIN(mri_06_init_evt)
     CALL(evt_npc_change_fbat_mode, FBAT_MODE_FIELD)
     SPAWN_EVENT(door_switch_init)
     SPAWN_EVENT(puni_lose)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_16_THE_PUNI_ELDERS_POWERS)
-        SPAWN_EVENT(apper_toge)
+    IF_INT_EQUAL(GSWF(6023), 0)
+    SPAWN_EVENT(apper_toge)
     END_IF
     SPAWN_EVENT(puni_piders_check)
     CALL(evt_mobj_badgeblk, STRING("mobj_badge_gat"), -150, 85, -138, ITEM_DAMAGE_DODGE_P, 0, GSWF_MRI_06_DAMAGE_DODGE_P_BADGE_BLOCK, 1)
-    CALL(evt_mobj_brick, STRING("mobj_hidden1"), -150, 0, -138, ITEM_COIN, MOBJ_BRICK_HIDDEN_ITEM, 0, LSWF_MRI_06_HIDDEN_COIN_BRICK)
+    CALL(evt_mobj_brick, STRING("mobj_hidden1"), -150, 0, -138, ITEM_COIN, MOBJ_BRICK_HIDDEN_ITEM, 0, GSWF(6104))
     IF_INT_EQUAL(GSWF_MRI_06_FAKE_WALL_BLOWN_AWAY, 0)
         CALL(evt_cloud_init)
         CALL(evt_cloud_ent, 0, STRING("S_nisekabe"), STRING("A_nisekabe"), PTR(cloud_wind_event))

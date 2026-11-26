@@ -37,7 +37,7 @@ EvtWord dou_00_init_evt[61];
  * arrival cutscene totsunyu_event; leaves LW(0) = 0.
  */
 static EVT_BEGIN(bero_in_event)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_19_GEMS_AND_JINGLES)
+    IF_INT_EQUAL(GSW(1717), 1)
         CALL_CHILD(totsunyu_event)
     END_IF
     SET_VALUE(LW(0), 0)
@@ -114,7 +114,7 @@ static EVT_BEGIN(totsunyu_event)
     CALL(evt_msg_print, 0, STRING("stg5_dou_00"), 0, 0)
     SPAWN_EVENT(back_light)
     WAIT_MS(200)
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_19_01_ENTERING_THE_GROTTO)
+    SET_VALUE(GSW(1717), 2)
     CALL(evt_mario_key_onoff, 1)
     BEGIN_INLINE_EVENT
         CALL(evt_telop_entry, 10)

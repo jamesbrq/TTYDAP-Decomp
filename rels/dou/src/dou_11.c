@@ -234,11 +234,11 @@ static s16 suifu_run_animtbl[] = {
  * (825, 100, -125), facing east at STG5_34_KICKED_OFF.
  */
 static EVT_BEGIN(suifu_c_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_30_SHIPWRECKED_SAILORS, STG5_35_ESCAPE_ROUTE)
-            CALL(evt_npc_set_position, STRING("me"), 825, 100, -125)
+    SWITCH(GSW(1717))
+    CASE_BETWEEN(7, 12)
+    CALL(evt_npc_set_position, STRING("me"), 825, 100, -125)
     END_SWITCH
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_34_KICKED_OFF)
+    IF_INT_EQUAL(GSW(1717), 11)
         CALL(evt_npc_set_ry, STRING("me"), 90)
     END_IF
     RETURN
@@ -249,10 +249,10 @@ EVT_END()
  * stg5_dou_17_09 at STG5_35_ESCAPE_ROUTE.
  */
 static EVT_BEGIN(suifu_c_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_30_SHIPWRECKED_SAILORS, STG5_34_KICKED_OFF)
-            CALL(evt_msg_print, 0, STRING("stg5_dou_16_09"), 0, STRING("me"))
-        CASE_EQUAL(STG5_35_ESCAPE_ROUTE)
+    SWITCH(GSW(1717))
+    CASE_BETWEEN(7, 11)
+    CALL(evt_msg_print, 0, STRING("stg5_dou_16_09"), 0, STRING("me"))
+    CASE_EQUAL(12)
             CALL(evt_msg_print, 0, STRING("stg5_dou_17_09"), 0, STRING("me"))
     END_SWITCH
     RETURN
@@ -263,11 +263,11 @@ EVT_END()
  * (775, 50, 50), facing east at STG5_34_KICKED_OFF.
  */
 static EVT_BEGIN(suifu_d_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_30_SHIPWRECKED_SAILORS, STG5_35_ESCAPE_ROUTE)
-            CALL(evt_npc_set_position, STRING("me"), 775, 50, 50)
+    SWITCH(GSW(1717))
+    CASE_BETWEEN(7, 12)
+    CALL(evt_npc_set_position, STRING("me"), 775, 50, 50)
     END_SWITCH
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_34_KICKED_OFF)
+    IF_INT_EQUAL(GSW(1717), 11)
         CALL(evt_npc_set_ry, STRING("me"), 90)
     END_IF
     RETURN
@@ -278,10 +278,10 @@ EVT_END()
  * stg5_dou_17_07 at STG5_35_ESCAPE_ROUTE.
  */
 static EVT_BEGIN(suifu_d_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_30_SHIPWRECKED_SAILORS, STG5_34_KICKED_OFF)
-            CALL(evt_msg_print, 0, STRING("stg5_dou_16_07"), 0, STRING("me"))
-        CASE_EQUAL(STG5_35_ESCAPE_ROUTE)
+    SWITCH(GSW(1717))
+    CASE_BETWEEN(7, 11)
+    CALL(evt_msg_print, 0, STRING("stg5_dou_16_07"), 0, STRING("me"))
+    CASE_EQUAL(12)
             CALL(evt_msg_print, 0, STRING("stg5_dou_17_07"), 0, STRING("me"))
     END_SWITCH
     RETURN
@@ -293,6 +293,21 @@ EVT_END()
  * 113) in the US and PAL releases and at (750, 50, -25) in the earlier ones, facing east at STG5_34_KICKED_OFF.
  */
 static EVT_BEGIN(suifu_e_init)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SWITCH(GSW(1717))
+    CASE_BETWEEN(7, 12)
+#if VERSION >= VERSION_US
+#if VERSION >= VERSION_DEMO_EU
+CALL(evt_npc_set_position, STRING("水夫E"), 736, 50, 113)
+#else
+CALL(evt_npc_set_position, STRING("me"), 736, 50, 113)
+#endif
+#else
+CALL(evt_npc_set_position, STRING("me"), 750, 50, -25)
+#endif
+    END_SWITCH
+    IF_INT_EQUAL(GSW(1717), 11)
+#else
     SWITCH(GSW_STORY_PROGRESS)
         CASE_BETWEEN(STG5_30_SHIPWRECKED_SAILORS, STG5_35_ESCAPE_ROUTE)
 #if VERSION >= VERSION_US
@@ -306,6 +321,7 @@ static EVT_BEGIN(suifu_e_init)
 #endif
     END_SWITCH
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_34_KICKED_OFF)
+#endif
         CALL(evt_npc_set_ry, STRING("me"), 90)
     END_IF
     RETURN
@@ -316,10 +332,10 @@ EVT_END()
  * stg5_dou_17_08 at STG5_35_ESCAPE_ROUTE.
  */
 static EVT_BEGIN(suifu_e_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_30_SHIPWRECKED_SAILORS, STG5_34_KICKED_OFF)
-            CALL(evt_msg_print, 0, STRING("stg5_dou_16_08"), 0, STRING("me"))
-        CASE_EQUAL(STG5_35_ESCAPE_ROUTE)
+    SWITCH(GSW(1717))
+    CASE_BETWEEN(7, 11)
+    CALL(evt_msg_print, 0, STRING("stg5_dou_16_08"), 0, STRING("me"))
+    CASE_EQUAL(12)
             CALL(evt_msg_print, 0, STRING("stg5_dou_17_08"), 0, STRING("me"))
     END_SWITCH
     RETURN
@@ -330,8 +346,8 @@ EVT_END()
  * 50, 0).
  */
 static EVT_BEGIN(mony_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_30_SHIPWRECKED_SAILORS, STG5_35_ESCAPE_ROUTE)
+    SWITCH(GSW(1717))
+    CASE_BETWEEN(7, 12)
             CALL(evt_npc_set_position, STRING("me"), 700, 50, 0)
     END_SWITCH
     RETURN
@@ -343,12 +359,12 @@ EVT_END()
  * and 17_11 at STG5_35_ESCAPE_ROUTE.
  */
 static EVT_BEGIN(mony_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_30_SHIPWRECKED_SAILORS, STG5_34_KICKED_OFF)
-            CALL(evt_msg_print, 0, STRING("stg5_dou_16_10"), 0, STRING("モニー"))
-            CALL(evt_set_dir_to_target, STRING("ピートン"), STRING("モニー"))
-            CALL(evt_msg_print, 0, STRING("stg5_dou_16_11"), 0, STRING("ピートン"))
-        CASE_EQUAL(STG5_35_ESCAPE_ROUTE)
+    SWITCH(GSW(1717))
+    CASE_BETWEEN(7, 11)
+    CALL(evt_msg_print, 0, STRING("stg5_dou_16_10"), 0, STRING("モニー"))
+    CALL(evt_set_dir_to_target, STRING("ピートン"), STRING("モニー"))
+    CALL(evt_msg_print, 0, STRING("stg5_dou_16_11"), 0, STRING("ピートン"))
+    CASE_EQUAL(12)
             CALL(evt_msg_print, 0, STRING("stg5_dou_17_10"), 0, STRING("モニー"))
             CALL(evt_set_dir_to_target, STRING("ピートン"), STRING("モニー"))
             CALL(evt_msg_print, 0, STRING("stg5_dou_17_11"), 0, STRING("ピートン"))
@@ -361,8 +377,8 @@ EVT_END()
  * 50, 0).
  */
 static EVT_BEGIN(peton_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_30_SHIPWRECKED_SAILORS, STG5_35_ESCAPE_ROUTE)
+    SWITCH(GSW(1717))
+    CASE_BETWEEN(7, 12)
             CALL(evt_npc_set_position, STRING("me"), 750, 50, 0)
     END_SWITCH
     RETURN
@@ -374,15 +390,15 @@ EVT_END()
  * and 17_11 at STG5_35_ESCAPE_ROUTE.
  */
 static EVT_BEGIN(peton_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_30_SHIPWRECKED_SAILORS, STG5_34_KICKED_OFF)
-            CALL(evt_set_dir_to_target, STRING("モニー"), STRING("mario"))
-            WAIT_MS(300)
-            CALL(evt_msg_print, 0, STRING("stg5_dou_16_10"), 0, STRING("モニー"))
-            CALL(evt_set_dir_to_target, STRING("ピートン"), STRING("モニー"))
-            WAIT_MS(300)
-            CALL(evt_msg_print, 0, STRING("stg5_dou_16_11"), 0, STRING("ピートン"))
-        CASE_EQUAL(STG5_35_ESCAPE_ROUTE)
+    SWITCH(GSW(1717))
+    CASE_BETWEEN(7, 11)
+    CALL(evt_set_dir_to_target, STRING("モニー"), STRING("mario"))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg5_dou_16_10"), 0, STRING("モニー"))
+    CALL(evt_set_dir_to_target, STRING("ピートン"), STRING("モニー"))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg5_dou_16_11"), 0, STRING("ピートン"))
+    CASE_EQUAL(12)
             CALL(evt_set_dir_to_target, STRING("モニー"), STRING("mario"))
             WAIT_MS(300)
             CALL(evt_msg_print, 0, STRING("stg5_dou_17_10"), 0, STRING("モニー"))
@@ -780,7 +796,7 @@ static EVT_BEGIN(watarikiri_suifu_init)
         CALL(evt_nannpc_set_position, LW(0), LW(1), LW(2), LW(3))
         CALL(evt_nannpc_flag_onoff, LW(0), 0, 4)
         CALL(evt_nannpc_set_size, LW(0), 30, 8)
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_34_KICKED_OFF)
+        IF_INT_EQUAL(GSW(1717), 11)
             SET_VALUE(LW(4), 90)
         END_IF
         CALL(evt_nannpc_set_dir, LW(0), LW(4))
@@ -1629,7 +1645,7 @@ static EVT_BEGIN(suifu_orei)
     CALL(evt_npc_change_interrupt, STRING("モニー"), 6, PTR(mony_talk))
     CALL(evt_npc_flag_onoff, 0, STRING("ピートン"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_WALL_COLLISION)
     CALL(evt_npc_change_interrupt, STRING("ピートン"), 6, PTR(peton_talk))
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_30_SHIPWRECKED_SAILORS)
+    SET_VALUE(GSW(1717), 7)
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
     RETURN
@@ -1668,7 +1684,7 @@ static EVT_BEGIN(escapeway_event)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     WAIT_MS(1000)
     CALL(evt_msg_print, 0, STRING("stg5_dou_17_06"), 0, STRING("水夫E"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_35_ESCAPE_ROUTE)
+    SET_VALUE(GSW(1717), 12)
     CALL(evt_mario_key_onoff, 1)
     RETURN
 EVT_END()
@@ -1764,7 +1780,7 @@ static EVT_BEGIN(bombwall_bomb)
     SET_VALUE(LW(0), STRING("n_bero"))
     CALL_CHILD(bero_case_switch_on)
     CALL(evt_hitobj_attr_onoff, 1, 1, STRING("n_bero"), HIT_ATTR_NPC_ONLY)
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_36_HOLE_IN_THE_WALL)
+    SET_VALUE(GSW(1717), 13)
     WAIT_FRAMES(2)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_exit_case_evt)
@@ -1782,14 +1798,14 @@ static EVT_BEGIN(bombwall_init)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ana_before1"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_hibiato"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_hibimae"), MAP_OBJ_FLAG_HIDDEN)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG5_33_CORTEZ_AND_THE_TREASURE)
+    SWITCH(GSW(1717)) // AP: the mod's chapter-5 progress byte (vanilla: GSW_STORY_PROGRESS, the cases STG5_33 / STG5_34..35 / STG5_36)
+        CASE_LESS_OR_EQUAL(10)
             CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_hibimae"), MAP_OBJ_FLAG_HIDDEN)
             CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ana_before"), MAP_OBJ_FLAG_HIDDEN)
             SET_VALUE(LW(0), STRING("n_bero"))
             CALL_CHILD(bero_case_switch_off)
             CALL(evt_hitobj_attr_onoff, 1, 0, STRING("n_bero"), HIT_ATTR_NPC_ONLY)
-        CASE_BETWEEN(STG5_34_KICKED_OFF, STG5_35_ESCAPE_ROUTE)
+        CASE_BETWEEN(11, 12)
             CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_hibiato"), MAP_OBJ_FLAG_HIDDEN)
             CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ana_before"), MAP_OBJ_FLAG_HIDDEN)
             CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ana_before1"), MAP_OBJ_FLAG_HIDDEN)
@@ -1798,7 +1814,7 @@ static EVT_BEGIN(bombwall_init)
             CALL(evt_hitobj_attr_onoff, 1, 0, STRING("n_bero"), HIT_ATTR_NPC_ONLY)
             CALL(evt_paper_entry, STRING("OFF_d_bom_ver2"))
             CALL(evt_run_case_evt, CASE_BOBBERY, 1, STRING("n_bero"), 0, PTR(bombwall_bomb), 0)
-        CASE_GREATER_OR_EQUAL(STG5_36_HOLE_IN_THE_WALL)
+        CASE_GREATER_OR_EQUAL(13)
             CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_hibiato"), MAP_OBJ_FLAG_HIDDEN)
             CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ana_after"), MAP_OBJ_FLAG_HIDDEN)
             SET_VALUE(LW(0), STRING("n_bero"))
@@ -2845,6 +2861,95 @@ EVT_BEGIN(dou_11_init_evt)
     // The bombable wall is set up; at the wave-dodging step the stranded sailors cutscenes are prepared, and at
     // the kicked-off step the escape-route scene starts.
     SPAWN_EVENT(bombwall_init)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SWITCH(GSW(1717))
+    CASE_EQUAL(6)
+    IF_INT_EQUAL(GSWF_DOU_11_SAILORS_SHOUT_SEEN, 0)
+    SPAWN_EVENT(torinoko_suifu)
+    END_IF
+    IF_INT_EQUAL(GSWF_DOU_11_SAILORS_CROSSED, 0)
+    SPAWN_EVENT(torinoko_suifu_init)
+    SPAWN_EVENT(torinoko_suifu_sakebu)
+    END_IF
+    CASE_EQUAL(1)
+    SPAWN_EVENT(escapeway_event)
+    END_SWITCH
+    IF_INT_EQUAL(GSWF_DOU_11_SAILORS_CROSSED, 1)
+    CALL(evt_hitobj_onoff, STRING("fune_atari"), 1, 0)
+    END_IF
+    IF_INT_EQUAL(GSW(1717), 6)
+    IF_INT_EQUAL(GSWF_DOU_11_SAILORS_CROSSED, 1)
+    SPAWN_EVENT(watarikiri_suifu_init)
+    CALL(evt_npc_set_position, STRING("モニー"), 681, 50, -75)
+    CALL(evt_npc_set_ry_lr, STRING("モニー"), 1)
+    CALL(evt_npc_set_position, STRING("ピートン"), 714, 50, -78)
+    CALL(evt_npc_set_ry_lr, STRING("ピートン"), 1)
+    SET_VALUE(GW(10), 0)
+    SPAWN_EVENT(suifu_orei)
+    END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 7)
+    IF_INT_LESS_OR_EQUAL(GSW(1717), 12)
+    SPAWN_EVENT(watarikiri_suifu_init)
+    END_IF
+    END_IF
+    CALL(evt_mobj_switch_blue, 2, STRING("mobj01"), -220, 120, -450, PTR(ukishima_switch1_evt), GSWF_DOU_11_SWITCH_1_PRESSED)
+    CALL(evt_mobj_switch_blue, 2, STRING("mobj02"), 80, 120, -450, PTR(ukishima_switch2_evt), GSWF_DOU_11_SWITCH_2_PRESSED)
+    SPAWN_EVENT(ukishima_init1)
+    SPAWN_EVENT(ukishima_init2)
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 10)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_taru_n03"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_taru_n03"), 1, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_taru_n04"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_taru_n04"), 1, 0)
+    END_IF
+    SPAWN_EVENT(haikei_funeyure)
+    CALL(evt_map_entry_airport_harbor, 0, STRING("S_hikou"), STRING("A_hikou"))
+    IF_INT_LESS(GSW(1717), 7)
+    CALL(evt_hit_damage_return_set, PTR(hitDmgRetPoints_1st))
+    ELSE
+    CALL(evt_hit_damage_return_set, PTR(hitDmgRetPoints))
+    END_IF
+    CALL_CHILD(evt_gazigazi_entry)
+    SET_VALUE(LW(0), STRING("s11fune1"))
+    SET_VALUE(LW(1), 0)
+    SPAWN_EVENT_GET_ID(PTR(dou_puka_event_main0), LW(10))
+    SET_VALUE(LW(0), STRING("S_taru01"))
+    SET_VALUE(LW(1), 0)
+    SPAWN_EVENT_GET_ID(PTR(dou_puka_event_main10), LW(10))
+    SET_VALUE(LW(0), STRING("S_taru02"))
+    SET_VALUE(LW(1), 0)
+    SPAWN_EVENT_GET_ID(PTR(dou_puka_event_main11), LW(10))
+    SET_VALUE(LW(0), STRING("S_taru03"))
+    SET_VALUE(LW(1), 0)
+    SPAWN_EVENT_GET_ID(PTR(dou_puka_event_main12), LW(10))
+    SET_VALUE(LW(0), STRING("S_taru04"))
+    SET_VALUE(LW(1), 0)
+    SPAWN_EVENT_GET_ID(PTR(dou_puka_event_main13), LW(10))
+    SET_VALUE(LW(0), STRING("S_bin01"))
+    SET_VALUE(LW(1), 0)
+    SPAWN_EVENT_GET_ID(PTR(dou_puka_event_main14), LW(10))
+    SET_VALUE(LW(0), STRING("S_bin02"))
+    SET_VALUE(LW(1), 0)
+    SPAWN_EVENT_GET_ID(PTR(dou_puka_event_main15), LW(10))
+    SET_VALUE(LW(0), STRING("S_bin03"))
+    SET_VALUE(LW(1), 0)
+    SPAWN_EVENT_GET_ID(PTR(dou_puka_event_main16), LW(10))
+    SET_VALUE(LW(0), STRING("S_bin04"))
+    SET_VALUE(LW(1), 0)
+    SPAWN_EVENT_GET_ID(PTR(dou_puka_event_main17), LW(10))
+    SET_VALUE(LW(0), GSWF_DOU_11_SWITCH_1_PRESSED)
+    ADD(LW(0), GSWF_DOU_11_SWITCH_2_PRESSED)
+    IF_INT_GREATER_OR_EQUAL(LW(0), 1)
+    SPAWN_EVENT(pukapuka_watari_init01)
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(LW(0), 2)
+    SPAWN_EVENT(pukapuka_watari_init02)
+    END_IF
+    CALL(evt_map_entry_airport_harbor, 1, STRING("S_Ship_Change_01"), STRING("Ship_Change_01"))
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 14)
+    IF_INT_LESS(GSW(1717), 15)
+#else
     SWITCH(GSW_STORY_PROGRESS)
         CASE_EQUAL(STG5_29_WAVE_DODGING)
             IF_INT_EQUAL(GSWF_DOU_11_SAILORS_SHOUT_SEEN, 0)
@@ -2957,6 +3062,7 @@ EVT_BEGIN(dou_11_init_evt)
     CALL(evt_map_entry_airport_harbor, 1, STRING("S_Ship_Change_01"), STRING("Ship_Change_01"))
     IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG5_40_TRUE_IDENTITY)
         IF_INT_LESS(GSW_STORY_PROGRESS, STG5_41_RETURN_TO_THE_GROTTO)
+#endif
             SPAWN_EVENT(dai3_shurai_after)
         END_IF
     END_IF

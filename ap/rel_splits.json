@@ -1,0 +1,100 @@
+{
+ "gor": {
+  "name": "gor2",
+  "module_id": 30,
+  "maps": [
+   "gor_02",
+   "gor_03"
+  ],
+  "define": "AP_GOR2",
+  "prolog": "gor",
+  "moved": [
+   "gor_02",
+   "gor_03",
+   "gor_irai",
+   "event/evt_yuuranking",
+   "event/evt_goryuugijo"
+  ],
+  "kept": [
+   "gor_00",
+   "gor_01",
+   "gor_04",
+   "gor_10",
+   "gor_11",
+   "gor_12",
+   "event/evt_lect_gor",
+   "event/evt_keijiban"
+  ],
+  "ap_sources": [
+   "gor_ap.cpp"
+  ]
+ },
+ "mri": {
+  "name": "mri2",
+  "module_id": 31,
+  "maps": [
+   "mri_00",
+   "mri_01",
+   "mri_08",
+   "mri_09",
+   "mri_10"
+  ],
+  "define": "AP_MRI2",
+  "prolog": "mri",
+  "moved": [
+   "mri_00",
+   "mri_01",
+   "mri_08",
+   "mri_09",
+   "mri_10",
+   "event/evt_lect_mri"
+  ],
+  "kept": [
+   "mri_03",
+   "mri_04",
+   "mri_05",
+   "mri_06",
+   "mri_07",
+   "mri_11",
+   "mri_12",
+   "mri_13",
+   "mri_14",
+   "mri_15",
+   "mri_16",
+   "mri_17",
+   "mri_18",
+   "mri_19",
+   "mri_20"
+  ],
+  "ap_sources": [
+   "mri_ap.cpp"
+  ]
+ },
+ "tou": {
+  "name": "tou3",
+  "module_id": 32,
+  "maps": [
+   "tou_01"
+  ],
+  "define": "AP_TOU3",
+  "prolog": "tou",
+  "moved": [
+   "tou_01",
+   "event/evt_lect_tou"
+  ],
+  "kept": [
+   "tou_00",
+   "tou_02",
+   "tou_04",
+   "tou_05",
+   "tou_09",
+   "tou_11",
+   "tou_12",
+   "tou_13",
+   "tou_20"
+  ],
+  "ap_sources": [
+   "tou_ap.cpp"
+  ]
+ }
+}

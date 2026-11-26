@@ -183,7 +183,7 @@ static EVT_BEGIN(kpa_00_fly_evt)
 
     // The story advances to Bowser's castle interior; the music fades, the screen closes to a spot, and the
     // player is offered a save.
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_19_02_BOWSER_CASTLE_INT)
+    SET_VALUE(GSW(1711), 13)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_snd_envoff_f, PSND_FADEOUT, 1000)
     CALL(evt_fade_entry, FADE_OUT_SPOT_3D, 300, 0, 0, 0)
@@ -241,10 +241,10 @@ EVT_BEGIN(kpa_00_init_evt)
     CALL(evt_mario_set_mode, 2)
     CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_KOOPA_KPA1"))
     CALL(evt_npc_setup, PTR(npcEnt))
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG1_19_PEACH_TEC)
-            SPAWN_EVENT(kpa_00_first_evt)
-        CASE_EQUAL(STG1_19_01_BOWSER_BOWSER_CASTLE)
+    SWITCH(GSW(1711))
+    CASE_EQUAL(11)
+    SPAWN_EVENT(kpa_00_first_evt)
+    CASE_EQUAL(12)
             SPAWN_EVENT(kpa_00_fly_evt)
     END_SWITCH
     RETURN

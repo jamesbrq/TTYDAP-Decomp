@@ -13,6 +13,7 @@
 #include "tik.h"
 #include "battle/battle_stage.h"
 #include "driver/npcdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 static USER_FUNC(_wave_offset);
 extern BattleUnitKind unit_boss_gesso;
@@ -233,7 +234,7 @@ static BattleStageData tik_btlstage_data[] = {
 
 static BattleUnitSetup btlparty_tik_tik_gesso[] = {
     {
-        &unit_boss_gesso, // unitKindParams
+        AP_STUB_tik_unit_boss_gesso, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -256,7 +257,7 @@ static BattleGroupSetup btlgrp_tik_tik_gesso = {
 
 static BattleUnitSetup btlparty_tik_tik_01_01_off_1[] = {
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_tik_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -266,7 +267,7 @@ static BattleUnitSetup btlparty_tik_tik_01_01_off_1[] = {
         battle_item_kurikuri, // itemDropTable
     },
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_tik_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -276,7 +277,7 @@ static BattleUnitSetup btlparty_tik_tik_01_01_off_1[] = {
         battle_item_togekuri, // itemDropTable
     },
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_tik_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -309,7 +310,7 @@ static BattleGroupSetup btlgrp_tik_tik_01_01_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_01_02_off_1[] = {
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_tik_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -319,7 +320,7 @@ static BattleUnitSetup btlparty_tik_tik_01_02_off_1[] = {
         battle_item_togekuri, // itemDropTable
     },
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_tik_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -343,7 +344,7 @@ static BattleGroupSetup btlgrp_tik_tik_01_02_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_04_01_off_1[] = {
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tik_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -367,7 +368,7 @@ static BattleGroupSetup btlgrp_tik_tik_04_01_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_04_01_on_1[] = {
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tik_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -391,7 +392,7 @@ static BattleGroupSetup btlgrp_tik_tik_04_01_on_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_04_01_on_2[] = {
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tik_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -401,7 +402,7 @@ static BattleUnitSetup btlparty_tik_tik_04_01_on_2[] = {
         battle_item_hinnya, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tik_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -425,7 +426,7 @@ static BattleGroupSetup btlgrp_tik_tik_04_01_on_2 = {
 
 static BattleUnitSetup btlparty_tik_tik_04_02_off_1[] = {
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tik_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -435,7 +436,7 @@ static BattleUnitSetup btlparty_tik_tik_04_02_off_1[] = {
         battle_item_hinnya, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tik_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -459,7 +460,7 @@ static BattleGroupSetup btlgrp_tik_tik_04_02_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_04_02_on_1[] = {
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tik_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -469,7 +470,7 @@ static BattleUnitSetup btlparty_tik_tik_04_02_on_1[] = {
         battle_item_hinnya, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tik_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -493,7 +494,7 @@ static BattleGroupSetup btlgrp_tik_tik_04_02_on_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_04_02_on_2[] = {
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tik_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -503,7 +504,7 @@ static BattleUnitSetup btlparty_tik_tik_04_02_on_2[] = {
         battle_item_hinnya, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tik_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -513,7 +514,7 @@ static BattleUnitSetup btlparty_tik_tik_04_02_on_2[] = {
         battle_item_hinnya, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tik_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -537,7 +538,7 @@ static BattleGroupSetup btlgrp_tik_tik_04_02_on_2 = {
 
 static BattleUnitSetup btlparty_tik_tik_04_03_off_1[] = {
     {
-        &unit_kamec, // unitKindParams
+        AP_STUB_tik_unit_kamec, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -547,7 +548,7 @@ static BattleUnitSetup btlparty_tik_tik_04_03_off_1[] = {
         battle_item_kamec, // itemDropTable
     },
     {
-        &unit_patapata, // unitKindParams
+        AP_STUB_tik_unit_patapata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -571,7 +572,7 @@ static BattleGroupSetup btlgrp_tik_tik_04_03_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_04_03_off_2[] = {
     {
-        &unit_kamec, // unitKindParams
+        AP_STUB_tik_unit_kamec, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -581,7 +582,7 @@ static BattleUnitSetup btlparty_tik_tik_04_03_off_2[] = {
         battle_item_kamec, // itemDropTable
     },
     {
-        &unit_kamec, // unitKindParams
+        AP_STUB_tik_unit_kamec, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -605,7 +606,7 @@ static BattleGroupSetup btlgrp_tik_tik_04_03_off_2 = {
 
 static BattleUnitSetup btlparty_tik_tik_04_03_off_3[] = {
     {
-        &unit_kamec, // unitKindParams
+        AP_STUB_tik_unit_kamec, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -615,7 +616,7 @@ static BattleUnitSetup btlparty_tik_tik_04_03_off_3[] = {
         battle_item_kamec, // itemDropTable
     },
     {
-        &unit_togenoko, // unitKindParams
+        AP_STUB_tik_unit_togenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -639,7 +640,7 @@ static BattleGroupSetup btlgrp_tik_tik_04_03_off_3 = {
 
 static BattleUnitSetup btlparty_tik_tik_04_04_off_1[] = {
     {
-        &unit_togenoko, // unitKindParams
+        AP_STUB_tik_unit_togenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -649,7 +650,7 @@ static BattleUnitSetup btlparty_tik_tik_04_04_off_1[] = {
         battle_item_togenoko, // itemDropTable
     },
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_tik_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -673,7 +674,7 @@ static BattleGroupSetup btlgrp_tik_tik_04_04_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_04_04_off_2[] = {
     {
-        &unit_togenoko, // unitKindParams
+        AP_STUB_tik_unit_togenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -683,7 +684,7 @@ static BattleUnitSetup btlparty_tik_tik_04_04_off_2[] = {
         battle_item_togenoko, // itemDropTable
     },
     {
-        &unit_togenoko, // unitKindParams
+        AP_STUB_tik_unit_togenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -707,7 +708,7 @@ static BattleGroupSetup btlgrp_tik_tik_04_04_off_2 = {
 
 static BattleUnitSetup btlparty_tik_tik_04_04_off_3[] = {
     {
-        &unit_togenoko, // unitKindParams
+        AP_STUB_tik_unit_togenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -717,7 +718,7 @@ static BattleUnitSetup btlparty_tik_tik_04_04_off_3[] = {
         battle_item_togenoko, // itemDropTable
     },
     {
-        &unit_kamec, // unitKindParams
+        AP_STUB_tik_unit_kamec, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -741,7 +742,7 @@ static BattleGroupSetup btlgrp_tik_tik_04_04_off_3 = {
 
 static BattleUnitSetup btlparty_tik_tik_07_01_off_1[] = {
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -751,7 +752,7 @@ static BattleUnitSetup btlparty_tik_tik_07_01_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -761,7 +762,7 @@ static BattleUnitSetup btlparty_tik_tik_07_01_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -785,7 +786,7 @@ static BattleGroupSetup btlgrp_tik_tik_07_01_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_07_01_off_2[] = {
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -795,7 +796,7 @@ static BattleUnitSetup btlparty_tik_tik_07_01_off_2[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tik_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -819,7 +820,7 @@ static BattleGroupSetup btlgrp_tik_tik_07_01_off_2 = {
 
 static BattleUnitSetup btlparty_tik_tik_07_02_off_1[] = {
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -829,7 +830,7 @@ static BattleUnitSetup btlparty_tik_tik_07_02_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -853,7 +854,7 @@ static BattleGroupSetup btlgrp_tik_tik_07_02_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_07_02_off_2[] = {
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -863,7 +864,7 @@ static BattleUnitSetup btlparty_tik_tik_07_02_off_2[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tik_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -873,7 +874,7 @@ static BattleUnitSetup btlparty_tik_tik_07_02_off_2[] = {
         battle_item_hinnya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -897,7 +898,7 @@ static BattleGroupSetup btlgrp_tik_tik_07_02_off_2 = {
 
 static BattleUnitSetup btlparty_tik_tik_07_03_off_1[] = {
     {
-        &unit_togenoko, // unitKindParams
+        AP_STUB_tik_unit_togenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -907,7 +908,7 @@ static BattleUnitSetup btlparty_tik_tik_07_03_off_1[] = {
         battle_item_togenoko, // itemDropTable
     },
     {
-        &unit_nokonoko, // unitKindParams
+        AP_STUB_tik_unit_nokonoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -931,7 +932,7 @@ static BattleGroupSetup btlgrp_tik_tik_07_03_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_07_03_off_2[] = {
     {
-        &unit_togenoko, // unitKindParams
+        AP_STUB_tik_unit_togenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -941,7 +942,7 @@ static BattleUnitSetup btlparty_tik_tik_07_03_off_2[] = {
         battle_item_togenoko, // itemDropTable
     },
     {
-        &unit_togenoko, // unitKindParams
+        AP_STUB_tik_unit_togenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -965,7 +966,7 @@ static BattleGroupSetup btlgrp_tik_tik_07_03_off_2 = {
 
 static BattleUnitSetup btlparty_tik_tik_07_03_off_3[] = {
     {
-        &unit_togenoko, // unitKindParams
+        AP_STUB_tik_unit_togenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -975,7 +976,7 @@ static BattleUnitSetup btlparty_tik_tik_07_03_off_3[] = {
         battle_item_togenoko, // itemDropTable
     },
     {
-        &unit_hammer_bros, // unitKindParams
+        AP_STUB_tik_unit_hammer_bros, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -999,7 +1000,7 @@ static BattleGroupSetup btlgrp_tik_tik_07_03_off_3 = {
 
 static BattleUnitSetup btlparty_tik_tik_07_04_off_1[] = {
     {
-        &unit_hammer_bros, // unitKindParams
+        AP_STUB_tik_unit_hammer_bros, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1009,7 +1010,7 @@ static BattleUnitSetup btlparty_tik_tik_07_04_off_1[] = {
         battle_item_hammer_bros, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1033,7 +1034,7 @@ static BattleGroupSetup btlgrp_tik_tik_07_04_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_07_04_off_2[] = {
     {
-        &unit_hammer_bros, // unitKindParams
+        AP_STUB_tik_unit_hammer_bros, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1043,7 +1044,7 @@ static BattleUnitSetup btlparty_tik_tik_07_04_off_2[] = {
         battle_item_hammer_bros, // itemDropTable
     },
     {
-        &unit_hammer_bros, // unitKindParams
+        AP_STUB_tik_unit_hammer_bros, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1067,7 +1068,7 @@ static BattleGroupSetup btlgrp_tik_tik_07_04_off_2 = {
 
 static BattleUnitSetup btlparty_tik_tik_07_04_off_3[] = {
     {
-        &unit_hammer_bros, // unitKindParams
+        AP_STUB_tik_unit_hammer_bros, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1077,7 +1078,7 @@ static BattleUnitSetup btlparty_tik_tik_07_04_off_3[] = {
         battle_item_hammer_bros, // itemDropTable
     },
     {
-        &unit_togenoko, // unitKindParams
+        AP_STUB_tik_unit_togenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1101,7 +1102,7 @@ static BattleGroupSetup btlgrp_tik_tik_07_04_off_3 = {
 
 static BattleUnitSetup btlparty_tik_tik_15_01_off_1[] = {
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_tik_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1125,7 +1126,7 @@ static BattleGroupSetup btlgrp_tik_tik_15_01_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_15_02_off_1[] = {
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_tik_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1149,7 +1150,7 @@ static BattleGroupSetup btlgrp_tik_tik_15_02_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_15_03_off_1[] = {
     {
-        &unit_togekuri, // unitKindParams
+        AP_STUB_tik_unit_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1173,7 +1174,7 @@ static BattleGroupSetup btlgrp_tik_tik_15_03_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_15_04_off_1[] = {
     {
-        &unit_hammer_bros, // unitKindParams
+        AP_STUB_tik_unit_hammer_bros, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1183,7 +1184,7 @@ static BattleUnitSetup btlparty_tik_tik_15_04_off_1[] = {
         battle_item_hammer_bros, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_tik_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1207,7 +1208,7 @@ static BattleGroupSetup btlgrp_tik_tik_15_04_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_15_04_off_2[] = {
     {
-        &unit_hammer_bros, // unitKindParams
+        AP_STUB_tik_unit_hammer_bros, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1217,7 +1218,7 @@ static BattleUnitSetup btlparty_tik_tik_15_04_off_2[] = {
         battle_item_hammer_bros, // itemDropTable
     },
     {
-        &unit_hammer_bros, // unitKindParams
+        AP_STUB_tik_unit_hammer_bros, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1241,7 +1242,7 @@ static BattleGroupSetup btlgrp_tik_tik_15_04_off_2 = {
 
 static BattleUnitSetup btlparty_tik_tik_15_04_off_3[] = {
     {
-        &unit_hammer_bros, // unitKindParams
+        AP_STUB_tik_unit_hammer_bros, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1251,7 +1252,7 @@ static BattleUnitSetup btlparty_tik_tik_15_04_off_3[] = {
         battle_item_hammer_bros, // itemDropTable
     },
     {
-        &unit_kamec, // unitKindParams
+        AP_STUB_tik_unit_kamec, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1275,7 +1276,7 @@ static BattleGroupSetup btlgrp_tik_tik_15_04_off_3 = {
 
 static BattleUnitSetup btlparty_tik_tik_15_05_off_1[] = {
     {
-        &unit_kamec, // unitKindParams
+        AP_STUB_tik_unit_kamec, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1285,7 +1286,7 @@ static BattleUnitSetup btlparty_tik_tik_15_05_off_1[] = {
         battle_item_kamec, // itemDropTable
     },
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_tik_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1309,7 +1310,7 @@ static BattleGroupSetup btlgrp_tik_tik_15_05_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_15_05_off_2[] = {
     {
-        &unit_kamec, // unitKindParams
+        AP_STUB_tik_unit_kamec, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1319,7 +1320,7 @@ static BattleUnitSetup btlparty_tik_tik_15_05_off_2[] = {
         battle_item_kamec, // itemDropTable
     },
     {
-        &unit_kamec, // unitKindParams
+        AP_STUB_tik_unit_kamec, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1343,7 +1344,7 @@ static BattleGroupSetup btlgrp_tik_tik_15_05_off_2 = {
 
 static BattleUnitSetup btlparty_tik_tik_15_05_off_3[] = {
     {
-        &unit_kamec, // unitKindParams
+        AP_STUB_tik_unit_kamec, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1353,7 +1354,7 @@ static BattleUnitSetup btlparty_tik_tik_15_05_off_3[] = {
         battle_item_kamec, // itemDropTable
     },
     {
-        &unit_hammer_bros, // unitKindParams
+        AP_STUB_tik_unit_hammer_bros, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1377,7 +1378,7 @@ static BattleGroupSetup btlgrp_tik_tik_15_05_off_3 = {
 
 static BattleUnitSetup btlparty_tik_tik_18_01_off_1[] = {
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1387,7 +1388,7 @@ static BattleUnitSetup btlparty_tik_tik_18_01_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1411,7 +1412,7 @@ static BattleGroupSetup btlgrp_tik_tik_18_01_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_18_01_off_2[] = {
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1421,7 +1422,7 @@ static BattleUnitSetup btlparty_tik_tik_18_01_off_2[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tik_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1431,7 +1432,7 @@ static BattleUnitSetup btlparty_tik_tik_18_01_off_2[] = {
         battle_item_hinnya, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tik_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1455,7 +1456,7 @@ static BattleGroupSetup btlgrp_tik_tik_18_01_off_2 = {
 
 static BattleUnitSetup btlparty_tik_tik_18_02_off_1[] = {
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1465,7 +1466,7 @@ static BattleUnitSetup btlparty_tik_tik_18_02_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1475,7 +1476,7 @@ static BattleUnitSetup btlparty_tik_tik_18_02_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1485,7 +1486,7 @@ static BattleUnitSetup btlparty_tik_tik_18_02_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1509,7 +1510,7 @@ static BattleGroupSetup btlgrp_tik_tik_18_02_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_18_02_off_2[] = {
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1519,7 +1520,7 @@ static BattleUnitSetup btlparty_tik_tik_18_02_off_2[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tik_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1543,7 +1544,7 @@ static BattleGroupSetup btlgrp_tik_tik_18_02_off_2 = {
 
 static BattleUnitSetup btlparty_tik_tik_18_03_off_1[] = {
     {
-        &unit_kamec, // unitKindParams
+        AP_STUB_tik_unit_kamec, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1553,7 +1554,7 @@ static BattleUnitSetup btlparty_tik_tik_18_03_off_1[] = {
         battle_item_kamec, // itemDropTable
     },
     {
-        &unit_patakuri, // unitKindParams
+        AP_STUB_tik_unit_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1577,7 +1578,7 @@ static BattleGroupSetup btlgrp_tik_tik_18_03_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_18_03_off_2[] = {
     {
-        &unit_kamec, // unitKindParams
+        AP_STUB_tik_unit_kamec, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1587,7 +1588,7 @@ static BattleUnitSetup btlparty_tik_tik_18_03_off_2[] = {
         battle_item_kamec, // itemDropTable
     },
     {
-        &unit_kamec, // unitKindParams
+        AP_STUB_tik_unit_kamec, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1611,7 +1612,7 @@ static BattleGroupSetup btlgrp_tik_tik_18_03_off_2 = {
 
 static BattleUnitSetup btlparty_tik_tik_18_03_off_3[] = {
     {
-        &unit_kamec, // unitKindParams
+        AP_STUB_tik_unit_kamec, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1621,7 +1622,7 @@ static BattleUnitSetup btlparty_tik_tik_18_03_off_3[] = {
         battle_item_kamec, // itemDropTable
     },
     {
-        &unit_togenoko, // unitKindParams
+        AP_STUB_tik_unit_togenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1645,7 +1646,7 @@ static BattleGroupSetup btlgrp_tik_tik_18_03_off_3 = {
 
 static BattleUnitSetup btlparty_tik_tik_18_04_off_1[] = {
     {
-        &unit_togenoko, // unitKindParams
+        AP_STUB_tik_unit_togenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1655,7 +1656,7 @@ static BattleUnitSetup btlparty_tik_tik_18_04_off_1[] = {
         battle_item_togenoko, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1679,7 +1680,7 @@ static BattleGroupSetup btlgrp_tik_tik_18_04_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_18_04_off_2[] = {
     {
-        &unit_togenoko, // unitKindParams
+        AP_STUB_tik_unit_togenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1689,7 +1690,7 @@ static BattleUnitSetup btlparty_tik_tik_18_04_off_2[] = {
         battle_item_togenoko, // itemDropTable
     },
     {
-        &unit_togenoko, // unitKindParams
+        AP_STUB_tik_unit_togenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1713,7 +1714,7 @@ static BattleGroupSetup btlgrp_tik_tik_18_04_off_2 = {
 
 static BattleUnitSetup btlparty_tik_tik_18_04_off_3[] = {
     {
-        &unit_togenoko, // unitKindParams
+        AP_STUB_tik_unit_togenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1723,7 +1724,7 @@ static BattleUnitSetup btlparty_tik_tik_18_04_off_3[] = {
         battle_item_togenoko, // itemDropTable
     },
     {
-        &unit_kamec, // unitKindParams
+        AP_STUB_tik_unit_kamec, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1747,7 +1748,7 @@ static BattleGroupSetup btlgrp_tik_tik_18_04_off_3 = {
 
 static BattleUnitSetup btlparty_tik_tik_20_01_off_1[] = {
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1757,7 +1758,7 @@ static BattleUnitSetup btlparty_tik_tik_20_01_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1767,7 +1768,7 @@ static BattleUnitSetup btlparty_tik_tik_20_01_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1777,7 +1778,7 @@ static BattleUnitSetup btlparty_tik_tik_20_01_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1787,7 +1788,7 @@ static BattleUnitSetup btlparty_tik_tik_20_01_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1811,7 +1812,7 @@ static BattleGroupSetup btlgrp_tik_tik_20_01_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_20_02_off_1[] = {
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1821,7 +1822,7 @@ static BattleUnitSetup btlparty_tik_tik_20_02_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1831,7 +1832,7 @@ static BattleUnitSetup btlparty_tik_tik_20_02_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1841,7 +1842,7 @@ static BattleUnitSetup btlparty_tik_tik_20_02_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1865,7 +1866,7 @@ static BattleGroupSetup btlgrp_tik_tik_20_02_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_20_03_off_1[] = {
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1875,7 +1876,7 @@ static BattleUnitSetup btlparty_tik_tik_20_03_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1885,7 +1886,7 @@ static BattleUnitSetup btlparty_tik_tik_20_03_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1909,7 +1910,7 @@ static BattleGroupSetup btlgrp_tik_tik_20_03_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_20_04_off_1[] = {
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1919,7 +1920,7 @@ static BattleUnitSetup btlparty_tik_tik_20_04_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1929,7 +1930,7 @@ static BattleUnitSetup btlparty_tik_tik_20_04_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1939,7 +1940,7 @@ static BattleUnitSetup btlparty_tik_tik_20_04_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1963,7 +1964,7 @@ static BattleGroupSetup btlgrp_tik_tik_20_04_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_20_05_off_1[] = {
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1973,7 +1974,7 @@ static BattleUnitSetup btlparty_tik_tik_20_05_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1983,7 +1984,7 @@ static BattleUnitSetup btlparty_tik_tik_20_05_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1993,7 +1994,7 @@ static BattleUnitSetup btlparty_tik_tik_20_05_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -2003,7 +2004,7 @@ static BattleUnitSetup btlparty_tik_tik_20_05_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -2027,7 +2028,7 @@ static BattleGroupSetup btlgrp_tik_tik_20_05_off_1 = {
 
 static BattleUnitSetup btlparty_tik_tik_20_06_off_1[] = {
     {
-        &unit_hennya, // unitKindParams
+        AP_STUB_tik_unit_hennya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2037,7 +2038,7 @@ static BattleUnitSetup btlparty_tik_tik_20_06_off_1[] = {
         battle_item_hennya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -2047,7 +2048,7 @@ static BattleUnitSetup btlparty_tik_tik_20_06_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -2057,7 +2058,7 @@ static BattleUnitSetup btlparty_tik_tik_20_06_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -2067,7 +2068,7 @@ static BattleUnitSetup btlparty_tik_tik_20_06_off_1[] = {
         battle_item_hannya, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tik_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -2661,3 +2662,45 @@ static EVT_BEGIN(bgset_tik_wave_event)
     GOTO(0)
     RETURN
 EVT_END()
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "tik_ap.h"
+
+static BattleGroupSetup* const ap_groups[] = {
+    &btlgrp_tik_tik_01_02_off_1,
+    &btlgrp_tik_tik_04_01_off_1,
+    &btlgrp_tik_tik_04_01_on_1,
+    &btlgrp_tik_tik_04_01_on_2,
+    &btlgrp_tik_tik_04_02_off_1,
+    &btlgrp_tik_tik_04_02_on_1,
+    &btlgrp_tik_tik_04_02_on_2,
+    &btlgrp_tik_tik_07_01_off_1,
+    &btlgrp_tik_tik_07_01_off_2,
+    &btlgrp_tik_tik_07_02_off_1,
+    &btlgrp_tik_tik_07_02_off_2,
+    &btlgrp_tik_tik_15_01_off_1,
+    &btlgrp_tik_tik_15_02_off_1,
+    &btlgrp_tik_tik_15_03_off_1,
+    &btlgrp_tik_tik_18_01_off_1,
+    &btlgrp_tik_tik_18_01_off_2,
+    &btlgrp_tik_tik_18_02_off_1,
+    &btlgrp_tik_tik_18_02_off_2,
+    &btlgrp_tik_tik_20_01_off_1,
+    &btlgrp_tik_tik_20_02_off_1,
+    &btlgrp_tik_tik_20_03_off_1,
+    &btlgrp_tik_tik_20_04_off_1,
+    &btlgrp_tik_tik_20_05_off_1,
+    &btlgrp_tik_tik_20_06_off_1,
+};
+
+static BattleGroupSetup* const ap_boss_groups[] = {
+    &btlgrp_tik_tik_gesso,
+};
+
+static NpcBattleSelect* const ap_boss_setups[] = {
+    btlgrpsel_tik_btlno_tik_gesso_off,
+};
+
+const ApAreaGroups ap_tik_area_groups = {ap_groups, 437, 460, ap_boss_groups, ap_boss_setups, 19, 19};
+/* AP: end of battle groups */

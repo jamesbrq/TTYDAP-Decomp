@@ -63,10 +63,10 @@ static EvtWord slot01_event[52];
 static EvtWord slot02_event[52];
 static EvtWord slot03_event[52];
 static EvtWord slot_event[66];
-static EvtWord get_blue_jail_key[143];
+static EvtWord get_blue_jail_key[140];
 
 #if VERSION >= VERSION_US
-EvtWord mri_09_init_evt[230];
+EvtWord mri_09_init_evt[140];
 #elif VERSION <= VERSION_DEMO_JP
 EvtWord mri_09_init_evt[216];
 #else
@@ -278,7 +278,7 @@ static EVT_BEGIN(wall_roll)
     CALL(evt_mobj_delete, STRING("slot02"))
     CALL(evt_mobj_delete, STRING("slot03"))
     WAIT_MS(500)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_21_02_MATCHING_THE_PATTERNS)
+    SET_VALUE(GSWF(6024), 1)
 #if VERSION >= VERSION_US
     CALL(evt_party_cloud_lock_animations_on_off, 0, 0)
 #endif
@@ -331,7 +331,7 @@ static KusaAccess ueki_access_data[] = {
  * each hit turns the first panel (GW(0)) by 90 degrees over half a second.
  */
 static EVT_BEGIN(slot00_event)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG2_21_02_MATCHING_THE_PATTERNS)
+    IF_INT_GREATER_OR_EQUAL(GSWF(6024), 1)
         RETURN
     END_IF
     CALL(evt_mobj_hitevt_onoff, STRING("me"), 0)
@@ -356,7 +356,7 @@ EVT_END()
 
 /** Hit script of red switch 1: turns the second panel (GW(1)) by 90 degrees over half a second. */
 static EVT_BEGIN(slot01_event)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG2_21_02_MATCHING_THE_PATTERNS)
+    IF_INT_GREATER_OR_EQUAL(GSWF(6024), 1)
         RETURN
     END_IF
     CALL(evt_mobj_hitevt_onoff, STRING("me"), 0)
@@ -381,7 +381,7 @@ EVT_END()
 
 /** Hit script of red switch 2: turns the third panel (GW(2)) by 90 degrees over half a second. */
 static EVT_BEGIN(slot02_event)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG2_21_02_MATCHING_THE_PATTERNS)
+    IF_INT_GREATER_OR_EQUAL(GSWF(6024), 1)
         RETURN
     END_IF
     CALL(evt_mobj_hitevt_onoff, STRING("me"), 0)
@@ -406,7 +406,7 @@ EVT_END()
 
 /** Hit script of red switch 3: turns the fourth panel (GW(3)) by 90 degrees over half a second. */
 static EVT_BEGIN(slot03_event)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG2_21_02_MATCHING_THE_PATTERNS)
+    IF_INT_GREATER_OR_EQUAL(GSWF(6024), 1)
         RETURN
     END_IF
     CALL(evt_mobj_hitevt_onoff, STRING("me"), 0)
@@ -501,14 +501,37 @@ static EVT_BEGIN(get_blue_jail_key)
     CALL(evt_msg_print, 0, STRING("stg2_mri_e18_00"), 0, STRING("ガイドsp"))
     CALL(evt_puni_flag_onoff, 1, 1, PUNI_FLAG_SCRIPT_CONTROL)
     CALL(evt_puni_set_mode, 1, PUNI_MODE_JOIN)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_18_JABBLE)
-    CALL(evt_fade_set_mapchange_type, 0, FADE_OUT_IRIS, 500, FADE_IN_IRIS, 500)
+    SET_VALUE(GSWF(6021), 1)
+    GOTO(100)
     SET_VALUE(LW(0), STRING("w_bero"))
     CALL_CHILD(bero_case_switch_off)
     CALL(evt_bero_overwrite, STRING("w_bero"), PTR(bero_bluejail))
     SET_VALUE(LW(0), STRING("w_bero"))
     CALL_CHILD(bero_case_switch_on)
+    LABEL(100)
     CALL(evt_mario_key_onoff, 1)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(mri_09_init_evt_evt)
+    IF_INT_EQUAL(GSWF(6024), 0)
+        CALL(evt_hitobj_onoff, STRING("A_f2_rak03"), 1, 0)
+        SPAWN_EVENT(&slot_event)
+        CALL(evt_mobj_switch_red, 1, STRING("slot00"), -80, 0, 135, PTR(slot00_event), 0)
+        CALL(evt_mobj_switch_red, 1, STRING("slot01"), -30, 0, 135, PTR(slot01_event), 0)
+        CALL(evt_mobj_switch_red, 1, STRING("slot02"), 30, 0, 135, PTR(slot02_event), 0)
+        CALL(evt_mobj_switch_red, 1, STRING("slot03"), 80, 0, 135, PTR(slot03_event), 0)
+        CALL(evt_paper_entry, STRING("OFF_d_roll_down"))
+        CALL(evt_paper_entry, STRING("OFF_d_roll_up"))
+        CALL(evt_paper_entry, STRING("OFF_d_roll_left"))
+        CALL(evt_paper_entry, STRING("OFF_d_roll_right"))
+    ELSE
+        CALL(evt_mapobj_flag_onoff, 1, 1, STRING("S_isk_01A"), 1)
+        CALL(evt_hitobj_onoff, STRING("A_isk_01A"), 1, 0)
+        CALL(evt_hitobj_onoff, STRING("A_f2_rak03"), 1, 1)
+        CALL(evt_hitobj_onoff, STRING("A_f2_rak04"), 1, 0)
+    END_IF
     RETURN
 EVT_END()
 
@@ -533,6 +556,22 @@ EVT_BEGIN(mri_09_init_evt)
     SPAWN_EVENT(puni_piders_check)
     SET_VALUE(LW(0), PTR(ueki_access_data))
     CALL_CHILD(evt_sub_kusa_access_entry)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SWITCH(GSW(1713))
+    CASE_BETWEEN(8, 9)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI9"))
+    CASE_DEFAULT
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI1"))
+    END_SWITCH
+    CALL(evt_npc_change_fbat_mode, FBAT_MODE_FIELD)
+    CALL(evt_map_playanim, STRING("mizu_01"), MAP_ANIM_PLAY_LOOP, 0)
+    CALL(evt_map_playanim, STRING("mizu_02"), MAP_ANIM_PLAY_LOOP, 0)
+    CALL(evt_map_playanim, STRING("awa_01"), MAP_ANIM_PLAY_LOOP, 0)
+    CALL(evt_map_playanim, STRING("awa_02"), MAP_ANIM_PLAY_LOOP, 0)
+    CALL_CHILD(mri_09_init_evt_evt)
+#else
     SWITCH(GSW_STORY_PROGRESS)
         CASE_BETWEEN(STG2_23_TIME_BOMB_ACTIVATED, STG2_23_01_X_NAUT_BATTLE)
             CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
@@ -571,6 +610,7 @@ EVT_BEGIN(mri_09_init_evt)
             CALL(evt_hitobj_onoff, STRING("A_f2_rak03"), 1, 1)
             CALL(evt_hitobj_onoff, STRING("A_f2_rak04"), 1, 0)
     END_SWITCH
+#endif
     CALL(evt_mobj_itembox, STRING("mobj_box00"), 125, 0, 25, MOBJ_ITEMBOX_NORMAL, 0, PTR(get_blue_jail_key), GSWF_MRI_09_BLUE_KEY_CHEST)
     CALL(evt_item_entry, STRING("item100"), ITEM_CHARGE, -250, -234, 75, ITEM_TYPE_STILL, GSWF_MRI_09_CHARGE, 0)
     CALL(evt_mobj_powerupblk, STRING("pblk1"), 0, -174, -125, 0, GSWF_SHINE_18, 0)

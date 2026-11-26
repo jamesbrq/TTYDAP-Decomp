@@ -50,7 +50,7 @@ EvtWord win_06_init_evt[82];
  * otherwise it returns at once. Always returns LW(0) = 0.
  */
 static EVT_BEGIN(first_evt_dokan)
-    IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG1_END_TO_STAGE_2)
+    IF_INT_NOT_EQUAL(GSW(1702), 0)
         SET_VALUE(LW(0), 0)
         RETURN
     END_IF
@@ -341,7 +341,7 @@ static EVT_BEGIN(welcome_wonderforest)
     CALL(evt_msg_print, 0, STRING("stg2_win_e00_00"), 0, STRING("extparty"))
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_00_BOGGLY_WOODS)
+    SET_VALUE(GSW(1702), 1)
     CALL(evt_snd_bgm_scope, 0, 0)
     CALL(evt_party_run, 0)
     CALL(evt_party_run, 1)
@@ -355,17 +355,17 @@ EVT_END()
  * for the tree and grass groups, the welcome scene at STG1_END_TO_STAGE_2 (welcome_wonderforest) and the save block.
  */
 EVT_BEGIN(win_06_init_evt)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG2_00_BOGGLY_WOODS)
-        BEGIN_INLINE_EVENT
-            CALL(evt_snd_bgmoff, PSND_FADEOUT)
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_WIN1"))
-            WAIT_MS(9000)
-            CALL(evt_snd_bgmon_f, PSND_FADEIN | PSND_FADEOUT, STRING("BGM_STG2_WIN1"), 2000)
-            CALL(evt_snd_bgm_scope, 0, 1)
-        END_INLINE_EVENT
+    IF_INT_LESS(GSW(1702), 1)
+    BEGIN_INLINE_EVENT
+    CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_WIN1"))
+    WAIT_MS(9000)
+    CALL(evt_snd_bgmon_f, PSND_FADEIN | PSND_FADEOUT, STRING("BGM_STG2_WIN1"), 2000)
+    CALL(evt_snd_bgm_scope, 0, 1)
+    END_INLINE_EVENT
     ELSE
-        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_WIN1"))
-        CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_WIN1"))
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_WIN1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_WIN1"))
     END_IF
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
@@ -374,7 +374,7 @@ EVT_BEGIN(win_06_init_evt)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_kusa"), MAP_OBJ_FLAG_CLIP)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("group22"), MAP_OBJ_FLAG_CLIP)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_oku_01H081"), MAP_OBJ_FLAG_CLIP)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG1_END_TO_STAGE_2)
+    IF_INT_EQUAL(GSW(1702), 0)
         CALL_CHILD(welcome_wonderforest_init)
         SPAWN_EVENT(welcome_wonderforest)
     END_IF

@@ -843,18 +843,18 @@ EVT_END()
 static EVT_BEGIN(evt_unlock00)
     SET_VALUE(LW(0), STRING("w_bero_3"))
     CALL_CHILD(bero_case_switch_on)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_13_03_LOCK_2)
+    SET_VALUE(GSWF(6007), 1)
     RETURN
 EVT_END()
 
 /** Items offered in the item menu at the second lock: only the Castle Key (0x0E). */
 static s32 key_tbl01[] = {
-    ITEM_CASTLE_KEY_0x0E, -1,
+    ITEM_CASTLE_KEY_0x0C, -1, // AP: vanilla ITEM_CASTLE_KEY_0x0E (the mod uses one castle key item)
 };
 
 /** Check run when Mario tries the second lock (Castle Key 0x0E): same as evt_chk00 for that key. */
 EVT_BEGIN(evt_chk01)
-    CALL(evt_pouch_check_item, ITEM_CASTLE_KEY_0x0E, LW(0))
+    CALL(evt_pouch_check_item, 12, LW(0))
     IF_INT_GREATER(LW(0), 0)
 #if VERSION <= VERSION_DEMO_JP
         CALL(evt_win_item_select, PTR(key_tbl01), LW(0))
@@ -875,13 +875,13 @@ EVT_END()
 static EVT_BEGIN(evt_unlock01)
     SET_VALUE(LW(0), STRING("w_bero_5"))
     CALL_CHILD(bero_case_switch_on)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_15_04_LOCK_4)
+    SET_VALUE(GSWF(6008), 1)
     RETURN
 EVT_END()
 
 /** Runs when Mario picks up the fourth Hooktail Castle key in this room: sets the story to STG1_15_03_KEY_4. */
 static EVT_BEGIN(key_get)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_15_03_KEY_4)
+    SET_VALUE(GSWF(6009), 1)
     RETURN
 EVT_END()
 
@@ -942,18 +942,18 @@ EVT_BEGIN(gon_05_init_evt)
     CALL_CHILD(init_1)
     CALL(evt_mobj_switch_float_blk, STRING("sw_1"), FLOAT(-2.5f), 100, -175, STRING("blk_1"), 0, PTR(main_1), LSWF_GON_05_FLOAT_BLOCK_1_MOVED)
     CALL(evt_mobj_flag_onoff, 1, STRING("blk_1"), MOBJ_FLAG_NO_CULL)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_15_03_KEY_4)
-        CALL(evt_item_entry, STRING("key00"), ITEM_CASTLE_KEY_0x0E, 200, 1340, 150, ITEM_TYPE_STILL, -1, PTR(key_get))
+    IF_INT_LESS(GSWF(6009), 1)
+    CALL(evt_item_entry, STRING("key00"), ITEM_CASTLE_KEY_0x0E, 200, 1340, 150, ITEM_TYPE_STILL, -1, PTR(key_get))
     END_IF
     CALL(evt_item_entry, STRING("item00"), ITEM_STAR_PIECE, -200, 240, -150, ITEM_TYPE_STILL, GSWF_STARPIECE_39, 0)
     CALL(evt_item_entry, STRING("item01"), ITEM_LAST_STAND_P, 210, 915, 150, ITEM_TYPE_STILL, GSWF_GON_05_LAST_STAND_P, 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_13_03_LOCK_2)
-        CALL(evt_mobj_lock, STRING("mobj_lock00"), ITEM_CASTLE_KEY_0x0C, -240, 750, 0, 90, PTR(evt_chk00), PTR(evt_unlock00), GSWF_GON_05_LOWER_DOOR_UNLOCKED)
-        SET_VALUE(LW(0), STRING("w_bero_3"))
-        CALL_CHILD(bero_case_switch_off)
+    IF_INT_LESS(GSWF(6007), 1)
+    CALL(evt_mobj_lock, STRING("mobj_lock00"), ITEM_CASTLE_KEY_0x0C, -240, 750, 0, 90, PTR(evt_chk00), PTR(evt_unlock00), GSWF_GON_05_LOWER_DOOR_UNLOCKED)
+    SET_VALUE(LW(0), STRING("w_bero_3"))
+    CALL_CHILD(bero_case_switch_off)
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_15_04_LOCK_4)
-        CALL(evt_mobj_lock, STRING("mobj_lock01"), ITEM_CASTLE_KEY_0x0E, -240, 1900, 0, 90, PTR(evt_chk01), PTR(evt_unlock01), GSWF_GON_05_UPPER_DOOR_UNLOCKED)
+    IF_INT_LESS(GSWF(6008), 1)
+    CALL(evt_mobj_lock, STRING("mobj_lock01"), 12, -240, 1900, 0, 90, PTR(evt_chk01), PTR(evt_unlock01), GSWF_GON_05_UPPER_DOOR_UNLOCKED)
         SET_VALUE(LW(0), STRING("w_bero_5"))
         CALL_CHILD(bero_case_switch_off)
     END_IF

@@ -9,6 +9,7 @@
 #include "battle/battle_stage_object.h"
 #include "driver/npcdrv.h"
 #include "eff/n64/eff_snowfall_n64.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 static USER_FUNC(_snow_control);
 
@@ -86,7 +87,7 @@ static BattleStageData bom_btlstage_data[] = {
 
 static BattleUnitSetup btlparty_bom_bom_00_01_off_1[] = {
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_bom_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -109,7 +110,7 @@ static BattleGroupSetup btlgrp_bom_bom_00_01_off_1 = {
 
 static BattleUnitSetup btlparty_bom_bom_03_01_off_1[] = {
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_bom_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -119,7 +120,7 @@ static BattleUnitSetup btlparty_bom_bom_03_01_off_1[] = {
         battle_item_bllizard, // itemDropTable
     },
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_bom_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -143,7 +144,7 @@ static BattleGroupSetup btlgrp_bom_bom_03_01_off_1 = {
 
 static BattleUnitSetup btlparty_bom_bom_03_01_off_2[] = {
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_bom_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -153,7 +154,7 @@ static BattleUnitSetup btlparty_bom_bom_03_01_off_2[] = {
         battle_item_bllizard, // itemDropTable
     },
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_bom_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -163,7 +164,7 @@ static BattleUnitSetup btlparty_bom_bom_03_01_off_2[] = {
         battle_item_bllizard, // itemDropTable
     },
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_bom_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -187,7 +188,7 @@ static BattleGroupSetup btlgrp_bom_bom_03_01_off_2 = {
 
 static BattleUnitSetup btlparty_bom_bom_03_03_off_1[] = {
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_bom_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -197,7 +198,7 @@ static BattleUnitSetup btlparty_bom_bom_03_03_off_1[] = {
         battle_item_ice_pakkun, // itemDropTable
     },
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_bom_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -221,7 +222,7 @@ static BattleGroupSetup btlgrp_bom_bom_03_03_off_1 = {
 
 static BattleUnitSetup btlparty_bom_bom_03_03_off_2[] = {
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_bom_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -231,7 +232,7 @@ static BattleUnitSetup btlparty_bom_bom_03_03_off_2[] = {
         battle_item_ice_pakkun, // itemDropTable
     },
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_bom_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -241,7 +242,7 @@ static BattleUnitSetup btlparty_bom_bom_03_03_off_2[] = {
         battle_item_ice_pakkun, // itemDropTable
     },
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_bom_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -265,7 +266,7 @@ static BattleGroupSetup btlgrp_bom_bom_03_03_off_2 = {
 
 static BattleUnitSetup btlparty_bom_bom_04_01_off_1[] = {
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_bom_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -275,7 +276,7 @@ static BattleUnitSetup btlparty_bom_bom_04_01_off_1[] = {
         battle_item_ice_pakkun, // itemDropTable
     },
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_bom_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -299,7 +300,7 @@ static BattleGroupSetup btlgrp_bom_bom_04_01_off_1 = {
 
 static BattleUnitSetup btlparty_bom_bom_04_01_off_2[] = {
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_bom_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -309,7 +310,7 @@ static BattleUnitSetup btlparty_bom_bom_04_01_off_2[] = {
         battle_item_ice_pakkun, // itemDropTable
     },
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_bom_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -319,7 +320,7 @@ static BattleUnitSetup btlparty_bom_bom_04_01_off_2[] = {
         battle_item_ice_pakkun, // itemDropTable
     },
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_bom_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -343,7 +344,7 @@ static BattleGroupSetup btlgrp_bom_bom_04_01_off_2 = {
 
 static BattleUnitSetup btlparty_bom_bom_04_02_off_1[] = {
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_bom_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -353,7 +354,7 @@ static BattleUnitSetup btlparty_bom_bom_04_02_off_1[] = {
         battle_item_bllizard, // itemDropTable
     },
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_bom_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -377,7 +378,7 @@ static BattleGroupSetup btlgrp_bom_bom_04_02_off_1 = {
 
 static BattleUnitSetup btlparty_bom_bom_04_02_off_2[] = {
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_bom_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -387,7 +388,7 @@ static BattleUnitSetup btlparty_bom_bom_04_02_off_2[] = {
         battle_item_bllizard, // itemDropTable
     },
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_bom_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -397,7 +398,7 @@ static BattleUnitSetup btlparty_bom_bom_04_02_off_2[] = {
         battle_item_ice_pakkun, // itemDropTable
     },
     {
-        &unit_bllizard, // unitKindParams
+        AP_STUB_bom_unit_bllizard, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -421,7 +422,7 @@ static BattleGroupSetup btlgrp_bom_bom_04_02_off_2 = {
 
 static BattleUnitSetup btlparty_bom_bom_04_03_off_1[] = {
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_bom_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -431,7 +432,7 @@ static BattleUnitSetup btlparty_bom_bom_04_03_off_1[] = {
         battle_item_ice_pakkun, // itemDropTable
     },
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_bom_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -441,7 +442,7 @@ static BattleUnitSetup btlparty_bom_bom_04_03_off_1[] = {
         battle_item_ice_pakkun, // itemDropTable
     },
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_bom_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -451,7 +452,7 @@ static BattleUnitSetup btlparty_bom_bom_04_03_off_1[] = {
         battle_item_ice_pakkun, // itemDropTable
     },
     {
-        &unit_ice_pakkun, // unitKindParams
+        AP_STUB_bom_unit_ice_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -618,3 +619,22 @@ static USER_FUNC(_snow_control) {
     }
     return EVT_RETURN_BLOCK;
 }
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "bom_ap.h"
+
+static BattleGroupSetup* const ap_groups[] = {
+    &btlgrp_bom_bom_03_01_off_1,
+    &btlgrp_bom_bom_03_01_off_2,
+    &btlgrp_bom_bom_03_03_off_1,
+    &btlgrp_bom_bom_03_03_off_2,
+    &btlgrp_bom_bom_04_01_off_1,
+    &btlgrp_bom_bom_04_01_off_2,
+    &btlgrp_bom_bom_04_02_off_1,
+    &btlgrp_bom_bom_04_02_off_2,
+    &btlgrp_bom_bom_04_03_off_1,
+};
+
+const ApAreaGroups ap_bom_area_groups = {ap_groups, 17, 25, NULL, NULL, 0, -1};
+/* AP: end of battle groups */

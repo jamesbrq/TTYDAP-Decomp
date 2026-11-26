@@ -25,6 +25,7 @@
 #include "evt/evt_bero.h"
 #include "tik.h"
 #include "mario/mario_pouch.h"
+#include "evt/evt_item.h"
 
 static USER_FUNC(bgm_start_wait);
 static void majin_callback(s32 type);
@@ -37,7 +38,7 @@ static EvtWord evt_majin[485];
 static EvtWord evt_majin2[239];
 #else
 static EvtWord evt_majin[487];
-static EvtWord evt_majin2[237];
+static EvtWord evt_majin2[45];
 #endif
 
 EvtWord tik_19_init_evt[52];
@@ -246,6 +247,20 @@ static USER_FUNC(bgm_start_wait) {
  * GSW_STORY_PROGRESS STG0_12_02_PAPER_MAGE_1. The early demos normalize Mario first.
  */
 static EVT_BEGIN(evt_majin2)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SET_VALUE(LW(3), 0)
+    CALL(evt_mario_key_onoff, 0)
+    CALL(evt_mobj_wait_animation_end, STRING("box"))
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_item_entry, STRING("item01"), LW(3), LW(0), LW(1), LW(2), 16, -1, 0)
+    CALL(evt_item_get_item, STRING("item01"))
+    WAIT_MS(800)
+    SET_VALUE(GSWF(6055), 1)
+    SET_VALUE(GSWF(1352), 1)
+    CALL(evt_cam3d_evt_off, 500, 11)
+    CALL(evt_mario_key_onoff, 1)
+    RETURN
+#else
     CALL(evt_mario_key_onoff, 0)
 #if VERSION <= VERSION_DEMO_JP
     CALL(evt_mario_normalize)
@@ -318,6 +333,7 @@ static EVT_BEGIN(evt_majin2)
     CALL(evt_snd_envoff, PSND_FADEOUT | PSND_SLOT(1))
     CALL(evt_snd_envon, PSND_CONTINUE | PSND_FADEIN, 0)
     RETURN
+#endif
 EVT_END()
 
 /**

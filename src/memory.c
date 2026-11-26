@@ -6,6 +6,10 @@
 #include <dolphin/os.h>
 #include <string.h>
 #include "manager/dvdmgr.h"
+#include "ap/mod.h"
+#if defined(AP_MOD)
+#include "ap/rel_buffer.h"
+#endif
 
 // HEAP_MALLOC block is a series of these nodes
 typedef struct MapAllocEntry MapAllocEntry;
@@ -27,10 +31,29 @@ static SmartWork smartWork;
 static s32 size_table[HEAP_COUNT][2] = {
 #if VERSION <= VERSION_DEMO_JP
     {1, 0x3784},
+#elif defined(AP_MOD)
+    // AP: 24 MB console layout, from measurements at 24 MB (Cortez in Gus's gor_02 fight, the largest boss
+    // models in the map heap's worst boss fight): default 509 KiB free at its peak, map 441 KiB free in
+    // battle, smart heap 1354 KiB not in live use in battle.
+    // The default heap holds the area-REL buffer (gp->mapAlloc), sized from the build: 6791 KiB besides it
+    // (7282 KiB with the 416 KiB buffer when measured, less the mod's 75 KiB entrance table, now allocated
+    // only with the entrance randomizer at the seed's size). Since then the animation heap grew 320 KiB for 24
+    // ghosts (animdrv.c), paid for by the mri/tou splits (the REL buffer 312 -> 231 KiB, a smaller
+    // AP_REL_BUFFER_KIB), 95 KiB more heap and 144 KiB of its free space (459 KiB at its measured low, so ~315
+    // now): 6967 KiB besides the buffer.
+    {1, 6967 + AP_REL_BUFFER_KIB},
 #else
     {1, 0x1C84}, // 0x721000, 7300 KiB (7.13 MiB)
 #endif
+#if defined(AP_MOD)
+    // AP: vanilla's size again. It was larger for the mod's message tables, which stayed in it (and a boss's
+    // messages loaded mid-battle split the space bmapUnLoad needs to copy the field map back after the battle);
+    // those are in the default heap now (msgdrv.c msgLoad), so the fields need what vanilla's do: gor_01, the
+    // largest map files on the disc, 3427 KiB measured with the tables, about 3411 without (vanilla 3411).
+    {1, 0xD90},  // 0x364000, 3472 KiB
+#else
     {1, 0xD90},  // 0x364000, 3472 KiB (3.39 MiB)
+#endif
     {1, 0xE0},   // 0x38000, 224 KiB
     {1, 0x80},   // 0x20000, 128 KiB
 #if VERSION < VERSION_US
@@ -501,7 +524,7 @@ void smartAutoFree(s32 allocType) {
  * A group 4 block is only demoted to group 3, so it lives until the next group 3 free.
  * The memory is compacted later by smartGarbage.
  */
-void smartFree(smartEntry* entry) {
+void ap_vanilla_smartFree(smartEntry* entry) {
     u32 total;
 
     if (entry->type == SMART_GROUP_TEMP_KEEP) {
@@ -546,6 +569,18 @@ void smartFree(smartEntry* entry) {
     wp->waitsync++;
 }
 
+/** AP: the mod's hook on smartFree (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_smartFree)(smartEntry* entry) = NULL;
+
+/** AP: the mod's hook when it is set (Free), else the game's smartFree (ap_vanilla_smartFree). */
+void smartFree(smartEntry* entry) {
+    if (ap_hook_smartFree != NULL) {
+        ap_hook_smartFree(entry);
+        return;
+    }
+    ap_vanilla_smartFree(entry);
+}
+
 /**
  * Allocates size bytes (rounded to 32) in the smart heap, tagged with the auto-free group type.
  * Tries the free space at the start and after each block;
@@ -553,7 +588,7 @@ void smartFree(smartEntry* entry) {
  * first plainly and then after the file manager drops unused files, and returns NULL if it still does not fit.
  * Blocks can move during compaction, so callers keep the entry, not the address.
  */
-smartEntry* smartAlloc(u32 size, u8 type) {
+smartEntry* ap_vanilla_smartAlloc(u32 size, u8 type) {
     void smartAutoFree(s32 allocType);
     smartEntry* prevEntry;
     smartEntry* entry;
@@ -661,8 +696,20 @@ smartEntry* smartAlloc(u32 size, u8 type) {
                 return entry;
             }
         }
+        ap_SmartReturnFailedRecord(entry); // AP: the mod's heap diagnostics take the record back
         return NULL;
     }
+}
+
+/** AP: the mod's hook on smartAlloc (ap/dol_hooks.txt; set by the mod, NULL before). */
+smartEntry* (*ap_hook_smartAlloc)(u32 size, u8 type) = NULL;
+
+/** AP: the mod's hook when it is set (Allocate), else the game's smartAlloc (ap_vanilla_smartAlloc). */
+smartEntry* smartAlloc(u32 size, u8 type) {
+    if (ap_hook_smartAlloc != NULL) {
+        return ap_hook_smartAlloc(size, type);
+    }
+    return ap_vanilla_smartAlloc(size, type);
 }
 
 /**

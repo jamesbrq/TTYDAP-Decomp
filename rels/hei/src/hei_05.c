@@ -136,33 +136,33 @@ static NpcSetupInfo npcEnt[] = {
  * story progress becomes STG1_05_BRISTLE.
  */
 static EVT_BEGIN(door_open)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_05_BRISTLE)
-        CALL(evt_mario_key_onoff, 0)
-        WAIT_MS(800)
-        BEGIN_INLINE_EVENT
-            CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.0048828125f), FLOAT(0.0f), 6000)
-        END_INLINE_EVENT
-        CALL(evt_snd_sfxon, STRING("SFX_STG1_QUAKE3"), LW(10))
-        WAIT_MS(1000)
-        CALL(evt_cam3d_evt_set, -144, 61, 226, 276, 74, -43, 1000, EASING_SINE_IN_OUT)
-        WAIT_MS(1200)
-        BEGIN_INLINE_EVENT
-            CALL(evt_mapobj_get_position, STRING("MON"), LW(0), LW(1), LW(2))
-            LOOP(8)
-                CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_GRID_UP2"), LW(0), LW(1), LW(2), 0)
-                WAIT_MS(140)
-            END_LOOP
-            WAIT_MS(280)
-            CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_GRID_UP1"), LW(0), LW(1), LW(2), 0)
-        END_INLINE_EVENT
-        CALL(evt_map_playanim, STRING("anm_mon"), MAP_ANIM_PLAY_ONCE, 0)
-        CALL(evt_map_checkanim, STRING("anm_mon"), LW(0), LW(1))
-        WAIT_MS(LW(1))
-        CALL(evt_snd_sfxoff, LW(10))
-        CALL(evt_cam3d_evt_off, 1000, EASING_SINE_IN_OUT)
-        WAIT_MS(1000)
-        CALL(evt_hitobj_onoff, STRING("a_mon"), 0, 0)
-        SET_VALUE(GSW_STORY_PROGRESS, STG1_05_BRISTLE)
+    IF_INT_LESS(GSW(1701), 7)
+    CALL(evt_mario_key_onoff, 0)
+    WAIT_MS(800)
+    BEGIN_INLINE_EVENT
+    CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.0048828125f), FLOAT(0.0f), 6000)
+    END_INLINE_EVENT
+    CALL(evt_snd_sfxon, STRING("SFX_STG1_QUAKE3"), LW(10))
+    WAIT_MS(1000)
+    CALL(evt_cam3d_evt_set, -144, 61, 226, 276, 74, -43, 1000, EASING_SINE_IN_OUT)
+    WAIT_MS(1200)
+    BEGIN_INLINE_EVENT
+    CALL(evt_mapobj_get_position, STRING("MON"), LW(0), LW(1), LW(2))
+    LOOP(8)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_GRID_UP2"), LW(0), LW(1), LW(2), 0)
+    WAIT_MS(140)
+    END_LOOP
+    WAIT_MS(280)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_GRID_UP1"), LW(0), LW(1), LW(2), 0)
+    END_INLINE_EVENT
+    CALL(evt_map_playanim, STRING("anm_mon"), MAP_ANIM_PLAY_ONCE, 0)
+    CALL(evt_map_checkanim, STRING("anm_mon"), LW(0), LW(1))
+    WAIT_MS(LW(1))
+    CALL(evt_snd_sfxoff, LW(10))
+    CALL(evt_cam3d_evt_off, 1000, EASING_SINE_IN_OUT)
+    WAIT_MS(1000)
+    CALL(evt_hitobj_onoff, STRING("a_mon"), 0, 0)
+    SET_VALUE(GSW(1701), 7)
         CALL(evt_mario_key_onoff, 1)
     END_IF
     RETURN
@@ -277,7 +277,7 @@ EVT_BEGIN(hei_05_init_evt)
     CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG1_HEI4"))
     CALL(evt_snd_set_rev_mode, 1)
     CALL(evt_map_playanim, STRING("anm_hokori"), MAP_ANIM_PLAY_LOOP, 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_05_BRISTLE)
+    IF_INT_LESS(GSW(1701), 7)
         IF_INT_EQUAL(GSWF_HEI_05_PILLAR_ENEMY_1_DEFEATED, 0)
             CALL(evt_npc_set_anim, STRING("シンエモン1"), STRING("KUR_Z_1"))
             CALL(evt_npc_set_position, STRING("シンエモン1"), -119, 65, -77)

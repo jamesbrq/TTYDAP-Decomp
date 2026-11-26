@@ -9,6 +9,7 @@
 #include "battle/battle_stage.h"
 #include "battle/battle_stage_object.h"
 #include "driver/npcdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 static BattleStageObjectData gra_btlobject_data[22];
 static BattleStageData gra_btlstage_data[2];
@@ -157,7 +158,7 @@ static BattleStageData gra_btlstage_data[] = {
  */
 static BattleUnitSetup btlparty_gra_gra_00_01_off_1[] = {
     {
-        &unit_faker_mario_gra, // unitKindParams
+        AP_STUB_gra_unit_faker_mario_gra, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -185,7 +186,7 @@ static BattleGroupSetup btlgrp_gra_gra_00_01_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_GRA_01_01, in Twilight Trail (gra_01): Hyper Goomba x3. */
 static BattleUnitSetup btlparty_gra_gra_01_01_off_1[] = {
     {
-        &unit_hyper_kuriboo, // unitKindParams
+        AP_STUB_gra_unit_hyper_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -195,7 +196,7 @@ static BattleUnitSetup btlparty_gra_gra_01_01_off_1[] = {
         battle_item_hyper_kuriboo, // itemDropTable
     },
     {
-        &unit_hyper_kuriboo, // unitKindParams
+        AP_STUB_gra_unit_hyper_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -205,7 +206,7 @@ static BattleUnitSetup btlparty_gra_gra_01_01_off_1[] = {
         battle_item_hyper_kuriboo, // itemDropTable
     },
     {
-        &unit_hyper_kuriboo, // unitKindParams
+        AP_STUB_gra_unit_hyper_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -237,7 +238,7 @@ static BattleGroupSetup btlgrp_gra_gra_01_01_off_1 = {
  */
 static BattleUnitSetup btlparty_gra_gra_01_01_on_1[] = {
     {
-        &unit_hyper_kuriboo, // unitKindParams
+        AP_STUB_gra_unit_hyper_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -247,7 +248,7 @@ static BattleUnitSetup btlparty_gra_gra_01_01_on_1[] = {
         battle_item_hyper_kuriboo, // itemDropTable
     },
     {
-        &unit_hyper_kuriboo, // unitKindParams
+        AP_STUB_gra_unit_hyper_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -257,7 +258,7 @@ static BattleUnitSetup btlparty_gra_gra_01_01_on_1[] = {
         battle_item_hyper_kuriboo, // itemDropTable
     },
     {
-        &unit_hyper_kuriboo, // unitKindParams
+        AP_STUB_gra_unit_hyper_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -289,7 +290,7 @@ static BattleGroupSetup btlgrp_gra_gra_01_01_on_1 = {
  */
 static BattleUnitSetup btlparty_gra_gra_01_01_on_2[] = {
     {
-        &unit_hyper_kuriboo, // unitKindParams
+        AP_STUB_gra_unit_hyper_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -299,7 +300,7 @@ static BattleUnitSetup btlparty_gra_gra_01_01_on_2[] = {
         battle_item_hyper_kuriboo, // itemDropTable
     },
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -309,7 +310,7 @@ static BattleUnitSetup btlparty_gra_gra_01_01_on_2[] = {
         battle_item_hyper_patakuri, // itemDropTable
     },
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -341,7 +342,7 @@ static BattleGroupSetup btlgrp_gra_gra_01_01_on_2 = {
  */
 static BattleUnitSetup btlparty_gra_gra_01_01_on_3[] = {
     {
-        &unit_hyper_kuriboo, // unitKindParams
+        AP_STUB_gra_unit_hyper_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -351,7 +352,7 @@ static BattleUnitSetup btlparty_gra_gra_01_01_on_3[] = {
         battle_item_hyper_kuriboo, // itemDropTable
     },
     {
-        &unit_hyper_togekuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -361,7 +362,7 @@ static BattleUnitSetup btlparty_gra_gra_01_01_on_3[] = {
         battle_item_hyper_togekuri, // itemDropTable
     },
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -390,7 +391,7 @@ static BattleGroupSetup btlgrp_gra_gra_01_01_on_3 = {
 /** Enemy lineup of formation 1 of BTLNO_GRA_01_03, in Twilight Trail (gra_01): Hyper Paragoomba x3. */
 static BattleUnitSetup btlparty_gra_gra_01_03_off_1[] = {
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -400,7 +401,7 @@ static BattleUnitSetup btlparty_gra_gra_01_03_off_1[] = {
         battle_item_hyper_patakuri, // itemDropTable
     },
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -410,7 +411,7 @@ static BattleUnitSetup btlparty_gra_gra_01_03_off_1[] = {
         battle_item_hyper_patakuri, // itemDropTable
     },
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -442,7 +443,7 @@ static BattleGroupSetup btlgrp_gra_gra_01_03_off_1 = {
  */
 static BattleUnitSetup btlparty_gra_gra_01_03_on_1[] = {
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -452,7 +453,7 @@ static BattleUnitSetup btlparty_gra_gra_01_03_on_1[] = {
         battle_item_hyper_patakuri, // itemDropTable
     },
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -462,7 +463,7 @@ static BattleUnitSetup btlparty_gra_gra_01_03_on_1[] = {
         battle_item_hyper_patakuri, // itemDropTable
     },
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -494,7 +495,7 @@ static BattleGroupSetup btlgrp_gra_gra_01_03_on_1 = {
  */
 static BattleUnitSetup btlparty_gra_gra_01_03_on_2[] = {
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -504,7 +505,7 @@ static BattleUnitSetup btlparty_gra_gra_01_03_on_2[] = {
         battle_item_hyper_patakuri, // itemDropTable
     },
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -514,7 +515,7 @@ static BattleUnitSetup btlparty_gra_gra_01_03_on_2[] = {
         battle_item_hyper_patakuri, // itemDropTable
     },
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -524,7 +525,7 @@ static BattleUnitSetup btlparty_gra_gra_01_03_on_2[] = {
         battle_item_hyper_patakuri, // itemDropTable
     },
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -556,7 +557,7 @@ static BattleGroupSetup btlgrp_gra_gra_01_03_on_2 = {
  */
 static BattleUnitSetup btlparty_gra_gra_01_03_on_3[] = {
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -566,7 +567,7 @@ static BattleUnitSetup btlparty_gra_gra_01_03_on_3[] = {
         battle_item_hyper_patakuri, // itemDropTable
     },
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -576,7 +577,7 @@ static BattleUnitSetup btlparty_gra_gra_01_03_on_3[] = {
         battle_item_hyper_patakuri, // itemDropTable
     },
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -586,7 +587,7 @@ static BattleUnitSetup btlparty_gra_gra_01_03_on_3[] = {
         battle_item_pansy, // itemDropTable
     },
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -615,7 +616,7 @@ static BattleGroupSetup btlgrp_gra_gra_01_03_on_3 = {
 /** Enemy lineup of formation 1 of BTLNO_GRA_01_04, in Twilight Trail (gra_01): Hyper Spiky Goomba x3. */
 static BattleUnitSetup btlparty_gra_gra_01_04_off_1[] = {
     {
-        &unit_hyper_togekuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -625,7 +626,7 @@ static BattleUnitSetup btlparty_gra_gra_01_04_off_1[] = {
         battle_item_hyper_togekuri, // itemDropTable
     },
     {
-        &unit_hyper_togekuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -635,7 +636,7 @@ static BattleUnitSetup btlparty_gra_gra_01_04_off_1[] = {
         battle_item_hyper_togekuri, // itemDropTable
     },
     {
-        &unit_hyper_togekuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -667,7 +668,7 @@ static BattleGroupSetup btlgrp_gra_gra_01_04_off_1 = {
  */
 static BattleUnitSetup btlparty_gra_gra_01_04_on_1[] = {
     {
-        &unit_hyper_togekuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -677,7 +678,7 @@ static BattleUnitSetup btlparty_gra_gra_01_04_on_1[] = {
         battle_item_hyper_togekuri, // itemDropTable
     },
     {
-        &unit_hyper_togekuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -687,7 +688,7 @@ static BattleUnitSetup btlparty_gra_gra_01_04_on_1[] = {
         battle_item_hyper_togekuri, // itemDropTable
     },
     {
-        &unit_hyper_togekuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -719,7 +720,7 @@ static BattleGroupSetup btlgrp_gra_gra_01_04_on_1 = {
  */
 static BattleUnitSetup btlparty_gra_gra_01_04_on_2[] = {
     {
-        &unit_hyper_togekuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -729,7 +730,7 @@ static BattleUnitSetup btlparty_gra_gra_01_04_on_2[] = {
         battle_item_hyper_togekuri, // itemDropTable
     },
     {
-        &unit_hyper_togekuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -739,7 +740,7 @@ static BattleUnitSetup btlparty_gra_gra_01_04_on_2[] = {
         battle_item_hyper_togekuri, // itemDropTable
     },
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -749,7 +750,7 @@ static BattleUnitSetup btlparty_gra_gra_01_04_on_2[] = {
         battle_item_hyper_patakuri, // itemDropTable
     },
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -781,7 +782,7 @@ static BattleGroupSetup btlgrp_gra_gra_01_04_on_2 = {
  */
 static BattleUnitSetup btlparty_gra_gra_01_04_on_3[] = {
     {
-        &unit_hyper_togekuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -791,7 +792,7 @@ static BattleUnitSetup btlparty_gra_gra_01_04_on_3[] = {
         battle_item_hyper_togekuri, // itemDropTable
     },
     {
-        &unit_hyper_kuriboo, // unitKindParams
+        AP_STUB_gra_unit_hyper_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -801,7 +802,7 @@ static BattleUnitSetup btlparty_gra_gra_01_04_on_3[] = {
         battle_item_hyper_kuriboo, // itemDropTable
     },
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -830,7 +831,7 @@ static BattleGroupSetup btlgrp_gra_gra_01_04_on_3 = {
 /** Enemy lineup of formation 1 of BTLNO_GRA_03_01, in Twilight Trail (gra_03): Hyper Paragoomba x2. */
 static BattleUnitSetup btlparty_gra_gra_03_01_off_1[] = {
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -840,7 +841,7 @@ static BattleUnitSetup btlparty_gra_gra_03_01_off_1[] = {
         battle_item_hyper_patakuri, // itemDropTable
     },
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -872,7 +873,7 @@ static BattleGroupSetup btlgrp_gra_gra_03_01_off_1 = {
  */
 static BattleUnitSetup btlparty_gra_gra_03_01_off_2[] = {
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -882,7 +883,7 @@ static BattleUnitSetup btlparty_gra_gra_03_01_off_2[] = {
         battle_item_hyper_patakuri, // itemDropTable
     },
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -892,7 +893,7 @@ static BattleUnitSetup btlparty_gra_gra_03_01_off_2[] = {
         battle_item_hyper_patakuri, // itemDropTable
     },
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -921,7 +922,7 @@ static BattleGroupSetup btlgrp_gra_gra_03_01_off_2 = {
 /** Enemy lineup of formation 1 of BTLNO_GRA_03_04, in Twilight Trail (gra_03): Crazee Dayzee x2. */
 static BattleUnitSetup btlparty_gra_gra_03_04_off_1[] = {
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -931,7 +932,7 @@ static BattleUnitSetup btlparty_gra_gra_03_04_off_1[] = {
         battle_item_pansy, // itemDropTable
     },
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -963,7 +964,7 @@ static BattleGroupSetup btlgrp_gra_gra_03_04_off_1 = {
  */
 static BattleUnitSetup btlparty_gra_gra_03_04_off_2[] = {
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -973,7 +974,7 @@ static BattleUnitSetup btlparty_gra_gra_03_04_off_2[] = {
         battle_item_pansy, // itemDropTable
     },
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -983,7 +984,7 @@ static BattleUnitSetup btlparty_gra_gra_03_04_off_2[] = {
         battle_item_pansy, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_gra_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1015,7 +1016,7 @@ static BattleGroupSetup btlgrp_gra_gra_03_04_off_2 = {
  */
 static BattleUnitSetup btlparty_gra_gra_03_04_off_3[] = {
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1025,7 +1026,7 @@ static BattleUnitSetup btlparty_gra_gra_03_04_off_3[] = {
         battle_item_pansy, // itemDropTable
     },
     {
-        &unit_hyper_togekuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1035,7 +1036,7 @@ static BattleUnitSetup btlparty_gra_gra_03_04_off_3[] = {
         battle_item_hyper_togekuri, // itemDropTable
     },
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1064,7 +1065,7 @@ static BattleGroupSetup btlgrp_gra_gra_03_04_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_GRA_03_05, in Twilight Trail (gra_03): Crazee Dayzee x4. */
 static BattleUnitSetup btlparty_gra_gra_03_05_off_1[] = {
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1074,7 +1075,7 @@ static BattleUnitSetup btlparty_gra_gra_03_05_off_1[] = {
         battle_item_pansy, // itemDropTable
     },
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1084,7 +1085,7 @@ static BattleUnitSetup btlparty_gra_gra_03_05_off_1[] = {
         battle_item_pansy, // itemDropTable
     },
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1094,7 +1095,7 @@ static BattleUnitSetup btlparty_gra_gra_03_05_off_1[] = {
         battle_item_pansy, // itemDropTable
     },
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1126,7 +1127,7 @@ static BattleGroupSetup btlgrp_gra_gra_03_05_off_1 = {
  */
 static BattleUnitSetup btlparty_gra_gra_03_05_off_2[] = {
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1136,7 +1137,7 @@ static BattleUnitSetup btlparty_gra_gra_03_05_off_2[] = {
         battle_item_pansy, // itemDropTable
     },
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1146,7 +1147,7 @@ static BattleUnitSetup btlparty_gra_gra_03_05_off_2[] = {
         battle_item_pansy, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_gra_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1178,7 +1179,7 @@ static BattleGroupSetup btlgrp_gra_gra_03_05_off_2 = {
  */
 static BattleUnitSetup btlparty_gra_gra_03_05_off_3[] = {
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1188,7 +1189,7 @@ static BattleUnitSetup btlparty_gra_gra_03_05_off_3[] = {
         battle_item_pansy, // itemDropTable
     },
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1198,7 +1199,7 @@ static BattleUnitSetup btlparty_gra_gra_03_05_off_3[] = {
         battle_item_pansy, // itemDropTable
     },
     {
-        &unit_hyper_patakuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_patakuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1208,7 +1209,7 @@ static BattleUnitSetup btlparty_gra_gra_03_05_off_3[] = {
         battle_item_hyper_patakuri, // itemDropTable
     },
     {
-        &unit_hyper_togekuri, // unitKindParams
+        AP_STUB_gra_unit_hyper_togekuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1239,7 +1240,7 @@ static BattleGroupSetup btlgrp_gra_gra_03_05_off_3 = {
  */
 static BattleUnitSetup btlparty_gra_gra_04_02_off_1[] = {
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1249,7 +1250,7 @@ static BattleUnitSetup btlparty_gra_gra_04_02_off_1[] = {
         battle_item_pansy, // itemDropTable
     },
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_gra_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1259,7 +1260,7 @@ static BattleUnitSetup btlparty_gra_gra_04_02_off_1[] = {
         battle_item_hyper_sinemon, // itemDropTable
     },
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1288,7 +1289,7 @@ static BattleGroupSetup btlgrp_gra_gra_04_02_off_1 = {
 /** Enemy lineup of formation 2 of BTLNO_GRA_04_02, in Twilight Trail (gra_04): Crazee Dayzee, Hyper Cleft. */
 static BattleUnitSetup btlparty_gra_gra_04_02_off_2[] = {
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1298,7 +1299,7 @@ static BattleUnitSetup btlparty_gra_gra_04_02_off_2[] = {
         battle_item_pansy, // itemDropTable
     },
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_gra_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1330,7 +1331,7 @@ static BattleGroupSetup btlgrp_gra_gra_04_02_off_2 = {
  */
 static BattleUnitSetup btlparty_gra_gra_04_02_off_3[] = {
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1340,7 +1341,7 @@ static BattleUnitSetup btlparty_gra_gra_04_02_off_3[] = {
         battle_item_pansy, // itemDropTable
     },
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1350,7 +1351,7 @@ static BattleUnitSetup btlparty_gra_gra_04_02_off_3[] = {
         battle_item_pansy, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_gra_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1379,7 +1380,7 @@ static BattleGroupSetup btlgrp_gra_gra_04_02_off_3 = {
 /** Enemy lineup of formation 1 of BTLNO_GRA_05_01, in Twilight Trail (gra_05): Hyper Cleft x2. */
 static BattleUnitSetup btlparty_gra_gra_05_01_off_1[] = {
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_gra_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1389,7 +1390,7 @@ static BattleUnitSetup btlparty_gra_gra_05_01_off_1[] = {
         battle_item_hyper_sinemon, // itemDropTable
     },
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_gra_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1420,7 +1421,7 @@ static BattleGroupSetup btlgrp_gra_gra_05_01_off_1 = {
  */
 static BattleUnitSetup btlparty_gra_gra_05_01_off_2[] = {
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_gra_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1430,7 +1431,7 @@ static BattleUnitSetup btlparty_gra_gra_05_01_off_2[] = {
         battle_item_hyper_sinemon, // itemDropTable
     },
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_gra_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1440,7 +1441,7 @@ static BattleUnitSetup btlparty_gra_gra_05_01_off_2[] = {
         battle_item_hyper_sinemon, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_gra_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1469,7 +1470,7 @@ static BattleGroupSetup btlgrp_gra_gra_05_01_off_2 = {
 /** Enemy lineup of formation 1 of BTLNO_GRA_05_03, in Twilight Trail (gra_05): Hyper Cleft x3. */
 static BattleUnitSetup btlparty_gra_gra_05_03_off_1[] = {
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_gra_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1479,7 +1480,7 @@ static BattleUnitSetup btlparty_gra_gra_05_03_off_1[] = {
         battle_item_hyper_sinemon, // itemDropTable
     },
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_gra_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1489,7 +1490,7 @@ static BattleUnitSetup btlparty_gra_gra_05_03_off_1[] = {
         battle_item_hyper_sinemon, // itemDropTable
     },
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_gra_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1520,7 +1521,7 @@ static BattleGroupSetup btlgrp_gra_gra_05_03_off_1 = {
  */
 static BattleUnitSetup btlparty_gra_gra_05_03_off_2[] = {
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_gra_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1530,7 +1531,7 @@ static BattleUnitSetup btlparty_gra_gra_05_03_off_2[] = {
         battle_item_hyper_sinemon, // itemDropTable
     },
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_gra_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1540,7 +1541,7 @@ static BattleUnitSetup btlparty_gra_gra_05_03_off_2[] = {
         battle_item_hyper_sinemon, // itemDropTable
     },
     {
-        &unit_twinkling_pansy, // unitKindParams
+        AP_STUB_gra_unit_twinkling_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1572,7 +1573,7 @@ static BattleGroupSetup btlgrp_gra_gra_05_03_off_2 = {
  */
 static BattleUnitSetup btlparty_gra_gra_05_03_off_3[] = {
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_gra_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1582,7 +1583,7 @@ static BattleUnitSetup btlparty_gra_gra_05_03_off_3[] = {
         battle_item_hyper_sinemon, // itemDropTable
     },
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1592,7 +1593,7 @@ static BattleUnitSetup btlparty_gra_gra_05_03_off_3[] = {
         battle_item_hyper_sinemon, // itemDropTable
     },
     {
-        &unit_pansy, // unitKindParams
+        AP_STUB_gra_unit_pansy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1602,7 +1603,7 @@ static BattleUnitSetup btlparty_gra_gra_05_03_off_3[] = {
         battle_item_twinkling_pansy, // itemDropTable
     },
     {
-        &unit_hyper_sinemon, // unitKindParams
+        AP_STUB_gra_unit_hyper_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1919,3 +1920,41 @@ NpcTerritoryInfo btl_gra_setup_no_tbl[] = {
     {"BTLNO_GRA_05_03", 12},
     {0},
 };
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "gra_ap.h"
+
+static BattleGroupSetup* const ap_groups[] = {
+    &btlgrp_gra_gra_01_01_off_1,
+    &btlgrp_gra_gra_01_01_on_1,
+    &btlgrp_gra_gra_01_01_on_2,
+    &btlgrp_gra_gra_01_01_on_3,
+    &btlgrp_gra_gra_01_03_off_1,
+    &btlgrp_gra_gra_01_03_on_1,
+    &btlgrp_gra_gra_01_03_on_2,
+    &btlgrp_gra_gra_01_03_on_3,
+    &btlgrp_gra_gra_01_04_off_1,
+    &btlgrp_gra_gra_01_04_on_1,
+    &btlgrp_gra_gra_01_04_on_2,
+    &btlgrp_gra_gra_01_04_on_3,
+    &btlgrp_gra_gra_03_01_off_1,
+    &btlgrp_gra_gra_03_01_off_2,
+    &btlgrp_gra_gra_03_04_off_1,
+    &btlgrp_gra_gra_03_04_off_2,
+    &btlgrp_gra_gra_03_04_off_3,
+    &btlgrp_gra_gra_03_05_off_1,
+    &btlgrp_gra_gra_03_05_off_2,
+    &btlgrp_gra_gra_03_05_off_3,
+    &btlgrp_gra_gra_04_02_off_1,
+    &btlgrp_gra_gra_04_02_off_2,
+    &btlgrp_gra_gra_04_02_off_3,
+    &btlgrp_gra_gra_05_01_off_1,
+    &btlgrp_gra_gra_05_01_off_2,
+    &btlgrp_gra_gra_05_03_off_1,
+    &btlgrp_gra_gra_05_03_off_2,
+    &btlgrp_gra_gra_05_03_off_3,
+};
+
+const ApAreaGroups ap_gra_area_groups = {ap_groups, 79, 106, NULL, NULL, 0, -1};
+/* AP: end of battle groups */

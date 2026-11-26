@@ -8,6 +8,7 @@
 #include "battle/battle_stage.h"
 #include "battle/battle_stage_object.h"
 #include "driver/npcdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 extern BattleUnitKind unit_faker_mario;
 
@@ -188,7 +189,7 @@ static BattleStageData jin_btlstage_data[] = {
 
 static BattleUnitSetup btlparty_jin_jin_04_ramper[] = {
     {
-        &unit_boss_rampell, // unitKindParams
+        AP_STUB_jin_unit_boss_rampell, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -211,7 +212,7 @@ static BattleGroupSetup btlgrp_jin_jin_04_ramper = {
 
 static BattleUnitSetup btlparty_jin_jin_01_faker_mario[] = {
     {
-        &unit_faker_mario, // unitKindParams
+        AP_STUB_jin_unit_faker_mario, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -234,7 +235,7 @@ static BattleGroupSetup btlgrp_jin_jin_01_faker_mario = {
 
 static BattleUnitSetup btlparty_jin_jin_00_atmic_teresa[] = {
     {
-        &unit_atmic_teresa, // unitKindParams
+        AP_STUB_jin_unit_atmic_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -262,7 +263,7 @@ static BattleGroupSetup btlgrp_jin_jin_00_atmic_teresa = {
  */
 static BattleUnitSetup btlparty_jin_jin_00_01_off_1[] = {
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -295,7 +296,7 @@ static BattleGroupSetup btlgrp_jin_jin_00_01_off_1 = {
  */
 static BattleUnitSetup btlparty_jin_jin_00_01_off_2[] = {
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -305,7 +306,7 @@ static BattleUnitSetup btlparty_jin_jin_00_01_off_2[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -338,7 +339,7 @@ static BattleGroupSetup btlgrp_jin_jin_00_01_off_2 = {
  */
 static BattleUnitSetup btlparty_jin_jin_00_01_off_3[] = {
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -348,7 +349,7 @@ static BattleUnitSetup btlparty_jin_jin_00_01_off_3[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -358,7 +359,7 @@ static BattleUnitSetup btlparty_jin_jin_00_01_off_3[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -391,7 +392,7 @@ static BattleGroupSetup btlgrp_jin_jin_00_01_off_3 = {
  */
 static BattleUnitSetup btlparty_jin_jin_00_01_off_4[] = {
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -401,7 +402,7 @@ static BattleUnitSetup btlparty_jin_jin_00_01_off_4[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -411,7 +412,7 @@ static BattleUnitSetup btlparty_jin_jin_00_01_off_4[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -421,7 +422,7 @@ static BattleUnitSetup btlparty_jin_jin_00_01_off_4[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -454,7 +455,7 @@ static BattleGroupSetup btlgrp_jin_jin_00_01_off_4 = {
  */
 static BattleUnitSetup btlparty_jin_jin_01_01_off_1[] = {
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -464,7 +465,7 @@ static BattleUnitSetup btlparty_jin_jin_01_01_off_1[] = {
         battle_item_basabasa, // itemDropTable
     },
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -496,7 +497,7 @@ static BattleGroupSetup btlgrp_jin_jin_01_01_off_1 = {
  */
 static BattleUnitSetup btlparty_jin_jin_01_01_off_2[] = {
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -506,7 +507,7 @@ static BattleUnitSetup btlparty_jin_jin_01_01_off_2[] = {
         battle_item_basabasa, // itemDropTable
     },
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -516,7 +517,7 @@ static BattleUnitSetup btlparty_jin_jin_01_01_off_2[] = {
         battle_item_basabasa, // itemDropTable
     },
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -548,7 +549,7 @@ static BattleGroupSetup btlgrp_jin_jin_01_01_off_2 = {
  */
 static BattleUnitSetup btlparty_jin_jin_01_01_off_3[] = {
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -558,7 +559,7 @@ static BattleUnitSetup btlparty_jin_jin_01_01_off_3[] = {
         battle_item_basabasa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -568,7 +569,7 @@ static BattleUnitSetup btlparty_jin_jin_01_01_off_3[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -600,7 +601,7 @@ static BattleGroupSetup btlgrp_jin_jin_01_01_off_3 = {
  */
 static BattleUnitSetup btlparty_jin_jin_01_03_off_1[] = {
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -610,7 +611,7 @@ static BattleUnitSetup btlparty_jin_jin_01_03_off_1[] = {
         battle_item_basabasa, // itemDropTable
     },
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -642,7 +643,7 @@ static BattleGroupSetup btlgrp_jin_jin_01_03_off_1 = {
  */
 static BattleUnitSetup btlparty_jin_jin_01_03_off_2[] = {
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -652,7 +653,7 @@ static BattleUnitSetup btlparty_jin_jin_01_03_off_2[] = {
         battle_item_basabasa, // itemDropTable
     },
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -662,7 +663,7 @@ static BattleUnitSetup btlparty_jin_jin_01_03_off_2[] = {
         battle_item_basabasa, // itemDropTable
     },
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -672,7 +673,7 @@ static BattleUnitSetup btlparty_jin_jin_01_03_off_2[] = {
         battle_item_basabasa, // itemDropTable
     },
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -704,7 +705,7 @@ static BattleGroupSetup btlgrp_jin_jin_01_03_off_2 = {
  */
 static BattleUnitSetup btlparty_jin_jin_01_03_off_3[] = {
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -714,7 +715,7 @@ static BattleUnitSetup btlparty_jin_jin_01_03_off_3[] = {
         battle_item_basabasa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -743,7 +744,7 @@ static BattleGroupSetup btlgrp_jin_jin_01_03_off_3 = {
 // These Swoopers start flying (unitWork[0] = 1), unlike the ceiling groups above.
 static BattleUnitSetup btlparty_jin_jin_03_01_off_1[] = {
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -753,7 +754,7 @@ static BattleUnitSetup btlparty_jin_jin_03_01_off_1[] = {
         battle_item_basabasa, // itemDropTable
     },
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -782,7 +783,7 @@ static BattleGroupSetup btlgrp_jin_jin_03_01_off_1 = {
 /** Enemy lineup of formation 1 that no battle selects: Swooper x2. */
 static BattleUnitSetup btlparty_jin_jin_03_02_off_1[] = {
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -792,7 +793,7 @@ static BattleUnitSetup btlparty_jin_jin_03_02_off_1[] = {
         battle_item_basabasa, // itemDropTable
     },
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_jin_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -821,7 +822,7 @@ static BattleGroupSetup btlgrp_jin_jin_03_02_off_1 = {
 /** Enemy lineup of formation 1 that no battle selects: Boo x2. */
 static BattleUnitSetup btlparty_jin_jin_07_01_off_1[] = {
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -831,7 +832,7 @@ static BattleUnitSetup btlparty_jin_jin_07_01_off_1[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -860,7 +861,7 @@ static BattleGroupSetup btlgrp_jin_jin_07_01_off_1 = {
 /** Enemy lineup of formation 2 that no battle selects: Boo x3. */
 static BattleUnitSetup btlparty_jin_jin_07_01_off_2[] = {
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -870,7 +871,7 @@ static BattleUnitSetup btlparty_jin_jin_07_01_off_2[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -880,7 +881,7 @@ static BattleUnitSetup btlparty_jin_jin_07_01_off_2[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -909,7 +910,7 @@ static BattleGroupSetup btlgrp_jin_jin_07_01_off_2 = {
 /** Enemy lineup of formation 1 that no battle selects: Boo x2. */
 static BattleUnitSetup btlparty_jin_jin_07_02_off_1[] = {
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -919,7 +920,7 @@ static BattleUnitSetup btlparty_jin_jin_07_02_off_1[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -948,7 +949,7 @@ static BattleGroupSetup btlgrp_jin_jin_07_02_off_1 = {
 /** Enemy lineup of formation 2 that no battle selects: Boo x3. */
 static BattleUnitSetup btlparty_jin_jin_07_02_off_2[] = {
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -958,7 +959,7 @@ static BattleUnitSetup btlparty_jin_jin_07_02_off_2[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -968,7 +969,7 @@ static BattleUnitSetup btlparty_jin_jin_07_02_off_2[] = {
         battle_item_teresa, // itemDropTable
     },
     {
-        &unit_teresa, // unitKindParams
+        AP_STUB_jin_unit_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -997,7 +998,7 @@ static BattleGroupSetup btlgrp_jin_jin_07_02_off_2 = {
 /** Enemy lineup of formation 1 of BTLNO_JIN_09_01, in Creepy Steeple (jin_09): Buzzy Beetle. */
 static BattleUnitSetup btlparty_jin_jin_09_01_off_1[] = {
     {
-        &unit_met, // unitKindParams
+        AP_STUB_jin_unit_met, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1026,7 +1027,7 @@ static BattleGroupSetup btlgrp_jin_jin_09_01_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_JIN_10_01, in Creepy Steeple (jin_10): Buzzy Beetle x2. */
 static BattleUnitSetup btlparty_jin_jin_10_01_off_1[] = {
     {
-        &unit_met, // unitKindParams
+        AP_STUB_jin_unit_met, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1036,7 +1037,7 @@ static BattleUnitSetup btlparty_jin_jin_10_01_off_1[] = {
         battle_item_met, // itemDropTable
     },
     {
-        &unit_met, // unitKindParams
+        AP_STUB_jin_unit_met, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1065,7 +1066,7 @@ static BattleGroupSetup btlgrp_jin_jin_10_01_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_JIN_10_02, in Creepy Steeple (jin_10): Spike Top. */
 static BattleUnitSetup btlparty_jin_jin_10_02_off_1[] = {
     {
-        &unit_togemet, // unitKindParams
+        AP_STUB_jin_unit_togemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1094,7 +1095,7 @@ static BattleGroupSetup btlgrp_jin_jin_10_02_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_JIN_10_03, in Creepy Steeple (jin_10): Buzzy Beetle. */
 static BattleUnitSetup btlparty_jin_jin_10_03_off_1[] = {
     {
-        &unit_met, // unitKindParams
+        AP_STUB_jin_unit_met, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1123,7 +1124,7 @@ static BattleGroupSetup btlgrp_jin_jin_10_03_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_JIN_10_04, in Creepy Steeple (jin_10): Buzzy Beetle x4. */
 static BattleUnitSetup btlparty_jin_jin_10_04_off_1[] = {
     {
-        &unit_met, // unitKindParams
+        AP_STUB_jin_unit_met, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1133,7 +1134,7 @@ static BattleUnitSetup btlparty_jin_jin_10_04_off_1[] = {
         battle_item_met, // itemDropTable
     },
     {
-        &unit_met, // unitKindParams
+        AP_STUB_jin_unit_met, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1143,7 +1144,7 @@ static BattleUnitSetup btlparty_jin_jin_10_04_off_1[] = {
         battle_item_met, // itemDropTable
     },
     {
-        &unit_met, // unitKindParams
+        AP_STUB_jin_unit_met, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1153,7 +1154,7 @@ static BattleUnitSetup btlparty_jin_jin_10_04_off_1[] = {
         battle_item_met, // itemDropTable
     },
     {
-        &unit_met, // unitKindParams
+        AP_STUB_jin_unit_met, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1182,7 +1183,7 @@ static BattleGroupSetup btlgrp_jin_jin_10_04_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_JIN_10_05, in Creepy Steeple (jin_10): Spike Top x2. */
 static BattleUnitSetup btlparty_jin_jin_10_05_off_1[] = {
     {
-        &unit_togemet, // unitKindParams
+        AP_STUB_jin_unit_togemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1192,7 +1193,7 @@ static BattleUnitSetup btlparty_jin_jin_10_05_off_1[] = {
         battle_item_togemet, // itemDropTable
     },
     {
-        &unit_togemet, // unitKindParams
+        AP_STUB_jin_unit_togemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1221,7 +1222,7 @@ static BattleGroupSetup btlgrp_jin_jin_10_05_off_1 = {
 /** Enemy lineup of formation 1 of BTLNO_JIN_10_06, in Creepy Steeple (jin_10): Buzzy Beetle x2, Spike Top. */
 static BattleUnitSetup btlparty_jin_jin_10_06_off_1[] = {
     {
-        &unit_met, // unitKindParams
+        AP_STUB_jin_unit_met, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1231,7 +1232,7 @@ static BattleUnitSetup btlparty_jin_jin_10_06_off_1[] = {
         battle_item_met, // itemDropTable
     },
     {
-        &unit_met, // unitKindParams
+        AP_STUB_jin_unit_met, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1241,7 +1242,7 @@ static BattleUnitSetup btlparty_jin_jin_10_06_off_1[] = {
         battle_item_met, // itemDropTable
     },
     {
-        &unit_togemet, // unitKindParams
+        AP_STUB_jin_unit_togemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1768,3 +1769,48 @@ NpcTerritoryInfo btl_jin_setup_no_tbl[] = {
     {"BTLNO_JIN_10_06", 24},
     {0},
 };
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "jin_ap.h"
+
+static BattleGroupSetup* const ap_groups[] = {
+    &btlgrp_jin_jin_00_01_off_1,
+    &btlgrp_jin_jin_00_01_off_2,
+    &btlgrp_jin_jin_00_01_off_3,
+    &btlgrp_jin_jin_00_01_off_4,
+    &btlgrp_jin_jin_01_01_off_1,
+    &btlgrp_jin_jin_01_01_off_2,
+    &btlgrp_jin_jin_01_01_off_3,
+    &btlgrp_jin_jin_01_03_off_1,
+    &btlgrp_jin_jin_01_03_off_2,
+    &btlgrp_jin_jin_01_03_off_3,
+    &btlgrp_jin_jin_03_01_off_1,
+    &btlgrp_jin_jin_03_02_off_1,
+    &btlgrp_jin_jin_07_01_off_1,
+    &btlgrp_jin_jin_07_01_off_2,
+    &btlgrp_jin_jin_07_02_off_1,
+    &btlgrp_jin_jin_07_02_off_2,
+    &btlgrp_jin_jin_09_01_off_1,
+    &btlgrp_jin_jin_10_01_off_1,
+    &btlgrp_jin_jin_10_02_off_1,
+    &btlgrp_jin_jin_10_03_off_1,
+    &btlgrp_jin_jin_10_04_off_1,
+    &btlgrp_jin_jin_10_05_off_1,
+    &btlgrp_jin_jin_10_06_off_1,
+};
+
+static BattleGroupSetup* const ap_boss_groups[] = {
+    &btlgrp_jin_jin_00_atmic_teresa,
+    &btlgrp_jin_jin_01_faker_mario,
+    &btlgrp_jin_jin_04_ramper,
+};
+
+static NpcBattleSelect* const ap_boss_setups[] = {
+    btlgrpsel_jin_btlno_jin_00_01_off,
+    btlgrpsel_jin_btlno_jin_01_02_off,
+    btlgrpsel_jin_btlno_jin_01_01_off,
+};
+
+const ApAreaGroups ap_jin_area_groups = {ap_groups, 141, 163, ap_boss_groups, ap_boss_setups, 5, 7};
+/* AP: end of battle groups */

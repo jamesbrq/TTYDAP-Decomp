@@ -16,6 +16,7 @@
 #include "mario/mariost.h"
 #include "evt/evt_cmd.h"
 #include "manager/evtmgr_cmd.h"
+#include "ap/ap.h"
 static s32 __psndSFXOn(const char* name, u8 vol, u8 pan, u16 pitch, Vec* pos, u32 posOnly, u16 dist, s32 ignoreSfxOff);
 
 #if VERSION >= VERSION_US
@@ -9176,7 +9177,7 @@ static void movePos(f32* x, f32* z, f32 dist, f32 dir) {
 /** calc3D, returns the packed 3D sound info word (vol, pan, span, unused) */
 // Volume, pan and surround pan of a 3D sound as heard by the listener, packed in bytes 0, 1 and 2 of the returned word
 // (byte 3 unused). With dist != 0 the volume falls from full at 200 units to 0 at 200 + dist * 100 units.
-static u32 calc3D(s32 id, Vec* pos, u8 vol, u16 dist) {
+u32 ap_vanilla_calc3D(s32 id, Vec* pos, u8 vol, u16 dist) {
     static u8 PAN[4];
     Vec v = *pos;
     f32 d;
@@ -9285,6 +9286,17 @@ static u32 calc3D(s32 id, Vec* pos, u8 vol, u16 dist) {
     PAN[1] = pan;
     PAN[2] = srndPan;
     return *(u32*)PAN;
+}
+
+/** AP: the mod's hook on calc3D (ap/dol_hooks.txt; set by the mod, NULL before). */
+u32 (*ap_hook_calc3D)(s32 id, Vec* pos, u8 vol, u16 dist) = NULL;
+
+/** AP: the mod's hook when it is set (sfxSpatialParamsHook), else the game's calc3D (ap_vanilla_calc3D). */
+static u32 calc3D(s32 id, Vec* pos, u8 vol, u16 dist) {
+    if (ap_hook_calc3D != NULL) {
+        return ap_hook_calc3D(id, pos, vol, dist);
+    }
+    return ap_vanilla_calc3D(id, pos, vol, dist);
 }
 
 /** Looks BGM name up in psbgmlist (or decodes a numeric id): the early demos return it, JP and later write it to *pi. */
@@ -9921,7 +9933,7 @@ BOOL psndBGMOn_f_d(u32 flags, char* bgm_name, u32 fadetime, s32 unused) {
     }
 #else
 /** JP and later form of psndBGMOn_f_d above; fadeout is the fade-out time for the BGM being replaced. */
-BOOL psndBGMOn_f_d(u32 flags, const char* bgm_name, u32 fadetime, u32 fadeout, s32 unused) {
+BOOL ap_vanilla_psndBGMOn_f_d(u32 flags, const char* bgm_name, u32 fadetime, u32 fadeout, s32 unused) {
     PaperSoundBGM* bgm;
     s32 idx;
     PaperSoundFade* fade2;
@@ -9999,12 +10011,13 @@ BOOL psndBGMOn_f_d(u32 flags, const char* bgm_name, u32 fadetime, u32 fadeout, s
             id = PSND_BGM_STG2_MRI2;
         }
     }
-    if ((evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG5_40_TRUE_IDENTITY) && (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG5_42_PIRATES_VS_X_NAUTS)) {
+    // AP: the mod's progress bytes (chapter 5: GSW(1717); chapter 2: GSW(1713))
+    if ((evtGetValue(NULL, GSW(AP_GSW(17))) >= 14) && (evtGetValue(NULL, GSW(AP_GSW(17))) < 17)) {
         if ((id == PSND_BGM_STG5_MUJ1) || (id == PSND_BGM_STG5_DOU1)) {
             id = PSND_BGM_EVT_DANGER4;
         }
     }
-    if ((evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG2_23_TIME_BOMB_ACTIVATED) && (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG2_24_BOSS_BATTLE)) {
+    if ((evtGetValue(NULL, GSW(AP_GSW(13))) >= 8) && (evtGetValue(NULL, GSW(AP_GSW(13))) < 10)) {
         PaperSoundBGM* b0;
         if (id == PSND_BGM_STG2_MRI1) {
             id = PSND_BGM_EVT_DANGER4;
@@ -10281,6 +10294,17 @@ done:
     return TRUE;
 }
 
+/** AP: the mod's hook on psndBGMOn_f_d (ap/dol_hooks.txt; set by the mod, NULL before). */
+BOOL (*ap_hook_psndBGMOn_f_d)(u32 flags, const char* bgm_name, u32 fadetime, u32 fadeout, s32 unused) = NULL;
+
+/** AP: the mod's hook when it is set (psndBGMOn_f_d_Hook), else the game's psndBGMOn_f_d (ap_vanilla_psndBGMOn_f_d). */
+BOOL psndBGMOn_f_d(u32 flags, const char* bgm_name, u32 fadetime, u32 fadeout, s32 unused) {
+    if (ap_hook_psndBGMOn_f_d != NULL) {
+        return ap_hook_psndBGMOn_f_d(flags, bgm_name, fadetime, fadeout, unused);
+    }
+    return ap_vanilla_psndBGMOn_f_d(flags, bgm_name, fadetime, fadeout, unused);
+}
+
 /** Stops or fades BGM channel flags & 0xF with a 1 second fade (psndBGMOff_f_d). */
 BOOL psndBGMOff(u32 flags) {
     return psndBGMOff_f_d(flags, 1000, FALSE);
@@ -10310,7 +10334,8 @@ BOOL psndBGMOff_f_d(s32 flags, u32 fadetime, u32 force) {
         return FALSE;
 #else
     if (!force) {
-        if (evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG2_23_TIME_BOMB_ACTIVATED && evtGetValue(NULL, GSW_STORY_PROGRESS) < STG2_24_BOSS_BATTLE && bgm->listId == PSND_BGM_EVT_DANGER4) {
+        // AP: chapter 2's progress byte, GSW(1713)
+        if (evtGetValue(NULL, GSW(AP_GSW(13))) >= 8 && evtGetValue(NULL, GSW(AP_GSW(13))) < 10 && bgm->listId == PSND_BGM_EVT_DANGER4) {
             return FALSE;
         }
         if (evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG3_00_WELCOME_TO_GLITZVILLE && evtGetValue(NULL, GSW_STORY_PROGRESS) < STG4_00_WELCOME_TO_STAGE_4 && psbgm[0].listId == PSND_BGM_EVT_KUPPA2) {
@@ -10326,7 +10351,8 @@ BOOL psndBGMOff_f_d(s32 flags, u32 fadetime, u32 force) {
     if (flags & PSND_FADEOUT) {
         if (fade->state == PSND_FADE_STATE_OUT) {
         } else if (fade->state != PSND_FADE_STATE_PAUSED) {
-            fade->state = PSND_FADE_STATE_OUT;
+            // AP: the BGM keeps playing through a Crystal Star's get (GSWF(6119))
+            fade->state = swGet(6119) == 1 ? 0 : PSND_FADE_STATE_OUT;
             fade->time = fadetime / PSND_FRAME_MS;
             fade->timeMax = fade->time;
         } else {
@@ -10334,7 +10360,7 @@ BOOL psndBGMOff_f_d(s32 flags, u32 fadetime, u32 force) {
         }
     } else if (flags & PSND_PAUSE) {
         if (fade->state != PSND_FADE_STATE_OUT && fade->state != PSND_FADE_STATE_PAUSED) {
-            fade->state = PSND_FADE_STATE_PAUSED;
+            fade->state = swGet(6119) == 1 ? 0 : PSND_FADE_STATE_PAUSED; // AP: as above
             fade->time = fadetime / PSND_FRAME_MS;
             fade->timeMax = fade->time;
         }
@@ -10686,7 +10712,7 @@ sgfound:
  * off without ignoreSfxOff, list entry 0x365 up to STG0_02_MARIOS_HOUSE, or (JP and later) the coin sound and three
  * others within their shared 6-frame cooldown).
  */
-static s32 __psndSFXOn(const char* name, u8 vol, u8 pan, u16 pitch, Vec* pos, u32 posOnly, u16 dist, s32 ignoreSfxOff) {
+s32 ap_vanilla___psndSFXOn(const char* name, u8 vol, u8 pan, u16 pitch, Vec* pos, u32 posOnly, u16 dist, s32 ignoreSfxOff) {
     s32 sid;
     s32 k;
     PaperSoundEffect* s;
@@ -10713,7 +10739,8 @@ static s32 __psndSFXOn(const char* name, u8 vol, u8 pan, u16 pitch, Vec* pos, u3
         psnd.sfxCooldown = 6;
     }
 #endif
-    if ((evtGetValue(NULL, GSW_STORY_PROGRESS) <= STG0_02_MARIOS_HOUSE) && (sid == 0x365)) {
+    // AP: the mod's progress byte GSW(1700) (vanilla: GSW_STORY_PROGRESS)
+    if ((evtGetValue(NULL, GSW(1700)) <= STG0_02_MARIOS_HOUSE) && (sid == 0x365)) {
         return -1;
     }
     delay = 0;
@@ -10804,6 +10831,17 @@ static s32 __psndSFXOn(const char* name, u8 vol, u8 pan, u16 pitch, Vec* pos, u3
     sfx->serial = ++psnd.sfxSerial;
     idx |= psnd.sfxSerial << 8;
     return idx;
+}
+
+/** AP: the mod's hook on __psndSFXOn (ap/dol_hooks.txt; set by the mod, NULL before). */
+s32 (*ap_hook___psndSFXOn)(const char* name, u8 vol, u8 pan, u16 pitch, Vec* pos, u32 posOnly, u16 dist, s32 ignoreSfxOff) = NULL;
+
+/** AP: the mod's hook when it is set (main__psndSFXOnHook), else the game's __psndSFXOn (ap_vanilla___psndSFXOn). */
+static s32 __psndSFXOn(const char* name, u8 vol, u8 pan, u16 pitch, Vec* pos, u32 posOnly, u16 dist, s32 ignoreSfxOff) {
+    if (ap_hook___psndSFXOn != NULL) {
+        return ap_hook___psndSFXOn(name, vol, pan, pitch, pos, posOnly, dist, ignoreSfxOff);
+    }
+    return ap_vanilla___psndSFXOn(name, vol, pan, pitch, pos, posOnly, dist, ignoreSfxOff);
 }
 
 /** psndSFXOn that plays even while sound effects are off (PSND_FLAG_NO_SFX). */
@@ -10954,7 +10992,7 @@ void psndSFX_dist(s32 id, u16 dist) {
 }
 
 /** Stops effect id (its stream, song or driver effect, whichever the list entry uses) and frees its slot. */
-void psndSFXOff(s32 id) {
+void ap_vanilla_psndSFXOff(s32 id) {
     PaperSoundEffect* sfx;
     SoundEffectEntry* entry;
     u32 lid;
@@ -10984,6 +11022,18 @@ void psndSFXOff(s32 id) {
     }
     sfx->listId = -1;
     sfx->channel = -1;
+}
+
+/** AP: the mod's hook on psndSFXOff (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_psndSFXOff)(s32 id) = NULL;
+
+/** AP: the mod's hook when it is set (psndSFXOffHook), else the game's psndSFXOff (ap_vanilla_psndSFXOff). */
+void psndSFXOff(s32 id) {
+    if (ap_hook_psndSFXOff != NULL) {
+        ap_hook_psndSFXOff(id);
+        return;
+    }
+    ap_vanilla_psndSFXOff(id);
 }
 
 /** Returns 0 while effect id is still the same effect (its serial matches) and has not been freed, else -1. */

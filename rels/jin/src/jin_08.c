@@ -57,7 +57,7 @@ static EvtWord lock_item_check[23];
 
 static EvtWord mobj_box01[34];
 static EvtWord mobj_box02[34];
-EvtWord jin_08_init_evt[138];
+EvtWord jin_08_init_evt[137];
 
 /**
  * Door animation callback: closes door07 as Mario arrives through e_bero_1 (from jin_07);
@@ -162,7 +162,7 @@ static EVT_BEGIN(evt_open)
     CALL(evt_mapobj_get_position, STRING("hako"), LW(0), LW(1), LW(2))
     CALL(evt_item_entry, STRING("n_character"), ITEM_THE_LETTER_P, LW(0), LW(1), LW(2), ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
     CALL(evt_item_get_item, STRING("n_character"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_13_04_THE_LETTER_P)
+    SET_VALUE(GSWF(6049), 1)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_exit_case_evt)
     RETURN
@@ -219,8 +219,8 @@ EVT_BEGIN(oumu_talk)
 #if VERSION >= VERSION_JP
     CALL(evt_msg_toge, MSG_TOGE_NONE, 0, 0, 0)
 #endif
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_15_03_THE_RUBY_STAR)
+    SWITCH(GSW(1715))
+    CASE_LESS(7)
             SWITCH(LSW_JIN_08_PARROT_TALK_COUNT)
                 CASE_EQUAL(0)
                     CALL(evt_msg_print, 0, STRING("stg4_jin_40"), 0, STRING("オウム"))
@@ -310,8 +310,8 @@ EVT_BEGIN(oumu_check)
                 SET_VALUE(LF(0), 0)
             END_IF
             IF_INT_EQUAL(LW(6), 1)
-                IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG4_13_VIVIAN_JOINS)
-                    IF_INT_LESS(GSW_STORY_PROGRESS, STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
+                IF_INT_GREATER_OR_EQUAL(GSW(1715), 0)
+                IF_INT_LESS(GSW(1715), 5)
                         CALL(evt_mario_key_onoff, 0)
                         CALL(evt_party_cont_onoff, 0, 0)
 #if VERSION >= VERSION_JP
@@ -419,6 +419,13 @@ static EVT_BEGIN(mobj_box02)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(jin_08_init_evt_evt)
+    SET_VALUE(LW(0), PTR(bero_entry_data))
+    SET_VALUE(GSWF(2231), 1)
+    RETURN
+EVT_END()
+
 /**
  * Creepy Steeple jin_08 map init: sets music and reverb, the shadow-Mario tint, the exits and the parrot,
  * the Letter P chest and the Steeple Key chest, the locked door to jin_07 (opened with the Steeple Key),
@@ -429,12 +436,12 @@ EVT_BEGIN(jin_08_init_evt)
     CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG4_JIN1"))
     CALL(evt_snd_set_rev_mode, 2)
     CALL(evt_kagemario_init)
-    SET_VALUE(LW(0), PTR(bero_entry_data))
+    CALL_CHILD(jin_08_init_evt_evt)
     CALL(evt_bero_get_info)
     CALL_CHILD(evt_bero_info_run)
     CALL_CHILD(evt_usu_kagemario_party_kill)
     CALL(evt_npc_setup, PTR(npcEnt))
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG4_13_04_THE_LETTER_P)
+    IF_INT_LESS(GSWF(6049), 1)
         CALL(evt_mapobj_rotate, 1, STRING("hako_futa"), 90, 0, 0)
         CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_isu"), 0, PTR(evt_open), 0)
     ELSE

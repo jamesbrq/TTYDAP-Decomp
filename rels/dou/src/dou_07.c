@@ -54,7 +54,7 @@ extern EvtWord peramajin_before[];
 extern EvtWord peramajin_after[];
 #else
 EvtWord peramajin_before[396];
-EvtWord peramajin_after[297];
+EvtWord peramajin_after[42];
 #endif
 
 EvtWord dou_07_init_evt[89];
@@ -336,6 +336,19 @@ static USER_FUNC(bgm_start_wait) {
  */
 EVT_BEGIN(peramajin_after)
     // The chest has opened: Mario receives the Boat Curse and the music changes.
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SET_VALUE(LW(3), 0)
+    CALL(evt_mario_key_onoff, 0)
+    CALL(evt_mobj_wait_animation_end, STRING("mobj_box00"))
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_item_entry, STRING("item01"), LW(3), LW(0), LW(1), LW(2), 16, -1, 0)
+    CALL(evt_item_get_item, STRING("item01"))
+    WAIT_MS(800)
+    SET_VALUE(GSWF(6052), 1)
+    CALL(evt_cam3d_evt_off, 500, 11)
+    CALL(evt_mario_key_onoff, 1)
+    RETURN
+#else
     CALL(evt_mario_key_onoff, 0)
 #if VERSION <= VERSION_DEMO_JP
     CALL(evt_mario_normalize)
@@ -437,6 +450,7 @@ EVT_BEGIN(peramajin_after)
     CALL(evt_snd_envoff, PSND_FADEOUT | PSND_SLOT(1))
     CALL(evt_snd_envon, PSND_CONTINUE | PSND_FADEIN, 0)
     RETURN
+#endif
 EVT_END()
 
 /**

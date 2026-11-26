@@ -502,6 +502,45 @@ typedef struct MapTevCallbackInfo {
 void mapSetTevCallback(s32 index, MapTevCallback callback);
 void mapSetMaterialTev(int texCount, s32 drawMode, s32 flags, Mtx mtx);
 
+/**
+ * AP: a recolour mapSetMaterialTev applies to a single-texture model draw (draw mode 0) while ap_tev_recolor points
+ * at one. Each rule blends the texture's colour toward a target by a soft mask, (channel condA - channel condB -
+ * floor) x 4 (anti-aliased edges follow). The target is the texture's own channels target[0..2] (R, G, B; 0 red,
+ * 1 green, 2 blue), or with target[0] = AP_TEV_TARGET_KONST2/3, konst colour 2/3 (konst[0]/konst[1]) times texture
+ * channel target[1], which keeps the shading (any RGB: Mario's hat and pants colours). floor and amount are
+ * GXTevKAlphaSel fractions (GX_TEV_KASEL_1_4 = 1/4, GX_TEV_KCSEL_1 = all the way; floor 0xFF none). The multiplayer
+ * ghosts' emblems are drawn this way on Mario's own model instead of loading each emblem's 1.8 MB of models, and the
+ * player's own colours (TTYDAP GhostPeers).
+ */
+#define AP_TEV_TARGET_KONST2 0x12
+#define AP_TEV_TARGET_KONST3 0x13
+
+typedef struct ApTevRecolorRule {
+    u8 condA;
+    u8 condB;
+    u8 target[3];
+    u8 amount;
+    u8 floor;
+    u8 pad;
+} ApTevRecolorRule;
+
+/** AP: ApTevRecolor region: the part of the image the rules change (an image's u < 0.5 is its left half). */
+#define AP_TEV_REGION_ALL 0
+#define AP_TEV_REGION_RIGHT 1
+#define AP_TEV_REGION_LEFT 2
+
+typedef struct ApTevRecolor {
+    u8 count; // rules (at most 3); rules that don't fit GX's three swap tables or the stage budget are left out
+    u8 region; // AP_TEV_REGION_*: the image half the rules change (a mask on GX_TEXMAP7), all of it for 0
+    u8 pad[2];
+    GXColor konst[2]; // konst colours 2 and 3, for AP_TEV_TARGET_KONST2/3 targets
+    ApTevRecolorRule rules[3];
+} ApTevRecolor;
+
+extern const ApTevRecolor* ap_tev_recolor;
+/** AP: the texture matrix of the current model draw's texcoord 0 (animdrv sets it), for a region mask. */
+extern u32 ap_tev_texmtx0;
+
 MapObject* mapGetMapObj(const char* name);
 MapFileJoint* mapSearchDmdJoint(MapFileJoint* joint, const char* name);
 MapMaterial* mapSearchDmdMaterial(const char* name);

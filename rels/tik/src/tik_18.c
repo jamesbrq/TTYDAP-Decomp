@@ -16,11 +16,12 @@
 #include "evt/evt_mobj.h"
 #include "driver/mapdrv.h"
 #include "pmario_sound.h"
+#include "tik_ap.h"
 
 static BeroEntry bero_entry_data[5];
 static EvtWord tik_18_cloud_evt[5];
 static HitDamageReturn hitDmgRetPoints[13];
-EvtWord tik_18_init_evt[96];
+EvtWord tik_18_init_evt[99];
 
 /** Doors of this room: the pipes to tik_06 and tik_07 and two east exits to tik_17. */
 static BeroEntry bero_entry_data[] = {
@@ -142,7 +143,8 @@ EVT_BEGIN(tik_18_init_evt)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("s_win_1"), MAP_OBJ_FLAG_HIDDEN)
         CALL(evt_hitobj_onoff, STRING("a_win_1"), 1, 0)
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG5_43_X_NAUTS_RETREAT)
+    CALL(ap_tik_Ch5Threshold, LW(13)) // AP: 99 with the enemy randomizer, else 18 (the subrel chose when the area loaded)
+    IF_INT_LESS(GSW(1717), LW(13))
         CALL(evt_npc_check_delete, STRING("カメック"))
         CALL(evt_npc_check_delete, STRING("トゲノコ"))
     ELSE

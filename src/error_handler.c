@@ -112,7 +112,12 @@ void systemErrorHandler(OSError error, OSContext* context, u32 dsisr, u32 dar) {
     strcat(print_buffer, print_buffer2);
     stack = context->gpr[1]; // get r1 (stack)
     i = 0;
+#ifdef AP_MOD
+    // AP: only frames in main RAM (a broken stack would fault the crash screen itself)
+    while ((stack >= 0x80000000) && (stack < 0x817FFFF8) && !(stack & 3) && (i++ < 16)) {
+#else
     while ((stack != 0) && (stack != 0xFFFFFFFF) && (i++ < 16)) {
+#endif
 #if VERSION >= VERSION_US
         sprintf(print_buffer2, "0x%08x:  0x%08x   0x%08x\n", stack, *(AddrWord*)stack, *(AddrWord*)(stack + 4));
 #else
@@ -143,7 +148,10 @@ void systemErrorHandler(OSError error, OSContext* context, u32 dsisr, u32 dar) {
     GXSetScissor(0, 0, 608, 480);
     MTXOrtho(projection, 0.0f, 608.0f, 0.0f, 480.0f, 0.0f, 1.0f);
     GXSetProjection(projection, GX_ORTHOGRAPHIC);
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US && defined(AP_MOD)
+    // Archipelago: smaller crash-screen text, so a whole report fits (was a runtime patch of 0.8f)
+    MTXScale(matrix, 0.66f, 1.0f, 1.0f);
+#elif VERSION >= VERSION_US
     MTXScale(matrix, 0.8f, 1.0f, 1.0f);
 #else
     MTXScale(matrix, 0.5f, 0.5f, 1.0f);
@@ -170,7 +178,12 @@ void systemErrorHandler(OSError error, OSContext* context, u32 dsisr, u32 dar) {
         px = 40;
         py = 50 + scroll;
         if (--scroll < -960) {
+#ifdef AP_MOD
+            scroll = 0; // AP: scroll the report again from the top instead of halting
+            continue;
+#else
             break;
+#endif
         }
 #else
         px = 50;

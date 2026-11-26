@@ -34,6 +34,8 @@
 #include "evt/evt_bero.h"
 #include "evt/evt_npc.h"
 #include "driver/seqdrv.h"
+#include "las_ap.h"
+#include "ap/mod.h"
 
 static USER_FUNC(bonbaba_wait_landon);
 
@@ -178,6 +180,176 @@ EVT_BEGIN(bonbaba_evt)
     WAIT_MS(500)
 
     // A voice from the dark calls to them; Mario and his partner are startled and the danger music starts.
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg8_las_44"), 0, STRING("ボンババ"))
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_FIND1_3"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, 0, 0, 0, 0, 0, 0, 0, 0, 0, 60)
+    CALL(evt_eff_fukidashi, FUKIDASHI_AT_PARTNER, 0, 0, 0, 0, 0, 0, 0, 0, 0, 60)
+    WAIT_MS(1000)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER2"))
+    BEGIN_INLINE_EVENT
+    CALL(PTR(ap_las_GloomtailRoar), STRING("SFX_STG8_GNB_ROAR1"), -400, 30, 0, 255, 255, 4300, 16, 0)
+    CALL(evt_npc_set_anim, STRING("ボンババ"), STRING("GNB_U_1"))
+    CALL(evt_npc_wait_anim, STRING("ボンババ"), FLOAT(1.0f))
+    CALL(evt_npc_set_anim, STRING("ボンババ"), STRING("GNB_S_1"))
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(4000)
+    CALL(evt_npc_get_position, STRING("ボンババ"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_GNB_STEP1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.009765625f), FLOAT(0.0f), 800)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(1500)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_kesu"), MAP_OBJ_FLAG_HIDDEN)
+    END_INLINE_EVENT
+    CALL(PTR(ap_las_GloomtailCamera), -900, 31, 490, -205, 175, 20, 5000, EASING_SINE_IN_OUT)
+    WAIT_MS(8000)
+    CALL(evt_npc_get_position, STRING("ボンババ"), LW(0), LW(1), LW(2))
+    ADD(LW(0), -200)
+    ADD(LW(1), 100)
+    CALL(PTR(ap_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg8_las_45"), 0, STRING("ボンババ"))
+    CALL(evt_party_stop, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_kesu"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_cam3d_evt_set, -435, 109, 353, -435, 45, -13, 0, EASING_SINE_IN_OUT)
+    WAIT_FRAMES(1)
+    CALL(evt_msg_print_party, STRING("stg8_las_46"))
+    CALL(PTR(ap_las_GloomtailCamera), -545, -14, 417, -225, 227, 12, 0, EASING_SINE_IN_OUT)
+    WAIT_FRAMES(1)
+    CALL(evt_npc_get_position, STRING("ボンババ"), LW(0), LW(1), LW(2))
+    ADD(LW(0), -200)
+    ADD(LW(1), 100)
+    CALL(PTR(ap_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg8_las_47"), 0, STRING("ボンババ"))
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_archi1"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(PTR(ap_las_GloomtailCamera), 77, 455, 380, -147, 293, 183, 0, EASING_SINE_IN_OUT)
+    WAIT_FRAMES(1)
+    CALL(evt_npc_get_position, STRING("ボンババ"), LW(0), LW(1), LW(2))
+    ADD(LW(0), -200)
+    ADD(LW(1), 100)
+    CALL(PTR(ap_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg8_las_48"), 0, STRING("ボンババ"))
+    CALL(PTR(ap_las_GloomtailCamera), -299, 25, 748, -328, 134, -34, 3000, EASING_SINE_IN_OUT)
+    WAIT_MS(2500)
+    CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    CALL(evt_npc_set_battle_info, STRING("ボンババ"), 14)
+    CALL(evt_npc_battle_start, STRING("ボンババ"))
+    CALL(evt_npc_wait_battle_end)
+    CALL(PTR(ap_las_GloomtailArch), MAPOBJ_GROUP, 0, STRING("S_archi1"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_cam3d_evt_set, 0, 25, 845, 0, 100, 150, 0, EASING_SINE_IN_OUT)
+    WAIT_FRAMES(1)
+    CALL(evt_npc_set_position, STRING("ボンババ"), 0, 70, -100)
+    CALL(evt_snd_sfxon, STRING("SFX_STG8_GNB_DOWN1"), 0)
+    CALL(evt_npc_set_anim, STRING("ボンババ"), STRING("GNB_H_1"))
+    CALL(evt_mario_set_pos, 25, 10, 150)
+    CALL(evt_party_set_pos, 0, -25, 10, 150)
+    CALL(evt_mario_set_dir, 270, 0, 0)
+    CALL(evt_party_set_dir, 0, 90, -1)
+    BEGIN_INLINE_EVENT
+    WAIT_MS(300)
+    CALL(evt_npc_flag_onoff, 1, STRING("ボンババ"), NPC_FLAG_FLOOR_COLLISION | NPC_FLAG_GRAVITY)
+    CALL(bonbaba_wait_landon)
+    CALL(evt_npc_set_anim, STRING("ボンババ"), STRING("GNB_H_2"))
+    END_INLINE_EVENT
+    CALL(evt_npc_get_position, STRING("ボンババ"), LW(0), LW(1), LW(2))
+    BEGIN_INLINE_EVENT
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_GNB_DOWN2"), LW(0), LW(1), LW(2), LW(3))
+    CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.049804688f), FLOAT(0.0f), 500)
+    CALL(evt_sub_intpl_init, EASING_SINE_IN_OUT, 50, 5, 50)
+    LOOP(0)
+    CALL(evt_sub_intpl_get_value)
+    DIVIDE_FLOAT(LW(0), FLOAT(1000.0f))
+    CALL(evt_cam_shake, CAMERA_3D, LW(0), FLOAT(0.0f), 50)
+    IF_INT_EQUAL(LW(1), 0)
+    BREAK_LOOP
+    END_IF
+    END_LOOP
+    CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.0048828125f), FLOAT(0.0f), 2000)
+    CALL(evt_snd_sfxoff, LW(3))
+    END_INLINE_EVENT
+    WAIT_MS(1000)
+    WAIT_MS(5000)
+    CALL(evt_npc_set_anim, STRING("ボンババ"), STRING("GNB_H_3"))
+    CALL(evt_npc_get_position, STRING("ボンババ"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_GNB_DOWN3"), LW(0), LW(1), LW(2), 0)
+    WAIT_MS(600)
+    CALL(evt_cam3d_evt_set, 255, 220, 648, 255, 170, 150, 1000, EASING_SINE_IN_OUT)
+    WAIT_MS(1000)
+    CALL(evt_mobj_itembox, STRING("box"), 270, 60, 0, MOBJ_ITEMBOX_NORMAL, 0, PTR(box_evt), GSWF_LAS_26_STAR_KEY_CHEST)
+    CALL(evt_mobj_flag_onoff, 0, STRING("box"), MOBJ_FLAG_GRAVITY)
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_get_position, STRING("ボンババ"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_GNB_THROAT_MOVE1"), LW(0), LW(1), LW(2), 0)
+    WAIT_MS(1000)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_GMB_MOUTH_MOVE1"), LW(0), LW(1), LW(2), 0)
+    WAIT_MS(200)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_GMB_MOUTH_MOVE1"), LW(0), LW(1), LW(2), 0)
+    WAIT_MS(200)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_GMB_MOUTH_MOVE1"), LW(0), LW(1), LW(2), 0)
+    WAIT_MS(1100)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_GMB_MOUTH_OPEN1"), LW(0), LW(1), LW(2), 0)
+    END_INLINE_EVENT
+    CALL(evt_npc_set_anim, STRING("ボンババ"), STRING("GNB_H_4"))
+    CALL(evt_npc_wait_anim, STRING("ボンババ"), FLOAT(0.7792969f))
+    BEGIN_INLINE_EVENT
+    WAIT_MS(100)
+    CALL(evt_mobj_get_position, STRING("box"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_TBOX_JUMP1"), LW(0), LW(1), LW(2), GW(0))
+    END_INLINE_EVENT
+    SET_VALUE(GF(0), 1)
+    BEGIN_INLINE_EVENT
+    SET_FLOAT_VALUE(LW(0), FLOAT(60.0f))
+    SET_FLOAT_VALUE(LW(1), FLOAT(25.0f))
+    SET_FLOAT_VALUE(LW(2), FLOAT(-0.5996094f))
+    SET_FLOAT_VALUE(LW(3), FLOAT(0.0f))
+    SET_FLOAT_VALUE(LW(4), FLOAT(1.2998047f))
+    SET_VALUE(LF(0), 0)
+    LOOP(0)
+    ADD_FLOAT(LW(0), LW(1))
+    ADD_FLOAT(LW(3), LW(4))
+    CALL(evt_mobj_set_y_position, STRING("box"), LW(0))
+    CALL(evt_mobj_set_z_position, STRING("box"), LW(3))
+    ADD_FLOAT(LW(1), LW(2))
+    IF_INT_LESS(LW(1), -14)
+    SET_FLOAT_VALUE(LW(1), FLOAT(-14.0f))
+    END_IF
+    IF_INT_LESS_OR_EQUAL(LW(0), 0)
+    IF_INT_EQUAL(LF(0), 0)
+    CALL(evt_snd_sfxoff, GW(0))
+    SET_VALUE(LF(0), 1)
+    END_IF
+    SET_FLOAT_VALUE(LW(0), FLOAT(0.0f))
+    MULTIPLY_FLOAT(LW(1), FLOAT(-0.5f))
+    CALL(evt_mobj_get_position, STRING("box"), LW(5), LW(6), LW(7))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_TBOX_LANDING1"), LW(5), LW(6), LW(7), 0)
+    IF_INT_LESS_OR_EQUAL(LW(1), 2)
+    BREAK_LOOP
+    END_IF
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    CALL(evt_mobj_set_y_position, STRING("box"), 0)
+    SET_VALUE(GF(0), 0)
+    END_INLINE_EVENT
+    WAIT_MS(1000)
+    CALL(evt_npc_set_anim, STRING("ボンババ"), STRING("GNB_H_3"))
+    WAIT_MS(200)
+    CALL(evt_cam3d_evt_set, 255, 105, 648, 255, 55, 150, 500, EASING_SINE_IN_OUT)
+    WAIT_MS(1800)
+    WAIT_WHILE(GF(0))
+    CALL(evt_cam3d_evt_off, 0, EASING_SINE_IN_OUT)
+    WAIT_FRAMES(1)
+    CALL(evt_mario_set_dir, 90, 300, 0)
+    WAIT_MS(300)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_FIND1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, 0, 0, 0, 0, 0, 0, 0, 0, 0, 60)
+    CALL(evt_eff_fukidashi, FUKIDASHI_AT_PARTNER, 0, 0, 0, 0, 0, 0, 0, 0, 0, 60)
+    WAIT_MS(1000)
+    SET_VALUE(GSWF(6072), 1)
+#else
     CALL(evt_msg_print, 0, STRING("stg8_las_44"), 0, STRING("ボンババ"))
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_FIND1_3"), LW(0), LW(1), LW(2), 0)
@@ -372,6 +544,7 @@ EVT_BEGIN(bonbaba_evt)
 
     // Mario notices the chest; the story advances and he regains control.
     SET_VALUE(GSW_STORY_PROGRESS, STG8_04_GLOOMTAIL)
+#endif
     CALL(evt_hitobj_onoff, STRING("baba"), 1, 1)
     CALL(evt_npc_flag_onoff, 1, STRING("ボンババ"), NPC_FLAG_NO_HIT)
 #if VERSION <= VERSION_DEMO_JP
@@ -391,13 +564,13 @@ EVT_END()
  * in his defeated pose.
  */
 static EVT_BEGIN(bonbaba_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG8_03_THE_PALACE_GARDEN)
-            CALL(evt_npc_set_position, STRING("me"), 100, 10, 45)
-            CALL(evt_npc_set_ry, STRING("me"), 0)
-            CALL(evt_npc_pera_onoff, STRING("me"), 0)
-            CALL(evt_npc_set_scale, STRING("me"), FLOAT(1.2998047f), FLOAT(1.2998047f), FLOAT(1.2998047f))
-        CASE_GREATER_OR_EQUAL(STG8_04_GLOOMTAIL)
+    SWITCH(GSWF(6072))
+    CASE_EQUAL(0)
+    CALL(evt_npc_set_position, STRING("me"), 100, 10, 45)
+    CALL(evt_npc_set_ry, STRING("me"), 0)
+    CALL(evt_npc_pera_onoff, STRING("me"), 0)
+    CALL(evt_npc_set_scale, STRING("me"), FLOAT(1.2998047f), FLOAT(1.2998047f), FLOAT(1.2998047f))
+    CASE_GREATER_OR_EQUAL(1)
             IF_INT_EQUAL(GSWF_LAS_09_VISITED_AFTER_GLOOMTAIL, 0)
                 CALL(evt_npc_set_position, STRING("me"), 0, 0, -100)
                 CALL(evt_npc_set_ry, STRING("me"), 0)
@@ -532,6 +705,62 @@ EVT_END()
  * and blocks with an Ultra Shroom and Jammin' Jelly.
  */
 EVT_BEGIN(las_26_init_evt)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_EQUAL(GSWF(6072), 0)
+    CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG8_LAS1"))
+    CALL(evt_snd_set_rev_mode, 2)
+    ELSE
+    IF_INT_EQUAL(GSW(1708), 16)
+    CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG8_LAS8"))
+    CALL(evt_snd_set_rev_mode, 2)
+    ELSE
+    CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG8_LAS1"))
+    CALL(evt_snd_set_rev_mode, 2)
+    END_IF
+    END_IF
+    SET_VALUE(LW(0), PTR(bero_entry_data))
+    CALL(evt_bero_get_info)
+    CALL(evt_npc_setup, PTR(npcEnt))
+    IF_INT_EQUAL(GSWF_LAS_26_WALL_BOMBED, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ana_after"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_ana_after"), 1, 0)
+    CALL(evt_run_case_evt, CASE_BOBBERY, 1, STRING("A_ana_before1"), 0, PTR(bomb_wall), 0)
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ana_before"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_ana_before1"), 1, 0)
+    END_IF
+    IF_INT_LESS(GSW(1708), 16)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_yukaato"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_yukaato"), 1, 0)
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_yukamae"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_yukamae"), 1, 0)
+    END_IF
+    IF_INT_EQUAL(GSWF(6072), 0)
+    SPAWN_EVENT(bonbaba_evt)
+    ELSE
+    CALL_CHILD(evt_bero_info_run)
+    END_IF
+    SWITCH(GSWF(6072))
+    CASE_EQUAL(0)
+    CALL(evt_hitobj_onoff, STRING("baba"), 1, 0)
+    CASE_GREATER_OR_EQUAL(1)
+    IF_INT_EQUAL(GSWF_LAS_09_VISITED_AFTER_GLOOMTAIL, 0)
+    CALL(evt_hitobj_onoff, STRING("baba"), 1, 1)
+    ELSE
+    CALL(evt_hitobj_onoff, STRING("baba"), 1, 0)
+    END_IF
+    CASE_DEFAULT
+    CALL(evt_hitobj_onoff, STRING("baba"), 1, 0)
+    END_SWITCH
+    IF_INT_GREATER_OR_EQUAL(GSWF(6072), 1)
+    CALL(evt_mobj_itembox, STRING("box"), 270, 0, 178, MOBJ_ITEMBOX_NORMAL, 0, PTR(box_evt), GSWF_LAS_26_STAR_KEY_CHEST)
+    END_IF
+    IF_INT_EQUAL(GSW(1708), 16)
+#else
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_03_THE_PALACE_GARDEN)
         CALL(evt_snd_bgmoff, PSND_FADEOUT)
         CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG8_LAS1"))
@@ -596,6 +825,7 @@ EVT_BEGIN(las_26_init_evt)
         CALL(evt_mobj_itembox, STRING("box"), 270, 0, 178, MOBJ_ITEMBOX_NORMAL, 0, PTR(box_evt), GSWF_LAS_26_STAR_KEY_CHEST)
     END_IF
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_15_GRODUS)
+#endif
         SPAWN_EVENT(sekai_yami_evt)
     END_IF
     CALL(evt_mobj_badgeblk, STRING("mobj_01"), 1000, 60, -150, ITEM_ULTRA_SHROOM, 0, GSWF_LAS_26_ULTRA_SHROOM_BLOCK, 0)

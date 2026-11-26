@@ -202,7 +202,7 @@ inline void clampScaled(f32* val, f32 min, f32 max, f32 range) {
  * On the field the 3D view is also scaled and panned towards Mario by his camera zoom (camZoom, weighted by
  * camZoomWeight).
  */
-void camMain(void) {
+void ap_vanilla_camMain(void) {
     Mtx rot, trans;
     Mtx transMtx, scaleMtx, fxMtx;
     f32 savedProj[GX_PROJECTION_SZ], viewport[GX_VIEWPORT_SZ], proj[GX_PROJECTION_SZ];
@@ -274,6 +274,18 @@ void camMain(void) {
             camera->flags &= ~CAMERA_FLAG_PROJ_ADJUST;
         }
     }
+}
+
+/** AP: the mod's hook on camMain (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_camMain)(void) = NULL;
+
+/** AP: the mod's hook when it is set (camMainHook), else the game's camMain (ap_vanilla_camMain). */
+void camMain(void) {
+    if (ap_hook_camMain != NULL) {
+        ap_hook_camMain();
+        return;
+    }
+    ap_vanilla_camMain();
 }
 
 /**

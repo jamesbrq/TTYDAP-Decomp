@@ -26,6 +26,7 @@
 #include "win/win_mario.h"
 #include "win/win_party.h"
 #include "win/win_root.h"
+#include "ap/ap.h"
 
 typedef struct WinSortData {
     const char* name;
@@ -161,11 +162,11 @@ s32 winRootMain(WindowWork* w) {
             psndSFXOn(SFX_NAME_WORD(PSND_SFX_STATUS_WINDOW_OPEN1 | PSND_SFX_BYPASS_MUTE));
             w->tabNum = 0;
             WIN_ROOT_ADD_TAB(0);
-            if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) >= STG0_07_GOOMBELLA_JOINS || partyChkJoin(PARTY_GOOMBELLA)) {
+            if (TRUE) { // AP: always (the mod left the progress check comparing 1700, not GSW(1700))
                 WIN_ROOT_ADD_TAB(1);
             }
             WIN_ROOT_ADD_TAB(2);
-            if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) >= STG0_17_BADGE_TUTORIAL || pouchGetHaveBadgeCnt()) {
+            if (TRUE) { // AP: always (as the party tab)
                 WIN_ROOT_ADD_TAB(3);
             }
             WIN_ROOT_ADD_TAB(4);
@@ -1412,7 +1413,8 @@ void winHakoGX(WindowWork* w, s32 type, f32 x, f32 y) {
 
         // BUG: j is read before any loop sets it: uninitialized on the first page, afterwards whatever
         // the tile loop below left (4).
-        if (scroll + (y - j * 56) - py > 400.0f || scroll + (y - j * 56) - py < -400.0f) {
+        // AP: without the j term (as if j were 0): what the mod's code leaves in j's register culled every row
+        if (scroll + y - py > 400.0f || scroll + y - py < -400.0f) {
             continue;
         }
 
@@ -1485,7 +1487,7 @@ void winHakoGX(WindowWork* w, s32 type, f32 x, f32 y) {
                     if (swGet(w->log.badgeIds[n] + GSWF_BADGE_FOUND_BASE)) {
                         continue;
                     }
-                } else if (swGet(w->log.recipeIds[n] + GSWF_RECIPE_FOUND_BASE)) {
+                } else if (swGet(w->log.recipeIds[n] + AP_GSWF_RECIPE_BASE)) {
                     continue;
                 }
                 winTexSet(0x97, (Vec){4.0f + (24.0f + (x + i * 56)), yy, 0.0f}, (Vec){1.0f, 1.0f, 1.0f},
@@ -1510,7 +1512,7 @@ void winHakoGX(WindowWork* w, s32 type, f32 x, f32 y) {
                     }
                     icon = itemDataTable[w->log.badgeIds[n] + BADGE_MIN].icon_id;
                 } else {
-                    if (!swGet(w->log.recipeIds[n] + GSWF_RECIPE_FOUND_BASE)) {
+                    if (!swGet(w->log.recipeIds[n] + AP_GSWF_RECIPE_BASE)) {
                         continue;
                     }
                     icon = itemDataTable[w->log.recipeIds[n] + ITEM_SHROOM_FRY].icon_id;
@@ -2394,14 +2396,14 @@ static s32 compare_func3(const void* a, const void* b) {
     pouchHiraToKata(msgSearch(ta->enemyTag), buf1);
     pouchHiraToKata(msgSearch(tb->enemyTag), buf2);
     if (((WinSortEnt*)a)->id == UNIT_DOOPLISS_CHAPTER4_FIGHT1 || ((WinSortEnt*)a)->id == UNIT_DOOPLISS_CHAPTER8) {
-        if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG4_14_NAME_GUESSING) {
+        if (evtGetValue(NULL, GSW(AP_GSW(15))) < 5 /* AP: Doopliss named, GSW(1715) */) {
             pouchHiraToKata(msgSearch("btl_un_hatena"), buf1);
         } else {
             pouchHiraToKata(msgSearch("btl_un_rampell"), buf1);
         }
     }
     if (((WinSortEnt*)b)->id == UNIT_DOOPLISS_CHAPTER4_FIGHT1 || ((WinSortEnt*)b)->id == UNIT_DOOPLISS_CHAPTER8) {
-        if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG4_14_NAME_GUESSING) {
+        if (evtGetValue(NULL, GSW(AP_GSW(15))) < 5 /* AP: Doopliss named, GSW(1715) */) {
             pouchHiraToKata(msgSearch("btl_un_hatena"), buf2);
         } else {
             pouchHiraToKata(msgSearch("btl_un_rampell"), buf2);
@@ -2423,14 +2425,14 @@ static s32 compare_func3_r(const void* a, const void* b) {
     pouchHiraToKata(msgSearch(ta->enemyTag), buf1);
     pouchHiraToKata(msgSearch(tb->enemyTag), buf2);
     if (((WinSortEnt*)a)->id == UNIT_DOOPLISS_CHAPTER4_FIGHT1 || ((WinSortEnt*)a)->id == UNIT_DOOPLISS_CHAPTER8) {
-        if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG4_14_NAME_GUESSING) {
+        if (evtGetValue(NULL, GSW(AP_GSW(15))) < 5 /* AP: Doopliss named, GSW(1715) */) {
             pouchHiraToKata(msgSearch("btl_un_hatena"), buf1);
         } else {
             pouchHiraToKata(msgSearch("btl_un_rampell"), buf1);
         }
     }
     if (((WinSortEnt*)b)->id == UNIT_DOOPLISS_CHAPTER4_FIGHT1 || ((WinSortEnt*)b)->id == UNIT_DOOPLISS_CHAPTER8) {
-        if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG4_14_NAME_GUESSING) {
+        if (evtGetValue(NULL, GSW(AP_GSW(15))) < 5 /* AP: Doopliss named, GSW(1715) */) {
             pouchHiraToKata(msgSearch("btl_un_hatena"), buf2);
         } else {
             pouchHiraToKata(msgSearch("btl_un_rampell"), buf2);

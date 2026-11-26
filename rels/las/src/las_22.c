@@ -412,12 +412,12 @@ EVT_END()
 
 /** Item list for the key window: only Palace Key 0x2F (-1 ends the list). */
 static s32 key_tbl[] = {
-    ITEM_PALACE_KEY_0x2F, -1,
+    ITEM_PALACE_KEY_0x2E, -1, // AP: vanilla ITEM_PALACE_KEY_0x2F (the mod uses one palace key item)
 };
 
 /** Event script: run when Palace Key 0x2F is collected; sets the story progress to STG8_09_KEY. */
 static EVT_BEGIN(key_evt)
-    SET_VALUE(GSW_STORY_PROGRESS, STG8_09_KEY)
+    SET_VALUE(GSWF(6073), 1)
     RETURN
 EVT_END()
 
@@ -427,7 +427,7 @@ EVT_END()
  * if the player backs out.
  */
 static EVT_BEGIN(key_check_evt)
-    CALL(evt_pouch_check_item, ITEM_PALACE_KEY_0x2F, LW(0))
+    CALL(evt_pouch_check_item, 46, LW(0))
     IF_INT_GREATER(LW(0), 0)
 #if VERSION <= VERSION_DEMO_JP
         CALL(evt_win_item_select, PTR(key_tbl), LW(0))
@@ -446,7 +446,7 @@ EVT_END()
  * Sets the story progress to STG8_10_LOCK and switches the w_bero door on.
  */
 static EVT_BEGIN(unlock_evt)
-    SET_VALUE(GSW_STORY_PROGRESS, STG8_10_LOCK)
+    SET_VALUE(GSW(1708), 11)
     SET_VALUE(LW(0), STRING("w_bero"))
     CALL_CHILD(bero_case_switch_on)
     RETURN
@@ -480,11 +480,11 @@ EVT_BEGIN(las_22_init_evt)
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
     CALL_CHILD(evt_bero_info_run)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG8_06_MOVING_PLANETS)
-        CALL(evt_npc_check_delete, STRING("スーパーマホーン"))
+    IF_INT_LESS(GSW(1708), 8)
+    CALL(evt_npc_check_delete, STRING("スーパーマホーン"))
     END_IF
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG8_11_STAR_PUZZLE)
-        SPAWN_EVENT(kaitendai_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1708), 12)
+    SPAWN_EVENT(kaitendai_evt)
     END_IF
     CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 0, STRING("S_hgm_01a"), MAP_OBJ_FLAG_CLIP)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 0, STRING("S_hgm_05a"), MAP_OBJ_FLAG_CLIP)
@@ -499,11 +499,11 @@ EVT_BEGIN(las_22_init_evt)
     CALL(evt_mobj_itembox, STRING("mobj_box00"), -660, -500, 100, MOBJ_ITEMBOX_NORMAL, 0, PTR(mobj_box00), GSWF_LAS_22_SHOOTING_STAR_CHEST)
     CALL(evt_mobj_badgeblk, STRING("mobj_hatena_gat"), -150, 220, -100, ITEM_LIFE_SHROOM, 0, GSWF_LAS_22_LIFE_SHROOM_BLOCK, 0)
     CALL(evt_mobj_save_blk, STRING("mobj_save"), -650, 100, -100, 0, 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG8_09_KEY)
-        CALL(evt_item_entry, STRING("key"), ITEM_PALACE_KEY_0x2F, -25, -80, -100, ITEM_TYPE_STILL, -1, PTR(key_evt))
+    IF_INT_LESS(GSWF(6073), 1)
+    CALL(evt_item_entry, STRING("key"), ITEM_PALACE_KEY_0x2F, -25, -80, -100, ITEM_TYPE_STILL, -1, PTR(key_evt))
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG8_10_LOCK)
-        CALL(evt_mobj_lock, STRING("lock"), 47, -695, 50, 0, 90, PTR(key_check_evt), PTR(unlock_evt), GSWF_LAS_22_DOOR_UNLOCKED)
+    IF_INT_LESS(GSW(1708), 11)
+    CALL(evt_mobj_lock, STRING("lock"), 46, -695, 50, 0, 90, PTR(key_check_evt), PTR(unlock_evt), GSWF_LAS_22_DOOR_UNLOCKED)
         SET_VALUE(LW(0), STRING("w_bero"))
         CALL_CHILD(bero_case_switch_off)
     END_IF

@@ -118,13 +118,13 @@ static EVT_BEGIN(evt_anm_kan)
         IF_INT_EQUAL(GSW_HEI_13_HAMMER_HIT_COUNT, 10)
             SET_VALUE(GF(0), 1)
             WAIT_MS(200)
-            CALL(evt_item_entry, STRING("item_tukushi"), ITEM_HORSETAIL, 565, 15, -65, ITEM_TYPE_SCATTER_NO_PICKUP_TIMED, -1, 0)
-        ELSE
+            CALL(evt_item_entry, STRING("item_tukushi"), ITEM_HORSETAIL, 565, 15, -65, ITEM_TYPE_SCATTER_NO_PICKUP_TIMED, GSWF(6102), 0)
+            ELSE
             ADD(GSW_HEI_13_HAMMER_HIT_COUNT, 1)
             IF_INT_EQUAL(GSW_HEI_13_HAMMER_HIT_COUNT, 10)
-                SET_VALUE(GF(0), 1)
-                WAIT_MS(200)
-                CALL(evt_item_entry, STRING("item_tukushi"), ITEM_HORSETAIL, 565, 15, -65, ITEM_TYPE_SCATTER_NO_PICKUP_TIMED, -1, 0)
+            SET_VALUE(GF(0), 1)
+            WAIT_MS(200)
+            CALL(evt_item_entry, STRING("item_tukushi"), ITEM_HORSETAIL, 565, 15, -65, ITEM_TYPE_SCATTER_NO_PICKUP_TIMED, GSWF(6102), 0)
             END_IF
         END_IF
     END_INLINE_EVENT
@@ -159,7 +159,7 @@ EVT_BEGIN(hei_13_init_evt)
         CALL(evt_item_entry, STRING("i"), ITEM_HAPPY_HEART, 325, 200, -100, ITEM_TYPE_STILL, GSWF_HEI_13_HAPPY_HEART, 0)
 #endif
     END_IF
-    CALL(evt_mobj_brick, STRING("10m"), 325, 60, -100, ITEM_NULL, MOBJ_BRICK_TEN_COIN, 0, GSWF_HEI_13_TEN_COIN_BRICK)
+    CALL(evt_mobj_brick, STRING("10m"), 325, 60, -100, ITEM_NULL, 1, 0, GSWF_HEI_13_TEN_COIN_BRICK)
     SET_VALUE(LW(0), PTR(ki_data))
     CALL_CHILD(evt_sub_tree_access_entry)
     CALL(evt_map_playanim, STRING("anm_mugi"), MAP_ANIM_PLAY_LOOP, 0)

@@ -53,7 +53,7 @@ EvtWord tik_03_init_evt[116];
  * Returns 0 in LW(0).
  */
 static EVT_BEGIN(bero_05_custom_in)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG2_25_AFTER_THE_BOSS_BATTLE)
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 11)
         IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 0)
             SET_VALUE(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
         END_IF
@@ -73,8 +73,8 @@ EVT_END()
  * STG1_END_TO_STAGE_2. Returns 0 in LW(0).
  */
 static EVT_BEGIN(bero_05_custom_out)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG1_35_PUNI_JOINS)
-        SET_VALUE(GSW_STORY_PROGRESS, STG1_END_TO_STAGE_2)
+    IF_INT_EQUAL(GSW(1718), 4)
+    SET_VALUE(GSW(1718), 5)
     END_IF
     SET_VALUE(LW(0), 0)
     RETURN
@@ -198,14 +198,14 @@ static BeroEntry bero_entry_data2[] = {
  * (230, -50, 80) at STG1_34, and out of sight otherwise.
  */
 static EVT_BEGIN(guide_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG1_32_PUNI_ENCOUNTER_2)
-            CALL(evt_npc_set_position, STRING("me"), -80, -149, 50)
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-        CASE_EQUAL(STG1_33_A_PUNI_PLEA_FOR_HELP)
-            CALL(evt_npc_set_position, STRING("me"), 100, -150, 50)
-            CALL(evt_npc_set_ry, STRING("me"), 270)
-        CASE_EQUAL(STG1_34_PUNIS_SECRET_PASSAGE)
+    SWITCH(GSW(1718))
+    CASE_EQUAL(1)
+    CALL(evt_npc_set_position, STRING("me"), -80, -149, 50)
+    CALL(evt_npc_set_ry, STRING("me"), 90)
+    CASE_EQUAL(2)
+    CALL(evt_npc_set_position, STRING("me"), 100, -150, 50)
+    CALL(evt_npc_set_ry, STRING("me"), 270)
+    CASE_EQUAL(3)
             CALL(evt_npc_set_position, STRING("me"), 230, -50, 80)
             CALL(evt_npc_set_ry, STRING("me"), 270)
         CASE_DEFAULT
@@ -219,8 +219,8 @@ EVT_END()
  * At STG1_33_A_PUNI_PLEA_FOR_HELP, after a second, he starts puni_switch; at other steps it does nothing.
  */
 static EVT_BEGIN(guide_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG1_33_A_PUNI_PLEA_FOR_HELP)
+    SWITCH(GSW(1718))
+    CASE_EQUAL(2)
             WAIT_MS(1000)
             CALL_CHILD(puni_switch)
     END_SWITCH
@@ -439,7 +439,7 @@ static EVT_BEGIN(puni_soguu_3)
     CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG0_TIK1"))
     CALL(evt_party_run, 0)
     CALL(evt_party_run, 1)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_33_A_PUNI_PLEA_FOR_HELP)
+    SET_VALUE(GSW(1718), 2)
     CALL(evt_mario_key_onoff, 1)
     RETURN
 EVT_END()
@@ -520,7 +520,7 @@ static EVT_BEGIN(puni_switch)
     CALL(evt_npc_set_position, STRING("me"), 230, -50, 80)
     CALL(evt_npc_flag_onoff, 0, STRING("ガイド"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_WALL_COLLISION)
     CALL(evt_party_run, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_34_PUNIS_SECRET_PASSAGE)
+    SET_VALUE(GSW(1718), 3)
     CALL(evt_mario_key_onoff, 1)
     WAIT_MS(1500)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("para"), MAP_OBJ_FLAG_HIDDEN)
@@ -536,30 +536,30 @@ EVT_END()
  */
 static EVT_BEGIN(puni_nakama)
     LOOP(0)
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG1_34_PUNIS_SECRET_PASSAGE)
-            CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-            IF_INT_GREATER_OR_EQUAL(LW(2), -90)
-                IF_INT_GREATER_OR_EQUAL(LW(0), 300)
-                    BREAK_LOOP
-                END_IF
-            END_IF
+        IF_INT_EQUAL(GSW(1718), 3)
+        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+        IF_INT_GREATER_OR_EQUAL(LW(2), -90)
+        IF_INT_GREATER_OR_EQUAL(LW(0), 300)
+        BREAK_LOOP
+        END_IF
+        END_IF
         END_IF
         WAIT_FRAMES(1)
-    END_LOOP
-    CALL(evt_mario_key_onoff, 0)
-    CALL(evt_mario_normalize)
-    CALL(evt_party_stop, 1)
-    CALL(evt_npc_get_position, STRING("ガイド"), LW(0), LW(1), LW(2))
-    CALL(evt_npc_set_position, STRING("ガイド"), 0, -1000, 0)
-    CALL(evt_mario_set_party_pos, 1, PARTY_PUNIO, LW(0), LW(1), LW(2))
-    CALL(evt_mario_set_dir, 270, 300, 0)
-    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-    SUBTRACT(LW(0), 35)
-    ADD(LW(2), 30)
-    CALL(evt_party_move_pos2, 1, LW(0), LW(2), FLOAT(120.0f))
-    CALL(evt_msg_print, 0, STRING("mac_1_031"), 0, STRING("extparty"))
-    WAIT_MS(200)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_35_PUNI_JOINS)
+        END_LOOP
+        CALL(evt_mario_key_onoff, 0)
+        CALL(evt_mario_normalize)
+        CALL(evt_party_stop, 1)
+        CALL(evt_npc_get_position, STRING("ガイド"), LW(0), LW(1), LW(2))
+        CALL(evt_npc_set_position, STRING("ガイド"), 0, -1000, 0)
+        CALL(evt_mario_set_party_pos, 1, PARTY_PUNIO, LW(0), LW(1), LW(2))
+        CALL(evt_mario_set_dir, 270, 300, 0)
+        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+        SUBTRACT(LW(0), 35)
+        ADD(LW(2), 30)
+        CALL(evt_party_move_pos2, 1, LW(0), LW(2), FLOAT(120.0f))
+        CALL(evt_msg_print, 0, STRING("mac_1_031"), 0, STRING("extparty"))
+        WAIT_MS(200)
+        SET_VALUE(GSW(1718), 4)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_party_run, 1)
     RETURN
@@ -610,27 +610,27 @@ EVT_BEGIN(tik_03_init_evt)
     CALL(evt_bero_get_info)
     CALL_CHILD(evt_bero_info_run)
     CALL(evt_npc_setup, PTR(npcEnt))
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG1_32_PUNI_ENCOUNTER_2)
-        SPAWN_EVENT(puni_soguu_3)
+    IF_INT_EQUAL(GSW(1718), 1)
+    SPAWN_EVENT(puni_soguu_3)
     END_IF
-    IF_INT_LESS_OR_EQUAL(GSW_STORY_PROGRESS, STG1_33_A_PUNI_PLEA_FOR_HELP)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("kabe_2"), MAP_OBJ_FLAG_HIDDEN)
+    IF_INT_LESS_OR_EQUAL(GSW(1718), 2)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("kabe_2"), MAP_OBJ_FLAG_HIDDEN)
     ELSE
-        IF_INT_EQUAL(GSWF_TIK_03_SECRET_PASSAGE_OPEN, 0)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("kabe_1"), MAP_OBJ_FLAG_HIDDEN)
-        ELSE
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("kabe_1"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("para"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_hitobj_onoff, STRING("a_para_d"), 1, 0)
-            CALL(evt_hitobj_onoff, STRING("a_para_d1"), 1, 0)
-        END_IF
+    IF_INT_EQUAL(GSWF_TIK_03_SECRET_PASSAGE_OPEN, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("kabe_1"), MAP_OBJ_FLAG_HIDDEN)
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("kabe_1"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("para"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_para_d"), 1, 0)
+    CALL(evt_hitobj_onoff, STRING("a_para_d1"), 1, 0)
     END_IF
-    IF_INT_LESS_OR_EQUAL(GSW_STORY_PROGRESS, STG1_34_PUNIS_SECRET_PASSAGE)
-        SPAWN_EVENT(puni_nakama)
+    END_IF
+    IF_INT_LESS_OR_EQUAL(GSW(1718), 3)
+    SPAWN_EVENT(puni_nakama)
     END_IF
     CALL(evt_item_entry, STRING("item_00"), ITEM_DAMAGE_DODGE, -450, -50, -50, ITEM_TYPE_STILL, GSWF_TIK_03_DAMAGE_DODGE, 0)
     CALL(evt_mobj_kururing_floor, STRING("kururin1"), 325, -50, 0, STRING("kakoi"), 125, GSWF_STARPIECE_23)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG2_00_BOGGLY_WOODS)
+    IF_INT_LESS(GSW(1702), 1)
         SET_VALUE(LW(0), STRING("dokan"))
         CALL_CHILD(bero_case_switch_off)
         CALL(evt_bero_overwrite, STRING("dokan"), PTR(bero_entry_data2))

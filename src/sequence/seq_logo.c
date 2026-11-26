@@ -207,7 +207,7 @@ void seq_logoExit(SequenceWork* work) {
  * then the dmo_00 opening (skipped with A or Start to the title), or the kiosk menu on kiosk builds.
  * US and PAL first show the story screen (the September demos skip it); JP and the early demos read and decode the first data archive before leaving.
  */
-void seq_logoMain(SequenceWork* work) {
+void ap_vanilla_seq_logoMain(SequenceWork* work) {
     static OSTime time;
 #if VERSION < VERSION_US
     u32 size;
@@ -479,6 +479,18 @@ void seq_logoMain(SequenceWork* work) {
         dispEntry(CAMERA_2D, 0.0f, DISP_MODE_OPAQUE, progDisp, NULL);
 #endif
     }
+}
+
+/** AP: the mod's hook on seq_logoMain (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_seq_logoMain)(SequenceWork* work) = NULL;
+
+/** AP: the mod's hook when it is set (logoSkip), else the game's seq_logoMain (ap_vanilla_seq_logoMain). */
+void seq_logoMain(SequenceWork* work) {
+    if (ap_hook_seq_logoMain != NULL) {
+        ap_hook_seq_logoMain(work);
+        return;
+    }
+    ap_vanilla_seq_logoMain(work);
 }
 
 /**

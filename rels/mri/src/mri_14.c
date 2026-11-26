@@ -128,7 +128,7 @@ static USER_FUNC(evtflash) {
  * Otherwise returns 0.
  */
 static EVT_BEGIN(first_time_w_bero)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_22_LORD_CRUMP_APPEARS)
+    IF_INT_EQUAL(GSW(1713), 7)
         IF_INT_EQUAL(GSWF_MRI_14_CRUMP_REENTRY_PENDING, 1)
             SET_VALUE(GSWF_MRI_14_CRUMP_REENTRY_PENDING, 0)
             CALL(evt_mario_set_pos, -450, 0, 0)
@@ -289,7 +289,7 @@ static EVT_BEGIN(dai3_kanbu)
     END_INLINE_EVENT
     WAIT_MS(1000)
     SET_VALUE(GSWF_MRI_14_CRUMP_REENTRY_PENDING, 1)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_22_LORD_CRUMP_APPEARS)
+    SET_VALUE(GSW(1713), 7)
     CALL(evt_snd_bgmoff, PSND_FADEOUT | PSND_SLOT(1))
     CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_FADEIN, 0)
     CALL(evt_fade_set_mapchange_type, 0, FADE_OUT_IRIS, 500, FADE_IN_BLACK, 500)
@@ -316,7 +316,10 @@ static USER_FUNC(starstone_rotate_func) {
     char* name = (char*)evtGetValue(event, args[0]);
     f32 angle = evtGetValue(event, args[1]);
 
-    ((EffStarStoneWork*)itemNameToPtr(name)->effect->userdata)->rot.y = angle;
+    // AP: the star stone's effect can be gone already (the mod's bStoneCh2RotationPtr)
+    if (itemNameToPtr(name)->effect != NULL) {
+        ((EffStarStoneWork*)itemNameToPtr(name)->effect->userdata)->rot.y = angle;
+    }
     return EVT_RETURN_BLOCK;
 }
 
@@ -744,7 +747,7 @@ static EVT_BEGIN(time_bomb)
             BREAK_LOOP
         END_IF
     END_LOOP
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_23_TIME_BOMB_ACTIVATED)
+    SET_VALUE(GSW(1713), 8)
 #if VERSION >= VERSION_JP
     CALL(evt_party_run, 0)
 #endif
@@ -841,7 +844,7 @@ static EVT_BEGIN(yuka_check)
         IF_INT_GREATER_OR_EQUAL(GW(0), 101)
             SET_VALUE(GW(0), 101)
         END_IF
-        IF_INT_LESS_OR_EQUAL(GW(0), 0)
+        IF_INT_LESS_OR_EQUAL(GW(0), 1)
             SET_VALUE(GW(0), 0)
         END_IF
         IF_INT_NOT_EQUAL(GW(0), LW(12))
@@ -934,10 +937,10 @@ EVT_BEGIN(mri_14_init_evt)
     SET_VALUE(LW(7), 0)
     SET_VALUE(LW(8), 0)
     SET_VALUE(LW(9), 0)
-    IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG2_21_06_WATER_SWITCH)
-        CALL_CHILD(mri_puni_init)
+    IF_INT_NOT_EQUAL(GSW(1713), 6)
+    CALL_CHILD(mri_puni_init)
     ELSE
-        CALL_CHILD(mri_puni_init_none)
+    CALL_CHILD(mri_puni_init_none)
     END_IF
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
@@ -947,21 +950,21 @@ EVT_BEGIN(mri_14_init_evt)
     SET_VALUE(LW(0), PTR(ueki_access_data))
     CALL_CHILD(evt_sub_kusa_access_entry)
     CALL(evt_paper_entry, STRING("p_dokan_x"))
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_23_TIME_BOMB_ACTIVATED, STG2_23_01_X_NAUT_BATTLE)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI9"))
-        CASE_DEFAULT
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI1"))
+    SWITCH(GSW(1713))
+    CASE_BETWEEN(8, 9)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI9"))
+    CASE_DEFAULT
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI1"))
     END_SWITCH
     CALL(evt_map_playanim, STRING("mizu_01"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("mizu_02"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("awa_01"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("awa_02"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("sui_hikari"), MAP_ANIM_PLAY_LOOP, 0)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_21_06_WATER_SWITCH)
-        SPAWN_EVENT(dai3_kanbu)
+    IF_INT_EQUAL(GSW(1713), 6)
+    SPAWN_EVENT(dai3_kanbu)
     END_IF
     SET_VALUE(LW(10), STRING("punipuni"))
     SET_VALUE(LW(11), 0)
@@ -970,10 +973,10 @@ EVT_BEGIN(mri_14_init_evt)
     SET_VALUE(GW(0), 101)
     SPAWN_EVENT(yuka_check)
     SPAWN_EVENT(yuka_move)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG2_23_TIME_BOMB_ACTIVATED)
-        SPAWN_EVENT(bomb_check)
+    IF_INT_LESS(GSW(1713), 8)
+    SPAWN_EVENT(bomb_check)
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG2_23_TIME_BOMB_ACTIVATED)
+    IF_INT_LESS(GSW(1713), 8)
         CALL(evt_hit_bind_mapobj, STRING("A_dokan"), STRING("S_dokan"))
         CALL(evt_mapobj_trans, 1, STRING("S_dokan"), 0, 200, 0)
         CALL(evt_hit_bind_update, STRING("A_dokan"))

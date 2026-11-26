@@ -32,6 +32,7 @@
 #include "battle/battle_disp.h"
 #include "eff/eff_hit.h"
 #include "battle/battle_sub.h"
+#include "ap/mod.h"
 
 typedef struct MukiObj { // 0x38
     s32 state;          // 0x0
@@ -447,13 +448,13 @@ static void main_cursor(void) {
                     }
                 }
             }
-            if (keyGetDirTrg(0) & DEMO_STICK_RIGHT) {
+            if (ap_mirrorPowerLiftDirTrigger(0) & DEMO_STICK_RIGHT) { // AP: mirror mode
                 if (w->idx % 3 != 2) {
                     w->cursorState = 3;
                     w->idx++;
                 }
             }
-            if (keyGetDirTrg(0) & DEMO_STICK_LEFT) {
+            if (ap_mirrorPowerLiftDirTrigger(0) & DEMO_STICK_LEFT) { // AP: mirror mode
                 if (w->idx % 3) {
                     w->cursorState = 3;
                     w->idx--;

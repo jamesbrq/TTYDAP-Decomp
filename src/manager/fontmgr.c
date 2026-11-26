@@ -88,6 +88,12 @@ void fontmgrInit(void) {
  * demo, and index 0 in JP and the JP demo. Does nothing once a font is loaded.
  */
 void fontmgrTexSetup(void) {
+    // AP: once only: the mod sets the fonts up early (TTYDAP init/main.cpp)
+    static BOOL done = FALSE;
+    if (done) {
+        return;
+    }
+    done = TRUE;
 #if VERSION == VERSION_DEMO_US_1
     JUTFontSetup(1);
 #elif VERSION >= VERSION_US
@@ -1149,6 +1155,16 @@ static inline void fontPos(const s16 x, s16 y, GXColor* hsv, u8 hue) {
  * and random noise texture coordinates (used only when FontDrawRainbowColor or FontDrawNoise add their stage).
  * US and later trim 2 px off the cell.
  */
+#ifdef AP_MOD
+/**
+ * AP: set by a caller whose text state never reads the vertex colour (TTYDAP GhostPeers' name tags: FontDrawStart's
+ * one TEV stage, no FontDrawRainbowColor): _JUTFont_DrawPos then writes white instead of the rainbow hue it works out
+ * for every vertex (fontHue + HSV2RGB, 20 a glyph with the outline), which only FontDrawRainbowColor's stage reads.
+ * The noise coordinates (irand) are still drawn, so the game's random sequence doesn't change.
+ */
+BOOL ap_font_no_vertex_color;
+#endif
+
 static void _JUTFont_DrawPos(u16 code, s16 x, s16 y) {
     s32 row;
     u8 hue;
@@ -1205,6 +1221,33 @@ static void _JUTFont_DrawPos(u16 code, s16 x, s16 y) {
     v0 = 2.0f + tv;
 #else
     v0 = 1.0f + tv;
+#endif
+#ifdef AP_MOD
+    if (ap_font_no_vertex_color) {
+        u0 = tu;
+        u1 = tu + tw;
+        t0 = n0 + w;
+        y1 = (s32)(y0 - h);
+        v1 = v0 + (cellh - 2.0f);
+        t1 = n1 + h;
+        GXPosition3s16(x, y0, 0);
+        GXColor4u8(0xFF, 0xFF, 0xFF, 0xFF);
+        GXTexCoord2u16(u0, v0);
+        GXTexCoord2u8(n0, n1);
+        GXPosition3s16(x1, y0, 0);
+        GXColor4u8(0xFF, 0xFF, 0xFF, 0xFF);
+        GXTexCoord2u16(u1, v0);
+        GXTexCoord2u8(t0, n1);
+        GXPosition3s16(x1, y1, 0);
+        GXColor4u8(0xFF, 0xFF, 0xFF, 0xFF);
+        GXTexCoord2u16(u1, v1);
+        GXTexCoord2u8(t0, t1);
+        GXPosition3s16(x0, y1, 0);
+        GXColor4u8(0xFF, 0xFF, 0xFF, 0xFF);
+        GXTexCoord2u16(u0, v1);
+        GXTexCoord2u8(n0, t1);
+        return;
+    }
 #endif
     GXPosition3s16(x, y0, 0);
     fontHue(&hsv, x0 + hue);

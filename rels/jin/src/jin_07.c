@@ -74,7 +74,7 @@ static EvtWord evt_locked[14];
 static EvtWord evt_unlock[7];
 static NpcSetupInfo npcEnt[2];
 static ExtTexInfo senteresa_ext_entry_data[5];
-static EvtWord evt_teresa_box_open[576];
+static EvtWord evt_teresa_box_open[573];
 
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord jin_07_init_evt[];
@@ -472,6 +472,14 @@ static USER_FUNC(senteresa_okure_move) {
     return EVT_RETURN_DONE;
 }
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(jin_boo_reward_evt)
+    WAIT_MS(500)
+    CALL(evt_item_get_item, STRING("teresa"))
+    SET_VALUE(GSW(1716), 1)
+    RETURN
+EVT_END()
+
 /**
  * Boo box scene (case script for the box a_hako):
  * the box shakes, its lid opens, 200 small Boos pour out and jeer with speech bubbles;
@@ -664,8 +672,7 @@ static EVT_BEGIN(evt_teresa_box_open)
     CALL(evt_npc_set_position, STRING("テレサ"), 0, -1000, 0)
     CALL(evt_cam_shift_reset)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    WAIT_MS(500)
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_09_02_BOO_BOX)
+    CALL_CHILD(jin_boo_reward_evt)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG4_JIN1"))
     CALL(evt_snd_envoff, PSND_FADEOUT | PSND_SLOT(1))
@@ -720,7 +727,7 @@ EVT_BEGIN(jin_07_init_evt)
     IF_INT_EQUAL(GSWF_JIN_08_DOOR_UNLOCKED, 0)
         CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("w_bero_1"), 0, PTR(evt_locked), 0)
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG4_09_02_BOO_BOX)
+    IF_INT_LESS(GSW(1716), 1)
         CALL(evt_mapobj_rotate, 1, STRING("hako_futa"), 95, 0, 0)
         CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_hako"), 0, PTR(evt_teresa_box_open), 0)
     ELSE

@@ -33,6 +33,7 @@
 #include "driver/mobjdrv.h"
 #include "driver/mapdrv.h"
 #include "seq/seq_battle.h"
+#include "ap/ap.h"
 static void battle_exit(void);
 #if VERSION >= VERSION_JP
 static BOOL battle_init(void);
@@ -88,8 +89,9 @@ void seq_battleInit(SequenceWork* work) {
 #endif
     fbat = fbatGetPointer();
     npc = fbat->target;
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG2_23_TIME_BOMB_ACTIVATED || evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG2_24_BOSS_BATTLE) {
-        if (evtGetValue(NULL, GSW_STORY_PROGRESS) != STG8_END_AFTER_THE_BATTLE) {
+    // AP: the mod's progress bytes (chapter 2: GSW(1713); chapter 7: GSW(1707))
+    if (evtGetValue(NULL, GSW(AP_GSW(13))) < 8 || evtGetValue(NULL, GSW(AP_GSW(13))) >= 10) {
+        if (evtGetValue(NULL, GSW(AP_GSW(7))) != 18) {
             psndBGMOff(PSND_PAUSE);
             psndBGMOn(PSND_SLOT(1), (char*)npc->battleInfo.bgmName);
         }
@@ -537,9 +539,10 @@ static void battle_exit(void) {
 #if VERSION <= VERSION_DEMO_JP
     if ((evtGetValue(NULL, GSW_STORY_PROGRESS) < STG2_23_TIME_BOMB_ACTIVATED || evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG2_24_BOSS_BATTLE) && evtGetValue(NULL, GSW_STORY_PROGRESS) != STG8_END_AFTER_THE_BATTLE && seqGetNextSeq() != SEQ_GAME_OVER) {
 #else
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG2_23_TIME_BOMB_ACTIVATED && evtGetValue(NULL, GSW_STORY_PROGRESS) < STG2_24_BOSS_BATTLE) {
+    // AP: the mod's progress bytes (chapter 2: GSW(1713); chapter 7: GSW(1707))
+    if (evtGetValue(NULL, GSW(AP_GSW(13))) >= 8 && evtGetValue(NULL, GSW(AP_GSW(13))) < 10) {
         psndBGMOn_f(PSND_CONTINUE | PSND_FADEIN, 0, 0x2EE, 1);
-    } else if (evtGetValue(NULL, GSW_STORY_PROGRESS) != STG8_END_AFTER_THE_BATTLE && seqGetNextSeq() != SEQ_GAME_OVER) {
+    } else if (evtGetValue(NULL, GSW(AP_GSW(7))) != 18 && seqGetNextSeq() != SEQ_GAME_OVER) {
 #endif
         psndBGMOn(PSND_CONTINUE | PSND_FADEIN, NULL);
         psndENVOn(PSND_CONTINUE | PSND_FADEIN, NULL);

@@ -122,7 +122,7 @@ static ShelfMsgTbl6 access_tbl;
 static EvtWord evt_access[14];
 static EvtWord evt_access2[47];
 static EvtWord evt_access_entry[31];
-static EvtWord rsh_05_init_evt[96];
+static EvtWord rsh_05_init_evt[18];
 EvtWord rsh_05_a_init_evt[103];
 
 #if VERSION <= VERSION_DEMO_JP
@@ -1481,7 +1481,7 @@ static EVT_BEGIN(evt_meet_moamoa)
     END_SWITCH
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_47_00_BAGGAGE_CAR_SMORGS)
+    SET_VALUE(GSW(1706), 34)
     RETURN
 EVT_END()
 
@@ -1655,7 +1655,7 @@ static EVT_BEGIN(evt_moamoa_escape)
 #endif
     CALL(evt_npc_change_interrupt, STRING("車掌"), 6, PTR(talk_syashou))
     CALL(evt_npc_change_interrupt, STRING(("ウェイトレス")), 6, PTR(talk_waitless))
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_47_ESCAPING_THE_SMORGS)
+    SET_VALUE(GSW(1706), 35)
     SET_VALUE(LW(0), STRING("w_bero"))
     CALL_CHILD(bero_case_switch_on)
     RETURN
@@ -1667,8 +1667,8 @@ EVT_END()
  * 車掌悲, begging Mario to help the waitress the Smorgs have caught; at other times he is off the map.
  */
 static EVT_BEGIN(init_syashou)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_46_ENGINEER, STG6_48_SMORG_MIASMA)
+    SWITCH(GSW(1706))
+    CASE_BETWEEN(33, 36)
 #if VERSION <= VERSION_DEMO_JP
             CALL(evt_npc_set_position, STRING("me"), -100, 0, 0)
 #else
@@ -1688,7 +1688,7 @@ EVT_END()
  * entering through the window and the remaining captive passengers (stg6_rsh_242).
  */
 static EVT_BEGIN(talk_syashou)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_47_ESCAPING_THE_SMORGS)
+    IF_INT_LESS(GSW(1706), 35)
         CALL(evt_msg_print, 0, STRING("stg6_rsh_249_01_01"), 0, 0)
     ELSE
         CALL(evt_msg_print, 0, STRING("stg6_rsh_242"), 0, 0)
@@ -1702,8 +1702,8 @@ EVT_END()
  * distressed tribe ウェイトレス悲; at other times she is off the map.
  */
 static EVT_BEGIN(init_waitless)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_46_ENGINEER, STG6_48_SMORG_MIASMA)
+    SWITCH(GSW(1706))
+    CASE_BETWEEN(33, 36)
             CALL(evt_npc_set_position, STRING("me"), 50, 0, 0)
             CALL(evt_npc_set_autotalkpose, STRING("me"), STRING("P_1"), STRING("T_5"))
             CALL(evt_npc_set_tribe, STRING("me"), STRING(("ウェイトレス悲")))
@@ -1719,7 +1719,7 @@ EVT_END()
  * and concern for the other passengers (stg6_rsh_243).
  */
 static EVT_BEGIN(talk_waitless)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_47_ESCAPING_THE_SMORGS)
+    IF_INT_LESS(GSW(1706), 35)
         CALL(evt_msg_print, 0, STRING("stg6_rsh_249_01_02"), 0, 0)
     ELSE
         CALL(evt_msg_print, 0, STRING("stg6_rsh_243"), 0, 0)
@@ -1871,7 +1871,7 @@ static NpcSetupInfo npc_data[] = {
 
 /** Pickup event of the Ragged Diary lying in the car: advances the story to STG6_17_GHOST_DIARY. */
 static EVT_BEGIN(evt_ghost_diary)
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_17_GHOST_DIARY)
+    SET_VALUE(GSWF(6116), 1)
     RETURN
 EVT_END()
 
@@ -1956,42 +1956,58 @@ static EVT_BEGIN(evt_access_entry)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(rsh_06_init_evt_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1720), 1)
+        IF_INT_LESS(GSW(1720), 9)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_HOM1"))
+            CALL(evt_snd_envoff, 512)
+            CALL(evt_snd_bgmoff, 26624)
+            RETURN
+        END_IF
+    END_IF
+    SWITCH(GSW(1706))
+        CASE_BETWEEN(4, 6)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_HOM1"))
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(24, 29)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_POWAN1"))
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(31, 32)
+            CALL(evt_snd_bgmoff, 512)
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(33, 35)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_DANGER4"))
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(38, 48)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_PIK1"))
+            CALL(evt_snd_envoff, 512)
+            CALL(evt_snd_bgmoff, 26624)
+        CASE_END
+        CASE_DEFAULT
+            CALL(evt_snd_bgmoff, 512)
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+    END_SWITCH
+    RETURN
+EVT_END()
+
 /**
  * Shared map init for rsh_05 on the first trip:
  * scenery, shelf signs and the Power Punch bottle (bin_2) trigger, and the music for the story stage.
  */
 static EVT_BEGIN(rsh_05_init_evt)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_27_RIVERSIDE_STATION, STG6_42_DRAWBRIDGE_DOWN)
-        CASE_DEFAULT
-            CALL(evt_map_playanim, STRING("yure"), MAP_ANIM_PLAY_LOOP, 0)
+    SWITCH(GSW(1720))
+    CASE_BETWEEN(1, 8)
+    CASE_DEFAULT
+    CALL(evt_map_playanim, STRING("yure"), MAP_ANIM_PLAY_LOOP, 0)
     END_SWITCH
     CALL_CHILD(evt_access_entry)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_02_A_CASE_OF_LOST_STEW, STG6_04_GRILLING_HEFF_T)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_POWAN1"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_3"))
-        CASE_BETWEEN(STG6_22_DOCUMENT, STG6_26_ZIP_TOAD_CAUGHT)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_POWAN1"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_3"))
-        CASE_BETWEEN(STG6_27_RIVERSIDE_STATION, STG6_42_DRAWBRIDGE_DOWN)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG6_HOM1"))
-            CALL(evt_snd_envoff, PSND_FADEOUT)
-            CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
-        CASE_BETWEEN(STG6_44_END_OF_DAY_2, STG6_45_DAY_3_STARTS)
-            CALL(evt_snd_bgmoff, PSND_FADEOUT)
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_3"))
-        CASE_BETWEEN(STG6_46_ENGINEER, STG6_47_ESCAPING_THE_SMORGS)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_3"))
-        CASE_BETWEEN(STG6_49_POSHLEY_HEIGHTS, STG6_55_04_BOWSER_RAWK_HAWK)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG6_PIK1"))
-            CALL(evt_snd_envoff, PSND_FADEOUT)
-            CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
-        CASE_DEFAULT
-            CALL(evt_snd_bgmoff, PSND_FADEOUT)
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_3"))
-    END_SWITCH
+    CALL_CHILD(rsh_06_init_evt_evt)
     RETURN
 EVT_END()
 
@@ -2003,44 +2019,44 @@ EVT_END()
  * and places the Ragged Diary until it is picked up.
  */
 EVT_BEGIN(rsh_05_a_init_evt)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_06_PENNINGTONS_ASSISTANT)
-            SET_VALUE(LW(0), PTR(bero_data_a))
-        CASE_LESS(STG6_12_GIVE_AUTOGRAPH)
-            SET_VALUE(LW(0), PTR(bero_data_b))
-        CASE_LESS(STG6_21_DAY_2)
-            SET_VALUE(LW(0), PTR(bero_data_c))
-        CASE_LESS(STG6_26_ZIP_TOAD_CAUGHT)
-            SET_VALUE(LW(0), PTR(bero_data_a))
-        CASE_LESS(STG6_43_CONDUCTOR_APPEARS)
-            SET_VALUE(LW(0), PTR(bero_data_b))
-        CASE_LESS(STG6_45_DAY_3_STARTS)
-            SET_VALUE(LW(0), PTR(bero_data_c))
-        CASE_DEFAULT
-            SET_VALUE(LW(0), PTR(bero_data_a))
+    SWITCH(GSW(1706))
+    CASE_LESS(8)
+    SET_VALUE(LW(0), PTR(bero_data_a))
+    CASE_LESS(14)
+    SET_VALUE(LW(0), PTR(bero_data_b))
+    CASE_LESS(23)
+    SET_VALUE(LW(0), PTR(bero_data_c))
+    CASE_LESS(29)
+    SET_VALUE(LW(0), PTR(bero_data_a))
+    CASE_LESS(30)
+    SET_VALUE(LW(0), PTR(bero_data_b))
+    CASE_LESS(32)
+    SET_VALUE(LW(0), PTR(bero_data_c))
+    CASE_DEFAULT
+    SET_VALUE(LW(0), PTR(bero_data_a))
     END_SWITCH
     CALL(evt_bero_get_info)
     CALL_CHILD(evt_bero_info_run)
     CALL_CHILD(rsh_05_init_evt)
     CALL(evt_npc_setup, PTR(npc_data))
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_46_ENGINEER)
-            SET_VALUE(LW(0), STRING("w_bero"))
-            CALL_CHILD(bero_case_switch_off)
-        CASE_EQUAL(STG6_46_ENGINEER)
-            CALL_CHILD(evt_moamoa_init)
-            SPAWN_EVENT(evt_meet_moamoa)
-            SET_VALUE(LW(0), STRING("w_bero"))
-            CALL_CHILD(bero_case_switch_off)
-        CASE_EQUAL(STG6_47_00_BAGGAGE_CAR_SMORGS)
-            CALL_CHILD(evt_moamoa_init)
-            SET_VALUE(LW(0), STRING("w_bero"))
-            CALL_CHILD(bero_case_switch_off)
-        CASE_DEFAULT
-            CALL(evt_npc_change_interrupt, STRING("車掌"), 6, PTR(talk_syashou))
-            CALL(evt_npc_change_interrupt, STRING(("ウェイトレス")), 6, PTR(talk_waitless))
+    SWITCH(GSW(1706))
+    CASE_LESS(33)
+    SET_VALUE(LW(0), STRING("w_bero"))
+    CALL_CHILD(bero_case_switch_off)
+    CASE_EQUAL(33)
+    CALL_CHILD(evt_moamoa_init)
+    SPAWN_EVENT(evt_meet_moamoa)
+    SET_VALUE(LW(0), STRING("w_bero"))
+    CALL_CHILD(bero_case_switch_off)
+    CASE_EQUAL(34)
+    CALL_CHILD(evt_moamoa_init)
+    SET_VALUE(LW(0), STRING("w_bero"))
+    CALL_CHILD(bero_case_switch_off)
+    CASE_DEFAULT
+    CALL(evt_npc_change_interrupt, STRING("車掌"), 6, PTR(talk_syashou))
+    CALL(evt_npc_change_interrupt, STRING(("ウェイトレス")), 6, PTR(talk_waitless))
     END_SWITCH
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_17_GHOST_DIARY)
+    IF_INT_LESS(GSWF(6116), 1)
         CALL(evt_item_entry, STRING("diary"), ITEM_RAGGED_DIARY, -90, 0, -140, ITEM_TYPE_GROUND, -1, PTR(evt_ghost_diary))
     END_IF
     RETURN

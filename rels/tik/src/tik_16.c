@@ -16,6 +16,8 @@
 #include "driver/mapdrv.h"
 #include "system.h"
 #include "pmario_sound.h"
+#include "ap/ap.h"
+#include "ap/mod.h"
 
 static BeroEntry bero_entry_data[7];
 static HitDamageReturn hitDmgRetPoints[9];
@@ -25,7 +27,7 @@ static EvtWord evt_switch_00[56];
 static EvtWord evt_switch_01_init[26];
 static EvtWord evt_switch_01_after[11];
 static EvtWord evt_switch_01[56];
-EvtWord tik_16_init_evt[115];
+EvtWord tik_16_init_evt[123];
 
 /**
  * Doors of this room: two west exits to tik_17, two east exits to tik_15, and the pipes to the Great Tree
@@ -273,8 +275,12 @@ EVT_BEGIN(tik_16_init_evt)
     SET_VALUE(LW(11), 0)
     SET_VALUE(LW(12), 0)
     SPAWN_EVENT(moving_floor)
-    CALL(evt_mobj_tornadoswitch_blue, 0, STRING("switch00"), -125, 0, 0, PTR(evt_switch_00), GSWF_TIK_16_MRI_PIPE_RAISED)
-    CALL(evt_mobj_tornadoswitch_blue, 0, STRING("switch01"), 125, 0, 0, PTR(evt_switch_01), GSWF_TIK_16_NOK_PIPE_RAISED)
+    // AP: the blue tornado switches only with the blue pipe toggle on (the subrel cleared them otherwise)
+    CALL(ap_evt_get_setting, AP_SETTING_BLUE_PIPE_TOGGLE, LW(13))
+    IF_INT_NOT_EQUAL(LW(13), 0)
+        CALL(evt_mobj_tornadoswitch_blue, 0, STRING("switch00"), -125, 0, 0, PTR(evt_switch_00), GSWF_TIK_16_MRI_PIPE_RAISED)
+        CALL(evt_mobj_tornadoswitch_blue, 0, STRING("switch01"), 125, 0, 0, PTR(evt_switch_01), GSWF_TIK_16_NOK_PIPE_RAISED)
+    END_IF
     CALL(evt_mobj_powerupblk, STRING("pblk1"), 125, 160, -100, 0, GSWF_SHINE_09, 0)
     RETURN
 EVT_END()

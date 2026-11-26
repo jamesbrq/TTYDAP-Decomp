@@ -19,6 +19,8 @@
 #include "pmario_sound.h"
 #include "driver/itemdrv.h"
 #include "tik.h"
+#include "tik_ap.h"
+#include "ap/mod.h"
 
 #if VERSION <= VERSION_DEMO_JP
 #include "evt/evt_snd.h"
@@ -201,7 +203,7 @@ static EVT_BEGIN(iri_12_kino_makkino_talk)
     CALL(evt_npc_set_position, STRING("キーノ"), 0, -1000, 0)
     CALL(evt_sub_save_playtime, GSW_TIK_HELP_MY_DADDY_DONE_TIME)
     SET_VALUE(GSW_TROUBLE_ACCEPTED, TROUBLE_NONE)
-    SET_VALUE(GSWF_TROUBLE_DONE(TROUBLE_HELP_MY_DADDY), 1)
+    SET_VALUE(GSW(1742), 2)
     CALL(evt_msg_print, 0, STRING("sys_request_finish"), 0, 0)
     RETURN
 EVT_END()
@@ -212,11 +214,11 @@ EVT_END()
  * and irai_12_001_2 afterwards; once Makkino stands beside her it starts the final conversation with LW(0) = 0.
  */
 static EVT_BEGIN(iri_12_kino_talk)
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_HELP_MY_DADDY)
-        IF_INT_EQUAL(GSWF_TROUBLE_WORK(2), 0)
-            IF_INT_EQUAL(GSWF_TROUBLE_WORK(0), 0)
-                CALL(evt_msg_print, 0, STRING("irai_12_001_1"), 0, 0)
-                SET_VALUE(GSWF_TROUBLE_WORK(0), 1)
+    IF_INT_EQUAL(GSW(1742), 1)
+    IF_INT_LESS(GSW(1772), 3)
+    IF_INT_EQUAL(GSW(1772), 0)
+    CALL(evt_msg_print, 0, STRING("irai_12_001_1"), 0, 0)
+    SET_VALUE(GSW(1772), 1)
             ELSE
                 CALL(evt_msg_print, 0, STRING("irai_12_001_2"), 0, 0)
             END_IF
@@ -244,19 +246,19 @@ EVT_END()
  * Makkino appears at (90, 0, -70) only after GSWF_TROUBLE_WORK(2) is set. Each gets a talk interrupt script.
  */
 static EVT_BEGIN(iri_12_init)
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_HELP_MY_DADDY)
-        CALL(evt_npc_entry, STRING("キーノ"), STRING("c_kokinopio")) // Pine T. Jr.
-        CALL(evt_npc_set_tribe, STRING("キーノ"), STRING("キノピオ子"))
-        CALL(evt_npc_set_position, STRING("キーノ"), 60, 0, -70)
-        IF_INT_EQUAL(GSWF_TROUBLE_WORK(2), 0)
-            CALL(evt_npc_set_ry, STRING("キーノ"), 270)
-        ELSE
-            CALL(evt_npc_set_ry, STRING("キーノ"), 90)
-        END_IF
-        CALL(evt_npc_flag_onoff, 1, STRING("キーノ"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-        CALL(evt_npc_status_onoff, 1, STRING("キーノ"), NPC_STATUS_FACE_MOVE_DIR)
-        CALL(evt_npc_change_interrupt, STRING("キーノ"), 6, PTR(iri_12_kino_talk))
-        IF_INT_EQUAL(GSWF_TROUBLE_WORK(2), 1)
+    IF_INT_EQUAL(GSW(1742), 1)
+    CALL(evt_npc_entry, STRING("キーノ"), STRING("c_kokinopio"))
+    CALL(evt_npc_set_tribe, STRING("キーノ"), STRING("キノピオ子"))
+    CALL(evt_npc_set_position, STRING("キーノ"), 60, 0, -70)
+    IF_INT_LESS(GSW(1772), 3)
+    CALL(evt_npc_set_ry, STRING("キーノ"), 270)
+    ELSE
+    CALL(evt_npc_set_ry, STRING("キーノ"), 90)
+    END_IF
+    CALL(evt_npc_flag_onoff, 1, STRING("キーノ"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
+    CALL(evt_npc_status_onoff, 1, STRING("キーノ"), NPC_STATUS_FACE_MOVE_DIR)
+    CALL(evt_npc_change_interrupt, STRING("キーノ"), 6, PTR(iri_12_kino_talk))
+    IF_INT_EQUAL(GSW(1772), 3)
             CALL(evt_npc_entry, STRING("マッキノ"), STRING("c_suifu_k")) // Pine T. Sr.
             CALL(evt_npc_set_tribe, STRING("マッキノ"), STRING("水夫"))
             CALL(evt_npc_set_position, STRING("マッキノ"), 90, 0, -70)
@@ -302,6 +304,34 @@ static EVT_BEGIN(evt_kanban2)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(tik_pit_checkpoint_evt)
+    CALL(evt_mario_key_onoff, 0)
+    CALL(evt_mario_normalize)
+    IF_INT_LESS(GSWF(6117), 1)
+        CALL(evt_msg_print, 0, STRING("pit_checkpoint_explain"), 0, 0)
+        SET_VALUE(GSWF(6117), 1)
+    END_IF
+    IF_INT_LESS(GSW(33), 10)
+        CALL(evt_msg_print, 0, STRING("pit_checkpoint_deny"), 0, 0)
+        CALL(evt_mario_key_onoff, 1)
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("pit_checkpoint"), 0, 0)
+    CALL(ap_tik_pitCheckpointBuffer, LW(14))
+    CALL(ap_evt_msg_numselect, LW(14), LW(0))
+    IF_INT_LESS_OR_EQUAL(LW(0), 0)
+        CALL(evt_msg_continue)
+        CALL(evt_mario_key_onoff, 1)
+        RETURN
+    END_IF
+    SUBTRACT(LW(0), 1)
+    SET_VALUE(GSW(1321), LW(0))
+    CALL(evt_msg_print_add, 0, STRING("pit_checkpoint_set"))
+    CALL(evt_mario_key_onoff, 1)
+    RETURN
+EVT_END()
+
 /**
  * Map init script of tik_06, the room in front of the Pit of 100 Trials.
  * Starts the ambience (music only in the demo), sets up the exits and the Trouble request 12 characters,
@@ -319,7 +349,7 @@ EVT_BEGIN(tik_06_init_evt)
     CALL(evt_bero_get_info)
     CALL_CHILD(evt_bero_info_run)
     CALL_CHILD(iri_12_init)
-    CALL(evt_mobj_signboard, STRING("board"), -50, 0, 50, PTR(evt_kanban), LSWF_TIK_06_SIGNBOARD_UNUSED)
+    CALL(evt_mobj_signboard, STRING("board"), -50, 0, 50, PTR(tik_pit_checkpoint_evt), LSWF_TIK_06_SIGNBOARD_UNUSED)
     CALL(evt_mobj_signboard, STRING("board2"), 50, 0, -250, PTR(evt_kanban2), LSWF_TIK_06_SIGNBOARD_UNUSED)
     CALL(evt_item_entry, STRING("item_00"), ITEM_STAR_PIECE, 290, 0, -50, ITEM_TYPE_STILL, GSWF_STARPIECE_26, 0)
     RETURN

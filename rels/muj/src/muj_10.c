@@ -88,8 +88,8 @@ EvtWord muj_10_init_evt[204];
  * placed between STG5_31_FOUR_EYES and STG5_32_CORTEZS_WARNING.
  */
 static EVT_BEGIN(megane_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_31_FOUR_EYES, STG5_32_CORTEZS_WARNING)
+    SWITCH(GSW(1717))
+    CASE_BETWEEN(8, 9)
             CALL(evt_npc_set_position, STRING("me"), -455, 25, -40)
             CALL(evt_npc_set_ry, STRING("me"), 90)
     END_SWITCH
@@ -176,7 +176,7 @@ EVT_END()
  * returning LW(0) = 1 so the normal walk-in is skipped (evt_bero_mario_enter); otherwise it returns LW(0) = 0.
  */
 static EVT_BEGIN(bero_in_event)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_41_RETURN_TO_THE_GROTTO)
+    IF_INT_EQUAL(GSW(1717), 15)
         SPAWN_EVENT(door_custom)
         CALL(evt_party_stop, 0)
         CALL(evt_party_stop, 1)
@@ -290,7 +290,7 @@ static EVT_BEGIN(nazo_event)
     CALL(evt_npc_get_position, STRING("めがね水夫"), LW(0), LW(1), LW(2))
     CALL(evt_npc_move_position, STRING("めがね水夫"), LW(0), -40, 0, FLOAT(120.0f), 0)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_31_FOUR_EYES)
+    SET_VALUE(GSW(1717), 8)
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
     RETURN
@@ -334,7 +334,7 @@ EVT_BEGIN(oidasare_event)
     WAIT_MS(1000)
     CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_POSE_LOCK)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_34_KICKED_OFF)
+    SET_VALUE(GSW(1717), 11)
 #if VERSION >= VERSION_JP
     CALL(evt_bero_set_mario_bottomless_respawn_pos_to_current_mario_pos)
 #endif
@@ -635,7 +635,7 @@ static EVT_BEGIN(senin_event)
     WAIT_MS(3000)
 
     // The story advances and the crew boards the ship at muj_00.
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_41_01_ALL_ABOARD)
+    SET_VALUE(GSW(1717), 16) // AP: the mod's chapter-5 byte (as US)
     CALL(evt_fade_set_mapchange_type, 0, FADE_OUT_IRIS, 500, FADE_IN_IRIS, 500)
     CALL(evt_bero_mapchange, STRING("muj_00"), STRING(""))
 #endif
@@ -670,7 +670,7 @@ EVT_BEGIN(korutesu_appear_event)
         ADD(LW(0), 1)
     END_LOOP
     WAIT_MS(3000)
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_41_01_ALL_ABOARD)
+    SET_VALUE(GSW(1717), 16)
     CALL(evt_fade_set_mapchange_type, 0, FADE_OUT_IRIS, 500, FADE_IN_IRIS, 500)
     CALL(evt_bero_mapchange, STRING("muj_00"), STRING(""))
     RETURN
@@ -714,7 +714,7 @@ static HitDamageReturn hitDmgRetPoints[] = {
  * heart and save blocks before STG5_41_RETURN_TO_THE_GROTTO.
  */
 EVT_BEGIN(muj_10_init_evt)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG5_33_CORTEZ_AND_THE_TREASURE)
+    IF_INT_LESS(GSW(1717), 10) // AP: the mod's chapter-5 byte (vanilla: STG5_33_CORTEZ_AND_THE_TREASURE)
         CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_STG5_GHOST1"))
         CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG5_MUJ8"))
     ELSE
@@ -728,13 +728,13 @@ EVT_BEGIN(muj_10_init_evt)
     CALL(evt_cam_road_reset)
     CALL(evt_npc_setup, PTR(npcEnt))
     CALL(evt_npc_sound_data_set, STRING("めがね水夫"), STRING("SFX_STG5_KANBU_GLASSES_MOVE1L"), STRING("SFX_STG5_KANBU_GLASSES_MOVE1R"), EVT_NULLPTR, EVT_NULLPTR, EVT_NULLPTR)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_30_SHIPWRECKED_SAILORS)
+    IF_INT_EQUAL(GSW(1717), 7) // AP: the mod's chapter-5 byte (vanilla: STG5_30_SHIPWRECKED_SAILORS)
         SPAWN_EVENT(nazo_event)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_33_CORTEZ_AND_THE_TREASURE)
+    IF_INT_EQUAL(GSW(1717), 10) // AP: the mod's chapter-5 byte (vanilla: STG5_33_CORTEZ_AND_THE_TREASURE)
         SPAWN_EVENT(oidasare_event)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_41_RETURN_TO_THE_GROTTO)
+    IF_INT_EQUAL(GSW(1717), 15) // AP: the mod's chapter-5 byte (vanilla: STG5_41_RETURN_TO_THE_GROTTO)
 #if VERSION >= VERSION_US
         CALL_CHILD(senin_event)
         SPAWN_EVENT(korutesu_appear_event)
@@ -742,13 +742,13 @@ EVT_BEGIN(muj_10_init_evt)
         SPAWN_EVENT(senin_event)
 #endif
     END_IF
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG5_42_PIRATES_VS_X_NAUTS)
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 17) // AP: the mod's chapter-5 byte (vanilla: STG5_42_PIRATES_VS_X_NAUTS)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_b"), MAP_OBJ_FLAG_HIDDEN)
     END_IF
     CALL(evt_map_playanim, STRING("mizu"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("noname"), MAP_ANIM_PLAY_LOOP, 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG5_42_PIRATES_VS_X_NAUTS)
-        IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG5_41_RETURN_TO_THE_GROTTO)
+    IF_INT_LESS(GSW(1717), 17) // AP: the mod's chapter-5 byte (vanilla: STG5_42_PIRATES_VS_X_NAUTS)
+        IF_INT_NOT_EQUAL(GSW(1717), 15) // AP: the mod's chapter-5 byte (vanilla: STG5_41_RETURN_TO_THE_GROTTO)
             CALL(evt_map_playanim, STRING("fune"), MAP_ANIM_PLAY_LOOP, 0)
         END_IF
         BEGIN_INLINE_EVENT
@@ -759,7 +759,7 @@ EVT_BEGIN(muj_10_init_evt)
             END_LOOP
         END_INLINE_EVENT
     END_IF
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG5_42_PIRATES_VS_X_NAUTS)
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 17) // AP: the mod's chapter-5 byte (vanilla: STG5_42_PIRATES_VS_X_NAUTS)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_hasi_rope01"), MAP_OBJ_FLAG_HIDDEN)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_hasi_rope02"), MAP_OBJ_FLAG_HIDDEN)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_hasi_m"), MAP_OBJ_FLAG_HIDDEN)
@@ -769,8 +769,8 @@ EVT_BEGIN(muj_10_init_evt)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_hasi_zan"), MAP_OBJ_FLAG_HIDDEN)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_10_sui02_02"), MAP_OBJ_FLAG_HIDDEN)
     END_IF
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG5_40_TRUE_IDENTITY)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG5_41_RETURN_TO_THE_GROTTO)
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 14) // AP: the mod's chapter-5 byte (vanilla: STG5_40_TRUE_IDENTITY)
+        IF_INT_LESS(GSW(1717), 15) // AP: the mod's chapter-5 byte (vanilla: STG5_41_RETURN_TO_THE_GROTTO)
             SPAWN_EVENT(dai3_shurai_after)
         END_IF
     END_IF
@@ -781,7 +781,7 @@ EVT_BEGIN(muj_10_init_evt)
 #else
     CALL_CHILD(evt_gazigazi_entry)
     CALL(evt_hitobj_onoff, STRING("A_b_bero02"), 1, 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG5_41_RETURN_TO_THE_GROTTO)
+    IF_INT_LESS(GSW(1717), 15) // AP: the mod's chapter-5 byte (vanilla: STG5_41_RETURN_TO_THE_GROTTO)
         CALL(evt_mobj_recovery_blk, STRING("r_blk"), 12, -260, 135, -145, 0, 0)
         CALL(evt_mobj_save_blk, STRING("s_blk"), -45, 83, 0, 0, 0)
     END_IF

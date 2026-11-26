@@ -124,7 +124,7 @@ static EvtWord shan_init[68];
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord las_05_init_evt[];
 #else
-EvtWord las_05_init_evt[63];
+EvtWord las_05_init_evt[59];
 #endif
 
 /** Which of the six waypoints of kurokaron_move_list Dark Bones is currently heading for. */
@@ -1178,333 +1178,313 @@ static void senkaron_ext_shadow_disp(CameraId camera, void* param) {
  */
 static EVT_BEGIN(senkaron_event)
     // First visit: controls are off and Dark Bones appears with a rattling sound.
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_00_START)
-        CALL(evt_mario_key_onoff, 0)
-        BEGIN_INLINE_EVENT
-            LOOP(10)
-                CALL(evt_npc_get_position, STRING("黒カロン"), LW(0), LW(1), LW(2))
-                CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_KARON_APPEAR1"), LW(0), LW(1), LW(2), 0)
-                WAIT_MS(200)
-            END_LOOP
-        END_INLINE_EVENT
-        CALL(evt_npc_set_anim, STRING("黒カロン"), STRING("KRN_D_3"))
-        WAIT_MS(300)
-        CALL(evt_cam3d_evt_set, 550, 80, 310, 550, 30, -90, 300, EASING_LINEAR)
-        WAIT_MS(300)
-        CALL(evt_msg_toge, MSG_TOGE_NONE, 0, 0, 0)
-
-        // Dark Bones speaks to Mario from across the room; Mario is startled and the danger music starts.
-        CALL(evt_msg_print, 0, STRING("stg8_las_02"), 0, STRING("黒カロン"))
-        CALL(evt_ext_entry, 1000, PTR(senkaron_ext_entry_data), PTR(senkaron_ext_init), PTR(senkaron_ext_main), PTR(senkaron_ext_dispent))
-        CALL(senkaronFlagOffMesPushing)
-        CALL(evt_mario_dispflag_onoff, 1, MARIO_DISP_FLAG_POSE_LOCK)
-        CALL(evt_mario_adjust_dir)
-        CALL(evt_mario_set_pose, STRING("M_S_1"))
-        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_FIND1_3"), LW(0), LW(1), LW(2), 0)
-        CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, STRING("fukidashi"), 0, 0, 0, 0, 0, 0, 0, 0, 0)
-        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
-        WAIT_MS(1000)
-        BEGIN_INLINE_EVENT
-            CALL(evt_mario_set_pose, STRING("M_N_5B"))
-            WAIT_MS(500)
-            CALL(evt_mario_set_pose, STRING("M_I_Y"))
-        END_INLINE_EVENT
-
-        // Dark Bones calls the swarm: a thousand Dry Bones pour in, rolling and clattering across the floor
-        // while the room shakes.
-        CALL(evt_npc_set_anim, STRING("黒カロン"), STRING("KRN_D_4"))
-        SET_FLOAT_VALUE(LW(10), FLOAT(0.0f))
-        SET_FLOAT_VALUE(LW(11), FLOAT(10.0f))
-        SET_FLOAT_VALUE(LW(12), FLOAT(-1.0f))
-        LOOP(0)
-            WAIT_FRAMES(1)
-            CALL(evt_npc_get_position, STRING("黒カロン"), LW(13), LW(10), LW(14))
-            ADD_FLOAT(LW(10), LW(11))
-            ADD_FLOAT(LW(11), LW(12))
-            IF_INT_LESS_OR_EQUAL(LW(10), 0)
-                SET_FLOAT_VALUE(LW(10), FLOAT(0.0f))
-                CALL(evt_npc_set_position, STRING("黒カロン"), LW(13), LW(10), LW(14))
-                BREAK_LOOP
-            END_IF
-            CALL(evt_npc_set_position, STRING("黒カロン"), LW(13), LW(10), LW(14))
-        END_LOOP
-        CALL(evt_npc_set_anim, STRING("黒カロン"), STRING("KRN_R_1"))
-        CALL(evt_cam3d_evt_off, 300, EASING_LINEAR)
-        CALL(senkaronAttackStart)
-        CALL(senkaronFlagOnMesPushing)
-        BEGIN_INLINE_EVENT
-            WAIT_MS(600)
-            CALL(evt_snd_sfxon, STRING("SFX_STG8_KARON_DOWN1"), 0)
-            CALL(evt_snd_sfxon, STRING("SFX_STG8_KARON_MOVE1"), GW(13))
-        END_INLINE_EVENT
-        BEGIN_INLINE_EVENT
-            WAIT_MS(400)
-            CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.0f), FLOAT(0.0048828125f), 3500)
-        END_INLINE_EVENT
-        SET_VALUE(GF(0), 0)
-        BEGIN_INLINE_EVENT
-            WAIT_MS(500)
-            CALL(evt_npc_flag_onoff, 1, STRING("黒カロン"), NPC_FLAG_NO_HIT)
-            CALL(kurokaron_get_move_pos, LW(0), LW(1))
-            CALL(evt_npc_move_position, STRING("黒カロン"), LW(0), LW(1), 0, FLOAT(80.0f), 0)
-            WAIT_FRAMES(1)
-            CALL(evt_npc_flag_onoff, 0, STRING("黒カロン"), NPC_FLAG_NO_HIT)
-            SET_VALUE(GF(0), 1)
-        END_INLINE_EVENT
-        BEGIN_INLINE_EVENT
-            WAIT_MS(500)
-            CALL(evt_mario_set_dir, 270, 300, 0)
-        END_INLINE_EVENT
-        WAIT_MS(1000)
-
-        // Mario's partner reacts, then Dark Bones taunts them again (stg8_las_04).
-        CALL(evt_msg_print_party, STRING("stg8_las_03"))
-        LOOP(0)
-            IF_INT_NOT_EQUAL(GF(0), 0)
-                BREAK_LOOP
-            END_IF
-            WAIT_FRAMES(1)
-        END_LOOP
-        CALL(evt_msg_print, 0, STRING("stg8_las_04"), 0, STRING("黒カロン"))
-        SET_FLOAT_VALUE(LW(3), FLOAT(-1.5f))
-        SET_FLOAT_VALUE(LW(4), FLOAT(0.0009765625f))
-        SET_VALUE(LW(5), 270)
-
-        // The swarm pushes Mario back along the floor until he reaches X 370; then Dark Bones starts his
-        // patrol and control is returned.
-        CALL(evt_mario_set_pose, STRING("M_I_O"))
-        LOOP(0)
-            WAIT_FRAMES(1)
-            CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-            IF_INT_LESS_OR_EQUAL(LW(0), 370)
-                BREAK_LOOP
-            END_IF
-            ADD_FLOAT(LW(0), LW(3))
-            ADD_FLOAT(LW(3), LW(4))
-            IF_INT_GREATER_OR_EQUAL(LW(3), 0)
-                SET_FLOAT_VALUE(LW(3), FLOAT(-0.099609375f))
-            END_IF
-            CALL(evt_mario_set_pos, LW(0), LW(1), LW(2))
-            ADD(LW(5), 10)
-            IF_INT_GREATER_OR_EQUAL(LW(5), 360)
-                SUBTRACT(LW(5), 360)
-            END_IF
-            CALL(evt_mario_set_dispdir, LW(5))
-        END_LOOP
-        CALL(senkaronFlagOffMesPushing)
-        CALL(evt_npc_flag_onoff, 1, STRING("黒カロン"), NPC_FLAG_NO_HIT)
-        CALL(evt_npc_change_interrupt, STRING("黒カロン"), 1, PTR(kurokaron_move))
-        CALL(evt_npc_restart_regular_event, STRING("黒カロン"))
-        CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_POSE_LOCK)
-        CALL(evt_mario_key_onoff, 1)
-        SET_VALUE(LW(0), STRING("w_bero"))
-
-        // Mario is pushed around by the swarm with his partner in tow; if he stands idle near the room's
-        // centre, he sinks, the partner calls out (stg8_las_05, stg8_las_06) and the game is over.
-        CALL_CHILD(bero_case_switch_off)
-        SET_VALUE(GF(0), 0)
-        BEGIN_INLINE_EVENT
-            SET_VALUE(LW(7), 0)
-            LOOP(0)
-                IF_INT_NOT_EQUAL(GF(0), 0)
-                    BREAK_LOOP
-                END_IF
-                CALL(senkaronGetMarioPushedFlag, LW(6))
-                IF_INT_NOT_EQUAL(LW(6), 0)
-                    SET_VALUE(LW(7), 18)
-                END_IF
-                CALL(evt_mario_party_use_check, LW(6))
-                IF_INT_NOT_EQUAL(LW(6), 0)
-                    SET_VALUE(LW(7), 0)
-                END_IF
-                IF_INT_GREATER(LW(7), 0)
-                    CALL(evt_mario_get_motion, LW(8))
-                    IF_INT_EQUAL(LW(8), 0)
-                        CALL(evt_mario_get_pose, LW(9))
-                        IF_STR_NOT_EQUAL(LW(9), STRING("M_I_O"))
-                            CALL(evt_mario_set_pose, STRING("M_I_O"))
-                        END_IF
-                        CALL(evt_mario_get_dispdir, LW(5))
-                        ADD(LW(5), 10)
-                        IF_INT_GREATER_OR_EQUAL(LW(5), 360)
-                            SUBTRACT(LW(5), 360)
-                        END_IF
-                        CALL(evt_mario_set_dispdir, LW(5))
-                        CALL(evt_party_set_dispdir, 0, LW(5))
-                        SUBTRACT(LW(7), 1)
-                        IF_INT_EQUAL(LW(7), 0)
-                            CALL(evt_mario_set_pose, STRING("M_S_1"))
-                        END_IF
-                    ELSE
-                        SET_VALUE(LW(7), 0)
-                    END_IF
-                ELSE
-                    CALL(evt_mario_get_motion, LW(8))
-                    IF_INT_EQUAL(LW(8), 0)
-                        CALL(evt_mario_get_dispdir, LW(5))
-                        SET_VALUE(LF(1), 0)
-                        IF_INT_GREATER_OR_EQUAL(LW(5), 90)
-                            IF_INT_LESS(LW(5), 270)
-                                SET_VALUE(LF(1), 1)
-                            END_IF
-                        END_IF
-                        IF_INT_EQUAL(LF(1), 0)
-                            CALL(evt_mario_set_dispdir, 0)
-                        ELSE
-                            CALL(evt_mario_set_dispdir, 180)
-                        END_IF
-                    END_IF
-                END_IF
-                WAIT_FRAMES(1)
-            END_LOOP
-        END_INLINE_EVENT
-        BEGIN_INLINE_EVENT
-            SET_VALUE(LF(0), 0)
-            SET_VALUE(LW(15), 0)
-            LOOP(0)
-                IF_INT_NOT_EQUAL(GF(0), 0)
-                    CALL(evt_cam_letter_box_disable, 0)
-                    BREAK_LOOP
-                END_IF
-                SET_VALUE(LW(5), 0)
-                CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-                CALL(evt_sub_area_check, 0, 0, 0, 5, LW(0), LW(2), LW(3))
-                ADD(LW(5), LW(3))
-                CALL(evt_key_get_dir, 0, LW(0))
-                CALL(evt_key_get_button, 0, LW(1))
-                ADD(LW(0), LW(1))
-                IF_INT_EQUAL(LW(0), 0)
-                    ADD(LW(5), 1)
-                END_IF
-                SET_VALUE(LW(2), 0)
-                CALL(evt_mario_party_use_check, LW(2))
-                SWITCH(LW(2))
-                    CASE_EQUAL(0)
-                        ADD(LW(5), 1)
-                    CASE_EQUAL(4)
-                        ADD(LW(5), 1)
-                END_SWITCH
-                CALL(evt_mario_get_motion, LW(4))
-                SWITCH(LW(4))
-                    CASE_EQUAL(0)
-                        ADD(LW(5), 1)
-                    CASE_EQUAL(22)
-                        ADD(LW(5), 1)
-                    CASE_EQUAL(26)
-                        ADD(LW(5), 1)
-                END_SWITCH
-                IF_INT_EQUAL(LW(5), 4)
-                    IF_INT_EQUAL(LF(0), 0)
-                        SPAWN_EVENT_GET_ID(PTR(evt_sub_stopwatch), LW(14))
-                        SET_VALUE(LF(0), 1)
-                    ELSE
-                        CALL(evt_sub_get_stopwatch, LW(14), LW(0))
-                        SWITCH(LW(15))
-                            CASE_EQUAL(0)
-                                IF_INT_GREATER_OR_EQUAL(LW(0), 1000)
-                                    CALL(evt_cam_letter_box_onoff, 1, 0)
-                                    CALL(evt_cam_letter_box_disable, 1)
-                                    CALL(evt_mario_cont_onoff, 0)
-                                    CALL(evt_party_cont_onoff, 0, 0)
-                                    CALL(evt_mario_cam_off)
-                                    ADD(LW(15), 1)
-                                END_IF
-                            CASE_EQUAL(1)
-                                IF_INT_GREATER_OR_EQUAL(LW(0), 2000)
-                                    CALL(evt_msg_print_party, STRING("stg8_las_05"))
-                                    SPAWN_EVENT_GET_ID(PTR(evt_sub_stopwatch), LW(14))
-                                    ADD(LW(15), 1)
-                                END_IF
-                            CASE_EQUAL(2)
-                                IF_INT_GREATER_OR_EQUAL(LW(0), 3000)
-                                    CALL(evt_msg_print_party, STRING("stg8_las_06"))
-                                    CALL(evt_seq_set_seq, SEQ_GAME_OVER, 0, 0)
-                                END_IF
-                        END_SWITCH
-                        IF_INT_GREATER(LW(15), 0)
-                            CALL(get_mario_y_pos, LW(0))
-                            CALL(get_party_y_pos, LW(1))
-                            ADD_FLOAT(LW(0), FLOAT(-0.16601563f))
-                            ADD_FLOAT(LW(1), FLOAT(-0.16601563f))
-                            CALL(set_mario_y_pos, LW(0))
-                            CALL(set_party_y_pos, LW(1))
-                        END_IF
-                    END_IF
-                ELSE
-                    CALL(mario_land_on)
-                    CALL(party_land_on)
-                    CALL(chk_mario_ctrloff, LW(0))
-                    IF_INT_NOT_EQUAL(LW(0), 0)
-                        CALL(evt_mario_cont_onoff, 1)
-                        CALL(evt_mario_cam_on)
-                        CALL(evt_party_cont_onoff, 0, 1)
-                        CALL(evt_cam_letter_box_disable, 0)
-                    END_IF
-                    SET_VALUE(LF(0), 0)
-                    SET_VALUE(LW(15), 0)
-                END_IF
-                WAIT_FRAMES(1)
-            END_LOOP
-        END_INLINE_EVENT
-        LOOP(0)
-            WAIT_FRAMES(1)
-
-            // Wait for Koops or Bobbery to hit Dark Bones, or for Mario to approach him outside Vivian's hiding states.
-            CALL(party_hit, LW(0))
-            IF_INT_EQUAL(LW(0), 1)
-                BREAK_LOOP
-            END_IF
-            SET_VALUE(LF(0), 0)
-            CALL(evt_party_get_status, 6, LW(0))
-            IF_INT_EQUAL(LW(0), 1)
-                SET_VALUE(LF(0), 1)
-            END_IF
-            IF_INT_EQUAL(LW(0), 2)
-                SET_VALUE(LF(0), 1)
-            END_IF
-            IF_INT_EQUAL(LW(0), 3)
-                SET_VALUE(LF(0), 1)
-            END_IF
-            IF_INT_EQUAL(LF(0), 0)
-                CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-                CALL(evt_npc_get_position, STRING("黒カロン"), LW(3), LW(4), LW(5))
-                CALL(evt_sub_get_dist, LW(0), LW(2), LW(3), LW(5), LW(6))
-                IF_INT_LESS_OR_EQUAL(LW(6), 30)
-                    BREAK_LOOP
-                END_IF
-            END_IF
-        END_LOOP
-        SET_VALUE(GF(0), 1)
-        WAIT_FRAMES(1)
-        CALL(mario_land_on)
-        CALL(party_land_on)
-        CALL(evt_mario_adjust_dir)
-        CALL(evt_mario_set_motion, 0)
-        CALL(chk_mario_ctrloff, LW(0))
-        IF_INT_NOT_EQUAL(LW(0), 0)
-            CALL(evt_mario_cont_onoff, 1)
-            CALL(evt_mario_cam_on)
-            CALL(evt_party_cont_onoff, 0, 1)
-        END_IF
-        CALL(evt_npc_get_reglid, STRING("黒カロン"), LW(0))
-        DELETE_EVENT(LW(0))
-        CALL(evt_npc_change_interrupt, STRING("黒カロン"), 1, 0)
-        CALL(evt_npc_set_stay_anim, STRING("黒カロン"))
-        CALL(senkaronFlagOnMesPushing)
-        CALL(evt_snd_sfxoff, GW(13))
-        WAIT_FRAMES(1)
-
-        // The swarm stops and the battle with Dark Bones starts.
-        CALL(evt_npc_set_battle_info, STRING("黒カロン"), 7)
-        CALL(evt_npc_battle_start, STRING("黒カロン"))
-        CALL(evt_npc_wait_battle_end)
-        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG8_LST1"))
-        CALL(senkaronToEscape)
-
-        // After the battle the story advances, the west door works again and Dark Bones leaves behind Palace
-        // Key 0x2E, which pops out and bounces.
-        SET_VALUE(GSW_STORY_PROGRESS, STG8_01_1000_DRY_BONES)
+    IF_INT_EQUAL(GSWF(6123), 0)
+    CALL(evt_mario_key_onoff, 0)
+    BEGIN_INLINE_EVENT
+    LOOP(10)
+    CALL(evt_npc_get_position, STRING("黒カロン"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_KARON_APPEAR1"), LW(0), LW(1), LW(2), 0)
+    WAIT_MS(200)
+    END_LOOP
+    END_INLINE_EVENT
+    CALL(evt_npc_set_anim, STRING("黒カロン"), STRING("KRN_D_3"))
+    WAIT_MS(300)
+    CALL(evt_cam3d_evt_set, 550, 80, 310, 550, 30, -90, 300, EASING_LINEAR)
+    WAIT_MS(300)
+    CALL(evt_msg_toge, MSG_TOGE_NONE, 0, 0, 0)
+    CALL(evt_msg_print, 0, STRING("stg8_las_02"), 0, STRING("黒カロン"))
+    CALL(evt_ext_entry, 1000, PTR(senkaron_ext_entry_data), PTR(senkaron_ext_init), PTR(senkaron_ext_main), PTR(senkaron_ext_dispent))
+    CALL(senkaronFlagOffMesPushing)
+    CALL(evt_mario_dispflag_onoff, 1, MARIO_DISP_FLAG_POSE_LOCK)
+    CALL(evt_mario_adjust_dir)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_FIND1_3"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, STRING("fukidashi"), 0, 0, 0, 0, 0, 0, 0, 0, 0)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
+    WAIT_MS(1000)
+    BEGIN_INLINE_EVENT
+    CALL(evt_mario_set_pose, STRING("M_N_5B"))
+    WAIT_MS(500)
+    CALL(evt_mario_set_pose, STRING("M_I_Y"))
+    END_INLINE_EVENT
+    CALL(evt_npc_set_anim, STRING("黒カロン"), STRING("KRN_D_4"))
+    SET_FLOAT_VALUE(LW(10), FLOAT(0.0f))
+    SET_FLOAT_VALUE(LW(11), FLOAT(10.0f))
+    SET_FLOAT_VALUE(LW(12), FLOAT(-1.0f))
+    LOOP(0)
+    WAIT_FRAMES(1)
+    CALL(evt_npc_get_position, STRING("黒カロン"), LW(13), LW(10), LW(14))
+    ADD_FLOAT(LW(10), LW(11))
+    ADD_FLOAT(LW(11), LW(12))
+    IF_INT_LESS_OR_EQUAL(LW(10), 0)
+    SET_FLOAT_VALUE(LW(10), FLOAT(0.0f))
+    CALL(evt_npc_set_position, STRING("黒カロン"), LW(13), LW(10), LW(14))
+    BREAK_LOOP
+    END_IF
+    CALL(evt_npc_set_position, STRING("黒カロン"), LW(13), LW(10), LW(14))
+    END_LOOP
+    CALL(evt_npc_set_anim, STRING("黒カロン"), STRING("KRN_R_1"))
+    CALL(evt_cam3d_evt_off, 300, EASING_LINEAR)
+    CALL(senkaronAttackStart)
+    CALL(senkaronFlagOnMesPushing)
+    BEGIN_INLINE_EVENT
+    WAIT_MS(600)
+    CALL(evt_snd_sfxon, STRING("SFX_STG8_KARON_DOWN1"), 0)
+    CALL(evt_snd_sfxon, STRING("SFX_STG8_KARON_MOVE1"), GW(13))
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(400)
+    CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.0f), FLOAT(0.0048828125f), 3500)
+    END_INLINE_EVENT
+    SET_VALUE(GF(0), 0)
+    BEGIN_INLINE_EVENT
+    WAIT_MS(500)
+    CALL(evt_npc_flag_onoff, 1, STRING("黒カロン"), NPC_FLAG_NO_HIT)
+    CALL(kurokaron_get_move_pos, LW(0), LW(1))
+    CALL(evt_npc_move_position, STRING("黒カロン"), LW(0), LW(1), 0, FLOAT(80.0f), 0)
+    WAIT_FRAMES(1)
+    CALL(evt_npc_flag_onoff, 0, STRING("黒カロン"), NPC_FLAG_NO_HIT)
+    SET_VALUE(GF(0), 1)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(500)
+    CALL(evt_mario_set_dir, 270, 300, 0)
+    END_INLINE_EVENT
+    WAIT_MS(1000)
+    CALL(evt_msg_print_party, STRING("stg8_las_03"))
+    LOOP(0)
+    IF_INT_NOT_EQUAL(GF(0), 0)
+    BREAK_LOOP
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    CALL(evt_msg_print, 0, STRING("stg8_las_04"), 0, STRING("黒カロン"))
+    SET_FLOAT_VALUE(LW(3), FLOAT(-1.5f))
+    SET_FLOAT_VALUE(LW(4), FLOAT(0.0009765625f))
+    SET_VALUE(LW(5), 270)
+    CALL(evt_mario_set_pose, STRING("M_I_O"))
+    LOOP(0)
+    WAIT_FRAMES(1)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    IF_INT_LESS_OR_EQUAL(LW(0), 370)
+    BREAK_LOOP
+    END_IF
+    ADD_FLOAT(LW(0), LW(3))
+    ADD_FLOAT(LW(3), LW(4))
+    IF_INT_GREATER_OR_EQUAL(LW(3), 0)
+    SET_FLOAT_VALUE(LW(3), FLOAT(-0.099609375f))
+    END_IF
+    CALL(evt_mario_set_pos, LW(0), LW(1), LW(2))
+    ADD(LW(5), 10)
+    IF_INT_GREATER_OR_EQUAL(LW(5), 360)
+    SUBTRACT(LW(5), 360)
+    END_IF
+    CALL(evt_mario_set_dispdir, LW(5))
+    END_LOOP
+    CALL(senkaronFlagOffMesPushing)
+    CALL(evt_npc_flag_onoff, 1, STRING("黒カロン"), NPC_FLAG_NO_HIT)
+    CALL(evt_npc_change_interrupt, STRING("黒カロン"), 1, PTR(kurokaron_move))
+    CALL(evt_npc_restart_regular_event, STRING("黒カロン"))
+    CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_POSE_LOCK)
+    CALL(evt_mario_key_onoff, 1)
+    SET_VALUE(LW(0), STRING("w_bero"))
+    CALL_CHILD(bero_case_switch_off)
+    SET_VALUE(GF(0), 0)
+    BEGIN_INLINE_EVENT
+    SET_VALUE(LW(7), 0)
+    LOOP(0)
+    IF_INT_NOT_EQUAL(GF(0), 0)
+    BREAK_LOOP
+    END_IF
+    CALL(senkaronGetMarioPushedFlag, LW(6))
+    IF_INT_NOT_EQUAL(LW(6), 0)
+    SET_VALUE(LW(7), 18)
+    END_IF
+    CALL(evt_mario_party_use_check, LW(6))
+    IF_INT_NOT_EQUAL(LW(6), 0)
+    SET_VALUE(LW(7), 0)
+    END_IF
+    IF_INT_GREATER(LW(7), 0)
+    CALL(evt_mario_get_motion, LW(8))
+    IF_INT_EQUAL(LW(8), 0)
+    CALL(evt_mario_get_pose, LW(9))
+    IF_STR_NOT_EQUAL(LW(9), STRING("M_I_O"))
+    CALL(evt_mario_set_pose, STRING("M_I_O"))
+    END_IF
+    CALL(evt_mario_get_dispdir, LW(5))
+    ADD(LW(5), 10)
+    IF_INT_GREATER_OR_EQUAL(LW(5), 360)
+    SUBTRACT(LW(5), 360)
+    END_IF
+    CALL(evt_mario_set_dispdir, LW(5))
+    CALL(evt_party_set_dispdir, 0, LW(5))
+    SUBTRACT(LW(7), 1)
+    IF_INT_EQUAL(LW(7), 0)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    END_IF
+    ELSE
+    SET_VALUE(LW(7), 0)
+    END_IF
+    ELSE
+    CALL(evt_mario_get_motion, LW(8))
+    IF_INT_EQUAL(LW(8), 0)
+    CALL(evt_mario_get_dispdir, LW(5))
+    SET_VALUE(LF(1), 0)
+    IF_INT_GREATER_OR_EQUAL(LW(5), 90)
+    IF_INT_LESS(LW(5), 270)
+    SET_VALUE(LF(1), 1)
+    END_IF
+    END_IF
+    IF_INT_EQUAL(LF(1), 0)
+    CALL(evt_mario_set_dispdir, 0)
+    ELSE
+    CALL(evt_mario_set_dispdir, 180)
+    END_IF
+    END_IF
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    SET_VALUE(LF(0), 0)
+    SET_VALUE(LW(15), 0)
+    LOOP(0)
+    IF_INT_NOT_EQUAL(GF(0), 0)
+    CALL(evt_cam_letter_box_disable, 0)
+    BREAK_LOOP
+    END_IF
+    SET_VALUE(LW(5), 0)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_sub_area_check, 0, 0, 0, 5, LW(0), LW(2), LW(3))
+    ADD(LW(5), LW(3))
+    CALL(evt_key_get_dir, 0, LW(0))
+    CALL(evt_key_get_button, 0, LW(1))
+    ADD(LW(0), LW(1))
+    IF_INT_EQUAL(LW(0), 0)
+    ADD(LW(5), 1)
+    END_IF
+    SET_VALUE(LW(2), 0)
+    CALL(evt_mario_party_use_check, LW(2))
+    SWITCH(LW(2))
+    CASE_EQUAL(0)
+    ADD(LW(5), 1)
+    CASE_EQUAL(4)
+    ADD(LW(5), 1)
+    END_SWITCH
+    CALL(evt_mario_get_motion, LW(4))
+    SWITCH(LW(4))
+    CASE_EQUAL(0)
+    ADD(LW(5), 1)
+    CASE_EQUAL(22)
+    ADD(LW(5), 1)
+    CASE_EQUAL(26)
+    ADD(LW(5), 1)
+    END_SWITCH
+    IF_INT_EQUAL(LW(5), 4)
+    IF_INT_EQUAL(LF(0), 0)
+    SPAWN_EVENT_GET_ID(PTR(evt_sub_stopwatch), LW(14))
+    SET_VALUE(LF(0), 1)
+    ELSE
+    CALL(evt_sub_get_stopwatch, LW(14), LW(0))
+    SWITCH(LW(15))
+    CASE_EQUAL(0)
+    IF_INT_GREATER_OR_EQUAL(LW(0), 1000)
+    CALL(evt_cam_letter_box_onoff, 1, 0)
+    CALL(evt_cam_letter_box_disable, 1)
+    CALL(evt_mario_cont_onoff, 0)
+    CALL(evt_party_cont_onoff, 0, 0)
+    CALL(evt_mario_cam_off)
+    ADD(LW(15), 1)
+    END_IF
+    CASE_EQUAL(1)
+    IF_INT_GREATER_OR_EQUAL(LW(0), 2000)
+    CALL(evt_msg_print_party, STRING("stg8_las_05"))
+    SPAWN_EVENT_GET_ID(PTR(evt_sub_stopwatch), LW(14))
+    ADD(LW(15), 1)
+    END_IF
+    CASE_EQUAL(2)
+    IF_INT_GREATER_OR_EQUAL(LW(0), 3000)
+    CALL(evt_msg_print_party, STRING("stg8_las_06"))
+    CALL(evt_seq_set_seq, SEQ_GAME_OVER, 0, 0)
+    END_IF
+    END_SWITCH
+    IF_INT_GREATER(LW(15), 0)
+    CALL(get_mario_y_pos, LW(0))
+    CALL(get_party_y_pos, LW(1))
+    ADD_FLOAT(LW(0), FLOAT(-0.16601563f))
+    ADD_FLOAT(LW(1), FLOAT(-0.16601563f))
+    CALL(set_mario_y_pos, LW(0))
+    CALL(set_party_y_pos, LW(1))
+    END_IF
+    END_IF
+    ELSE
+    CALL(mario_land_on)
+    CALL(party_land_on)
+    CALL(chk_mario_ctrloff, LW(0))
+    IF_INT_NOT_EQUAL(LW(0), 0)
+    CALL(evt_mario_cont_onoff, 1)
+    CALL(evt_mario_cam_on)
+    CALL(evt_party_cont_onoff, 0, 1)
+    CALL(evt_cam_letter_box_disable, 0)
+    END_IF
+    SET_VALUE(LF(0), 0)
+    SET_VALUE(LW(15), 0)
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    END_INLINE_EVENT
+    LOOP(0)
+    WAIT_FRAMES(1)
+    CALL(party_hit, LW(0))
+    IF_INT_EQUAL(LW(0), 1)
+    BREAK_LOOP
+    END_IF
+    SET_VALUE(LF(0), 0)
+    CALL(evt_party_get_status, 6, LW(0))
+    IF_INT_EQUAL(LW(0), 1)
+    SET_VALUE(LF(0), 1)
+    END_IF
+    IF_INT_EQUAL(LW(0), 2)
+    SET_VALUE(LF(0), 1)
+    END_IF
+    IF_INT_EQUAL(LW(0), 3)
+    SET_VALUE(LF(0), 1)
+    END_IF
+    IF_INT_EQUAL(LF(0), 0)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_npc_get_position, STRING("黒カロン"), LW(3), LW(4), LW(5))
+    CALL(evt_sub_get_dist, LW(0), LW(2), LW(3), LW(5), LW(6))
+    IF_INT_LESS_OR_EQUAL(LW(6), 30)
+    BREAK_LOOP
+    END_IF
+    END_IF
+    END_LOOP
+    SET_VALUE(GF(0), 1)
+    WAIT_FRAMES(1)
+    CALL(mario_land_on)
+    CALL(party_land_on)
+    CALL(evt_mario_adjust_dir)
+    CALL(evt_mario_set_motion, 0)
+    CALL(chk_mario_ctrloff, LW(0))
+    IF_INT_NOT_EQUAL(LW(0), 0)
+    CALL(evt_mario_cont_onoff, 1)
+    CALL(evt_mario_cam_on)
+    CALL(evt_party_cont_onoff, 0, 1)
+    END_IF
+    CALL(evt_npc_get_reglid, STRING("黒カロン"), LW(0))
+    DELETE_EVENT(LW(0))
+    CALL(evt_npc_change_interrupt, STRING("黒カロン"), 1, 0)
+    CALL(evt_npc_set_stay_anim, STRING("黒カロン"))
+    CALL(senkaronFlagOnMesPushing)
+    CALL(evt_snd_sfxoff, GW(13))
+    WAIT_FRAMES(1)
+    CALL(evt_npc_set_battle_info, STRING("黒カロン"), 7)
+    CALL(evt_npc_battle_start, STRING("黒カロン"))
+    CALL(evt_npc_wait_battle_end)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG8_LST1"))
+    CALL(senkaronToEscape)
+    SET_VALUE(GSWF(6123), 1)
         SET_VALUE(LW(0), STRING("w_bero"))
         CALL_CHILD(bero_case_switch_on)
         CALL(evt_npc_get_position, STRING("黒カロン"), LW(0), LW(1), LW(2))
@@ -1528,7 +1508,7 @@ EVT_END()
  * KRN_Z_2 with NPC_STATUS_FACE_MOVE_DIR and balloon type 0.
  */
 static EVT_BEGIN(kurokaron_init)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_00_START)
+    IF_INT_EQUAL(GSWF(6123), 0)
         CALL(evt_npc_set_position, STRING("me"), 570, 0, 0)
         CALL(evt_npc_set_ry, STRING("me"), 270)
         CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
@@ -1665,7 +1645,7 @@ static USER_FUNC(party_hit) {
  */
 static EVT_BEGIN(kurokaron_talk)
     SPAWN_EVENT(senkaron_event)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_00_START)
+    IF_INT_EQUAL(GSWF(6123), 0)
         CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
     END_IF
     RETURN
@@ -1701,7 +1681,7 @@ static NpcSetupInfo npcEnt[] = {
  * sets the story progress to STG8_01_01_KEY.
  */
 static EVT_BEGIN(key_evt)
-    SET_VALUE(GSW_STORY_PROGRESS, STG8_01_01_KEY)
+    SET_VALUE(GSWF(6071), 1)
     RETURN
 EVT_END()
 
@@ -1735,7 +1715,7 @@ EVT_END()
  * the e_bero_1 exit on.
  */
 static EVT_BEGIN(unlock_evt)
-    SET_VALUE(GSW_STORY_PROGRESS, STG8_01_02_LOCK)
+    SET_VALUE(GSW(1708), 4)
     SET_VALUE(LW(0), STRING("e_bero_1"))
     CALL_CHILD(bero_case_switch_on)
     RETURN
@@ -1772,6 +1752,12 @@ static EVT_BEGIN(shan_init)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(las_05_init_evt_evt)
+    CALL(evt_item_entry, STRING("key"), 46, 0, 0, 0, 0, -1, PTR(key_evt))
+    RETURN
+EVT_END()
+
 /**
  * Map init of las_05 (relSetEvtAddr in las.c): BGM_STG8_LST1 and ENV_STG8_LAS1 (JP and later reverb mode 2), the
  * entrances, the NPCs at STG8_00_START, the Palace Key (key_evt) at STG8_01_1000_DRY_BONES, before STG8_01_02_LOCK the
@@ -1786,13 +1772,15 @@ EVT_BEGIN(las_05_init_evt)
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
     CALL_CHILD(evt_bero_info_run)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_00_START)
-        CALL(evt_npc_setup, PTR(npcEnt))
+    IF_INT_EQUAL(GSWF(6123), 0)
+    CALL(evt_npc_setup, PTR(npcEnt))
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_01_1000_DRY_BONES)
-        CALL(evt_item_entry, STRING("key"), ITEM_PALACE_KEY_0x2E, 0, 0, 0, ITEM_TYPE_GROUND, -1, PTR(key_evt))
+    IF_INT_EQUAL(GSWF(6123), 1)
+    IF_INT_EQUAL(GSWF(6071), 0)
+    CALL_CHILD(las_05_init_evt_evt)
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG8_01_02_LOCK)
+    END_IF
+    IF_INT_LESS(GSW(1708), 4)
         CALL(evt_mobj_lock, STRING("lock"), 46, 590, 20, 0, -90, PTR(key_check_evt), PTR(unlock_evt), 0)
         SET_VALUE(LW(0), STRING("e_bero_1"))
         CALL_CHILD(bero_case_switch_off)

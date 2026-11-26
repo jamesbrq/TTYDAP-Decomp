@@ -8,6 +8,7 @@
 #include "libc_decls.h"
 #include "evt/evt_word.h"
 #include "manager/evtmgr_cmd.h"
+#include "ap/ap.h"
 
 //.data
 InformantWork _jdt = {0};
@@ -277,7 +278,7 @@ s32 johoya_data_make(const char* prefix, s32 type) {
     s32 count;
     s32 labelId;
 
-    maxLabel = evtGetValue(NULL, GSW_STORY_PROGRESS);
+    maxLabel = apProgressSum(); // AP: was GSW_STORY_PROGRESS
 
     count = 0;
     msgIndex = 0;

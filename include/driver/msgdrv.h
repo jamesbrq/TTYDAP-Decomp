@@ -120,14 +120,17 @@ typedef struct MessageEntry {
 } MessageEntry;
 
 typedef struct MessageWork {
-    MessageEntry entries[2]; // 0x0
-    s32 poseId; // 0x20
+    // AP: 16 tables (was 2): the mod loads its own into 2 and 3 ("mod", "desc") and a boss's map
+    // messages into 15 (TTYDAP OWR.cpp)
+    MessageEntry entries[16]; // 0x0
+    s32 poseId; // 0x100
 } MessageWork;
 
 void msgInit(void);
 void msgLoad(const char* filename, s32 index);
 
 MessageWork* msgGetWork(void);
+BOOL ap_msgFound(const char* tag); // AP
 
 const char* msgSearch(const char* tag);
 BOOL _ismbblead(u32 c);

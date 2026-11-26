@@ -524,7 +524,7 @@ void marioUpdateKeyData(void) {
  * Stick input as a world direction (degrees, camera yaw applied) and magnitude (0..70);
  * during a forced move it returns the forced direction and speed instead.
  */
-void marioGetStick(f32* dir, f32* mag) {
+void ap_vanilla_marioGetStick(f32* dir, f32* mag) {
     MarioWork* mario = marioGetPtr();
     s32 x;
     s32 y;
@@ -552,6 +552,18 @@ void marioGetStick(f32* dir, f32* mag) {
     }
     *dir = revise360(a + mario->targetYaw);
     *mag = m;
+}
+
+/** AP: the mod's hook on marioGetStick (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_marioGetStick)(f32* dir, f32* mag) = NULL;
+
+/** AP: the mod's hook when it is set (marioGetStickHook), else the game's marioGetStick (ap_vanilla_marioGetStick). */
+void marioGetStick(f32* dir, f32* mag) {
+    if (ap_hook_marioGetStick != NULL) {
+        ap_hook_marioGetStick(dir, mag);
+        return;
+    }
+    ap_vanilla_marioGetStick(dir, mag);
 }
 
 #if VERSION >= VERSION_JP

@@ -33,6 +33,7 @@
 #include "evt/evt_hit.h"
 #include "system.h"
 #include "driver/npcdrv.h"
+#include "ap/mod.h"
 
 static EvtWord evt_bero_info_run_pipe_sub00[51];
 static EvtWord evt_bero_initial_pos[158];
@@ -1500,9 +1501,12 @@ EVT_BEGIN(bero_case_exec_door)
 #if VERSION <= VERSION_DEMO_JP
     CALL_CHILD(bero_case_init_check)
 #else
-    CALL(evt_mario_key_onoff, 0)
-    CALL_CHILD(bero_case_init_check)
-    CALL(evt_mario_key_onoff, 1)
+    // AP: the mod's door check (TTYDAP bero_las_deny): no way into the Palace of Shadow without the stars it asks
+    // for, else bero_case_init_check between key off and on as here
+    CALL_CHILD(ap_bero_las_deny)
+    IF_INT_EQUAL(LW(7), 1)
+        RETURN
+    END_IF
 #endif
     IF_INT_EQUAL(LW(0), 1)
         RETURN

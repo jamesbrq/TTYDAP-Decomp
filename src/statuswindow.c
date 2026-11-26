@@ -19,6 +19,8 @@
 #include <dolphin/pad.h>
 #include "sfx_name_word.h"
 #include "libc_decls.h"
+#include "ap/ap.h"
+#include "ap/mod.h"
 
 typedef StatusValue SVal;
 
@@ -55,8 +57,10 @@ static alwaysDtEntry partysDt[] = {
     { 124, 70, ICON_SLASH, 1.0f },
 };
 static u16 party_icon[8] = { ICON_STATUS_GOOMBELLA, ICON_STATUS_GOOMBELLA, ICON_STATUS_KOOPS, ICON_STATUS_BOBBERY, ICON_STATUS_YOSHI, ICON_STATUS_FLURRIE, ICON_STATUS_VIVIAN, ICON_STATUS_MS_MOWZ };
-static u16 gauge_back[8] = { ICON_SP_ORB_1, ICON_SP_ORB_2, ICON_SP_ORB_3, ICON_SP_ORB_4, ICON_SP_ORB_5, ICON_SP_ORB_6, ICON_SP_ORB_7, ICON_SP_ORB_8 };
-static u16 gauge_wakka[16] = { ICON_SP_ORB_PART_0, ICON_SP_ORB_PART_1, ICON_SP_ORB_PART_2, ICON_SP_ORB_PART_3, ICON_SP_ORB_PART_4, ICON_SP_ORB_PART_5, ICON_SP_ORB_PART_6, ICON_SP_ORB_PART_7,
+u16 gauge_back[8] = // AP: global: the mod's Star Power orbs (DisplayStarPowerOrbs) draw with these
+    { ICON_SP_ORB_1, ICON_SP_ORB_2, ICON_SP_ORB_3, ICON_SP_ORB_4, ICON_SP_ORB_5, ICON_SP_ORB_6, ICON_SP_ORB_7, ICON_SP_ORB_8 };
+u16 gauge_wakka[16] = // AP: global, as gauge_back
+    { ICON_SP_ORB_PART_0, ICON_SP_ORB_PART_1, ICON_SP_ORB_PART_2, ICON_SP_ORB_PART_3, ICON_SP_ORB_PART_4, ICON_SP_ORB_PART_5, ICON_SP_ORB_PART_6, ICON_SP_ORB_PART_7,
                         ICON_SP_ORB_PART_8, ICON_SP_ORB_PART_9, ICON_SP_ORB_PART_10, ICON_SP_ORB_PART_11, ICON_SP_ORB_PART_12, ICON_SP_ORB_PART_13, ICON_SP_ORB_PART_14, ICON_SP_ORB_PART_15 };
 
 #if VERSION == VERSION_US || VERSION == VERSION_EU
@@ -231,54 +235,16 @@ void numberDisp(f32 x, f32 y, s32 value, BOOL small) {
  * Draws the Star Power gauge at (x, y): one 32-pixel slot per crystal star obtained,
  * full slots for each 100 of sp and the partly filled slot in 15 steps.
  */
+// AP: the mod draws the Star Power gauge (TTYDAP DisplayStarPowerOrbs, with gauge_back / gauge_wakka)
 static void gaugeDisp(s32 sp, f32 x, f32 y) {
-    s32 i;
-    s32 max;
-    s32 full;
-    s32 part;
-
-    max = 0;
-    for (i = 0; i < sizeof(gauge_back) / sizeof(gauge_back[0]); i++) {
-        if (pouchGetPtr()->starPowersObtained & (1 << i)) {
-            max += 100;
-        }
-    }
-    if (sp > max) {
-        sp = max;
-    }
-    if (sp < 0) {
-        sp = 0;
-    }
-    full = sp / 100;
-    part = sp % 100;
-    part = part * 15 / 99;
-    if (sp % 100 && sp && !part) {
-        part = 1;
-    }
-    if (part) {
-        Vec pos;
-        pos.x = x + (f32)(full * 32);
-        pos.y = y;
-        pos.z = 0.0f;
-        iconDispGx(&pos, ICON_FLAG_2D, 1.0f, gauge_wakka[part]);
-    }
-    for (i = 0; i < sizeof(gauge_back) / sizeof(gauge_back[0]); i++) {
-        Vec pos2;
-        if (!(pouchGetPtr()->starPowersObtained & (1 << i))) {
-            break;
-        }
-        pos2.x = x + (f32)(i * 32);
-        pos2.y = 12.0f + y;
-        pos2.z = 0.0f;
-        iconDispGx(&pos2, ICON_FLAG_2D, 1.0f, i < full ? gauge_back[i] : ICON_SP_ORB_EMPTY);
-    }
+    ap_DisplayStarPowerOrbs(x, y, sp);
 }
 
 /**
  * Draws the HUD: the HP, FP, Star Power and coin/Star Point banners with their icons and numbers,
  * Mario's and the partner's HP, and the gauge, blinking any value flagged by the stat blink functions.
  */
-static void statusWinDisp(CameraId camId, void* param) {
+void ap_vanilla_statusWinDisp(CameraId camId, void* param) {
     alwaysDtEntry* e;
     s32 i;
     s32 blinkOn;
@@ -389,7 +355,8 @@ static void statusWinDisp(CameraId camId, void* param) {
         MTXScale(s2, 0.75f, 0.75f, 0.75f);
         MTXConcat(m2, s2, m2);
         iconDispGxCol(m2, ICON_FLAG_2D, ICON_MENU_DPAD, (GXColor){ 0xFF, 0xFF, 0xFF, 0xFF });
-        if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) >= STG0_07_GOOMBELLA_JOINS || partyChkJoin(PARTY_GOOMBELLA)) {
+        // AP: the mod's prologue progress byte, GSW(1700)
+        if (swByteGet(AP_GSW(0)) >= STG0_07_GOOMBELLA_JOINS || partyChkJoin(PARTY_GOOMBELLA)) {
             MTXTrans(m2, -250.0f, 16.0f + y2, 0.0f);
             MTXScale(s2, 0.75f, 0.75f, 0.75f);
             MTXConcat(m2, s2, m2);
@@ -404,7 +371,7 @@ static void statusWinDisp(CameraId camId, void* param) {
         MTXConcat(m2, s2, m2);
 #if VERSION >= VERSION_US
         iconDispGxCol(m2, ICON_FLAG_2D, (u16)gear_icon_tbl[gp->language], (GXColor){ 0xFF, 0xFF, 0xFF, 0xFF });
-        if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) >= STG0_17_BADGE_TUTORIAL || pouchGetHaveBadgeCnt()) {
+        if (swByteGet(AP_GSW(0)) >= STG0_17_BADGE_TUTORIAL || pouchGetHaveBadgeCnt()) { // AP: GSW(1700)
             f32 xoff[6] = { 0.0f, 10.0f, 3.0f, 8.0f, 8.0f, 0.0f };
             MTXTrans(m2, -130.0f + xoff[gp->language], 16.0f + y2, 0.0f);
             MTXScale(s2, 0.75f, 0.75f, 0.75f);
@@ -412,7 +379,7 @@ static void statusWinDisp(CameraId camId, void* param) {
             iconDispGxCol(m2, ICON_FLAG_2D, (u16)badge_icon_tbl[gp->language], (GXColor){ 0xFF, 0xFF, 0xFF, 0xFF });
 #else
         iconDispGxCol(m2, ICON_FLAG_2D, ICON_MENU_GEAR, (GXColor){ 0xFF, 0xFF, 0xFF, 0xFF });
-        if (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) >= STG0_17_BADGE_TUTORIAL || pouchGetHaveBadgeCnt()) {
+        if (swByteGet(AP_GSW(0)) >= STG0_17_BADGE_TUTORIAL || pouchGetHaveBadgeCnt()) { // AP: GSW(1700)
             MTXTrans(m2, -130.0f, 16.0f + y2, 0.0f);
             MTXScale(s2, 0.75f, 0.75f, 0.75f);
             MTXConcat(m2, s2, m2);
@@ -429,6 +396,18 @@ static void statusWinDisp(CameraId camId, void* param) {
 #endif
     }
 #endif
+}
+
+/** AP: the mod's hook on statusWinDisp (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_statusWinDisp)(CameraId camId, void* param) = NULL;
+
+/** AP: the mod's hook when it is set (DisplayStarPowerNumber), else the game's statusWinDisp (ap_vanilla_statusWinDisp). */
+static void statusWinDisp(CameraId camId, void* param) {
+    if (ap_hook_statusWinDisp != NULL) {
+        ap_hook_statusWinDisp(camId, param);
+        return;
+    }
+    ap_vanilla_statusWinDisp(camId, param);
 }
 
 /**

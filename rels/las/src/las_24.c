@@ -272,7 +272,7 @@ EVT_END()
 
 /** Event script: runs when the breaking floor gives way; sets the story to STG8_12_LARGE_STONE_BLOCK. */
 static EVT_BEGIN(break_floor_evt)
-    SET_VALUE(GSW_STORY_PROGRESS, STG8_12_LARGE_STONE_BLOCK)
+    SET_VALUE(GSW(1708), 13)
     RETURN
 EVT_END()
 
@@ -333,7 +333,7 @@ static EVT_BEGIN(box_evt)
     CALL(evt_item_entry, STRING("key"), ITEM_PALACE_KEY_0x30, LW(0), LW(1), LW(2), ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
     CALL(evt_mobj_wait_animation_end, STRING("box"))
     CALL(evt_item_get_item, STRING("key"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG8_13_KEY)
+    SET_VALUE(GSWF(6074), 1)
     CALL(evt_mario_key_onoff, 1)
     RETURN
 EVT_END()
@@ -359,7 +359,7 @@ EVT_BEGIN(las_24_init_evt)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 0, STRING("S_hgm_24a"), MAP_OBJ_FLAG_CLIP)
     SPAWN_EVENT(haguruma_evt)
     CALL(evt_map_playanim, STRING("kusari"), MAP_ANIM_PLAY_LOOP, 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG8_12_LARGE_STONE_BLOCK)
+    IF_INT_LESS(GSW(1708), 13)
         IF_INT_EQUAL(GSWF_LAS_24_HAKO_BLOWN_AWAY, 0)
             CALL(evt_cloud_init)
             CALL(evt_cloud_ent, 0, STRING("S_hako"), STRING("A_hako"), PTR(cloud_blk_evt))

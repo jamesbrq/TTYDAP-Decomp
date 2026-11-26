@@ -42,6 +42,7 @@
 #include "mario/mario_kemuri.h"
 #include <dolphin/pad.h>
 #include "driver/mapdrv.h"
+#include "ap/ap.h"
 static void marioDisp(CameraId camId, void* param);
 static void marioDispBlur(CameraId camId, void* param);
 static void marioMoveMain(void);
@@ -63,12 +64,23 @@ static const char* dotMarioPose[4][6] = {
 #endif
 
 //.sdata
+#ifdef AP_MOD
+// AP: every colour loads Mario's own set; the mod draws the emblem colours on it (a TEV recolour: no second
+// 1.8 MB model set in memory)
+static const char* marioAnimeGroupData[4][3] = {
+    {"a_mario", "a_mario_r", "e_mario"},
+    {"a_mario", "a_mario_r", "e_mario"},
+    {"a_mario", "a_mario_r", "e_mario"},
+    {"a_mario", "a_mario_r", "e_mario"}
+};
+#else
 static const char* marioAnimeGroupData[4][3] = {
     {"a_mario", "a_mario_r", "e_mario"},
     {"a_mario_l", "a_mario_lr", "e_mario_l"},
     {"a_mario_w", "a_mario_wr", "e_mario_w"},
     {"a_mario_wl", "a_mario_wlr", "e_mario_wl"}
 };
+#endif
 
 //.bss
 static Vec blurPos[8];
@@ -378,7 +390,7 @@ void marioSetSpec(void) {
  * sets the standing pose and resumes the motion he was in (boat, tube, sideways, Yoshi ride),
  * otherwise plain standing; background mode always stands.
  */
-void marioEntry(void) {
+void ap_vanilla_marioEntry(void) {
     MarioWork* wp = mp;
 
     wp->flags |= MARIO_FLAG_ACTIVE;
@@ -402,6 +414,18 @@ void marioEntry(void) {
     } else {
         marioChgMot(MARIO_MOTION_STAY);
     }
+}
+
+/** AP: the mod's hook on marioEntry (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_marioEntry)(void) = NULL;
+
+/** AP: the mod's hook when it is set (MarioEntryHook), else the game's marioEntry (ap_vanilla_marioEntry). */
+void marioEntry(void) {
+    if (ap_hook_marioEntry != NULL) {
+        ap_hook_marioEntry();
+        return;
+    }
+    ap_vanilla_marioEntry();
 }
 
 /** Lets Mario collect field items again (clears the marioItemGetDisable lock). */
@@ -1218,7 +1242,9 @@ void marioMain(void) {
     if (!strcmp(gp->currentMapName, "moo_00") || !strcmp(gp->currentMapName, "moo_01") ||
         !strcmp(gp->currentMapName, "moo_02") || !strcmp(gp->currentMapName, "moo_05") ||
         !strcmp(gp->currentMapName, "moo_06") || !strcmp(gp->currentMapName, "moo_07")) {
-        wp->playerGravity = 0.5f;
+        if (!AP_SETTINGS->moonSpeed) { // AP: normal gravity on the moon with the moon speed setting
+            wp->playerGravity = 0.5f;
+        }
     }
 #endif
     marioPreCamera();

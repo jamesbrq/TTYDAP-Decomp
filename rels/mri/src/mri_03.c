@@ -42,6 +42,7 @@
 #include "mario/mario_pouch.h"
 #include "manager/evtmgr_cmd.h"
 #include "driver/seqdrv.h"
+#include "mri_ap.h"
 
 static u8* _ap;
 
@@ -56,7 +57,7 @@ static EvtWord jail_alpha[220];
 static EvtWord after_2hours[73];
 static f32 spline_dt[24];
 static f32 spline_dt1[15];
-static EvtWord elder_rescue[771];
+static EvtWord elder_rescue[759];
 static EvtWord elder_init[13];
 static EvtWord elder_talk[13];
 static EvtWord sister_init[13];
@@ -128,7 +129,7 @@ EvtWord toraware_elder[423];
 
 static EvtWord guide_sister_before[128];
 static KusaAccess ueki_access_data[5];
-EvtWord mri_03_init_evt[206];
+EvtWord mri_03_init_evt[175];
 
 /**
  * TEV callback for the prison's see-through wall:
@@ -309,8 +310,7 @@ static EVT_BEGIN(elder_rescue)
     CALL(evt_npc_flag_onoff, 1, STRING("ガイド"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
     CALL_CHILD(mri_guide_goryu)
     CALL(evt_puni_set_mode, 1, PUNI_MODE_INERT)
-    CALL(evt_puni_get_position, 1, LW(0), LW(1), LW(2))
-    CALL(evt_puni_set_position, 1, 0, -1000, 0)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_npc_set_position, STRING("ガイド"), LW(0), LW(1), LW(2))
     SET_VALUE(GW(3), 80)
     SET_VALUE(GF(2), 1)
@@ -322,61 +322,59 @@ static EVT_BEGIN(elder_rescue)
     CALL(evt_msg_print, 0, STRING("stg2_mri_e14_00"), 0, STRING("ガイド"))
     CALL(evt_npc_set_ry, STRING("プニ族長老"), 270)
     BEGIN_INLINE_EVENT
-        WAIT_MS(300)
-        CALL(evt_mario_mov_pos2, 69, -144, FLOAT(100.0f))
-        CALL(evt_mario_set_dir, 90, 200, 0)
+    WAIT_MS(300)
+    CALL(evt_mario_mov_pos2, 69, -144, FLOAT(100.0f))
+    CALL(evt_mario_set_dir, 90, 200, 0)
     END_INLINE_EVENT
     CALL(evt_party_move_pos2, 0, 63, -170, FLOAT(150.0f))
     CALL(evt_party_set_dir, 0, 90, -1)
     WAIT_MS(300)
     SET_VALUE(GF(0), 1)
     BEGIN_INLINE_EVENT
-        CALL(evt_cam3d_evt_set, FLOAT(105.0f), FLOAT(73.59961f), FLOAT(44.299805f), FLOAT(105.0f), FLOAT(30.0f), FLOAT(-203.0f), 1000, EASING_WAVE_SHRINKING_FASTER)
-        WAIT_MS(900)
-        CALL(evt_cam3d_evt_set, 105, 82, 92, 105, 30, -203, 400, EASING_SINE_IN_OUT)
+    CALL(evt_cam3d_evt_set, FLOAT(105.0f), FLOAT(73.59961f), FLOAT(44.299805f), FLOAT(105.0f), FLOAT(30.0f), FLOAT(-203.0f), 1000, EASING_WAVE_SHRINKING_FASTER)
+    WAIT_MS(900)
+    CALL(evt_cam3d_evt_set, 105, 82, 92, 105, 30, -203, 400, EASING_SINE_IN_OUT)
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT
-        CALL(evt_npc_get_position, STRING("プニ族長老"), LW(0), LW(1), LW(2))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_CHOUROU_BIG1"), LW(0), LW(1), LW(2), 0)
-        CALL(evt_sub_intpl_msec_init, EASING_WAVE_SHRINKING_FASTER, FLOAT(1.0f), FLOAT(2.5f), 700)
-        LOOP(0)
-            CALL(evt_sub_intpl_msec_get_value_para, LW(0), LW(1))
-            CALL(evt_npc_set_scale, STRING("プニ族長老"), LW(0), LW(0), LW(0))
-            IF_INT_EQUAL(LW(1), 0)
-                BREAK_LOOP
-            END_IF
-            WAIT_FRAMES(1)
-        END_LOOP
-        SET_VALUE(GF(0), 0)
+    CALL(evt_npc_get_position, STRING("プニ族長老"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_CHOUROU_BIG1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_sub_intpl_msec_init, EASING_WAVE_SHRINKING_FASTER, FLOAT(1.0f), FLOAT(2.5f), 700)
+    LOOP(0)
+    CALL(evt_sub_intpl_msec_get_value_para, LW(0), LW(1))
+    CALL(evt_npc_set_scale, STRING("プニ族長老"), LW(0), LW(0), LW(0))
+    IF_INT_EQUAL(LW(1), 0)
+    BREAK_LOOP
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    SET_VALUE(GF(0), 0)
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT
-        WAIT_MS(200)
-        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_SURPRISED1"), LW(0), LW(1), LW(2), 0)
-        CALL(evt_mario_set_pose, STRING("M_N_7"))
-        WAIT_MS(1000)
-        CALL(evt_mario_set_pose, STRING("M_S_1"))
+    WAIT_MS(200)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_SURPRISED1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_mario_set_pose, STRING("M_N_7"))
+    WAIT_MS(1000)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT
-        WAIT_MS(200)
-        CALL(evt_party_get_pos, 0, LW(0), LW(1), LW(2))
-        ADD(LW(0), 2)
-        CALL(evt_party_jump_pos, 0, LW(0), LW(1), LW(2), 400, 1, -1000)
+    WAIT_MS(200)
+    CALL(evt_party_get_pos, 0, LW(0), LW(1), LW(2))
+    ADD(LW(0), 2)
+    CALL(evt_party_jump_pos, 0, LW(0), LW(1), LW(2), 400, 1, -1000)
     END_INLINE_EVENT
     CALL(evt_snd_bgmoff, PSND_PAUSE)
-
-    // The Elder scolds Punio for leaving his sister behind, and he protests that he only went to find help.
     CALL(evt_snd_bgmon, PSND_SLOT(1), STRING("BGM_EVT_STG2_PUNI1"))
     CALL(evt_msg_print, 0, STRING("stg2_mri_e14_01"), 0, STRING("プニ族長老"))
     WAIT_WHILE(GF(0))
     CALL(evt_sub_intpl_msec_init, EASING_CUBIC_OUT, FLOAT(2.5f), FLOAT(1.0f), 200)
     LOOP(0)
-        CALL(evt_sub_intpl_msec_get_value_para, LW(0), LW(1))
-        CALL(evt_npc_set_scale, STRING("プニ族長老"), LW(0), LW(0), LW(0))
-        IF_INT_EQUAL(LW(1), 0)
-            BREAK_LOOP
-        END_IF
-        WAIT_FRAMES(1)
+    CALL(evt_sub_intpl_msec_get_value_para, LW(0), LW(1))
+    CALL(evt_npc_set_scale, STRING("プニ族長老"), LW(0), LW(0), LW(0))
+    IF_INT_EQUAL(LW(1), 0)
+    BREAK_LOOP
+    END_IF
+    WAIT_FRAMES(1)
     END_LOOP
     CALL(evt_msg_continue)
     WAIT_MS(300)
@@ -385,20 +383,18 @@ static EVT_BEGIN(elder_rescue)
     CALL(evt_msg_print, 0, STRING("stg2_mri_e14_04"), 0, STRING("ガイド"))
     CALL(evt_npc_get_position, STRING("プニ族長老"), LW(0), LW(1), LW(2))
     BEGIN_INLINE_EVENT
-        CALL(evt_npc_get_position, STRING("プニ族長老"), LW(10), LW(11), LW(12))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_PUNI_JUMP1"), LW(10), LW(11), LW(12), 0)
+    CALL(evt_npc_get_position, STRING("プニ族長老"), LW(10), LW(11), LW(12))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_PUNI_JUMP1"), LW(10), LW(11), LW(12), 0)
     END_INLINE_EVENT
     CALL(evt_npc_jump_position_nohit, STRING("プニ族長老"), LW(0), LW(1), LW(2), 200, 18)
     CALL(evt_npc_get_position, STRING("プニ族長老"), LW(0), LW(1), LW(2))
     BEGIN_INLINE_EVENT
-        CALL(evt_npc_get_position, STRING("プニ族長老"), LW(10), LW(11), LW(12))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_PUNI_JUMP1"), LW(10), LW(11), LW(12), 0)
+    CALL(evt_npc_get_position, STRING("プニ族長老"), LW(10), LW(11), LW(12))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_PUNI_JUMP1"), LW(10), LW(11), LW(12), 0)
     END_INLINE_EVENT
     CALL(evt_npc_jump_position_nohit, STRING("プニ族長老"), LW(0), LW(1), LW(2), 200, 18)
     CALL(evt_msg_print, 0, STRING("stg2_mri_e14_05"), 0, STRING("プニ族長老"))
     CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SLOT(1) | PSND_SILENT_LEVEL(6))
-
-    // The screen fades out for "several hours later" while the Elder keeps lecturing.
     CALL(evt_fade_out, 1000)
     WAIT_MS(100)
     CALL(evt_fade_entry, FADE_OUT_BLACK_2D, 0, 0, 0, 0)
@@ -406,11 +402,11 @@ static EVT_BEGIN(elder_rescue)
     CALL(evt_msg_toge, MSG_TOGE_NONE, 0, 0, 0)
     CALL(evt_msg_print, 0, STRING("stg2_mri_e14_06"), 0, 0)
     BEGIN_INLINE_EVENT_GET_ID(GW(1))
-        LOOP(0)
-            CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-            CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_SLEEP1"), LW(0), LW(1), LW(2), 0)
-            WAIT_MS(3000)
-        END_LOOP
+    LOOP(0)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_SLEEP1"), LW(0), LW(1), LW(2), 0)
+    WAIT_MS(3000)
+    END_LOOP
     END_INLINE_EVENT
     CALL(evt_mario_sleep_on)
     CALL(evt_party_sleep_on, 0)
@@ -418,38 +414,32 @@ static EVT_BEGIN(elder_rescue)
     CALL(evt_fade_entry, FADE_IN_BLACK_2D, 0, 0, 0, 0)
     CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_UNSILENT | PSND_SLOT(1), 0)
     CALL(evt_fade_in, 1000)
-
-    // The lecture ends; Punio finally gets to say they came to rescue everyone and the Elder asks to be let
-    // out.
     CALL(evt_msg_print, 0, STRING("stg2_mri_e14_07"), 0, STRING("プニ族長老"))
     CALL(evt_msg_print, 0, STRING("stg2_mri_e14_08"), 0, STRING("ガイド"))
     CALL(evt_npc_get_position, STRING("プニ族長老"), LW(0), LW(1), LW(2))
     BEGIN_INLINE_EVENT
-        CALL(evt_npc_get_position, STRING("プニ族長老"), LW(10), LW(11), LW(12))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_PUNI_JUMP1"), LW(10), LW(11), LW(12), 0)
+    CALL(evt_npc_get_position, STRING("プニ族長老"), LW(10), LW(11), LW(12))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_PUNI_JUMP1"), LW(10), LW(11), LW(12), 0)
     END_INLINE_EVENT
     CALL(evt_npc_jump_position_nohit, STRING("プニ族長老"), LW(0), LW(1), LW(2), 200, 18)
     CALL(evt_npc_get_position, STRING("プニ族長老"), LW(0), LW(1), LW(2))
     BEGIN_INLINE_EVENT
-        CALL(evt_npc_get_position, STRING("プニ族長老"), LW(10), LW(11), LW(12))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_PUNI_JUMP1"), LW(10), LW(11), LW(12), 0)
+    CALL(evt_npc_get_position, STRING("プニ族長老"), LW(10), LW(11), LW(12))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_PUNI_JUMP1"), LW(10), LW(11), LW(12), 0)
     END_INLINE_EVENT
     CALL(evt_npc_jump_position_nohit, STRING("プニ族長老"), LW(0), LW(1), LW(2), 200, 18)
     CALL(evt_msg_print, 0, STRING("stg2_mri_e14_09"), 0, STRING("プニ族長老"))
     CALL(evt_msg_print, 0, STRING("stg2_mri_e14_10"), 0, STRING("ガイド"))
     CALL(evt_npc_get_position, STRING("プニ族長老"), LW(0), LW(1), LW(2))
     BEGIN_INLINE_EVENT
-        CALL(evt_npc_get_position, STRING("プニ族長老"), LW(10), LW(11), LW(12))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_PUNI_JUMP1"), LW(10), LW(11), LW(12), 0)
+    CALL(evt_npc_get_position, STRING("プニ族長老"), LW(10), LW(11), LW(12))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_PUNI_JUMP1"), LW(10), LW(11), LW(12), 0)
     END_INLINE_EVENT
     CALL(evt_npc_jump_position_nohit, STRING("プニ族長老"), LW(0), LW(1), LW(2), 200, 18)
     CALL(evt_msg_print, 0, STRING("stg2_mri_e14_11"), 0, STRING("プニ族長老"))
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT | PSND_SLOT(1), 1000)
     CALL(evt_cam3d_evt_off, 1000, EASING_SINE_IN_OUT)
     CALL(evt_npc_status_onoff, 1, STRING("プニ族長老"), NPC_STATUS_FACE_MOVE_DIR)
-
-    // The Elder walks out along a path, then Punio follows another; he promises his sister he will come back
-    // for her.
     CALL(evt_sub_spline_init, 0, 0, PTR(spline_dt), 8, 30, 0)
     LABEL(0)
     CALL(evt_sub_spline_get_value, LW(3), LW(4), LW(5), LW(6))
@@ -458,14 +448,14 @@ static EVT_BEGIN(elder_rescue)
     CALL(evt_npc_move_position, STRING("プニ族長老"), LW(3), LW(5), 160, 0, 0)
     DELETE_EVENT(LW(9))
     IF_INT_EQUAL(LW(6), 1)
-        GOTO(0)
+    GOTO(0)
     END_IF
     CALL(evt_npc_set_position, STRING("プニ族長老"), 0, -1000, 0)
     CALL(evt_msg_print, 0, STRING("stg2_mri_e14_12"), 0, STRING("ガイド"))
     WAIT_MS(300)
     BEGIN_INLINE_EVENT
-        WAIT_MS(500)
-        CALL(evt_cam3d_evt_set, -155, 85, 204, -155, 50, 7, 1500, EASING_SINE_IN_OUT)
+    WAIT_MS(500)
+    CALL(evt_cam3d_evt_set, -155, 85, 204, -155, 50, 7, 1500, EASING_SINE_IN_OUT)
     END_INLINE_EVENT
     CALL(evt_npc_status_onoff, 1, STRING("ガイド"), NPC_STATUS_FACE_MOVE_DIR)
     CALL(evt_sub_spline_init, 0, 0, PTR(spline_dt1), 5, 15, 0)
@@ -476,7 +466,7 @@ static EVT_BEGIN(elder_rescue)
     CALL(evt_npc_move_position, STRING("ガイド"), LW(3), LW(5), 160, 0, 0)
     DELETE_EVENT(LW(9))
     IF_INT_EQUAL(LW(6), 1)
-        GOTO(1)
+    GOTO(1)
     END_IF
     WAIT_MS(100)
     CALL(evt_msg_print, 0, STRING("stg2_mri_e14_12_01"), 0, STRING("ガイド"))
@@ -484,27 +474,24 @@ static EVT_BEGIN(elder_rescue)
     CALL(evt_mario_sleep_off)
     CALL(evt_party_sleep_off, 0)
     BEGIN_INLINE_EVENT
-        CALL(evt_mario_set_pos, -10, 0, -52)
-        CALL(evt_mario_mov_pos2, -110, -52, FLOAT(120.0f))
+    CALL(evt_mario_set_pos, -10, 0, -52)
+    CALL(evt_mario_mov_pos2, -110, -52, FLOAT(120.0f))
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT
-        CALL(evt_party_set_pos, 0, 32, 0, -52)
-        CALL(evt_party_move_pos2, 0, -68, -52, FLOAT(120.0f))
+    CALL(evt_party_set_pos, 0, 32, 0, -52)
+    CALL(evt_party_move_pos2, 0, -68, -52, FLOAT(120.0f))
     END_INLINE_EVENT
     WAIT_MS(300)
     CALL(evt_msg_print, 0, STRING("stg2_mri_e14_12_02"), 0, STRING("ガイド妹"))
     CALL(evt_snd_bgmoff, PSND_FADEOUT | PSND_SLOT(1))
     CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_FADEIN, 0)
     CALL(evt_npc_get_position, STRING("ガイド"), LW(0), LW(1), LW(2))
-    CALL(evt_npc_set_position, STRING("ガイド"), 0, -1000, 0)
     CALL(evt_puni_set_position, 1, LW(0), LW(1), LW(2))
     CALL(evt_puni_set_mode, 1, PUNI_MODE_JOIN)
     SET_VALUE(GF(2), 0)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
-
-    // Punio rejoins the Puni group, the story advances and Mario regains control.
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_14_PUNI_ELDER_FREED)
+    SET_VALUE(GSWF(6019), 1)
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
     RETURN
@@ -515,8 +502,8 @@ EVT_END()
  * until she is freed (STG2_14_PUNI_ELDER_FREED) she is held in the cell (the red one).
  */
 static EVT_BEGIN(elder_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG2_14_PUNI_ELDER_FREED)
+    SWITCH(GSWF(6019))
+    CASE_LESS(1)
             CALL(evt_npc_set_position, STRING("me"), 132, 0, -153)
     END_SWITCH
     RETURN
@@ -539,8 +526,8 @@ EVT_END()
  * until the story reaches STG2_20_PUNIO_PETUNI she is held in the blue cell.
  */
 static EVT_BEGIN(sister_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG2_20_PUNIO_PETUNI)
+    SWITCH(GSWF(6020))
+    CASE_LESS(1)
             CALL(evt_npc_set_position, STRING("me"), -192, 0, -142)
     END_SWITCH
     RETURN
@@ -552,10 +539,10 @@ EVT_END()
  * and the Jabble part (STG2_18_JABBLE), otherwise faces the guide Puni every frame.
  */
 static EVT_BEGIN(sister_regl)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_12_01_A_DARK_FIGURE)
-        RETURN
+    IF_INT_EQUAL(GSW(1713), 4)
+    RETURN
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_18_JABBLE)
+    IF_INT_EQUAL(GSWF(6021), 1)
         RETURN
     END_IF
     LOOP(0)
@@ -591,8 +578,8 @@ EVT_END()
 
 /** Init for the third village Puni NPC; after chapter 2, once Mario has left the tree, it is moved to its new spot. */
 static EVT_BEGIN(puni_3_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG2_26_PRAISE_FROM_THE_PUNI)
+    SWITCH(GSW(1713))
+    CASE_GREATER_OR_EQUAL(17)
             IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
                 CALL(evt_npc_set_position, STRING("me"), 50, 0, 30)
             END_IF
@@ -602,8 +589,8 @@ EVT_END()
 
 /** Talk script of the third Puni NPC: a line before the finale and a different one afterwards. */
 static EVT_BEGIN(puni_3_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
+    SWITCH(GSW(1708))
+    CASE_LESS_OR_EQUAL(18)
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_018"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_018_1"), 0, STRING("me"))
@@ -671,7 +658,7 @@ static NpcSetupInfo npcEnt[] = {
  */
 static EVT_BEGIN(bero_custom_00)
     SET_VALUE(GF(0), 1)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_12_01_A_DARK_FIGURE)
+    IF_INT_EQUAL(GSW(1713), 4)
         CALL(evt_bero_exec_onoff, 0, BERO_EXEC_KEEP_MOVING)
         BEGIN_INLINE_EVENT
             WAIT_MS(2000)
@@ -902,7 +889,7 @@ EVT_END()
 
 /** Item list for the blue cell door's key window: the Red Key and the Blue Key (-1 ends the list). */
 static s32 key_table01[] = {
-    ITEM_RED_KEY, ITEM_BLUE_KEY, -1,
+    17, -1, -1, // AP: item 17 only (vanilla ITEM_RED_KEY, ITEM_BLUE_KEY)
 };
 
 /**
@@ -1434,7 +1421,7 @@ static EVT_BEGIN(guide_sister)
     // Petuni joins the Puni group.
     SET_VALUE(GSWF_MRI_PUNIO_WAITING_AT_JAIL, 0)
     SET_VALUE(GSWF_MRI_PETUNI_JOINED, 1)
-    SET_VALUE(GSW_MRI_PUNI_FOLLOWER_COUNT, 98)
+    ADD(GSW_MRI_PUNI_FOLLOWER_COUNT, 89)
     CALL(evt_npc_get_position, STRING("ガイド"), LW(0), LW(1), LW(2))
     CALL(evt_npc_set_position, STRING("ガイド"), 0, -1000, 0)
     CALL(evt_puni_init_puni, 1, 1, LW(0), LW(1), LW(2), 0)
@@ -1443,29 +1430,28 @@ static EVT_BEGIN(guide_sister)
     CALL(evt_puni_init_puni, 2, 1, LW(0), LW(1), LW(2), 0)
     SET_VALUE(LW(10), 1)
     LOOP(0)
-        CALL(evt_puni_set_mode, LW(10), PUNI_MODE_JOIN)
-        CALL(evt_puni_flag_onoff, LW(10), 1, PUNI_FLAG_NOT_IN_PARTY)
-        ADD(LW(10), 1)
-        IF_INT_EQUAL(LW(10), 103)
-            BREAK_LOOP
-        END_IF
+    CALL(evt_puni_set_mode, LW(10), PUNI_MODE_JOIN)
+    CALL(evt_puni_flag_onoff, LW(10), 1, PUNI_FLAG_NOT_IN_PARTY)
+    ADD(LW(10), 1)
+    IF_INT_EQUAL(LW(10), 103)
+    BREAK_LOOP
+    END_IF
     END_LOOP
     WAIT_MS(2000)
     BEGIN_INLINE_EVENT
-        CALL(evt_snd_bgmoff, PSND_PAUSE)
-        CALL(evt_snd_bgmon, PSND_SLOT(1), STRING("BGM_FF_GET_PARTY1"))
-        WAIT_MS(2000)
-        CALL(evt_snd_bgmoff, PSND_FADEOUT | PSND_SLOT(1))
-        CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_FADEIN, 0)
+    CALL(evt_snd_bgmoff, PSND_PAUSE)
+    CALL(evt_snd_bgmon, PSND_SLOT(1), STRING("BGM_FF_GET_PARTY1"))
+    WAIT_MS(2000)
+    CALL(evt_snd_bgmoff, PSND_FADEOUT | PSND_SLOT(1))
+    CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_FADEIN, 0)
     END_INLINE_EVENT
     CALL(evt_msg_toge, MSG_TOGE_NONE, 0, 0, 0)
     IF_INT_EQUAL(GSWF_MRI_JABBLE_JOINED, 0)
-        // The Punies in the jail join Mario's party and the new total is announced.
-        CALL(evt_msg_print, 0, STRING("stg2_mri_e20_16"), 0, 0)
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e20_16"), 0, 0)
     ELSE
-        CALL(evt_msg_print, 0, STRING("stg2_mri_e20_16_1"), 0, 0)
+    CALL(evt_msg_print, 0, STRING("stg2_mri_e20_16_1"), 0, 0)
     END_IF
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_20_PUNIO_PETUNI)
+    SET_VALUE(GSWF(6020), 1)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
 #if VERSION < VERSION_US
     CALL(evt_mario_key_onoff, 1)
@@ -1622,7 +1608,7 @@ EVT_END()
  */
 static EVT_BEGIN(guide_sister_before)
     CALL(evt_mario_key_onoff, 0)
-    CALL(evt_puni_wait_systemmode, 2)
+    CALL(ap_mri_waitForGuidePuniSetup, 2) // AP: also accepts a Puni setup already done (save reload)
     CALL(evt_mario_set_dir, 270, 0, 0)
     CALL(evt_party_set_dir, 0, 270, 0)
     CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
@@ -1665,6 +1651,26 @@ static KusaAccess ueki_access_data[] = {
     {4, NULL, NULL, NULL},
 };
 
+// Archipelago (from the subrel)
+// Archipelago (from the subrel)
+static EVT_BEGIN(mri_03_init_evt_switch)
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 8)
+        IF_INT_LESS_OR_EQUAL(GSW(1713), 9)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_DANGER4"))
+            CALL(evt_snd_envon, 272, STRING("ENV_STG2_MRI9"))
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_EQUAL(GSWF(6020), 1)
+        CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_STG2_PUNI2"))
+        CALL(evt_snd_envoff, 512)
+        RETURN
+    END_IF
+    CALL(evt_snd_bgmon, 512, STRING("BGM_STG2_MRI1"))
+    CALL(evt_snd_envon, 272, STRING("ENV_STG2_MRI4"))
+    RETURN
+EVT_END()
+
 /**
  * Map init script of mri_03, the prison: sets up the Puni, cell doors, wall fade,
  * planters and the bomb-alarm music, and starts the cell,
@@ -1686,18 +1692,7 @@ EVT_BEGIN(mri_03_init_evt)
     SPAWN_EVENT(mri_countdown)
     SET_VALUE(LW(0), PTR(ueki_access_data))
     CALL_CHILD(evt_sub_kusa_access_entry)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_23_TIME_BOMB_ACTIVATED, STG2_23_01_X_NAUT_BATTLE)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI9"))
-        CASE_EQUAL(STG2_18_JABBLE)
-        CASE_GREATER_OR_EQUAL(STG2_20_PUNIO_PETUNI)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_STG2_PUNI2"))
-            CALL(evt_snd_envoff, PSND_FADEOUT)
-        CASE_DEFAULT
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI4"))
-    END_SWITCH
+    CALL_CHILD(mri_03_init_evt_switch)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_hako_r_saku"), MAP_OBJ_FLAG_CLIP)
     CALL(evt_mobj_kururing_floor, STRING("kururin1"), -150, 0, -200, STRING("S_yuka_oku"), 125, GSWF_STARPIECE_46)
     CALL(evt_npc_setup, PTR(npcEnt))
@@ -1706,34 +1701,35 @@ EVT_BEGIN(mri_03_init_evt)
     CALL(evt_map_playanim, STRING("awa_01"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("awa_02"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("hikari_01"), MAP_ANIM_PLAY_LOOP, 0)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_12_RIVAL_ARRIVAL, STG2_19_01_PUNIO_PETUNI_BEFORE)
-            SPAWN_EVENT(jail_init_00)
+    SWITCH(GSWF(6020))
+    CASE_BETWEEN(0, 0)
+    SPAWN_EVENT(jail_init_00)
     END_SWITCH
     CALL(evt_mobj_lock, STRING("mobj_lock00"), ITEM_RED_KEY, 65, 10, -70, 0, PTR(evt_check00), PTR(evt_unlock00), GSWF_MRI_03_RED_JAIL_UNLOCKED)
     IF_INT_EQUAL(GSWF_MRI_03_RED_JAIL_UNLOCKED, 1)
-        IF_INT_EQUAL(GSWF_MRI_03_RED_JAIL_OPENED, 1)
-            SPAWN_EVENT(evt_opendoor00)
-        ELSE
-            SPAWN_EVENT(evt_unlock00_01)
-        END_IF
+    IF_INT_EQUAL(GSWF_MRI_03_RED_JAIL_OPENED, 1)
+    SPAWN_EVENT(evt_opendoor00)
+    ELSE
+    SPAWN_EVENT(evt_unlock00_01)
+    END_IF
     END_IF
     CALL(evt_mobj_lock, STRING("mobj_lock01"), PTR(key_table01), -245, 10, -70, 0, PTR(evt_check01), PTR(evt_unlock01), GSWF_MRI_03_BLUE_JAIL_UNLOCKED)
     IF_INT_EQUAL(GSWF_MRI_03_BLUE_JAIL_UNLOCKED, 1)
-        IF_INT_EQUAL(GSWF_MRI_03_BLUE_JAIL_OPENED, 1)
-            SPAWN_EVENT(evt_opendoor01)
-        ELSE
-            SPAWN_EVENT(evt_unlock01)
-        END_IF
+    IF_INT_EQUAL(GSWF_MRI_03_BLUE_JAIL_OPENED, 1)
+    SPAWN_EVENT(evt_opendoor01)
+    ELSE
+    SPAWN_EVENT(evt_unlock01)
+    END_IF
     END_IF
     SPAWN_EVENT_GET_ID(PTR(jail_alpha), GW(0))
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_18_JABBLE)
-        SPAWN_EVENT(bluejail_event)
+    GOTO(100)
+    SPAWN_EVENT(bluejail_event)
     END_IF
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_12_01_A_DARK_FIGURE)
-        SPAWN_EVENT(toraware_elder)
+    SPAWN_EVENT(toraware_elder)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_19_INSIDE_THE_BLUE_CELL)
+    LABEL(100)
+    IF_INT_EQUAL(GSWF(6020), 0)
         SPAWN_EVENT(guide_sister_before)
     END_IF
     RETURN

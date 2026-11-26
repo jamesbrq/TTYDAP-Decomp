@@ -53,6 +53,9 @@
 #include "npc_event.h"
 #include "jon.h"
 #include "driver/seqdrv.h"
+#include "jon_ap.h"
+#include "ap/mod.h"
+#include "ap/ap.h"
 
 static USER_FUNC(wait_landon);
 static USER_FUNC(iri_12_makkino_set_y);
@@ -61,7 +64,7 @@ static USER_FUNC(shikakeFlag);
 static USER_FUNC(wanwan_set_home_pos);
 static USER_FUNC(setup_npc_ex_para);
 static USER_FUNC(yattukeFlag);
-static USER_FUNC(enemy_info);
+USER_FUNC(enemy_info); // AP: global, the area's C++ wraps it (rels/jon/ap)
 static USER_FUNC(evt_raster);
 
 static void raster_disp(CameraId cameraId, void* param);
@@ -118,7 +121,7 @@ EvtWord enemy_setup[1055];
 #endif
 
 static s32 treasure_tbl[10];
-static EvtWord evt_open_box[46];
+static EvtWord evt_open_box[66];
 static EvtWord move_event[55];
 static EvtWord get_map_name[111];
 
@@ -303,15 +306,15 @@ static EVT_BEGIN(jon_init_evt)
     // Bobbery.
     IF_STR_EQUAL(LW(0), STRING("jon_04"))
         IF_INT_EQUAL(GSW_PIT_FLOOR, 49)
-            IF_INT_EQUAL(GSWF_TROUBLE_DONE(TROUBLE_ERASE_THAT_GRAFFITI), 0)
+            IF_INT_LESS(GSW(1760), 2) // AP: the mod's trouble state GSW(1760) (vanilla: GSWF_TROUBLE_DONE(...) == 0)
 #if VERSION >= VERSION_US
-                IF_INT_NOT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_ERASE_THAT_GRAFFITI)
+                IF_INT_NOT_EQUAL(GSW(1760), 1) // AP: the mod's trouble state GSW(1760) (vanilla: GSW_TROUBLE_ACCEPTED)
                     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("after"), MAP_OBJ_FLAG_HIDDEN)
                     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("s_rakugaki"), MAP_OBJ_FLAG_HIDDEN)
                 ELSE
                     SET_VALUE(LF(0), 0)
-                    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_ERASE_THAT_GRAFFITI)
-                        IF_INT_EQUAL(GSWF_TROUBLE_WORK(1), 1)
+                    IF_INT_EQUAL(GSW(1760), 1) // AP: the mod's trouble state GSW(1760)
+                        IF_INT_EQUAL(GSWF(6357), 1) // AP: vanilla GSWF_TROUBLE_WORK(1)
                             SET_VALUE(LF(0), 1)
                         END_IF
                     END_IF
@@ -327,16 +330,16 @@ static EVT_BEGIN(jon_init_evt)
                 END_IF
 #else
                 SET_VALUE(LF(0), 0)
-                IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_ERASE_THAT_GRAFFITI)
-                    IF_INT_EQUAL(GSWF_TROUBLE_WORK(1), 1)
+                IF_INT_EQUAL(GSW(1760), 1) // AP: the mod's trouble state GSW(1760) (as US)
+                    IF_INT_EQUAL(GSWF(6357), 1) // AP: vanilla GSWF_TROUBLE_WORK(1)
                         SET_VALUE(LF(0), 1)
                     END_IF
                 END_IF
                 IF_INT_EQUAL(LF(0), 0)
                     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("after"), MAP_OBJ_FLAG_HIDDEN)
                     CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_rakugaki"), 0, PTR(evt_iri_30_touch_rakugaki), LW(0))
-                    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_ERASE_THAT_GRAFFITI)
-                        IF_INT_EQUAL(GSWF_TROUBLE_WORK(0), 1)
+                    IF_INT_EQUAL(GSW(1760), 1) // AP: the mod's trouble state GSW(1760)
+                        IF_INT_GREATER_OR_EQUAL(GSW(1790), 1) // AP: talked to the villager (bom_02's AP script; vanilla GSWF_TROUBLE_WORK(0))
                             CALL(evt_run_case_evt, CASE_BOBBERY, 1, STRING("a_rakugaki"), 0, PTR(evt_iri_30_bomb_rakugaki), LW(1))
                             CALL(evt_set_case_wrk, LW(1), 15, LW(0))
                         END_IF
@@ -1230,6 +1233,36 @@ static NpcSetupInfo npcEnt_zonbaba[] = {
     {0},
 };
 
+/** AP: the floor enemy's 26 setup tables (Goomba .. Bonetail), for ap_jon_FloorEnemyInfo (rels/jon/ap). */
+NpcSetupInfo* const ap_jon_floor_setups[26] = {
+    npcEnt_kuriboo,
+    npcEnt_patakuri,
+    npcEnt_hannya,
+    npcEnt_chorobon,
+    npcEnt_sinnosuke,
+    npcEnt_sinemon,
+    npcEnt_nokonoko,
+    npcEnt_patapata,
+    npcEnt_met,
+    npcEnt_patamet,
+    npcEnt_sambo,
+    npcEnt_honenoko,
+    npcEnt_karon,
+    npcEnt_dokugassun,
+    npcEnt_piders,
+    npcEnt_teresa,
+    npcEnt_hbom,
+    npcEnt_bubble,
+    npcEnt_wanwan,
+    npcEnt_mahoon,
+    npcEnt_pakkun,
+    npcEnt_togenoko,
+    npcEnt_basabasa2,
+    npcEnt_togedaruma,
+    npcEnt_pansy,
+    npcEnt_zonbaba,
+};
+
 /**
  * REL entry point: runs the static constructors
  * and registers jon_init_evt as the init script of the seven jon maps (jon_00..jon_06).
@@ -1240,6 +1273,7 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
+    ap_apply_area_groups(&ap_jon_area_groups); // AP: the randomizers' battle groups
     relSetEvtAddr("jon_00", jon_init_evt);
     relSetEvtAddr("jon_01", jon_init_evt);
     relSetEvtAddr("jon_02", jon_init_evt);
@@ -1382,7 +1416,7 @@ static USER_FUNC(evt_raster) {
  * Japanese name (args[2]) and battle setup number (args[3]) from btlsetup_jon_tbl;
  * falls back to Goomba when the name is not a tribe.
  */
-static USER_FUNC(enemy_info) {
+USER_FUNC(enemy_info) {
     EvtWord* args = event->args;
     s32 idx = evtGetValue(event, args[0]);
     s32 no = enemy_100[idx];
@@ -1467,6 +1501,306 @@ EVT_BEGIN(enemy_setup)
 
     // Look up this floor's species and battle, create the enemy NPC and pick a random spot for it on the left
     // or right half of the room.
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    CALL(PTR(ap_jon_FloorEnemyInfo), GSW_PIT_FLOOR, LW(0), LW(1), LW(2))
+    CALL(evt_npc_entry, STRING("敵"), LW(0))
+    CALL(evt_npc_set_tribe, STRING("敵"), LW(1))
+    CALL(evt_sub_random, 100, LW(3))
+    IF_INT_LESS(LW(3), 50)
+    CALL(evt_sub_random, 50, LW(3))
+    ADD(LW(3), 80)
+    CALL(evt_sub_random, 200, LW(4))
+    ADD(LW(4), -100)
+    ELSE
+    CALL(evt_sub_random, 50, LW(3))
+    ADD(LW(3), -130)
+    CALL(evt_sub_random, 200, LW(4))
+    ADD(LW(4), -100)
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("クリボー"))
+    CALL(evt_npc_setup, PTR(npcEnt_kuriboo))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("トゲクリ"))
+    CALL(evt_npc_setup, PTR(npcEnt_kuriboo))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ハイパークリボー"))
+    CALL(evt_npc_setup, PTR(npcEnt_kuriboo))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ハイパートゲクリ"))
+    CALL(evt_npc_setup, PTR(npcEnt_kuriboo))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ヤミクリボー"))
+    CALL(evt_npc_setup, PTR(npcEnt_kuriboo))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ヤミトゲクリ"))
+    CALL(evt_npc_setup, PTR(npcEnt_kuriboo))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("パタクリ"))
+    CALL(evt_npc_setup, PTR(npcEnt_patakuri))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 50, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ハイパーパタクリ"))
+    CALL(evt_npc_setup, PTR(npcEnt_patakuri))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 50, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ヤミパタクリ"))
+    CALL(evt_npc_setup, PTR(npcEnt_patakuri))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 50, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ヒンニャー"))
+    CALL(evt_npc_setup, PTR(npcEnt_hannya))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ハンニャー"))
+    CALL(evt_npc_setup, PTR(npcEnt_hannya))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ヘンニャー"))
+    CALL(evt_npc_setup, PTR(npcEnt_hannya))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("チョロボン"))
+    CALL(evt_npc_setup, PTR(npcEnt_chorobon))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("グリーンチョロボン"))
+    CALL(evt_npc_setup, PTR(npcEnt_chorobon))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("フラワーチョロボン"))
+    CALL(evt_npc_setup, PTR(npcEnt_chorobon))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("シンエモン"))
+    CALL(evt_npc_setup, PTR(npcEnt_sinemon))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ハイパーシンエモン"))
+    CALL(evt_npc_setup, PTR(npcEnt_sinemon))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("モノクロシンエモン"))
+    CALL(evt_npc_setup, PTR(npcEnt_sinemon))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("シンノスケ"))
+    CALL(evt_npc_setup, PTR(npcEnt_sinnosuke))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ハイパーシンノスケ"))
+    CALL(evt_npc_setup, PTR(npcEnt_sinnosuke))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ノコノコ敵"))
+    CALL(evt_npc_setup, PTR(npcEnt_nokonoko))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ヤミノコノコ"))
+    CALL(evt_npc_setup, PTR(npcEnt_nokonoko))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ウラノコ"))
+    CALL(evt_npc_setup, PTR(npcEnt_nokonoko))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("パタパタ"))
+    CALL(evt_npc_setup, PTR(npcEnt_patapata))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 50, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ヤミパタパタ"))
+    CALL(evt_npc_setup, PTR(npcEnt_patapata))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 50, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("メット"))
+    CALL(evt_npc_setup, PTR(npcEnt_met))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("パタメット"))
+    CALL(evt_npc_setup, PTR(npcEnt_patamet))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 50, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("パタトゲメット"))
+    CALL(evt_npc_setup, PTR(npcEnt_patamet))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 50, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("サンボ"))
+    CALL(evt_npc_setup, PTR(npcEnt_sambo))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("サンボマミー"))
+    CALL(evt_npc_setup, PTR(npcEnt_sambo))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ホネノコ"))
+    CALL(evt_npc_setup, PTR(npcEnt_honenoko))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("カロン"))
+    CALL(evt_npc_setup, PTR(npcEnt_karon))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ドクガッスン"))
+    CALL(evt_npc_setup, PTR(npcEnt_dokugassun))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 10, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("クロクモーン"))
+    CALL(evt_npc_setup, PTR(npcEnt_dokugassun))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 10, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ブリザード"))
+    CALL(evt_npc_setup, PTR(npcEnt_dokugassun))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 10, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("モノクロクロクモーン"))
+    CALL(evt_npc_setup, PTR(npcEnt_dokugassun))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 10, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("パイダース"))
+    CALL(evt_npc_setup, PTR(npcEnt_piders))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 140, LW(4))
+    CALL(evt_npc_set_home_position, STRING("敵"), LW(3), 140, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("チュランタラー"))
+    CALL(evt_npc_setup, PTR(npcEnt_piders))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 140, LW(4))
+    CALL(evt_npc_set_home_position, STRING("敵"), LW(3), 140, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ボロドー"))
+    CALL(evt_npc_setup, PTR(npcEnt_kuriboo))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("バッジボロドー"))
+    CALL(evt_npc_setup, PTR(npcEnt_kuriboo))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ジュゲム"))
+    CALL(evt_npc_setup, PTR(npcEnt_dokugassun))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 10, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ボムへい"))
+    CALL(evt_npc_setup, PTR(npcEnt_kuriboo))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("テレサ"))
+    CALL(evt_npc_setup, PTR(npcEnt_teresa))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 30, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("パープルテレサ"))
+    CALL(evt_npc_setup, PTR(npcEnt_teresa))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 30, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ヘビーボム"))
+    CALL(evt_npc_setup, PTR(npcEnt_hbom))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ジャイアントボム"))
+    CALL(evt_npc_setup, PTR(npcEnt_hbom))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("バブル"))
+    CALL(evt_npc_setup, PTR(npcEnt_bubble))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 20, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ファントム"))
+    CALL(evt_npc_setup, PTR(npcEnt_bubble))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 20, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ワンワン"))
+    CALL(wanwan_set_home_pos, LW(3), 0, LW(4))
+    CALL(evt_npc_setup, PTR(npcEnt_wanwan))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("バーストワンワン"))
+    CALL(wanwan_set_home_pos, LW(3), 0, LW(4))
+    CALL(evt_npc_setup, PTR(npcEnt_wanwan))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ジュゲム"))
+    CALL(evt_npc_setup, PTR(npcEnt_bubble))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 20, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ハイパージュゲム"))
+    CALL(evt_npc_setup, PTR(npcEnt_bubble))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 20, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("マホーン"))
+    CALL(evt_npc_setup, PTR(npcEnt_mahoon))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 20, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("スーパーマホーン"))
+    CALL(evt_npc_setup, PTR(npcEnt_mahoon))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 20, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("マホーンカスタム"))
+    CALL(evt_npc_setup, PTR(npcEnt_mahoon))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 20, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("パックンフラワー"))
+    CALL(evt_npc_setup, PTR(npcEnt_pakkun))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("アイスパックン"))
+    CALL(evt_npc_setup, PTR(npcEnt_pakkun))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ダークキーパー"))
+    CALL(evt_npc_setup, PTR(npcEnt_kuriboo))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("トゲノコ"))
+    CALL(evt_npc_setup, PTR(npcEnt_togenoko))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("トゲノコエース"))
+    CALL(evt_npc_setup, PTR(npcEnt_togenoko))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("バサバサ"))
+    CALL(evt_npc_setup, PTR(npcEnt_basabasa2))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 80, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("バサバサチュルル"))
+    CALL(evt_npc_setup, PTR(npcEnt_basabasa2))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 80, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("バサバサグリーン"))
+    CALL(evt_npc_setup, PTR(npcEnt_basabasa2))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 80, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("トゲダルマー"))
+    CALL(evt_npc_setup, PTR(npcEnt_togedaruma))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ヤミトゲダルマー"))
+    CALL(evt_npc_setup, PTR(npcEnt_togedaruma))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("パンジーさん"))
+    CALL(evt_npc_setup, PTR(npcEnt_pansy))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("きらめくパンジーさん"))
+    CALL(evt_npc_setup, PTR(npcEnt_pansy))
+    CALL(evt_npc_set_position, STRING("敵"), LW(3), 0, LW(4))
+    END_IF
+    IF_STR_EQUAL(LW(1), STRING("ゾンババ"))
+    CALL(evt_npc_setup, PTR(npcEnt_zonbaba))
+    CALL(evt_npc_set_position, STRING("敵"), 0, 0, 0)
+    CALL(evt_npc_set_anim, STRING("敵"), STRING("GNB_H_3"))
+    CALL(evt_npc_flag_onoff, 1, STRING("敵"), NPC_FLAG_NO_CULL | NPC_FLAG_NO_VIEW_CORRECTION)
+    CALL(evt_npc_pera_onoff, STRING("敵"), 0)
+    CALL(evt_npc_set_ry, STRING("敵"), 0)
+    SPAWN_EVENT(zonbaba_first_event)
+    END_IF
+    CALL(evt_npc_get_position, STRING("敵"), LW(3), LW(4), LW(5))
+    CALL(PTR(ap_jon_FloorEnemyBattleInfo), STRING("敵"), LW(2))
+#else
     CALL(enemy_info, GSW_PIT_FLOOR, LW(0), LW(1), LW(2))
     CALL(evt_npc_entry, STRING("敵"), LW(0))
     CALL(evt_npc_set_tribe, STRING("敵"), LW(1))
@@ -1804,6 +2138,7 @@ EVT_BEGIN(enemy_setup)
     CALL(evt_npc_set_home_position, STRING("敵"), LW(3), LW(4), LW(5))
 #endif
     CALL(evt_npc_set_battle_info, STRING("敵"), LW(2))
+#endif
     CALL(setup_npc_ex_para, STRING("敵"))
     CALL(yattukeFlag)
 
@@ -1855,6 +2190,15 @@ static EVT_BEGIN(evt_open_box)
     CALL(evt_mobj_wait_animation_end, STRING("box"))
     CALL(evt_item_get_item, STRING("item"))
     CALL(evt_mario_key_onoff, 1)
+    // AP: with the Pit goal (goal 3), opening the floor-100 chest ends the game, after the item pickup
+    CALL(ap_evt_get_setting, AP_SETTING_GOAL, LW(13))
+    IF_INT_EQUAL(LW(13), 3)
+        IF_INT_EQUAL(GSW(1705), 100)
+            IF_INT_EQUAL(GSWF(5085), 1)
+                CALL(evt_bero_mapchange, STRING("end_00"), 0)
+            END_IF
+        END_IF
+    END_IF
     RETURN
 EVT_END()
 
@@ -1995,9 +2339,9 @@ EVT_BEGIN(talk_idouya)
 #endif
 #if VERSION >= VERSION_JP
     IF_STR_EQUAL(LW(0), STRING("tik_06"))
-        IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_HELP_MY_DADDY)
-            IF_INT_EQUAL(GSWF_TROUBLE_WORK(1), 1)
-                SET_VALUE(GSWF_TROUBLE_WORK(2), 1)
+        IF_INT_EQUAL(GSW(1742), 1)
+        IF_INT_EQUAL(GSW(1772), 2)
+        SET_VALUE(GSW(1772), 3)
             END_IF
         END_IF
     END_IF
@@ -3004,9 +3348,9 @@ EVT_END()
  * GSWF_TROUBLE_WORK(2) is not.
  */
 static EVT_BEGIN(iri_12_dokan_in)
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_HELP_MY_DADDY)
-        IF_INT_EQUAL(GSWF_TROUBLE_WORK(1), 1)
-            IF_INT_EQUAL(GSWF_TROUBLE_WORK(2), 0)
+    IF_INT_EQUAL(GSW(1742), 1)
+    IF_INT_EQUAL(GSW(1772), 2)
+    IF_INT_EQUAL(GSW(1772), 2)
                 SPAWN_EVENT(iri_12_dokan_in_sub)
             END_IF
         END_IF
@@ -3179,9 +3523,9 @@ EVT_END()
  * wait 0.8 s and send the sailor to the pipe (iri_12_makkino_move_dokan_side).
  */
 static EVT_BEGIN(iri_12_enemy_dead_event)
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_HELP_MY_DADDY)
-        IF_INT_EQUAL(GSWF_TROUBLE_WORK(1), 1)
-            IF_INT_EQUAL(GSWF_TROUBLE_WORK(2), 0)
+    IF_INT_EQUAL(GSW(1742), 1)
+    IF_INT_EQUAL(GSW(1772), 2)
+    IF_INT_EQUAL(GSW(1772), 2)
                 WAIT_MS(800)
                 SPAWN_EVENT(iri_12_makkino_move_dokan_side)
             END_IF
@@ -3255,16 +3599,16 @@ static void iri_12_msgcb(s32 type, void* param) {
 static EVT_BEGIN(iri_12_makkino_talk)
     CALL(evt_npc_check, STRING("敵"), LW(0))
     IF_INT_EQUAL(LW(0), 0)
-        IF_INT_EQUAL(GSWF_TROUBLE_WORK(1), 0)
-            CALL(evt_msg_print, 0, STRING("irai_12_008"), PTR(iri_12_msgcb), STRING("マッキノ"))
-            SET_VALUE(GSWF_TROUBLE_WORK(1), 1)
-            CALL(evt_npc_change_interrupt, STRING("マッキノ"), 6, 0)
-            SPAWN_EVENT(iri_12_makkino_move_dokan_side)
+        IF_INT_LESS(GSW(1772), 2)
+        CALL(evt_msg_print, 0, STRING("irai_12_008"), PTR(iri_12_msgcb), STRING("マッキノ"))
+        SET_VALUE(GSW(1772), 2)
+        CALL(evt_npc_change_interrupt, STRING("マッキノ"), 6, 0)
+        SPAWN_EVENT(iri_12_makkino_move_dokan_side)
         ELSE
-            CALL(evt_msg_print, 0, STRING("irai_12_010"), 0, STRING("マッキノ"))
+        CALL(evt_msg_print, 0, STRING("irai_12_010"), 0, STRING("マッキノ"))
         END_IF
-    ELSE
-        IF_INT_EQUAL(GSWF_TROUBLE_WORK(1), 0)
+        ELSE
+        IF_INT_LESS(GSW(1772), 2)
             CALL(evt_msg_print, 0, STRING("irai_12_007"), 0, STRING("マッキノ"))
         ELSE
             CALL(evt_msg_print, 0, STRING("irai_12_009"), 0, STRING("マッキノ"))
@@ -3320,15 +3664,15 @@ static EVT_BEGIN(iri_12_makkino_fall_return)
     IF_INT_EQUAL(GSW_PIT_FLOOR, 99)
         IF_INT_EQUAL(GSWF_PIT_BONETAIL_DEFEATED, 1)
             SPAWN_EVENT(iri_12_makkino_return_b100)
-            SET_VALUE(GSWF_TROUBLE_WORK(2), 1)
-        ELSE
+            SET_VALUE(GSW(1772), 3)
+            ELSE
             CALL(evt_npc_change_interrupt, STRING("マッキノ"), 1, PTR(iri_12_makkino_buruburu))
             CALL(evt_npc_restart_regular_event, STRING("マッキノ"))
             CALL(evt_mario_key_onoff, 1)
-        END_IF
-    ELSE
-        CALL_CHILD(iri_12_makkino_return)
-        SET_VALUE(GSWF_TROUBLE_WORK(2), 1)
+            END_IF
+            ELSE
+            CALL_CHILD(iri_12_makkino_return)
+            SET_VALUE(GSW(1772), 3)
         CALL(evt_mario_key_onoff, 1)
     END_IF
     RETURN
@@ -3362,24 +3706,24 @@ EVT_END()
  * and GSWF_TROUBLE_WORK(2) is not, he drops in through iri_12_init_fall.
  */
 static EVT_BEGIN(iri_12_init)
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_HELP_MY_DADDY)
-        SWITCH(GSW_PIT_FLOOR)
-            CASE_EQUAL(17)
-                IF_INT_EQUAL(GSWF_TROUBLE_WORK(1), 0)
-                    CALL(evt_npc_entry, STRING("マッキノ"), STRING("c_suifu_k"))
-                    CALL(evt_npc_set_tribe, STRING("マッキノ"), STRING("水夫"))
-                    CALL(evt_npc_set_position, STRING("マッキノ"), -50, 0, -120)
-                    CALL(evt_npc_set_ry, STRING("マッキノ"), 90)
-                    CALL(evt_npc_flag_onoff, 1, STRING("マッキノ"), NPC_FLAG_NO_TALK_TURN)
-                    CALL(evt_npc_change_interrupt, STRING("マッキノ"), 6, PTR(iri_12_makkino_talk))
-                    CALL(evt_npc_set_anim, STRING("マッキノ"), STRING("D_2"))
-                    CALL(evt_npc_set_balloontype, STRING("マッキノ"), 0)
-                ELSE
-                    CALL_CHILD(iri_12_init_fall)
-                END_IF
-            CASE_DEFAULT
-                IF_INT_EQUAL(GSWF_TROUBLE_WORK(1), 1)
-                    IF_INT_EQUAL(GSWF_TROUBLE_WORK(2), 0)
+    IF_INT_EQUAL(GSW(1742), 1)
+    SWITCH(GSW_PIT_FLOOR)
+    CASE_EQUAL(17)
+    IF_INT_LESS(GSW(1772), 2)
+    CALL(evt_npc_entry, STRING("マッキノ"), STRING("c_suifu_k"))
+    CALL(evt_npc_set_tribe, STRING("マッキノ"), STRING("水夫"))
+    CALL(evt_npc_set_position, STRING("マッキノ"), -50, 0, -120)
+    CALL(evt_npc_set_ry, STRING("マッキノ"), 90)
+    CALL(evt_npc_flag_onoff, 1, STRING("マッキノ"), NPC_FLAG_NO_TALK_TURN)
+    CALL(evt_npc_change_interrupt, STRING("マッキノ"), 6, PTR(iri_12_makkino_talk))
+    CALL(evt_npc_set_anim, STRING("マッキノ"), STRING("D_2"))
+    CALL(evt_npc_set_balloontype, STRING("マッキノ"), 0)
+    ELSE
+    CALL_CHILD(iri_12_init_fall)
+    END_IF
+    CASE_DEFAULT
+    IF_INT_EQUAL(GSW(1772), 2)
+    IF_INT_EQUAL(GSW(1772), 2)
                         CALL_CHILD(iri_12_init_fall)
                     END_IF
                 END_IF
@@ -3445,7 +3789,7 @@ static EVT_BEGIN(evt_iri_30_bomb_rakugaki)
     CALL(evt_mapobj_clear_offscreen, 1, STRING("s_rakugaki"))
     CALL(evt_paper_delete, STRING("OFF_d_bom_ver2"))
     CALL(evt_offscreen_delete, STRING("ofs"))
-    SET_VALUE(GSWF_TROUBLE_WORK(1), 1)
+    SET_VALUE(GSWF(6357), 1)
     CALL(evt_exit_case_evt)
     RETURN
 EVT_END()
@@ -3595,74 +3939,66 @@ EVT_BEGIN(zonbaba_first_event)
     // Bonetail wakes with a roar and stands up while the ground shakes.
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_GONBABA_FLY2"))
     BEGIN_INLINE_EVENT
-        CALL(evt_snd_sfxon_3d_ex, STRING("SFX_STG1_GNB_ROAR2"), 0, 0, 0, 255, 255, 4300, 16, 0)
+        CALL(PTR(ap_jon_BonetailRoar), STRING("SFX_STG1_GNB_ROAR2"), 0, 0, 0, 255, 255, 4300, 16, 0)
         CALL(evt_npc_set_anim, STRING("敵"), STRING("GNB_U_1"))
         CALL(evt_npc_wait_anim, STRING("敵"), FLOAT(1.0f))
         CALL(evt_npc_set_anim, STRING("敵"), STRING("GNB_S_1"))
-    END_INLINE_EVENT
-    SPAWN_EVENT(gonbaba_standup_shake)
-    SPAWN_EVENT(gonbaba_fog_change)
-
-    // The camera pulls back to show his size; the screen shakes.
-    CALL(evt_cam3d_evt_set, -755, 24, 376, -84, 114, -22, 4500, EASING_SINE_IN_OUT)
-    WAIT_MS(4000)
-    LOOP(30)
-        CALL(evt_cam3d_evt_set, -755, 24, 376, -84, 114, -22, 15, EASING_SINE_IN_OUT)
+        END_INLINE_EVENT
+        SPAWN_EVENT(gonbaba_standup_shake)
+        SPAWN_EVENT(gonbaba_fog_change)
+        CALL(PTR(ap_SceneCamera), -755, 24, 376, -84, 114, -22, 4500, EASING_SINE_IN_OUT)
+        WAIT_MS(4000)
+        LOOP(30)
+        CALL(PTR(ap_SceneCamera), -755, 24, 376, -84, 114, -22, 15, EASING_SINE_IN_OUT)
         WAIT_MS(15)
-        CALL(evt_cam3d_evt_set, -745, 23, 366, -84, 114, -22, 15, EASING_SINE_IN_OUT)
+        CALL(PTR(ap_SceneCamera), -745, 23, 366, -84, 114, -22, 15, EASING_SINE_IN_OUT)
         WAIT_MS(15)
-    END_LOOP
-    WAIT_MS(3000)
-
-    // The Bonetail battle starts and the script waits for it to end.
-    CALL(evt_npc_set_battle_info, STRING("敵"), 51)
-    CALL(evt_npc_battle_start, STRING("敵"))
-    CALL(evt_npc_wait_battle_end)
-    CALL(evt_cam3d_evt_set, -769, 50, 527, -22, 114, 7, 1, EASING_SINE_IN_OUT)
-
-    // Bonetail is beaten: he is placed at the room centre and collapses, shaking the room as he falls.
-    CALL(evt_npc_set_anim, STRING("敵"), STRING("GNB_H_1"))
-    CALL(evt_map_fog_onoff, 0)
-    CALL(evt_npc_set_position, STRING("敵"), 0, 60, 0)
-    CALL(evt_mario_set_pos, 25, 10, 150)
-    CALL(evt_party_set_pos, 0, -25, 10, 150)
-    CALL(evt_mario_set_dir, 270, 0, 0)
-    CALL(evt_party_set_dir, 0, 90, -1)
-    SPAWN_EVENT(gonbaba_down_shake)
-    BEGIN_INLINE_EVENT
+        END_LOOP
+        WAIT_MS(3000)
+        CALL(evt_npc_set_battle_info, STRING("敵"), 51)
+        CALL(evt_npc_battle_start, STRING("敵"))
+        CALL(evt_npc_wait_battle_end)
+        CALL(evt_cam3d_evt_set, -769, 50, 527, -22, 114, 7, 1, EASING_SINE_IN_OUT)
+        CALL(evt_npc_set_anim, STRING("敵"), STRING("GNB_H_1"))
+        CALL(evt_map_fog_onoff, 0)
+        CALL(evt_npc_set_position, STRING("敵"), 0, 60, 0)
+        CALL(evt_mario_set_pos, 25, 10, 150)
+        CALL(evt_party_set_pos, 0, -25, 10, 150)
+        CALL(evt_mario_set_dir, 270, 0, 0)
+        CALL(evt_party_set_dir, 0, 90, -1)
+        SPAWN_EVENT(gonbaba_down_shake)
+        BEGIN_INLINE_EVENT
         WAIT_MS(300)
         CALL(evt_npc_flag_onoff, 1, STRING("敵"), NPC_FLAG_FLOOR_COLLISION | NPC_FLAG_GRAVITY)
         CALL(gonbaba_wait_landon)
         CALL(evt_npc_set_anim, STRING("敵"), STRING("GNB_H_2"))
-    END_INLINE_EVENT
-    CALL(evt_npc_get_position, STRING("敵"), LW(0), LW(1), LW(2))
-    BEGIN_INLINE_EVENT
+        END_INLINE_EVENT
+        CALL(evt_npc_get_position, STRING("敵"), LW(0), LW(1), LW(2))
+        BEGIN_INLINE_EVENT
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_GNB_DOWN2"), LW(0), LW(1), LW(2), LW(3))
         CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.049804688f), FLOAT(0.0f), 500)
         CALL(evt_sub_intpl_init, EASING_SINE_IN_OUT, 50, 5, 50)
         LOOP(0)
-            CALL(evt_sub_intpl_get_value)
-            DIVIDE_FLOAT(LW(0), FLOAT(1000.0f))
-            CALL(evt_cam_shake, CAMERA_3D, LW(0), FLOAT(0.0f), 50)
-            IF_INT_EQUAL(LW(1), 0)
-                BREAK_LOOP
-            END_IF
+        CALL(evt_sub_intpl_get_value)
+        DIVIDE_FLOAT(LW(0), FLOAT(1000.0f))
+        CALL(evt_cam_shake, CAMERA_3D, LW(0), FLOAT(0.0f), 50)
+        IF_INT_EQUAL(LW(1), 0)
+        BREAK_LOOP
+        END_IF
         END_LOOP
         CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.0048828125f), FLOAT(0.0f), 2000)
         CALL(evt_snd_sfxoff, LW(3))
-    END_INLINE_EVENT
-    WAIT_MS(1000)
-    WAIT_MS(5000)
-    CALL(evt_npc_get_position, STRING("敵"), LW(0), LW(1), LW(2))
-    CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_GNB_DOWN3"), LW(0), LW(1), LW(2), 0)
-    WAIT_MS(600)
-    CALL(evt_cam3d_evt_set, -145, 80, 882, 104, 114, 81, 1000, EASING_SINE_IN_OUT)
-    WAIT_MS(1000)
-
-    // His mouth opens and the treasure chest tumbles out, bouncing across the floor.
-    CALL(evt_mobj_itembox, STRING("box"), 250, 60, 0, MOBJ_ITEMBOX_BIG, 0, PTR(evt_open_box), GSWF_PIT_100_RETURN_POSTAGE_CHEST)
-    CALL(evt_mobj_flag_onoff, 0, STRING("box"), MOBJ_FLAG_GRAVITY)
-    BEGIN_INLINE_EVENT
+        END_INLINE_EVENT
+        WAIT_MS(1000)
+        WAIT_MS(5000)
+        CALL(evt_npc_get_position, STRING("敵"), LW(0), LW(1), LW(2))
+        CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_GNB_DOWN3"), LW(0), LW(1), LW(2), 0)
+        WAIT_MS(600)
+        CALL(evt_cam3d_evt_set, -145, 80, 882, 104, 114, 81, 1000, EASING_SINE_IN_OUT)
+        WAIT_MS(1000)
+        CALL(evt_mobj_itembox, STRING("box"), 250, 60, 0, MOBJ_ITEMBOX_BIG, 0, PTR(evt_open_box), GSWF_PIT_100_RETURN_POSTAGE_CHEST)
+        CALL(evt_mobj_flag_onoff, 0, STRING("box"), MOBJ_FLAG_GRAVITY)
+        BEGIN_INLINE_EVENT
         CALL(evt_npc_get_position, STRING("敵"), LW(0), LW(1), LW(2))
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_GNB_THROAT_MOVE1"), LW(0), LW(1), LW(2), 0)
         WAIT_MS(1000)
@@ -3673,15 +4009,15 @@ EVT_BEGIN(zonbaba_first_event)
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_GMB_MOUTH_MOVE1"), LW(0), LW(1), LW(2), 0)
         WAIT_MS(1100)
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_GMB_MOUTH_OPEN1"), LW(0), LW(1), LW(2), 0)
-    END_INLINE_EVENT
-    CALL(evt_npc_set_anim, STRING("敵"), STRING("GNB_H_4"))
-    CALL(evt_npc_wait_anim, STRING("敵"), FLOAT(0.7792969f))
-    BEGIN_INLINE_EVENT
+        END_INLINE_EVENT
+        CALL(evt_npc_set_anim, STRING("敵"), STRING("GNB_H_4"))
+        CALL(evt_npc_wait_anim, STRING("敵"), FLOAT(0.7792969f))
+        BEGIN_INLINE_EVENT
         WAIT_MS(100)
         CALL(evt_mobj_get_position, STRING("box"), LW(0), LW(1), LW(2))
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_TBOX_JUMP1"), LW(0), LW(1), LW(2), GW(0))
-    END_INLINE_EVENT
-    BEGIN_INLINE_EVENT
+        END_INLINE_EVENT
+        BEGIN_INLINE_EVENT
         SET_FLOAT_VALUE(LW(0), FLOAT(60.0f))
         SET_FLOAT_VALUE(LW(1), FLOAT(25.0f))
         SET_FLOAT_VALUE(LW(2), FLOAT(-0.5996094f))
@@ -3689,60 +4025,58 @@ EVT_BEGIN(zonbaba_first_event)
         SET_FLOAT_VALUE(LW(4), FLOAT(1.2998047f))
         SET_VALUE(LF(0), 0)
         LOOP(0)
-            ADD_FLOAT(LW(0), LW(1))
-            ADD_FLOAT(LW(3), LW(4))
-            CALL(evt_mobj_set_y_position, STRING("box"), LW(0))
-            CALL(evt_mobj_set_z_position, STRING("box"), LW(3))
-            ADD_FLOAT(LW(1), LW(2))
-            IF_INT_LESS(LW(1), -14)
-                SET_FLOAT_VALUE(LW(1), FLOAT(-14.0f))
-            END_IF
-            IF_INT_LESS_OR_EQUAL(LW(0), 0)
-                IF_INT_EQUAL(LF(0), 0)
-                    CALL(evt_snd_sfxoff, GW(0))
-                    SET_VALUE(LF(0), 1)
-                END_IF
-                SET_FLOAT_VALUE(LW(0), FLOAT(0.0f))
-                MULTIPLY_FLOAT(LW(1), FLOAT(-0.5f))
-                CALL(evt_mobj_get_position, STRING("box"), LW(5), LW(6), LW(7))
-                CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_TBOX_LANDING1"), LW(5), LW(6), LW(7), 0)
-                IF_INT_LESS_OR_EQUAL(LW(1), 2)
-                    BREAK_LOOP
-                END_IF
-            END_IF
-            WAIT_FRAMES(1)
+        ADD_FLOAT(LW(0), LW(1))
+        ADD_FLOAT(LW(3), LW(4))
+        CALL(evt_mobj_set_y_position, STRING("box"), LW(0))
+        CALL(evt_mobj_set_z_position, STRING("box"), LW(3))
+        ADD_FLOAT(LW(1), LW(2))
+        IF_INT_LESS(LW(1), -14)
+        SET_FLOAT_VALUE(LW(1), FLOAT(-14.0f))
+        END_IF
+        IF_INT_LESS_OR_EQUAL(LW(0), 0)
+        IF_INT_EQUAL(LF(0), 0)
+        CALL(evt_snd_sfxoff, GW(0))
+        SET_VALUE(LF(0), 1)
+        END_IF
+        SET_FLOAT_VALUE(LW(0), FLOAT(0.0f))
+        MULTIPLY_FLOAT(LW(1), FLOAT(-0.5f))
+        CALL(evt_mobj_get_position, STRING("box"), LW(5), LW(6), LW(7))
+        CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_TBOX_LANDING1"), LW(5), LW(6), LW(7), 0)
+        IF_INT_LESS_OR_EQUAL(LW(1), 2)
+        BREAK_LOOP
+        END_IF
+        END_IF
+        WAIT_FRAMES(1)
         END_LOOP
         CALL(evt_mobj_set_y_position, STRING("box"), 0)
-    END_INLINE_EVENT
-    WAIT_MS(1000)
-
-    // Mario and his partner react to the chest; the room returns to normal.
-    CALL(evt_npc_set_anim, STRING("敵"), STRING("GNB_H_3"))
-    WAIT_MS(200)
-    CALL(evt_cam3d_evt_set, 255, 105, 648, 255, 55, 150, 500, EASING_SINE_IN_OUT)
-    WAIT_MS(1800)
-    CALL(evt_cam3d_evt_off, 0, EASING_SINE_IN_OUT)
-    WAIT_FRAMES(1)
-    CALL(evt_mario_set_dir, 90, 300, 0)
-    WAIT_MS(300)
-    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_FIND1"), LW(0), LW(1), LW(2), 0)
-    CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, STRING(""), 0, 0, 0, 0, 0, 0, 0, 0, 60)
-    CALL(evt_eff_fukidashi, FUKIDASHI_AT_PARTNER, STRING(""), 0, 0, 0, 0, 0, 0, 0, 0, 60)
-    WAIT_MS(1000)
-    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("oFF_jon_06"), MAP_OBJ_FLAG_HIDDEN)
-    CALL(evt_npc_flag_onoff, 1, STRING("敵"), NPC_FLAG_NO_HIT)
-    CALL(evt_npc_flag_onoff, 0, STRING("敵"), NPC_FLAG_ENEMY)
-    SET_VALUE(GSWF_PIT_BONETAIL_DEFEATED, 1)
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_HELP_MY_DADDY)
-        IF_INT_EQUAL(GSWF_TROUBLE_WORK(1), 1)
-            IF_INT_EQUAL(GSWF_TROUBLE_WORK(2), 0)
-                CALL(evt_npc_get_reglid, STRING("マッキノ"), LW(0))
-                DELETE_EVENT(LW(0))
-                CALL(evt_npc_change_interrupt, STRING("マッキノ"), 1, 0)
-                CALL(evt_mario_key_onoff, 0)
-                SPAWN_EVENT(iri_12_makkino_return_zonbaba)
-                SET_VALUE(GSWF_TROUBLE_WORK(2), 1)
+        END_INLINE_EVENT
+        WAIT_MS(1000)
+        CALL(evt_npc_set_anim, STRING("敵"), STRING("GNB_H_3"))
+        WAIT_MS(200)
+        CALL(evt_cam3d_evt_set, 255, 105, 648, 255, 55, 150, 500, EASING_SINE_IN_OUT)
+        WAIT_MS(1800)
+        CALL(evt_cam3d_evt_off, 0, EASING_SINE_IN_OUT)
+        WAIT_FRAMES(1)
+        CALL(evt_mario_set_dir, 90, 300, 0)
+        WAIT_MS(300)
+        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+        CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_FIND1"), LW(0), LW(1), LW(2), 0)
+        CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, STRING(""), 0, 0, 0, 0, 0, 0, 0, 0, 60)
+        CALL(evt_eff_fukidashi, FUKIDASHI_AT_PARTNER, STRING(""), 0, 0, 0, 0, 0, 0, 0, 0, 60)
+        WAIT_MS(1000)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("oFF_jon_06"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_npc_flag_onoff, 1, STRING("敵"), NPC_FLAG_NO_HIT)
+        CALL(evt_npc_flag_onoff, 0, STRING("敵"), NPC_FLAG_ENEMY)
+        SET_VALUE(GSWF_PIT_BONETAIL_DEFEATED, 1)
+        IF_INT_EQUAL(GSW(1742), 1)
+        IF_INT_EQUAL(GSW(1772), 2)
+        IF_INT_EQUAL(GSW(1772), 2)
+        CALL(evt_npc_get_reglid, STRING("マッキノ"), LW(0))
+        DELETE_EVENT(LW(0))
+        CALL(evt_npc_change_interrupt, STRING("マッキノ"), 1, 0)
+        CALL(evt_mario_key_onoff, 0)
+        SPAWN_EVENT(iri_12_makkino_return_zonbaba)
+        SET_VALUE(GSW(1772), 3)
             END_IF
         END_IF
     END_IF

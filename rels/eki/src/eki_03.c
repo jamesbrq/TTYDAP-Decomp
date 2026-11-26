@@ -155,7 +155,7 @@ static BeroEntry bero_data[] = {
  * LW(0) = 1, w_bero_2). No script in this module refers to it.
  */
 static EVT_BEGIN(evt_poster)
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_33_BLOW_THE_POSTER)
+    SET_VALUE(GSWF(6061), 1)
     SET_VALUE(LW(0), 1)
     CALL_CHILD(bero_case_switch_on)
     RETURN
@@ -203,8 +203,8 @@ static EVT_BEGIN(evt_chk)
     SET_VALUE(LW(0), 1)
     CALL_CHILD(bero_case_switch_on)
     CALL(evt_hitobj_onoff, STRING("a_kabe"), 1, 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_33_BLOW_THE_POSTER)
-        SET_VALUE(GSW_STORY_PROGRESS, STG6_33_BLOW_THE_POSTER)
+    IF_INT_LESS(GSWF(6061), 1)
+    SET_VALUE(GSWF(6061), 1)
     END_IF
     RETURN
 EVT_END()

@@ -9,6 +9,7 @@
 #include <string.h>
 #include "libc_decls.h"
 #include "evt/evt_uranaisi.h"
+#include "ap/ap.h"
 
 typedef enum UranaiMode {
     URANAI_MODE_NEXT = 0,
@@ -473,7 +474,7 @@ s32 uranaisi_data_make_next(const char* prefix, s32 type) {
     const s8* msg;
     s32 labelId;
 
-    maxLabel = evtGetValue(NULL, GSW_STORY_PROGRESS);
+    maxLabel = apProgressSum(); // AP: was GSW_STORY_PROGRESS
 
     if (type & 1) {
         if (wp->next == -1) {
@@ -548,7 +549,7 @@ s32 uranaisi_data_make_starpiece(const char* prefix, s32 type) {
     s32 flagId;
     u8 saved;
 
-    maxLabel = evtGetValue(NULL, GSW_STORY_PROGRESS);
+    maxLabel = apProgressSum(); // AP: was GSW_STORY_PROGRESS
 
     count = 0;
     msgIndex = 0;
@@ -611,7 +612,7 @@ s32 uranaisi_data_make_supercoin(const char* prefix, s32 type) {
     s32 flagId;
     u8 saved;
 
-    maxLabel = evtGetValue(NULL, GSW_STORY_PROGRESS);
+    maxLabel = apProgressSum(); // AP: was GSW_STORY_PROGRESS
 
     count = 0;
     msgIndex = 0;

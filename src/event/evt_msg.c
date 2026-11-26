@@ -18,6 +18,7 @@
 #include "battle/battle.h"
 #include "battle/battle_sub.h"
 #include "libc_decls.h"
+#include "seq/seq_mapchange.h"
 
 /** Message-script setup hook called at startup; empty in every release. */
 void evt_msg_init(void) {
@@ -230,6 +231,11 @@ USER_FUNC(evt_msg_print_party) {
     }
     strcpy(partyLabel, msg);
     strcat(partyLabel, partyMsgStr[id]);
+    // AP: a partner without its own line (the mod lets any partner join anywhere) says Goombella's
+    if (!ap_msgFound(partyLabel)) {
+        strcpy(partyLabel, msg);
+        strcat(partyLabel, partyMsgStr[1]);
+    }
     return _evt_msg_print(event, isFirstCall, 0, partyLabel, 0, (EvtWord)"party");
 }
 
@@ -250,6 +256,10 @@ USER_FUNC(evt_msg_print_party_add) {
     if (isFirstCall) {
         strcpy(partyLabel, msg);
         strcat(partyLabel, partyMsgStr[id]);
+        if (!ap_msgFound(partyLabel)) { // AP: as evt_msg_print_party
+            strcpy(partyLabel, msg);
+            strcat(partyLabel, partyMsgStr[1]);
+        }
         msgWindow_Add(msgSearch(partyLabel), event->printWindowId);
     }
     if (windowCheckID(event->printWindowId)) {
@@ -440,6 +450,10 @@ USER_FUNC(evt_msg_select) {
         return EVT_RETURN_BLOCK;
     }
     event->lwData[0] = MSG_WIN_DATA(windowGetPointer(event->selectWindowId))->sel;
+    // AP: reading the diary off the Excess Express crashes, so its first option ("read") isn't taken there
+    if (strcmp(msg, "stg6_rsh_diary_01_yn") == 0 && strcmp(_next_area, "rsh") != 0) {
+        event->lwData[0] = 1;
+    }
     windowDeleteID(event->selectWindowId);
     return EVT_RETURN_DONE;
 }
@@ -1014,4 +1028,54 @@ char msg_article_buf[0xA00];
 char msg_num_buf[0xA00];
 char msg_plural_buf[0xA00];
 char msg_count_buf[0xA00];
+#endif
+
+#if VERSION < VERSION_US && defined(AP_MOD)
+// AP: JP has no evt_msg_fmt_int, which the AP scripts use (tik_00's Star Piece trades, the Grubba and Jolene payouts):
+// Japanese has no plural markers, so only <NUM> is filled in, with the count.
+static char ap_msg_count_buf[0x400];
+
+/** AP (JP): replaces every <NUM> in buf (at most 0x400 bytes with the result) with count. */
+void evtMsgFmtInt(char* buf, s32 count) {
+    char num[16];
+    char* dst = ap_msg_count_buf;
+    char* end = ap_msg_count_buf + sizeof(ap_msg_count_buf) - 1;
+    const char* src = buf;
+    s32 numLen;
+
+    sprintf(num, "%d", count);
+    numLen = strlen(num);
+    while (*src && dst < end) {
+        if (!strncmp(src, "<NUM>", 5)) {
+            if (dst + numLen > end) {
+                break;
+            }
+            strcpy(dst, num);
+            dst += numLen;
+            src += 5;
+        } else {
+            *dst++ = *src++;
+        }
+    }
+    *dst = '\0';
+    strcpy(buf, ap_msg_count_buf);
+}
+
+/** AP (JP): as US's: args[2] the message (id when args[0] is 0, text when 1), args[3] the count; args[1] gets the text. */
+USER_FUNC(evt_msg_fmt_int) {
+    static char text[0x400];
+    EvtWord* args = event->args;
+    s32 out = args[1];
+    const char* src = (const char*)evtGetValue(event, args[2]);
+    s32 count = evtGetValue(event, args[3]);
+
+    if (args[0] == 0) {
+        src = msgSearch(src);
+    }
+    strncpy(text, src, sizeof(text) - 1);
+    text[sizeof(text) - 1] = '\0';
+    evtMsgFmtInt(text, count);
+    evtSetValue(event, out, (EvtWord)text);
+    return EVT_RETURN_DONE;
+}
 #endif

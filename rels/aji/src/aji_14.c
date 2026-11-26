@@ -28,6 +28,8 @@
 #include "aji.h"
 #include "evt/evt_npc.h"
 #include "driver/seqdrv.h"
+#include "aji_ap.h"
+#include "ap/mod.h"
 
 static USER_FUNC(waku);
 
@@ -281,6 +283,62 @@ static EVT_BEGIN(evt_boss)
         WAIT_MS(2533)
         CALL(evt_snd_sfxoff, LW(9))
     END_INLINE_EVENT
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    CALL(PTR(ap_aji_Magnus2Reveal), STRING("ロボット"), STRING("R_1"))
+    CALL(evt_npc_wait_anim, STRING("ロボット"), FLOAT(1.0f))
+    CALL(evt_npc_set_anim, STRING("ロボット"), STRING("S_1"))
+    WAIT_MS(500)
+    BEGIN_INLINE_EVENT
+    SET_FLOAT_VALUE(LW(0), FLOAT(0.0f))
+    LOOP(20)
+    ADD_FLOAT(LW(0), FLOAT(-2.25f))
+    CALL(evt_npc_set_rotate, STRING("ロボット"), 0, LW(0), 0)
+    WAIT_FRAMES(1)
+    END_LOOP
+    END_INLINE_EVENT
+    CALL(PTR(ap_Magnus2Camera), 165, 183, 285, 281, 193, -98, 1000, EASING_SINE_IN_OUT)
+    WAIT_MS(1000)
+    CALL(evt_npc_flag_onoff, 1, STRING("ロボット"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg7_aji_41"), 0, STRING("ロボット"))
+    CALL(evt_npc_flag_onoff, 0, STRING("ロボット"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
+    CALL(PTR(ap_Magnus2Camera), 250, 124, 545, 250, 140, -105, 300, EASING_SINE_IN_OUT)
+    WAIT_MS(300)
+    WAIT_MS(2000)
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_set_anim, STRING("ロボット"), STRING("W_1"))
+    CALL(evt_npc_move_position, STRING("ロボット"), 130, 0, 0, FLOAT(80.0f), 1)
+    CALL(evt_npc_set_anim, STRING("ロボット"), STRING("S_1"))
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(200)
+    CALL(evt_npc_get_position, STRING("ロボット"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG7_BOSS_MOVE1L"), LW(0), LW(1), LW(2), 0)
+    END_INLINE_EVENT
+    WAIT_MS(500)
+    CALL(PTR(ap_Magnus2Camera), -475, 12, 300, 140, 90, -123, 0, EASING_SINE_IN_OUT)
+    WAIT_FRAMES(1)
+    BEGIN_INLINE_EVENT
+    CALL(evt_mario_mov_pos2, -100, 0, FLOAT(100.0f))
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    CALL(evt_party_move_pos2, 0, -140, 15, FLOAT(100.0f))
+    END_INLINE_EVENT
+    CALL(evt_npc_set_anim, STRING("ロボット"), STRING("J_1"))
+    BEGIN_INLINE_EVENT
+    WAIT_MS(200)
+    CALL(evt_npc_set_anim, STRING("ロボット"), STRING("J_2"))
+    END_INLINE_EVENT
+    CALL(evt_npc_jump_position_nohit, STRING("ロボット"), 0, 0, 0, 500, FLOAT(80.0f))
+    BEGIN_INLINE_EVENT
+    CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.009765625f), FLOAT(0.0f), 50)
+    END_INLINE_EVENT
+    CALL(evt_npc_set_anim, STRING("ロボット"), STRING("J_3"))
+    WAIT_MS(200)
+    CALL(evt_npc_set_anim, STRING("ロボット"), STRING("S_1"))
+    WAIT_MS(500)
+    WAIT_MS(2000)
+    CALL(PTR(ap_SceneCamera), -50, 475, 1104, -50, 35, -13, 1000, EASING_SINE_IN_OUT)
+#else
     CALL(evt_npc_set_anim, STRING("ロボット"), STRING("R_1"))
     CALL(evt_npc_wait_anim, STRING("ロボット"), FLOAT(1.0f))
     CALL(evt_npc_set_anim, STRING("ロボット"), STRING("S_1"))
@@ -342,6 +400,7 @@ static EVT_BEGIN(evt_boss)
     WAIT_MS(500)
     WAIT_MS(2000)
     CALL(evt_cam3d_evt_set, -50, 475, 1104, -50, 35, -13, 1000, EASING_SINE_IN_OUT)
+#endif
     WAIT_MS(300)
     CALL(evt_snd_bgmoff, PSND_FADEOUT)
 #if VERSION >= VERSION_JP
@@ -462,7 +521,7 @@ static EVT_BEGIN(evt_boss2)
         CALL(evt_party_move_pos2, 0, -40, 15, FLOAT(80.0f))
     END_INLINE_EVENT
     CALL(evt_mario_mov_pos2, 0, 0, FLOAT(80.0f))
-    SET_VALUE(GSW_STORY_PROGRESS, STG7_20_LORD_CRUMP_DEFEATED)
+    SET_VALUE(GSW(1707), 16)
 
     // Stop the item-position writer before the star-acquisition child takes control.
     DELETE_EVENT(LW(10))
@@ -526,7 +585,7 @@ EVT_BEGIN(aji_14_init_evt)
         SPAWN_EVENT(evt_boss2)
         RETURN
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG7_20_LORD_CRUMP_DEFEATED)
+    IF_INT_LESS(GSW(1707), 16)
         CALL(evt_npc_entry, STRING("ロボット２"), STRING("c_mb_robo_2b")) // Magnus von Grapple 2.0 after the fight (wreck)
         CALL(evt_npc_set_anim, STRING("ロボット２"), STRING("MGN_Q_1"))
         CALL(evt_npc_set_position, STRING("ロボット２"), 0, -1000, 0)

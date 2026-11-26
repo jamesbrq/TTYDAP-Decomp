@@ -28,6 +28,7 @@
 #include "battle/battle_unit.h"
 #include "evt/evt_cmd.h"
 #include "icon_ids.h"
+#include "ap/mod.h"
 
 // BattleUnit.work slots (btlevtcmd_Get/Set/AddUnitWork)
 #define UNIT_WORK_DICTIONARY_STATE 0 // _dictionary state (DICTIONARY_*; the event resets it to DICTIONARY_IDLE)
@@ -64,7 +65,7 @@ BattleWeapon partyWeapon_ChristineRenzokuAttack;
 BattleWeapon partyWeapon_ChristineKiss;
 static EvtWord partyChristineAttack_NormalAttack[824];
 static EvtWord christine_dictionary_event[26];
-static EvtWord partyChristineAttack_Monosiri[397];
+static EvtWord partyChristineAttack_Monosiri[395]; // AP: 395 (was 397)
 
 #if VERSION >= VERSION_US
 static EvtWord partyChristineAttack_RenzokuAttack[1078];
@@ -860,8 +861,8 @@ static EVT_BEGIN(partyChristineAttack_Monosiri)
     CALL(evt_btl_camera_set_mode, BTL_CAM_PRI_NORMAL, BTL_CAM_MODE_DEFAULT)
     CALL(evt_btl_camera_set_moveSpeedLv, 0, 1)
     CALL(evt_btl_camera_off_posoffset_manual, 0)
-    CALL(evt_audience_ap_recovery)
-    CALL(btlevtcmd_InviteApInfoReport)
+    // AP: these two, then tattlesanity's item for the tattle (TTYDAP main_partyChristineAttack_Monosiri_evt)
+    CALL_CHILD(ap_main_partyChristineAttack_Monosiri_evt)
     CALL(btlevtcmd_StartWaitEvent, UNIT_ID_SELF)
     RETURN
 EVT_END()

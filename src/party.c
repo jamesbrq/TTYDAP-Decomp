@@ -261,12 +261,24 @@ void partyStop(PartyEntry* party) {
  * Makes the partner walk for frames frames in direction dir (degrees) at speed (run mode 9, partyForceWalk);
  * used by evt_party_move.
  */
-void partySetForceMove(PartyEntry* party, s32 frames, f32 dir, f32 speed) {
+void ap_vanilla_partySetForceMove(PartyEntry* party, s32 frames, f32 dir, f32 speed) {
     party->targetDir = dir;
     party->forceMoveFrames = frames;
     party->moveSpeed = speed;
     partyChgRunMode(party, PARTY_RUN_FORCE_WALK);
     partyChgMot(party, PARTY_MOTION_WALK);
+}
+
+/** AP: the mod's hook on partySetForceMove (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_partySetForceMove)(PartyEntry* party, s32 frames, f32 dir, f32 speed) = NULL;
+
+/** AP: the mod's hook when it is set (partySetForceMoveHook), else the game's partySetForceMove (ap_vanilla_partySetForceMove). */
+void partySetForceMove(PartyEntry* party, s32 frames, f32 dir, f32 speed) {
+    if (ap_hook_partySetForceMove != NULL) {
+        ap_hook_partySetForceMove(party, frames, dir, speed);
+        return;
+    }
+    ap_vanilla_partySetForceMove(party, frames, dir, speed);
 }
 
 /** Counts the active partner slots. */

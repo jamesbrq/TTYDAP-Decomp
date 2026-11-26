@@ -524,7 +524,7 @@ static inline s32 rollChk(void) {
  * momentum and slope push (rollData constants), jumps a little with A (not on eki_04's steep slopes),
  * and unrolls with B when there is room. Plays the rolling loop sound and squashes the tube on landing.
  */
-void mot_roll(void) {
+void ap_vanilla_mot_roll(void) {
     void roll_upstairs(void);
     MarioWork* mario = marioGetPtr();
     f32 pushAng;
@@ -1177,6 +1177,18 @@ void mot_roll(void) {
         zoomOff();
     }
     makeOfs();
+}
+
+/** AP: the mod's hook on mot_roll (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_mot_roll)(void) = NULL;
+
+/** AP: the mod's hook when it is set (motRollHook), else the game's mot_roll (ap_vanilla_mot_roll). */
+void mot_roll(void) {
+    if (ap_hook_mot_roll != NULL) {
+        ap_hook_mot_roll();
+        return;
+    }
+    ap_vanilla_mot_roll();
 }
 
 /**

@@ -82,7 +82,7 @@ EvtWord evt_tou_08_cake[53];
 static EvtWord epilogue_npc_entry[84];
 static EvtWord epilogue_evt_sub[322];
 static EvtWord epilogue_evt[83];
-EvtWord tou_08_init_evt[289];
+EvtWord tou_08_init_evt[280];
 
 /**
  * Run when Mario arrives from the toilet pipe before STG3_21_1ST_MATCH_WITH_RAWK_HAWK:
@@ -90,16 +90,16 @@ EvtWord tou_08_init_evt[289];
  * GSWF_GLITZ_PIT_TITLE_MATCH_BOOKED is cleared and the story advances to STG3_21_1ST_MATCH_WITH_RAWK_HAWK.
  */
 static EVT_BEGIN(evt_toile)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_21_1ST_MATCH_WITH_RAWK_HAWK)
-        CALL(evt_mario_key_onoff, 0)
-        CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
-        CALL(evt_mario_mov_pos2, -265, 125, FLOAT(80.0f))
-        CALL(evt_party_stop, 0)
-        CALL(evt_party_set_dir, 0, 90, 200)
-        WAIT_MS(300)
-        CALL(evt_msg_print_party, STRING("stg3_tou_422"))
-        SET_VALUE(GSWF_GLITZ_PIT_TITLE_MATCH_BOOKED, 0)
-        SET_VALUE(GSW_STORY_PROGRESS, STG3_21_1ST_MATCH_WITH_RAWK_HAWK)
+    IF_INT_LESS(GSW(1703), 13)
+    CALL(evt_mario_key_onoff, 0)
+    CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
+    CALL(evt_mario_mov_pos2, -265, 125, FLOAT(80.0f))
+    CALL(evt_party_stop, 0)
+    CALL(evt_party_set_dir, 0, 90, 200)
+    WAIT_MS(300)
+    CALL(evt_msg_print_party, STRING("stg3_tou_422"))
+    SET_VALUE(GSWF_GLITZ_PIT_TITLE_MATCH_BOOKED, 0)
+    SET_VALUE(GSW(1703), 13)
         CALL(evt_party_run, 0)
         CALL(evt_mario_key_onoff, 1)
     END_IF
@@ -208,8 +208,8 @@ EVT_END()
  * story-dependent locker-room lines (the first Rawk Hawk match, the rematch stages).
  */
 static EVT_BEGIN(talk_togenoko)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_21_1ST_MATCH_WITH_RAWK_HAWK)
+    IF_INT_LESS(GSW(1703), 28)
+    IF_INT_EQUAL(GSW(1703), 13)
             IF_INT_EQUAL(GSWF_TOU_RAWK_HAWK_OPENING_SEEN, 0)
                 CALL(evt_msg_print, 0, STRING("stg3_npc_08_01_13_01"), 0, 0)
                 RETURN
@@ -261,8 +261,8 @@ EVT_END()
 
 /** Talk script of the Spike Top fighter: story-dependent locker-room lines. */
 static EVT_BEGIN(talk_togemet)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_21_1ST_MATCH_WITH_RAWK_HAWK)
+    IF_INT_LESS(GSW(1703), 28)
+    IF_INT_EQUAL(GSW(1703), 13)
             IF_INT_EQUAL(GSWF_TOU_RAWK_HAWK_OPENING_SEEN, 0)
                 CALL(evt_msg_print, 0, STRING("stg3_npc_08_02_13_01"), 0, 0)
                 RETURN
@@ -314,8 +314,8 @@ EVT_END()
 
 /** Talk script of the Hammer Bro fighter: story-dependent locker-room lines. */
 static EVT_BEGIN(talk_hammerbros)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_21_1ST_MATCH_WITH_RAWK_HAWK)
+    IF_INT_LESS(GSW(1703), 28)
+    IF_INT_EQUAL(GSW(1703), 13)
             IF_INT_EQUAL(GSWF_TOU_RAWK_HAWK_OPENING_SEEN, 0)
                 CALL(evt_msg_print, 0, STRING("stg3_npc_08_03_13_01"), 0, 0)
                 RETURN
@@ -372,8 +372,8 @@ EVT_END()
  * GSWF_TOU_REMATCH_DEMOTED_TO_MINORS and GSWF_TOU_CHAMPION_TITLE_REGAINED.
  */
 static EVT_BEGIN(talk_uranoko)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_21_1ST_MATCH_WITH_RAWK_HAWK)
+    IF_INT_LESS(GSW(1703), 28)
+    IF_INT_EQUAL(GSW(1703), 13)
             IF_INT_EQUAL(GSWF_TOU_RAWK_HAWK_OPENING_SEEN, 0)
                 CALL(evt_msg_print, 0, STRING("stg3_npc_08_04_13_01"), 0, 0)
                 RETURN
@@ -798,7 +798,7 @@ static EVT_BEGIN(evt_1st_leagu)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_pouch_receive_mail, 6)
     CALL(evt_pouch_open_mail, 6)
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_20_MAJORS_10TH_PLACE)
+    SET_VALUE(GSW(1703), 12)
     RETURN
 EVT_END()
 
@@ -821,13 +821,13 @@ EVT_BEGIN(evt_toile_door)
             RETURN
         END_IF
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_21_1ST_MATCH_WITH_RAWK_HAWK)
-        CALL(evt_mario_key_onoff, 0)
-        CALL(evt_msg_print, 0, STRING("stg3_tou_t_00"), 0, 0)
-        CALL(evt_mario_key_onoff, 1)
-        RETURN
+    IF_INT_LESS(GSW(1703), 13)
+    CALL(evt_mario_key_onoff, 0)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_t_00"), 0, 0)
+    CALL(evt_mario_key_onoff, 1)
+    RETURN
     END_IF
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 28)
         CALL(evt_mario_key_onoff, 0)
         CALL(evt_msg_print, 0, STRING("stg3_tou_t_00"), 0, 0)
         CALL(evt_mario_key_onoff, 1)
@@ -1284,6 +1284,21 @@ EVT_BEGIN(evt_match_after_stop_npcs)
 EVT_END()
 #endif
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(tou_08_init_evt_evt)
+    IF_INT_NOT_EQUAL(GSW(1708), 18)
+        SPAWN_EVENT(&evt_sensyu)
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(champion_win_belt_evt)
+    SET_VALUE(GSWF(2503), 1)
+    CALL_CHILD(&evt_champion_win)
+    RETURN
+EVT_END()
+
 /**
  * Init script of tou_08: raises GSW_STORY_PROGRESS to the minimum for Mario's rank, applies the pending story-jump
  * flags (GSWF_TOU_08_JUMP_STORY_*), then sets up the room for the story stage.
@@ -1292,6 +1307,106 @@ EVT_BEGIN(tou_08_init_evt)
     // The story is moved up to match Mario's rank, then the pending story-jump flags are applied.
     CALL(evt_tou_get_ranking, LW(0))
     SWITCH(LW(0))
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+        CASE_LESS_OR_EQUAL(0)
+        IF_INT_LESS(GSW_STORY_PROGRESS, STG3_20_12_JOLENES_SECRET)
+        SET_VALUE(GSW_STORY_PROGRESS, STG3_20_12_JOLENES_SECRET)
+        END_IF
+        CASE_LESS_OR_EQUAL(0)
+        IF_INT_LESS(GSW_STORY_PROGRESS, STG3_20_04_CONFISCATED)
+        SET_VALUE(GSW_STORY_PROGRESS, STG3_20_04_CONFISCATED)
+        END_IF
+        CASE_LESS_OR_EQUAL(0)
+        IF_INT_LESS(GSW_STORY_PROGRESS, STG3_20_00_MAJORS_8TH_PLACE)
+        SET_VALUE(GSW_STORY_PROGRESS, STG3_20_00_MAJORS_8TH_PLACE)
+        END_IF
+        CASE_LESS_OR_EQUAL(0)
+        IF_INT_LESS(GSW_STORY_PROGRESS, STG3_20_MAJORS_10TH_PLACE)
+        SET_VALUE(GSW_STORY_PROGRESS, STG3_20_MAJORS_10TH_PLACE)
+        END_IF
+        END_SWITCH
+        IF_INT_EQUAL(GSWF_TOU_08_JUMP_STORY_CONFISCATED, 1)
+        SET_VALUE(GSWF_TOU_08_JUMP_STORY_CONFISCATED, 0)
+        END_IF
+        IF_INT_EQUAL(GSWF_TOU_08_JUMP_STORY_MAJORS_4TH, 1)
+        SET_VALUE(GSWF_TOU_08_JUMP_STORY_MAJORS_4TH, 0)
+        END_IF
+        IF_INT_EQUAL(GSWF_TOU_08_JUMP_STORY_MAJORS_1ST, 1)
+        SET_VALUE(GSWF_TOU_08_JUMP_STORY_MAJORS_1ST, 0)
+        END_IF
+        SET_VALUE(LW(0), PTR(bero_data))
+        CALL(evt_bero_get_info)
+        CALL_CHILD(evt_bero_info_run)
+        CALL(evt_item_entry, STRING("item_01"), ITEM_ICE_STORM, -240, 0, -90, ITEM_TYPE_STILL, GSWF_TOU_08_ICE_STORM, 0)
+        CALL_CHILD(evt_tou_locker_init)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("fuku_M"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_npc_setup, PTR(npcEnt))
+        CALL_CHILD(init_hammerbros)
+        CALL(evt_npc_change_interrupt, STRING("ハンマーブロス"), 6, PTR(talk_hammerbros))
+        CALL_CHILD(init_togemet)
+        CALL(evt_npc_change_interrupt, STRING("トゲメット"), 6, PTR(talk_togemet))
+        CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("M_make"), 0, PTR(evt_tou_match_make_default), 0)
+        CALL_CHILD(evt_tou_monitor_init)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("isu"), MAP_OBJ_FLAG_CLIP)
+        CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("t_door_2"), 0, PTR(evt_toile_door), 0)
+        CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("t_door_3"), 0, PTR(evt_toile_door2), 0)
+        CALL(evt_hitobj_name_callback, STRING("a_b_H"), PTR(bed_entry))
+        CALL(evt_sub_animgroup_async, STRING("p_slit"))
+        IF_INT_EQUAL(GSWF_GLITZ_PIT_MATCH_JUST_ENDED, 1)
+        SET_VALUE(GSWF_GLITZ_PIT_MATCH_JUST_ENDED, 0)
+        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU1"))
+        CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
+        CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU6"))
+        CALL(evt_tou_get_ranking, LW(0))
+        IF_INT_EQUAL(LW(0), 0)
+        SET_VALUE(GSWF_GLITZ_PIT_MATCH_JUST_ENDED, 1)
+        SPAWN_EVENT(PTR(champion_win_belt_evt))
+        ELSE
+#if VERSION >= VERSION_US
+        SPAWN_EVENT(evt_match_after_stop_npcs)
+#else
+        SPAWN_EVENT(evt_tou_match_after_default)
+#endif
+        END_IF
+        RETURN
+        END_IF
+        SWITCH(GSW(1703))
+        CASE_LESS(4)
+        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_STG3_GANCE1"))
+        CALL(evt_snd_envoff, PSND_FADEOUT)
+        CALL_CHILD(tou_08_init_evt_evt)
+        CASE_DEFAULT
+        SWITCH(GSW(1703))
+        CASE_BETWEEN(1, 11)
+        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
+        CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU6"))
+        CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
+        CASE_GREATER_OR_EQUAL(21)
+        IF_INT_NOT_EQUAL(GSW(1708), 18)
+        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
+        CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU6"))
+        CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
+        END_IF
+        CASE_DEFAULT
+        IF_INT_NOT_EQUAL(GSWF_TOU_PROMOTION_TO_MAJORS_PENDING, 1)
+        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU1"))
+        CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU6"))
+        ELSE
+        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
+        CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU6"))
+        CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
+        END_IF
+        END_SWITCH
+        END_SWITCH
+        IF_INT_EQUAL(GSWF_TOU_PROMOTION_TO_MAJORS_PENDING, 1)
+        SET_VALUE(GSWF_TOU_PROMOTION_TO_MAJORS_PENDING, 0)
+        SPAWN_EVENT(evt_1st_leagu)
+        END_IF
+        IF_INT_EQUAL(GSWF_TOU_CAKE_ON_TABLE, 1)
+        SPAWN_EVENT(evt_tou_08_cake)
+        END_IF
+        IF_INT_EQUAL(GSW(1708), 18)
+#else
         CASE_LESS_OR_EQUAL(3)
             IF_INT_LESS(GSW_STORY_PROGRESS, STG3_20_12_JOLENES_SECRET)
                 SET_VALUE(GSW_STORY_PROGRESS, STG3_20_12_JOLENES_SECRET)
@@ -1420,6 +1535,7 @@ EVT_BEGIN(tou_08_init_evt)
         SPAWN_EVENT(evt_tou_08_cake)
     END_IF
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_END_AFTER_THE_BATTLE)
+#endif
         CALL(evt_mario_kill_party, 0)
         CALL_CHILD(epilogue_npc_entry)
         SPAWN_EVENT(epilogue_evt)

@@ -76,8 +76,8 @@ static EvtWord mario_see_you_init[54];
 static f32 spline_dt[24];
 static EvtWord seal_bigtree[213];
 static EvtWord seal_bigtree2[143];
-static EvtWord guide_init[72];
-static EvtWord guide_talk[29];
+static EvtWord guide_init[4];
+static EvtWord guide_talk[4];
 static EvtWord rival_init[21];
 static EvtWord rival_talk[8];
 static EvtWord chibitoge_init[25];
@@ -134,7 +134,7 @@ EvtWord mri_00_init_evt[377];
 #elif VERSION <= VERSION_DEMO_JP
 EvtWord mri_00_init_evt[291];
 #else
-EvtWord mri_00_init_evt[296];
+EvtWord mri_00_init_evt[];
 #endif
 
 /**
@@ -328,7 +328,7 @@ static EVT_BEGIN(seal_bigtree)
     CALL(evt_party_run, 0)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_03_01_SEALED_ENTRANCE)
+    SET_VALUE(GSW(1702), 4)
     SET_VALUE(GSWF_MRI_00_SEALED_ENTRANCE_SEEN_UNUSED, 1)
     CALL(evt_mario_key_onoff, 1)
     RETURN
@@ -370,13 +370,67 @@ static EVT_BEGIN(seal_bigtree2)
     CALL(evt_party_run, 0)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_03_02_SEALED_ENTRANCE_2)
+    SET_VALUE(GSW(1702), 5)
     CALL(evt_mario_key_onoff, 1)
     SET_VALUE(LW(0), STRING("w_bero"))
     CALL_CHILD(bero_case_switch_off)
     CALL(evt_bero_overwrite, STRING("w_bero"), PTR(bero_lostitem))
     SET_VALUE(LW(0), STRING("w_bero"))
     CALL_CHILD(bero_case_switch_on)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(guide_init_00_evt)
+    IF_INT_EQUAL(GSW(1713), 1)
+        IF_INT_EQUAL(GSWF(2826), 0)
+            CALL(evt_npc_set_position, STRING("me"), 140, 0, -140)
+            CALL(evt_npc_set_ry, STRING("me"), 90)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 16)
+        IF_INT_EQUAL(GSWF(2884), 0)
+            CALL(evt_npc_set_position, STRING("me"), -34, 0, 177)
+            CALL(evt_npc_set_ry, STRING("me"), 90)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_EQUAL(GSW(1702), 4)
+        CALL(evt_npc_flag_onoff, 1, STRING("me"), 16777216)
+        CALL(evt_npc_set_position, STRING("me"), 10, 155, -220)
+        CALL(evt_npc_set_ry, STRING("me"), 90)
+        RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1702), 2)
+        IF_INT_LESS_OR_EQUAL(GSW(1702), 3)
+            CALL(evt_npc_flag_onoff, 1, STRING("me"), 16777216)
+            CALL(evt_npc_set_position, STRING("me"), 135, 0, -70)
+            CALL(evt_npc_set_ry, STRING("me"), 90)
+            RETURN
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(guide_talk_evt)
+    IF_INT_EQUAL(GSW(1702), 3)
+        SPAWN_EVENT(&seal_bigtree)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1702), 4)
+        SPAWN_EVENT(&seal_bigtree2)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1713), 1)
+        CALL(evt_msg_print, 0, STRING("stg2_mri_e10_05"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 17)
+        CALL(evt_msg_print, 0, STRING("stg2_mri_e26_00_07"), 0, STRING("me"))
+        RETURN
+    END_IF
     RETURN
 EVT_END()
 
@@ -387,26 +441,7 @@ EVT_END()
  * once the boss is beaten and Mario has not yet left the tree, among the crowd at the front.
  */
 static EVT_BEGIN(guide_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_02_TO_THE_GREAT_TREE, STG2_03_THE_GREAT_TREE)
-            CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_NO_TALK_TURN)
-            CALL(evt_npc_set_position, STRING("me"), 135, 0, -70)
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-        CASE_EQUAL(STG2_03_01_SEALED_ENTRANCE)
-            CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_NO_TALK_TURN)
-            CALL(evt_npc_set_position, STRING("me"), 10, 155, -220)
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-        CASE_EQUAL(STG2_10_SECRET_ENTRANCE_REVEALED)
-            IF_INT_EQUAL(GSWF_MRI_00_PUNIO_LEFT_WITH_MARIO, 0)
-                CALL(evt_npc_set_position, STRING("me"), 140, 0, -140)
-                CALL(evt_npc_set_ry, STRING("me"), 90)
-            END_IF
-        CASE_GREATER_OR_EQUAL(STG2_25_05_BOWSER_PETALBURG)
-            IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 0)
-                CALL(evt_npc_set_position, STRING("me"), -34, 0, 177)
-                CALL(evt_npc_set_ry, STRING("me"), 270)
-            END_IF
-    END_SWITCH
+    CALL_CHILD(guide_init_00_evt)
     RETURN
 EVT_END()
 
@@ -416,6 +451,10 @@ EVT_END()
  * after the Puni praise he says a thank-you line.
  */
 static EVT_BEGIN(guide_talk)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    CALL_CHILD(guide_talk_evt)
+    RETURN
+#else
     SWITCH(GSW_STORY_PROGRESS)
         CASE_EQUAL(STG2_03_THE_GREAT_TREE)
             SPAWN_EVENT(seal_bigtree)
@@ -431,6 +470,7 @@ static EVT_BEGIN(guide_talk)
             CALL(evt_msg_print, 0, STRING("stg2_mri_e26_00_07"), 0, STRING("me"))
     END_SWITCH
     RETURN
+#endif
 EVT_END()
 
 /**
@@ -438,8 +478,8 @@ EVT_END()
  * near the front.
  */
 static EVT_BEGIN(rival_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG2_25_05_BOWSER_PETALBURG)
+    SWITCH(GSW(1713))
+    CASE_GREATER_OR_EQUAL(16)
             IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 0)
                 CALL(evt_npc_set_position, STRING("me"), 38, 0, 143)
                 CALL(evt_npc_set_ry, STRING("me"), 270)
@@ -459,8 +499,8 @@ EVT_END()
  * but only if he has joined the Puni group.
  */
 static EVT_BEGIN(chibitoge_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG2_25_05_BOWSER_PETALBURG)
+    SWITCH(GSW(1713))
+    CASE_GREATER_OR_EQUAL(16)
             IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 0)
                 IF_INT_NOT_EQUAL(GSWF_MRI_JABBLE_JOINED, 0)
                     CALL(evt_npc_set_position, STRING("me"), 50, 0, 191)
@@ -493,8 +533,8 @@ EVT_END()
 
 /** Init script of Punio's sister: after the boss battle she stands in the crowd near the front. */
 static EVT_BEGIN(sister_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG2_25_05_BOWSER_PETALBURG)
+    SWITCH(GSW(1713))
+    CASE_GREATER_OR_EQUAL(16)
             IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 0)
                 CALL(evt_npc_set_position, STRING("me"), -10, 0, 121)
                 CALL(evt_npc_set_ry, STRING("me"), 270)
@@ -511,8 +551,8 @@ EVT_END()
 
 /** Init script of the Puni elder: after the boss battle he stands in front of the crowd. */
 static EVT_BEGIN(elder_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG2_25_05_BOWSER_PETALBURG)
+    SWITCH(GSW(1713))
+    CASE_GREATER_OR_EQUAL(16)
             IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 0)
                 CALL(evt_npc_set_position, STRING("me"), 10, 0, 214)
                 CALL(evt_npc_set_ry, STRING("me"), 270)
@@ -532,8 +572,8 @@ EVT_END()
  * and outside the final story point, he stands on the left side of the yard.
  */
 static EVT_BEGIN(fabio_init)
-    IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG8_15_GRODUS)
-        IF_INT_EQUAL(GSWF_TROUBLE_DONE(TROUBLE_ROUST_THESE_CADS), 1)
+    IF_INT_NOT_EQUAL(GSW(1708), 16)
+    IF_INT_EQUAL(GSW(1758), 2)
             CALL(evt_npc_set_position, STRING("me"), -375, FLOAT(0.5595703f), -134)
             CALL(evt_npc_set_ry, STRING("me"), 90)
         END_IF
@@ -543,8 +583,8 @@ EVT_END()
 
 /** Talk script of Fabio: one line up to the end of the game's last battle, a different line afterwards. */
 static EVT_BEGIN(fabio_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
+    SWITCH(GSW(1708))
+    CASE_LESS_OR_EQUAL(18)
             CALL(evt_msg_print, 0, STRING("irai_28_006"), 0, 0)
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("irai_28_006_1"), 0, 0)
@@ -727,7 +767,7 @@ EVT_END()
  * Otherwise it returns 0.
  */
 static EVT_BEGIN(first_time_w_bero)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_02_TO_THE_GREAT_TREE)
+    IF_INT_EQUAL(GSW(1702), 2)
         SET_VALUE(GF(0), 1)
         WAIT_WHILE(GF(0))
         SET_VALUE(LW(0), 1)
@@ -774,7 +814,7 @@ EVT_END()
  * and clears the Jabbi-mushroom and Petuni quiz-egg flags so those can be repeated. Returns 0 in LW(0).
  */
 static EVT_BEGIN(out_dokan_1)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG2_25_AFTER_THE_BOSS_BATTLE)
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 11)
         IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 0)
             SET_VALUE(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
         END_IF
@@ -896,7 +936,7 @@ static EVT_BEGIN(first_bigtree)
     SET_VALUE(GF(0), 0)
     CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
     CALL(evt_snd_bgm_scope, 0, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_03_THE_GREAT_TREE)
+    SET_VALUE(GSW(1702), 3)
     CALL(evt_mario_key_onoff, 1)
     RETURN
 EVT_END()
@@ -1278,7 +1318,7 @@ static EVT_BEGIN(open_bigtree)
     CALL(evt_msg_print, 0, STRING("stg2_mri_e10_04"), 0, STRING("party"))
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     CALL(evt_npc_flag_onoff, 0, STRING("ガイド"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_WALL_COLLISION)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_10_SECRET_ENTRANCE_REVEALED)
+    SET_VALUE(GSW(1713), 1)
     SET_VALUE(LW(0), STRING("ne_bero"))
     CALL_CHILD(bero_case_switch_on)
     CALL(evt_party_run, 0)
@@ -1335,7 +1375,7 @@ EVT_BEGIN(mario_see_you)
     CALL(evt_mario_set_pose, STRING("M_I_2"))
     WAIT_MS(1000)
     CALL(evt_cam3d_evt_off, 1000, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_26_PRAISE_FROM_THE_PUNI)
+    SET_VALUE(GSW(1713), 17)
 #if VERSION >= VERSION_JP
     CALL(evt_bero_set_mario_bottomless_respawn_pos_to_current_mario_pos)
 #endif
@@ -1788,7 +1828,7 @@ static EVT_BEGIN(minnnanokoe_evt)
             BEGIN_INLINE_EVENT
                 CALL(evt_msg_print, 0, STRING("stg8_las_148_17"), 0, 0)
             END_INLINE_EVENT
-            WAIT_MS(300)
+            WAIT_MS(400)
         END_LOOP
     END_SIBLING_EVENT
     WAIT_MS(4000)
@@ -1845,6 +1885,97 @@ EVT_BEGIN(mri_00_init_evt)
     CALL(evt_cam_road_reset)
 
     // After Bowser's Petalburg scene and the boss, set up the Punies' thank-you scenes (mario_see_you).
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_EQUAL(GSW(1713), 16)
+    CALL(evt_mario_get_party, LW(15))
+    IF_INT_EQUAL(LW(15), PARTY_NONE)
+    CALL(evt_mario_set_party, 0, PARTY_GOOMBELLA)
+    CALL(evt_party_run, 0)
+    END_IF
+    CALL(evt_pouch_mario_recovery)
+    CALL(evt_pouch_all_party_recovery)
+#if VERSION >= VERSION_US // AP: JP keeps the AP script's recovery for every party (no gauge refresh call on JP)
+    CALL(evt_sub_status_gauge_force_update)
+#endif
+    SPAWN_EVENT(mario_see_you)
+    END_IF
+    SWITCH(GSW(1713))
+    CASE_GREATER_OR_EQUAL(16)
+    IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 0)
+    BEGIN_INLINE_EVENT
+    CALL(evt_puni_wait_systemmode, 2)
+    SPAWN_EVENT(mario_see_you_init)
+    END_INLINE_EVENT
+    END_IF
+    END_SWITCH
+    CALL(evt_map_playanim, STRING("hikari_01"), MAP_ANIM_PLAY_LOOP, 0)
+    CALL(evt_map_playanim, STRING("kawa_sibu_01"), MAP_ANIM_PLAY_LOOP, 0)
+    CALL(evt_map_playanim, STRING("kawa_01"), MAP_ANIM_PLAY_LOOP, 0)
+    CALL(evt_map_playanim, STRING("kawa_02"), MAP_ANIM_PLAY_LOOP, 0)
+    CALL(evt_map_playanim, STRING("neon"), MAP_ANIM_PLAY_LOOP, 0)
+    SET_VALUE(LW(0), -220)
+    SET_VALUE(LW(1), 1)
+    SET_VALUE(LW(2), -295)
+    SET_FLOAT_VALUE(LW(3), FLOAT(1.0f))
+    SPAWN_EVENT(mri_waterfall_effect)
+    SET_VALUE(LW(0), 531)
+    SET_VALUE(LW(1), 1)
+    SET_VALUE(LW(2), 118)
+    SET_FLOAT_VALUE(LW(3), FLOAT(1.0f))
+    SPAWN_EVENT(mri_waterfall_effect)
+    SET_VALUE(LF(0), 0)
+    IF_INT_EQUAL(GSW(1708), 16)
+    CALL(evt_bero_get_entername, LW(0))
+    IF_STR_EQUAL(LW(0), STRING("sekai_yami1"))
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_STG8_WITCH"))
+    CALL(evt_snd_envoff, PSND_FADEOUT)
+    SET_VALUE(LF(0), 1)
+    END_IF
+    IF_STR_EQUAL(LW(0), STRING("minnnanokoe"))
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_STG8_VOICE1"))
+    CALL(evt_snd_envoff, PSND_FADEOUT)
+    SET_VALUE(LF(0), 1)
+    END_IF
+    END_IF
+    IF_INT_EQUAL(LF(0), 0)
+    IF_INT_NOT_EQUAL(GSW(1702), 2)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI2"))
+    ELSE
+    BEGIN_INLINE_EVENT
+    WAIT_MS(2000)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
+    END_INLINE_EVENT
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI2"))
+    END_IF
+    END_IF
+    CALL(evt_item_entry, STRING("i"), ITEM_FP_PLUS, 528, 0, 110, ITEM_TYPE_GROUND, GSWF_MRI_00_FP_PLUS, 0)
+    CALL(evt_npc_setup, PTR(npcEnt))
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 1)
+    IF_INT_LESS_OR_EQUAL(GSW(1713), 11)
+    IF_INT_EQUAL(GSWF_MRI_00_PUNIO_LEFT_WITH_MARIO, 1)
+    CALL_CHILD(odoriko_1_init)
+    CALL_CHILD(odoriko_2_init)
+    CALL_CHILD(odoriko_3_init)
+    END_IF
+    END_IF
+    END_IF
+    IF_INT_EQUAL(GSW(1702), 2)
+    SPAWN_EVENT(first_bigtree)
+    END_IF
+    IF_INT_LESS_OR_EQUAL(GSW(1713), 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_non"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mri_cloud_init)
+    CALL(evt_mri_cloud_ent, PTR(&capturemap), STRING("A_kaze"), PTR(open_bigtree))
+    SET_VALUE(LW(0), STRING("ne_bero"))
+    CALL_CHILD(bero_case_switch_off)
+    ELSE
+    CALL(evt_map_playanim, STRING("light"), MAP_ANIM_PLAY_AT_END, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_tree_futa"), MAP_OBJ_FLAG_HIDDEN)
+    END_IF
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_kesu"), MAP_OBJ_FLAG_HIDDEN)
+    IF_INT_EQUAL(GSW(1708), 16)
+#else
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_25_05_BOWSER_PETALBURG)
         CALL(evt_mario_get_party, LW(15))
         IF_INT_EQUAL(LW(15), PARTY_NONE)
@@ -1962,6 +2093,7 @@ EVT_BEGIN(mri_00_init_evt)
     END_IF
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_kesu"), MAP_OBJ_FLAG_HIDDEN)
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_15_GRODUS)
+#endif
         CALL(evt_bero_get_entername, LW(0))
         IF_STR_EQUAL(LW(0), STRING("sekai_yami1"))
 

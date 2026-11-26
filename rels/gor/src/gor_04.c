@@ -382,7 +382,7 @@ EVT_BEGIN(hom_10_evt_resha_start)
         CALL(evt_snd_sfxon, STRING("SFX_STG6_TRAIN_MOVE1"), 0)
     END_IF
     IF_STR_EQUAL(LW(0), STRING("hom_00"))
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG6_54_WELCOME_BACK)
+        IF_INT_LESS(GSW(1706), 43)
             CALL(evt_snd_sfxon, STRING("SFX_STG6_TRAIN_MOVE1_2"), 0)
         ELSE
             CALL(evt_snd_sfxon, STRING("SFX_STG6_TRAIN_MOVE1_2_2"), 0)
@@ -964,6 +964,20 @@ static EVT_BEGIN(evt_train)
     WAIT_MS(4000)
     CALL(evt_cam3d_evt_set, 410, 90, 571, 410, 90, 121, 2000, EASING_SINE_OUT)
     WAIT_MS(9500)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 49)
+    SET_VALUE(GSWF_RSH_NEW_PASSENGERS_PENDING, 1)
+    END_IF
+    SET_VALUE(GSWF_HOM_TRAIN_BOUND_FOR_ROGUEPORT, 0)
+    SET_VALUE(GSWF_HOM_TRAIN_BOARDED_UNUSED, 1)
+    WAIT_FRAMES(1)
+    SET_VALUE(GSW_HOM_TRAIN_LEG, 0)
+    SET_VALUE(GSWF_RSH_TRAIN_AT_ROGUEPORT, 0)
+    SET_VALUE(GSWF_RSH_TRAIN_AT_POSHLEY, 0)
+    SET_VALUE(GSWF_HOM_TRAIN_AT_ROGUEPORT, 0)
+    SET_VALUE(GSWF_HOM_TRAIN_AT_POSHLEY, 0)
+    IF_INT_LESS(GSW(1706), 38)
+#else
     IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG6_56_ROGUEPORT_STATION)
         SET_VALUE(GSWF_RSH_NEW_PASSENGERS_PENDING, 1)
     END_IF
@@ -980,6 +994,7 @@ static EVT_BEGIN(evt_train)
     SET_VALUE(GSWF_HOM_TRAIN_AT_POSHLEY, 0)
 #endif
     IF_INT_LESS(GSW_STORY_PROGRESS, STG6_00_START)
+#endif
         CALL(evt_bero_mapchange, STRING("sys_01"), STRING("stg_6"))
     ELSE
         CALL(evt_bero_mapchange, STRING("rsh_02_a"), STRING("nidome_start"))
@@ -1069,8 +1084,8 @@ EVT_BEGIN(evt_train2)
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
 
     // Story progress moves to Rogueport Station if it was earlier.
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_56_ROGUEPORT_STATION)
-        SET_VALUE(GSW_STORY_PROGRESS, STG6_56_ROGUEPORT_STATION)
+    IF_INT_LESS(GSW(1706), 49) // AP: the mod's chapter-6 byte (vanilla: GSW_STORY_PROGRESS)
+        SET_VALUE(GSW(1706), 49) // AP: the mod's chapter-6 byte (vanilla: GSW_STORY_PROGRESS)
     END_IF
 #if VERSION >= VERSION_JP
     CALL(evt_bero_set_mario_bottomless_respawn_pos_to_current_mario_pos)
@@ -1109,7 +1124,7 @@ EVT_BEGIN(evt_train2)
     IF_INT_LESS(GSW_STORY_PROGRESS, STG6_57_A_MAIL_FROM_PEACH)
         SPAWN_EVENT(peach_mail)
 #else
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_57_A_MAIL_FROM_PEACH)
+    IF_INT_LESS(GSW(1706), 50) // AP: the mod's chapter-6 byte (vanilla: GSW_STORY_PROGRESS)
         SPAWN_EVENT(peach_mail)
 #endif
     END_IF
@@ -1190,7 +1205,7 @@ static EVT_BEGIN(peach_mail)
     CALL(evt_mario_set_pose, STRING("M_S_1"))
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_party_run, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_57_A_MAIL_FROM_PEACH)
+    SET_VALUE(GSW(1706), 50)
     CALL(evt_pouch_receive_mail, 5)
     CALL(evt_pouch_open_mail, 5)
     RETURN
@@ -1447,7 +1462,7 @@ EVT_END()
  * is left where he is.
  */
 static EVT_BEGIN(jugemu_a_init)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
+    IF_INT_EQUAL(GSW(1715), 10)
         RETURN
     END_IF
     CALL(evt_npc_set_position, STRING("me"), -80, 80, 85)
@@ -1459,20 +1474,20 @@ EVT_END()
  * story has progressed, from chapter 1 up to after the Shadow Queen.
  */
 static EVT_BEGIN(jugemu_a_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_04_000"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_04_001"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("gor_04_002"), 0, STRING("me"))
-        CASE_LESS(STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_msg_print, 0, STRING("gor_04_003"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("gor_04_004"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("gor_04_005"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
+    SWITCH(GSW(1710))
+    CASE_LESS(2)
+    CALL(evt_msg_print, 0, STRING("gor_04_000"), 0, STRING("me"))
+    CASE_LESS(3)
+    CALL(evt_msg_print, 0, STRING("gor_04_001"), 0, STRING("me"))
+    CASE_LESS(4)
+    CALL(evt_msg_print, 0, STRING("gor_04_002"), 0, STRING("me"))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("gor_04_003"), 0, STRING("me"))
+    CASE_LESS(6)
+    CALL(evt_msg_print, 0, STRING("gor_04_004"), 0, STRING("me"))
+    CASE_LESS(7)
+    CALL(evt_msg_print, 0, STRING("gor_04_005"), 0, STRING("me"))
+    CASE_LESS(8)
             CALL(evt_msg_print, 0, STRING("gor_04_006"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("gor_04_007"), 0, STRING("me"))
@@ -1488,20 +1503,20 @@ EVT_END()
 
 /** Talk event of the Toad woman B: one line per chapter (gor_04_008 to 015), chosen by story progress. */
 static EVT_BEGIN(kinopiko_b_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_04_008"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_04_009"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("gor_04_010"), 0, STRING("me"))
-        CASE_LESS(STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_msg_print, 0, STRING("gor_04_011"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("gor_04_012"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("gor_04_013"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
+    SWITCH(GSW(1706))
+    CASE_LESS(2)
+    CALL(evt_msg_print, 0, STRING("gor_04_008"), 0, STRING("me"))
+    CASE_LESS(3)
+    CALL(evt_msg_print, 0, STRING("gor_04_009"), 0, STRING("me"))
+    CASE_LESS(4)
+    CALL(evt_msg_print, 0, STRING("gor_04_010"), 0, STRING("me"))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("gor_04_011"), 0, STRING("me"))
+    CASE_LESS(6)
+    CALL(evt_msg_print, 0, STRING("gor_04_012"), 0, STRING("me"))
+    CASE_LESS(7)
+    CALL(evt_msg_print, 0, STRING("gor_04_013"), 0, STRING("me"))
+    CASE_LESS(8)
             CALL(evt_msg_print, 0, STRING("gor_04_014"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("gor_04_015"), 0, STRING("me"))
@@ -1526,8 +1541,8 @@ EVT_END()
  * and STG7_19_THE_DOOR_TO_LORD_CRUMP places him at (65, 0, 120) facing left.
  */
 static EVT_BEGIN(luigi_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_54_WELCOME_BACK, STG7_19_THE_DOOR_TO_LORD_CRUMP)
+    SWITCH(GSW(1710))
+    CASE_BETWEEN(6, 7)
             CALL(evt_npc_set_position, STRING("me"), 65, 0, 120)
             CALL(evt_npc_set_ry_lr, STRING("me"), 0)
     END_SWITCH
@@ -1563,8 +1578,8 @@ static NpcSetupInfo luigiEnt[] = {
  * called while the map sets up its NPCs.
  */
 static EVT_BEGIN(luigi_npcEnt)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_54_WELCOME_BACK, STG7_19_THE_DOOR_TO_LORD_CRUMP)
+    SWITCH(GSW(1710))
+    CASE_BETWEEN(6, 7)
             CALL(evt_npc_entry, STRING("ルイージ"), STRING("c_luigi"))
             CALL(evt_npc_set_tribe, STRING("ルイージ"), STRING("ルイージ"))
             CALL(evt_npc_setup, PTR(luigiEnt))
@@ -1721,7 +1736,7 @@ static EVT_BEGIN(evt_hikousen)
     CALL(evt_mario_cont_onoff, 0)
     CALL(evt_mario_set_pos, 0, -1000, 0)
     BEGIN_INLINE_EVENT
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG3_00_WELCOME_TO_GLITZVILLE)
+        IF_INT_LESS(GSW(1703), 1)
             WAIT_MS(4000)
             CALL(evt_bero_mapchange, STRING("tou_20"), STRING("start"))
         ELSE
@@ -2300,7 +2315,7 @@ EVT_END()
 EVT_BEGIN(gor_04_init_evt)
     // Pick the music: Bowser's tune during the Bowser interlude, otherwise the Rogueport tune (unless Mario
     // arrived by blimp).
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
+    IF_INT_EQUAL(GSW(1715), 10) // AP: the mod's chapter bytes (vanilla: GSW_STORY_PROGRESS)
         CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_KUPPA1"))
         CALL(evt_snd_bgm_scope, 0, 1)
         CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG0_GOR5"))
@@ -2321,7 +2336,7 @@ EVT_BEGIN(gor_04_init_evt)
     CALL(evt_npc_setup, PTR(npcEnt))
 
     // A save block is placed, except during the Bowser interlude.
-    IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
+    IF_INT_NOT_EQUAL(GSW(1715), 10) // AP: the mod's chapter bytes (vanilla: GSW_STORY_PROGRESS)
         CALL(evt_mobj_save_blk, STRING("mobj_save"), 140, 60, 85, 0, 0)
     END_IF
 
@@ -2380,12 +2395,12 @@ EVT_BEGIN(gor_04_init_evt)
     END_IF
 
     // After the train ride, Peach's mail scene begins.
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_56_ROGUEPORT_STATION)
+    IF_INT_EQUAL(GSW(1706), 99) // AP: the mod's chapter bytes (vanilla: GSW_STORY_PROGRESS)
         SPAWN_EVENT(peach_mail)
     END_IF
 
     // Bowser interlude: Bowser is the player character, Kammy's broom is placed, and her story scene starts.
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
+    IF_INT_EQUAL(GSW(1715), 10) // AP: the mod's chapter bytes (vanilla: GSW_STORY_PROGRESS)
         CALL(evt_mario_set_mode, 2)
         CALL(evt_mario_kill_party, 0)
         CALL(evt_npc_entry, STRING("houki"), STRING("c_kamek_be")) // Kammy Koopa's broom
@@ -2398,7 +2413,7 @@ EVT_BEGIN(gor_04_init_evt)
     // US always restores HP here; JP restores it only when a partner must be supplied.
     // At this story stage Mario and his partners are fully healed.
 #if VERSION <= VERSION_JP
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_55_04_BOWSER_RAWK_HAWK)
+    IF_INT_EQUAL(GSW(1706), 48) // AP: the mod's chapter bytes (vanilla: GSW_STORY_PROGRESS)
         CALL(evt_mario_get_party, LW(15))
         IF_INT_EQUAL(LW(15), 0)
             CALL(evt_mario_set_party, 0, 1)
@@ -2409,7 +2424,7 @@ EVT_BEGIN(gor_04_init_evt)
     END_IF
 
 #else
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_55_04_BOWSER_RAWK_HAWK)
+    IF_INT_EQUAL(GSW(1706), 48) // AP: the mod's chapter bytes (vanilla: GSW_STORY_PROGRESS)
         CALL(evt_mario_get_party, LW(15))
         IF_INT_EQUAL(LW(15), 0)
             CALL(evt_mario_set_party, 0, 1)

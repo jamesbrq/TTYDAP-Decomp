@@ -33,6 +33,7 @@
 #include "evt/evt_sub.h"
 #include "muj.h"
 #include "driver/seqdrv.h"
+#include "ap/mod.h"
 
 static USER_FUNC(evtflash);
 static USER_FUNC(muj_item_move_3d_position);
@@ -242,26 +243,26 @@ EVT_END()
  * otherwise it returns LW(0) = 0.
  */
 static EVT_BEGIN(bero_custom)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG5_32_CORTEZS_WARNING)
-            SPAWN_EVENT(door_custom)
-            CALL(evt_mario_normalize)
-            CALL(evt_party_stop, 0)
-            CALL(evt_party_stop, 1)
-            BEGIN_INLINE_EVENT
-                CALL(evt_mario_set_pos, -218, 0, 0)
-                CALL(evt_mario_set_dir, 90, 0, 0)
-                CALL(evt_mario_mov_pos2, -100, 0, FLOAT(120.0f))
-            END_INLINE_EVENT
-            BEGIN_INLINE_EVENT
-                CALL(evt_party_set_pos, 0, -230, 0, 20)
-                CALL(evt_party_set_dir, 0, 90, 0)
-                CALL(evt_party_move_pos2, 0, -130, 20, FLOAT(120.0f))
-            END_INLINE_EVENT
-            WAIT_MS(2000)
-            SET_VALUE(LW(0), 1)
-            RETURN
-        CASE_EQUAL(STG5_40_TRUE_IDENTITY)
+    SWITCH(GSW(1717))
+    CASE_EQUAL(9)
+    SPAWN_EVENT(door_custom)
+    CALL(evt_mario_normalize)
+    CALL(evt_party_stop, 0)
+    CALL(evt_party_stop, 1)
+    BEGIN_INLINE_EVENT
+    CALL(evt_mario_set_pos, -218, 0, 0)
+    CALL(evt_mario_set_dir, 90, 0, 0)
+    CALL(evt_mario_mov_pos2, -100, 0, FLOAT(120.0f))
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    CALL(evt_party_set_pos, 0, -230, 0, 20)
+    CALL(evt_party_set_dir, 0, 90, 0)
+    CALL(evt_party_move_pos2, 0, -130, 20, FLOAT(120.0f))
+    END_INLINE_EVENT
+    WAIT_MS(2000)
+    SET_VALUE(LW(0), 1)
+    RETURN
+    CASE_EQUAL(14)
             SPAWN_EVENT(door_custom)
             CALL(evt_mario_normalize)
             CALL(evt_party_stop, 0)
@@ -576,11 +577,11 @@ static EVT_BEGIN(korutesu_event)
     SET_VALUE(GF(0), 1)
 
     // Cortez appears and says he has had enough.
-    CALL(evt_msg_print, 0, STRING("stg5_dou_22"), 0, STRING("コルテス"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg5_dou_22"), 0, STRING("コルテス"))
     BEGIN_INLINE_EVENT
-        CALL(evt_env_blur_on, 1, 500)
+    CALL(evt_env_blur_on, 1, 500)
     END_INLINE_EVENT
-    CALL(evt_cam3d_evt_set, -175, 75, 320, 0, 94, 75, 500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneCamera), -175, 75, 320, 0, 94, 75, 500, EASING_SINE_IN_OUT)
     WAIT_MS(1000)
     CALL(evt_npc_set_autotalkpose, STRING("コルテス"), STRING("KRT_S_1"), STRING("KRT_T_3"))
     WAIT_FRAMES(1)
@@ -589,21 +590,17 @@ static EVT_BEGIN(korutesu_event)
     SET_VALUE(GF(1), 1)
     SPAWN_EVENT(korutesu_blur)
     CALL(evt_snd_bgmon, PSND_FADEOUT | PSND_SLOT(1), STRING("BGM_FF_ENV_SURPRISED3"))
-
-    // Cortez rages at the intruders.
-    CALL(evt_msg_print, 0, STRING("stg5_dou_23"), 0, STRING("コルテス"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg5_dou_23"), 0, STRING("コルテス"))
     CALL(evt_npc_set_autotalkpose, STRING("コルテス"), STRING("KRT_S_1"), STRING("KRT_T_2"))
     SET_VALUE(GF(0), 0)
     WAIT_WHILE(GF(1))
-    CALL(evt_cam3d_evt_set, -40, 90, 542, -40, 80, -8, 500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneCamera), -40, 90, 542, -40, 80, -8, 500, EASING_SINE_IN_OUT)
     WAIT_MS(1000)
-    CALL(evt_msg_print, 0, STRING("stg5_dou_24"), 0, STRING("コルテス"))
-    CALL(evt_cam3d_evt_set, -40, 94, 791, -40, 80, -8, 500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg5_dou_24"), 0, STRING("コルテス"))
+    CALL(PTR(ap_SceneCamera), -40, 94, 791, -40, 80, -8, 500, EASING_SINE_IN_OUT)
     WAIT_MS(250)
     CALL(evt_snd_bgmoff, PSND_FADEOUT | PSND_SLOT(1))
     CALL(evt_npc_set_battle_info, STRING("コルテス"), 4)
-
-    // The battle with Cortez starts.
     CALL(evt_npc_battle_start, STRING("コルテス"))
     CALL(evt_npc_wait_battle_end)
     CALL(evt_mario_set_pose, STRING("M_S_1"))
@@ -619,78 +616,72 @@ static EVT_BEGIN(korutesu_event)
     CALL(evt_npc_set_autotalkpose, STRING("コルテス"), STRING("KRT_S_1"), STRING("KRT_T_3"))
     WAIT_FRAMES(1)
     CALL(evt_msg_toge, MSG_TOGE_NONE, 0, 0, 0)
-
-    // After the battle Cortez cries out in defeat.
-    CALL(evt_msg_print, 0, STRING("stg5_dou_25"), 0, STRING("コルテス"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg5_dou_25"), 0, STRING("コルテス"))
     CALL(evt_npc_set_autotalkpose, STRING("コルテス"), STRING("KRT_S_1"), STRING("KRT_T_2"))
     SET_VALUE(GF(0), 1)
     WAIT_MS(2000)
     CALL(evt_npc_get_position, STRING("コルテス"), LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_STG5_KOR_HEAD_MOVE1"), LW(0), LW(1), LW(2), 0)
     BEGIN_INLINE_EVENT
-        SET_VALUE(LW(0), 32000)
-        LOOP(60)
-            SUBTRACT(LW(0), 516)
-            CALL(evt_snd_bgm_freq, 0, LW(0))
-            WAIT_MS(50)
-        END_LOOP
+    SET_VALUE(LW(0), 32000)
+    LOOP(60)
+    SUBTRACT(LW(0), 516)
+    CALL(evt_snd_bgm_freq, 0, LW(0))
+    WAIT_MS(50)
+    END_LOOP
     END_INLINE_EVENT
     SPAWN_EVENT(korutesu_rotate)
     SPAWN_EVENT(korutesu_small)
     WAIT_MS(5000)
-    CALL(evt_msg_print, 0, STRING("stg5_dou_26"), 0, STRING("コルテス"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg5_dou_26"), 0, STRING("コルテス"))
     CALL(evt_npc_get_position, STRING("コルテス"), LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_STG5_KOR_HEAD_MOVE2"), LW(0), LW(1), LW(2), 0)
     BEGIN_INLINE_EVENT
-        SET_VALUE(LW(0), 0)
-        LOOP(30)
-            ADD(LW(0), 1066)
-            CALL(evt_snd_bgm_freq, 0, LW(0))
-            WAIT_MS(50)
-        END_LOOP
+    SET_VALUE(LW(0), 0)
+    LOOP(30)
+    ADD(LW(0), 1066)
+    CALL(evt_snd_bgm_freq, 0, LW(0))
+    WAIT_MS(50)
+    END_LOOP
     END_INLINE_EVENT
     SPAWN_EVENT(korutesu_rotate2)
     SPAWN_EVENT(korutesu_large)
     WAIT_MS(1500)
-
-    // Cortez laughs, then notices Mario is not after his treasure.
-    CALL(evt_msg_print, 0, STRING("stg5_dou_27"), 0, STRING("コルテス"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg5_dou_27"), 0, STRING("コルテス"))
     CALL(evt_cam3d_evt_set, -20, 125, 505, -20, 80, 7, 500, EASING_SINE_IN_OUT)
     WAIT_MS(1000)
     CALL(evt_snd_bgmoff, PSND_FADEOUT)
     CALL(evt_mario_set_pose, STRING("M_I_2"))
     WAIT_MS(1000)
-    CALL(evt_msg_print, 0, STRING("stg5_dou_28"), 0, STRING("コルテス"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg5_dou_28"), 0, STRING("コルテス"))
     BEGIN_INLINE_EVENT
-        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_HAND_UP1_1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_HAND_UP1_1"), LW(0), LW(1), LW(2), 0)
     END_INLINE_EVENT
     CALL(evt_mario_set_pose, STRING("M_N_2"))
     WAIT_MS(1000)
-    CALL(evt_msg_print, 0, STRING("stg5_dou_28a"), 0, STRING("コルテス"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg5_dou_28a"), 0, STRING("コルテス"))
     BEGIN_INLINE_EVENT
-        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_HAND_UP1_4"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_HAND_UP1_4"), LW(0), LW(1), LW(2), 0)
     END_INLINE_EVENT
     CALL(evt_mario_set_pose, STRING("M_I_2"))
     WAIT_MS(1000)
     CALL(evt_cam3d_evt_set, 40, 125, 505, 40, 80, 7, 700, EASING_SINE_IN_OUT)
     CALL(evt_npc_glide_position, STRING("コルテス"), 86, 51, 112, 0, FLOAT(120.0f), 0, 11, 0)
     WAIT_MS(1000)
-    CALL(evt_msg_print, 0, STRING("stg5_dou_28b"), 0, STRING("コルテス"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg5_dou_28b"), 0, STRING("コルテス"))
     BEGIN_INLINE_EVENT
-        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_NOD1_4"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_NOD1_4"), LW(0), LW(1), LW(2), 0)
     END_INLINE_EVENT
     CALL(evt_mario_set_pose, STRING("M_N_2"))
     WAIT_MS(1000)
-    CALL(evt_msg_print, 0, STRING("stg5_dou_28c"), 0, STRING("コルテス"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg5_dou_28c"), 0, STRING("コルテス"))
     CALL(evt_cam3d_evt_set, -20, 125, 505, -20, 80, 7, 700, EASING_SINE_IN_OUT)
     CALL(evt_npc_glide_position, STRING("コルテス"), 46, 35, 35, 0, FLOAT(120.0f), 0, 11, 0)
     WAIT_MS(1000)
-
-    // Cortez gives up the stone and it floats over to Mario.
-    CALL(evt_msg_print, 0, STRING("stg5_dou_29"), 0, STRING("コルテス"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg5_dou_29"), 0, STRING("コルテス"))
     WAIT_MS(1000)
     SET_VALUE(LW(10), STRING("stone"))
     CALL(evt_item_flag_on, LW(10), ITEM_FLAG_NO_TOUCH_GET)
@@ -706,9 +697,7 @@ static EVT_BEGIN(korutesu_event)
     CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_NO_REAR_POSE)
     SET_VALUE(LW(0), 5)
     SET_VALUE(LW(1), LW(10))
-
-    // The story advances and the Crystal Star is awarded.
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_33_CORTEZ_AND_THE_TREASURE)
+    SET_VALUE(GSW(1717), 10)
 #if VERSION <= VERSION_DEMO_JP
     CALL_CHILD(evt_sub_starstone)
 #else
@@ -762,7 +751,7 @@ static EVT_BEGIN(korutesu_event_after)
     CALL_CHILD(back_dark)
     CALL(evt_msg_toge, MSG_TOGE_NONE, 0, 0, 0)
     CALL(evt_msg_print, 0, STRING("stg5_dou_39"), 0, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_33_CORTEZ_AND_THE_TREASURE)
+    SET_VALUE(GSW(1717), 10)
     CALL(evt_bero_mapchange, STRING("muj_10"), STRING(""))
     RETURN
 EVT_END()
@@ -904,7 +893,7 @@ EVT_BEGIN(kosho_event)
     WAIT_MS(500)
 
     // The story advances and control returns.
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_41_RETURN_TO_THE_GROTTO)
+    SET_VALUE(GSW(1717), 15)
     CALL(evt_party_run, 0)
     CALL(evt_party_run, 1)
     CALL(evt_mario_key_onoff, 1)
@@ -979,21 +968,21 @@ EVT_BEGIN(muj_12_init_evt)
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
     CALL_CHILD(evt_bero_info_run)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG5_33_CORTEZ_AND_THE_TREASURE)
-        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_STG5_GHOST1"))
-        CALL(evt_snd_envoff, PSND_FADEOUT)
+    IF_INT_LESS(GSW(1717), 10)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_STG5_GHOST1"))
+    CALL(evt_snd_envoff, PSND_FADEOUT)
     ELSE
-        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG5_DOU1"))
-        CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG5_MUJ9"))
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG5_DOU1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG5_MUJ9"))
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_32_CORTEZS_WARNING)
-        SPAWN_EVENT(korutesu_event)
-        CALL(evt_item_entry, STRING("stone"), ITEM_SAPPHIRE_STAR, 63, 38, 138, ITEM_TYPE_STILL, -1, 0)
+    IF_INT_EQUAL(GSW(1717), 9)
+    SPAWN_EVENT(korutesu_event)
+    CALL(evt_item_entry, STRING("stone"), ITEM_SAPPHIRE_STAR, 63, 38, 138, ITEM_TYPE_STILL, -1, 0)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_33_CORTEZ_AND_THE_TREASURE)
-        SPAWN_EVENT(korutesu_event_after)
+    IF_INT_EQUAL(GSW(1717), 10)
+    SPAWN_EVENT(korutesu_event_after)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_40_TRUE_IDENTITY)
+    IF_INT_EQUAL(GSW(1717), 14)
         SPAWN_EVENT(kosho_event)
     END_IF
     SPAWN_EVENT_GET_ID(PTR(coin_effect), GW(0))

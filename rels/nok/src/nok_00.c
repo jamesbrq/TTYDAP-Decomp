@@ -64,25 +64,25 @@ static USER_FUNC(pposter_nok_on);
 
 static EvtWord nokonoko_A_init[27];
 static EvtWord nokonoko_A_regl[2];
-static EvtWord nokonoko_A_talk[55];
+static EvtWord nokonoko_A_talk[4];
 static EvtWord nokonoko_B_init[12];
 static EvtWord nokonoko_B_regl[19];
-static EvtWord nokonoko_B_talk[44];
+static EvtWord nokonoko_B_talk[4];
 static EvtWord nokonoko_B_damage[18];
 static EvtWord nokonoko_C_regl[19];
-static EvtWord nokonoko_C_talk[44];
-static EvtWord nokonoko_D_talk[52];
+static EvtWord nokonoko_C_talk[4];
+static EvtWord nokonoko_D_talk[4];
 static s32 iri_15_item_tbl1[2];
 static s32 iri_15_item_tbl2[2];
 
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord nokonoko_F_talk[];
 #else
-EvtWord nokonoko_F_talk[318];
+EvtWord nokonoko_F_talk[278];
 #endif
 
-static EvtWord init_white[24];
-static EvtWord talk_white[36];
+static EvtWord init_white[12];
+static EvtWord talk_white[4];
 static EvtWord kizayarou_regl[19];
 static EvtWord kizayarou_talk[92];
 static EvtWord kizayarou_init[38];
@@ -120,10 +120,10 @@ EvtWord nok_00_init_evt[205];
  */
 static EVT_BEGIN(nokonoko_A_init)
     CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG1_01A_PETALBURG_1ST_TIME)
-        CALL(evt_npc_set_position, STRING("me"), -350, 0, 65)
+    IF_INT_GREATER_OR_EQUAL(GSW(1701), 3)
+    CALL(evt_npc_set_position, STRING("me"), -350, 0, 65)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_25_04_BOWSER_ACTION_STAGE)
+    IF_INT_EQUAL(GSW(1713), 15)
         CALL(evt_npc_set_position, STRING("me"), -260, 0, 90)
     END_IF
     RETURN
@@ -134,27 +134,169 @@ static EVT_BEGIN(nokonoko_A_regl)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(nokonoko_A_talk_evt)
+    IF_INT_EQUAL(GSW(1707), 3)
+        SET_VALUE(GSWF(3877), 1)
+        CALL(evt_msg_print, 0, STRING("stg7_nok_01"), 0, 0)
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1701), 9)
+        CALL(evt_msg_print, 0, STRING("stg1_nok_02"), 0, 0)
+        RETURN
+    END_IF
+    SWITCH(GSW(1711))
+        CASE_LESS(8)
+            CALL(evt_msg_print, 0, STRING("stg1_nok_02_01"), 0, 0)
+            RETURN
+        CASE_END
+        CASE_LESS(17)
+            CALL(evt_msg_print, 0, STRING("stg1_nok_03"), 0, 0)
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_LESS(GSW(1708), 18)
+        CALL(evt_msg_print, 0, STRING("stg1_nok_03_1"), 0, 0)
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg7_nok_01_1"), 0, 0)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(nokonoko_B_talk_evt)
+    IF_INT_LESS(GSW(1701), 9)
+        CALL(evt_msg_print, 0, STRING("stg1_nok_04"), 0, 0)
+        RETURN
+    END_IF
+    SWITCH(GSW(1711))
+        CASE_LESS(8)
+            CALL(evt_msg_print, 0, STRING("stg1_nok_04_01"), 0, 0)
+            RETURN
+        CASE_END
+        CASE_LESS(17)
+            CALL(evt_msg_print, 0, STRING("stg1_nok_05"), 0, 0)
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_LESS(GSW(1708), 18)
+        CALL(evt_msg_print, 0, STRING("stg1_nok_05_1"), 0, 0)
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg1_nok_05_1_1"), 0, 0)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(nokonoko_C_talk_evt)
+    IF_INT_LESS(GSW(1701), 9)
+        CALL(evt_msg_print, 0, STRING("stg1_nok_06"), 0, 0)
+        RETURN
+    END_IF
+    SWITCH(GSW(1711))
+        CASE_LESS(8)
+            CALL(evt_msg_print, 0, STRING("stg1_nok_06_01"), 0, 0)
+            RETURN
+        CASE_END
+        CASE_LESS(17)
+            CALL(evt_msg_print, 0, STRING("stg1_nok_07"), 0, 0)
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_LESS(GSW(1708), 18)
+        CALL(evt_msg_print, 0, STRING("stg1_nok_07_1"), 0, 0)
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg1_nok_07_1_1"), 0, 0)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(nokonoko_D_talk_evt)
+    IF_INT_LESS(GSW(1701), 9)
+        CALL(evt_msg_print, 0, STRING("stg1_nok_08"), 0, 0)
+        RETURN
+    END_IF
+    SWITCH(GSW(1711))
+        CASE_LESS(8)
+            CALL(evt_msg_print, 0, STRING("stg1_nok_08_01"), 0, 0)
+            RETURN
+        CASE_END
+        CASE_LESS(17)
+            CALL(evt_msg_print, 0, STRING("stg1_nok_09"), 0, 0)
+            CALL(evt_msg_select, 0, STRING("stg1_nok_09_yesno"))
+            CALL(evt_msg_print, 0, STRING("stg1_nok_09_01"), 0, 0)
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_LESS(GSW(1708), 18)
+        CALL(evt_msg_print, 0, STRING("stg1_nok_09_01_1"), 0, 0)
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg1_nok_09_01_1_1"), 0, 0)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(nokonoko_F_talk_evt)
+    IF_INT_LESS(GSW(1701), 9)
+        CALL(evt_msg_print, 0, STRING("stg1_nok_17"), 0, 0)
+        RETURN
+    END_IF
+    SWITCH(GSW(1711))
+        CASE_LESS(8)
+            CALL(evt_msg_print, 0, STRING("stg1_nok_17_01"), 0, 0)
+            RETURN
+        CASE_END
+        CASE_LESS(17)
+            CALL(evt_msg_print, 0, STRING("stg1_nok_18"), 0, 0)
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_LESS(GSW(1708), 18)
+        CALL(evt_msg_print, 0, STRING("stg1_nok_18_1"), 0, 0)
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg1_nok_18_1_1"), 0, 0)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(init_white_evt)
+    IF_INT_EQUAL(GSW(1713), 15)
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1707), 3)
+        CALL(evt_npc_set_position, STRING("me"), 375, 50, -105)
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(talk_white_evt)
+    IF_INT_LESS(GSW(1701), 9)
+        CALL(evt_msg_print, 0, STRING("stg1_nok_19_01"), 0, 0)
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1711), 7)
+        CALL(evt_msg_print, 0, STRING("stg1_nok_19_02"), 0, 0)
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1713), 11)
+        CALL(evt_msg_print, 0, STRING("stg1_nok_19_03"), 0, 0)
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg1_nok_19_04"), 0, 0)
+    RETURN
+EVT_END()
+
 /**
  * Talk script for Koopa A: his dialogue changes with story progress (before the Gold Fuzzy,
  * before father and son reunite, before Frankly's house, the chapter 7 hint about General White,
  * and after the finale). In chapter 7 he sets GSWF_NOK_GENERAL_WHITE_HINT_HEARD.
  */
 static EVT_BEGIN(nokonoko_A_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG1_06_01_GOLD_FUZZY)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_02"), 0, 0)
-        CASE_LESS(STG1_17_FATHER_SON_REUNITED)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_02_01"), 0, 0)
-        CASE_LESS(STG1_31_FRANKLYS_HOUSE_STG_1)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_03"), 0, 0)
-        CASE_EQUAL(STG7_02_MAYOR_BOB)
-            SET_VALUE(GSWF_NOK_GENERAL_WHITE_HINT_HEARD, 1)
-            CALL(evt_msg_print, 0, STRING("stg7_nok_01"), 0, 0)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_03_1"), 0, 0)
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg7_nok_01_1"), 0, 0)
-    END_SWITCH
+    CALL_CHILD(nokonoko_A_talk_evt)
     RETURN
 EVT_END()
 
@@ -184,18 +326,7 @@ EVT_END()
  * one line per stretch of the story up to the end of chapter 8, and a final line afterwards.
  */
 static EVT_BEGIN(nokonoko_B_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG1_06_01_GOLD_FUZZY)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_04"), 0, 0)
-        CASE_LESS(STG1_17_FATHER_SON_REUNITED)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_04_01"), 0, 0)
-        CASE_LESS(STG1_31_FRANKLYS_HOUSE_STG_1)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_05"), 0, 0)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_05_1"), 0, 0)
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg1_nok_05_1_1"), 0, 0)
-    END_SWITCH
+    CALL_CHILD(nokonoko_B_talk_evt)
     RETURN
 EVT_END()
 
@@ -222,18 +353,7 @@ EVT_END()
 
 /** Talk script for Koopa C: story-progress dependent dialogue, same schedule as Koopa B. */
 static EVT_BEGIN(nokonoko_C_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG1_06_01_GOLD_FUZZY)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_06"), 0, 0)
-        CASE_LESS(STG1_17_FATHER_SON_REUNITED)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_06_01"), 0, 0)
-        CASE_LESS(STG1_31_FRANKLYS_HOUSE_STG_1)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_07"), 0, 0)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_07_1"), 0, 0)
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg1_nok_07_1_1"), 0, 0)
-    END_SWITCH
+    CALL_CHILD(nokonoko_C_talk_evt)
     RETURN
 EVT_END()
 
@@ -242,20 +362,7 @@ EVT_END()
  * Before Frankly's house is reached he asks a yes/no question and then continues with a follow-up line.
  */
 static EVT_BEGIN(nokonoko_D_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG1_06_01_GOLD_FUZZY)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_08"), 0, 0)
-        CASE_LESS(STG1_17_FATHER_SON_REUNITED)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_08_01"), 0, 0)
-        CASE_LESS(STG1_31_FRANKLYS_HOUSE_STG_1)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_09"), 0, 0)
-            CALL(evt_msg_select, 0, STRING("stg1_nok_09_yesno"))
-            CALL(evt_msg_print_add, 0, STRING("stg1_nok_09_01"))
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_09_01_1"), 0, 0)
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg1_nok_09_01_1_1"), 0, 0)
-    END_SWITCH
+    CALL_CHILD(nokonoko_D_talk_evt)
     RETURN
 EVT_END()
 
@@ -282,6 +389,98 @@ static s32 iri_15_item_tbl2[] = {
  * stage.
  */
 EVT_BEGIN(nokonoko_F_talk)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_EQUAL(GSW(1745), 1)
+    IF_INT_EQUAL(GSW(1775), 0)
+    CALL(evt_msg_print, 0, STRING("irai_15_001"), 0, 0)
+    SET_VALUE(GSW(1775), 1)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("irai_15_002"), 0, 0)
+    SET_VALUE(LF(0), 0)
+    CALL(evt_pouch_get_haveitemcnt, LW(0))
+    IF_INT_GREATER(LW(0), 0)
+    CALL(evt_msg_continue)
+    CALL(evt_win_item_select, 0, SELECT_TYPE_ITEM, LW(0), 0)
+    ELSE
+    SET_VALUE(LW(0), -1)
+    SET_VALUE(LF(0), 1)
+    END_IF
+    IF_INT_LESS(GSW(1775), 3)
+    IF_INT_EQUAL(LW(0), 159)
+    CALL(evt_pouch_remove_item, ITEM_HOT_DOG, LW(0))
+    IF_INT_EQUAL(GSW(1775), 1)
+    CALL(evt_msg_print, 0, STRING("irai_15_003"), 0, 0)
+    SET_VALUE(GSW(1775), 2)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("irai_15_004"), 0, 0)
+    SET_VALUE(GSW(1775), 3)
+    END_IF
+    ELSE
+    IF_INT_EQUAL(LF(0), 0)
+    CALL(evt_msg_print, 0, STRING("irai_15_008"), 0, 0)
+    ELSE
+    CALL(evt_msg_print_add, 0, STRING("irai_15_008"))
+    END_IF
+    END_IF
+    ELSE
+    IF_INT_EQUAL(LW(0), 206)
+    CALL(evt_pouch_remove_item, ITEM_MOUSSE_CAKE, LW(0))
+    CALL(evt_msg_print, 0, STRING("irai_15_005"), 0, 0)
+    CALL(evt_item_entry, STRING("df"), ITEM_DRIED_BOUQUET, 0, -1000, 0, ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_item_get_item, STRING("df"))
+    CALL(evt_item_get_item_end_wait, STRING("df"))
+    CALL(evt_msg_print, 0, STRING("irai_15_007"), 0, 0)
+    CALL(evt_sub_save_playtime, GSW_NOK_FOOD_I_WANT_DONE_TIME)
+    SET_VALUE(GSW_TROUBLE_ACCEPTED, TROUBLE_NONE)
+    SET_VALUE(GSW(1745), 2)
+    CALL(evt_msg_print, 0, STRING("sys_request_finish"), 0, 0)
+    ELSE
+    IF_INT_EQUAL(LF(0), 0)
+    CALL(evt_msg_print, 0, STRING("irai_15_009"), 0, 0)
+    ELSE
+    CALL(evt_msg_print_add, 0, STRING("irai_15_009"))
+    END_IF
+    END_IF
+    END_IF
+    END_IF
+    RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1745), 2)
+    CALL(evt_msg_print, 0, STRING("irai_15_010"), 0, 0)
+    CALL(evt_msg_select, 0, STRING("irai_15_010_sel"))
+    IF_INT_EQUAL(LW(0), 0)
+    CALL(evt_msg_print_add, 0, STRING("irai_15_012"))
+    SET_VALUE(LF(0), 0)
+    CALL(evt_pouch_get_haveitemcnt, LW(0))
+    IF_INT_GREATER(LW(0), 0)
+    CALL(evt_msg_continue)
+    CALL(evt_win_item_select, 0, SELECT_TYPE_ITEM, LW(0), 0)
+    ELSE
+    SET_VALUE(LW(0), -1)
+    SET_VALUE(LF(0), 1)
+    END_IF
+    IF_INT_EQUAL(LW(0), 159)
+    CALL(evt_pouch_remove_item, ITEM_HOT_DOG, LW(0))
+    CALL(evt_msg_print, 0, STRING("irai_15_013"), 0, 0)
+    CALL(evt_item_entry, STRING("df"), ITEM_DRIED_BOUQUET, 0, -1000, 0, ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_item_get_item, STRING("df"))
+    CALL(evt_item_get_item_end_wait, STRING("df"))
+    CALL(evt_msg_print, 0, STRING("irai_15_015"), 0, 0)
+    ELSE
+    IF_INT_EQUAL(LF(0), 0)
+    CALL(evt_msg_print, 0, STRING("irai_15_016"), 0, 0)
+    ELSE
+    CALL(evt_msg_print_add, 0, STRING("irai_15_016"))
+    END_IF
+    END_IF
+    ELSE
+    CALL(evt_msg_print_add, 0, STRING("irai_15_016"))
+    END_IF
+    RETURN
+    END_IF
+    CALL_CHILD(nokonoko_F_talk_evt)
+    RETURN
+#else
     IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_THE_FOOD_I_WANT)
         IF_INT_EQUAL(GSWF_TROUBLE_WORK(0), 0)
 
@@ -405,6 +604,7 @@ EVT_BEGIN(nokonoko_F_talk)
             CALL(evt_msg_print, 0, STRING("stg1_nok_18_1_1"), 0, 0)
     END_SWITCH
     RETURN
+#endif
 EVT_END()
 
 /**
@@ -418,12 +618,7 @@ static EVT_BEGIN(init_white)
     IF_BITS_SET(LW(0), GW_FLAG_E3)
         RETURN
     END_IF
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG2_25_04_BOWSER_ACTION_STAGE)
-        CASE_LESS(STG5_59_ROGUEPORT_DOCK)
-            CALL(evt_npc_set_position, STRING("me"), 375, 50, -105)
-        CASE_DEFAULT
-    END_SWITCH
+    CALL_CHILD(init_white_evt)
     RETURN
 EVT_END()
 
@@ -432,16 +627,7 @@ EVT_END()
  * STG1_06_01_GOLD_FUZZY, _02 before STG1_16_HOOKTAIL, _03 before STG2_25_AFTER_THE_BOSS_BATTLE, _04 afterwards).
  */
 static EVT_BEGIN(talk_white)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG1_06_01_GOLD_FUZZY)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_19_01"), 0, 0)
-        CASE_LESS(STG1_16_HOOKTAIL)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_19_02"), 0, 0)
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg1_nok_19_03"), 0, 0)
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg1_nok_19_04"), 0, 0)
-    END_SWITCH
+    CALL_CHILD(talk_white_evt)
     RETURN
 EVT_END()
 
@@ -844,7 +1030,7 @@ EVT_BEGIN(first_time_camera)
     WAIT_MS(100)
     CALL(evt_cam3d_evt_off, 500, EASING_QUADRATIC_OUT)
     CALL(evt_snd_bgmon_f, PSND_FADEIN | PSND_FADEOUT, STRING("BGM_STG1_NOK1"), 2000)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_01A_PETALBURG_1ST_TIME)
+    SET_VALUE(GSW(1701), 3)
 #if VERSION >= VERSION_JP
     CALL(evt_bero_set_mario_bottomless_respawn_pos_to_current_mario_pos)
 #endif
@@ -1249,7 +1435,7 @@ static EVT_BEGIN(nok_00_koopa_evt)
     END_IF
 
     // The story advances and saving is offered.
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_25_05_BOWSER_PETALBURG)
+    SET_VALUE(GSW(1713), 16)
     CALL(evt_fade_entry, FADE_OUT_SPOT_3D, 300, 0, 0, 0)
     CALL(evt_fade_end_wait)
     WAIT_MS(2000)
@@ -1277,30 +1463,30 @@ EVT_END()
  * Show-off Koopa's talk and wander scripts.
  */
 EVT_BEGIN(nok_00_init_evt)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_25_04_BOWSER_ACTION_STAGE)
-        CALL(evt_mario_set_mode, 2)
-        CALL_CHILD(nok_00_koopa_npc_entry)
-        SPAWN_EVENT(nok_00_koopa_evt)
+    IF_INT_EQUAL(GSW(1713), 15)
+    CALL(evt_mario_set_mode, 2)
+    CALL_CHILD(nok_00_koopa_npc_entry)
+    SPAWN_EVENT(nok_00_koopa_evt)
     ELSE
-        SET_VALUE(LW(0), PTR(bero_entry_data))
-        CALL(evt_bero_get_info)
-        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG1_NOK1"))
-        CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG1_NOK1"))
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG1_01A_PETALBURG_1ST_TIME)
-            SPAWN_EVENT(bero_case_entry)
-            SPAWN_EVENT(first_time_camera)
-        ELSE
-            CALL_CHILD(evt_bero_info_run)
-        END_IF
+    SET_VALUE(LW(0), PTR(bero_entry_data))
+    CALL(evt_bero_get_info)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG1_NOK1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG1_NOK1"))
+    IF_INT_LESS(GSW(1701), 3)
+    SPAWN_EVENT(bero_case_entry)
+    SPAWN_EVENT(first_time_camera)
+    ELSE
+    CALL_CHILD(evt_bero_info_run)
+    END_IF
     END_IF
     CALL(evt_npc_setup, PTR(npcEnt))
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG1_00_PETAL_MEADOWS)
-        IF_INT_LESS_OR_EQUAL(GSW_STORY_PROGRESS, STG1_17_FATHER_SON_REUNITED)
-            CALL_CHILD(kizayarou_init)
-        END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1701), 1)
+    IF_INT_LESS_OR_EQUAL(GSW(1711), 8)
+    CALL_CHILD(kizayarou_init)
+    END_IF
     END_IF
     IF_INT_EQUAL(GSWF_NOK_00_VISITED_UNUSED, 0)
-        SET_VALUE(GSWF_NOK_00_VISITED_UNUSED, 1)
+    SET_VALUE(GSWF_NOK_00_VISITED_UNUSED, 1)
     END_IF
     CALL(evt_map_playanim, STRING("S_kawa"), MAP_ANIM_PLAY_LOOP, 0)
     SET_VALUE(LW(0), PTR(&yado_data))
@@ -1309,7 +1495,7 @@ EVT_BEGIN(nok_00_init_evt)
     CALL_CHILD(evt_door_setup)
     SET_VALUE(LW(0), PTR(&ie_data))
     CALL_CHILD(evt_door_setup)
-    IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG2_25_04_BOWSER_ACTION_STAGE)
+    IF_INT_NOT_EQUAL(GSW(1713), 15)
         CALL(evt_mobj_save_blk, STRING("mobj_save"), 155, 60, -60, 0, 0)
     END_IF
     CALL(evt_shop_setup, PTR(obj_list), PTR(goods_list), PTR(&shopper_data), PTR(trade_list))

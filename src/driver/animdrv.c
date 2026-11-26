@@ -7,6 +7,7 @@
 #include <dolphin/os/OSFastCast.h>
 #include "driver/dispdrv.h"
 #include "driver/mapdrv.h"
+#include "driver/lightdrv.h"
 #include "mario/mariost.h"
 #include "memory.h"
 #include "system.h"
@@ -27,7 +28,15 @@
 static void renderProc(s32 shapeId, s32 unused);
 static void materialProc(s32 shapeId, s32 xluStage);
 
+#ifdef AP_MOD
+// AP: 1856 KiB (vanilla 1.5 MiB) for 24 multiplayer ghosts (TTYDAP GhostPeers): 51.6 KiB each (forward, rear and
+// effects poses), on top of the busiest field's own 363 KiB (gor_01) = 1601 KiB, 255 KiB spare. Ghosts keep their
+// poses through battles (a battle's own demand with 24 ghosts: to measure). Paid for by the smaller REL buffer, a
+// larger default heap and its free space (memory.c)
+#define TESTHEAP_SIZE (u32)(1856 * 1024)
+#else
 #define TESTHEAP_SIZE (u32)(1.5 * 1024 * 1024)
+#endif
 
 //.data
 static u8 _vivihimoData[3][0x400] ATTRIBUTE_ALIGN(32) = {
@@ -1219,7 +1228,7 @@ static inline void apmCopyTo(void* dst, void* src, s32 count, s32 size) {
  * the early demos convert the s8 deltas with plain casts (no fast-cast setup) and walk the keyframes and deltas by
  * index; JP and later use fast-cast loads and pointer walks
  */
-void animPoseMain(s32 poseId) {
+void ap_vanilla_animPoseMain(s32 poseId) {
     s32 frame;
     s32 nA;
     s32 nB;
@@ -1812,6 +1821,18 @@ void animPoseMain(s32 poseId) {
     }
 }
 
+/** AP: the mod's hook on animPoseMain (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_animPoseMain)(s32 poseId) = NULL;
+
+/** AP: the mod's hook when it is set (preventAnimPoseMainCrash), else the game's animPoseMain (ap_vanilla_animPoseMain). */
+void animPoseMain(s32 poseId) {
+    if (ap_hook_animPoseMain != NULL) {
+        ap_hook_animPoseMain(poseId);
+        return;
+    }
+    ap_vanilla_animPoseMain(poseId);
+}
+
 // setGXModelMtx, popGXModelMtx and getGXModelMtx: original names and sizes (0x34, 0x24, 0x8) from the JP demo map
 // (UNUSED there: every call is inlined). The map lists setGXModelMtx here, right after animPoseMain, and the other
 // two after the pushGXModelMtx functions; they sit here, ahead of that version block. Inferred: which reads of
@@ -2154,6 +2175,9 @@ static void pushGXModelMtx_JointNode__(AnimPoseNode* node, f32 sx, f32 sy, f32 s
  * (rotation, translation, scale).
  * The local declaration order is load-bearing: it decides the register colouring (see the FAKE note below).
  */
+/** AP: the TPL index of the texture animSetMaterial_Texture bound last (slot 0), for the recolour hook. */
+static u32 ap_anim_tex_id;
+
 static void animSetMaterial_Texture(s32 texCount_, s32* texIdRemap_, AnimPoseTexEntry* pTexEntries_, AnimTexMtx* animEntries, s32 texBindsCapacity, AnimTexBind* texBinds, AnimationTextureFile* texFile) {
     s32 texCount;
     s32* texIdRemap;
@@ -2334,6 +2358,7 @@ static void animSetMaterial_Texture(s32 texCount, s32* texIdRemap, AnimPoseTexEn
         }
         wrapFlags = entry->wrapFlags;
         texId = texBinds[bindId].texId;
+        ap_anim_tex_id = texId; // AP: the texture slot 0 binds (the loop ends on slot 0), for ap_hook_animPoseRecolor
         if (texBinds[bindId].texType != 0) {
             continue;
         }
@@ -2438,6 +2463,9 @@ static void animSetMaterial_Texture(s32 texCount, s32* texIdRemap, AnimPoseTexEn
             rotate = anim->rotate;
             if (scaleS == 1.0f && scaleT == 1.0f && transS == 0.0f && transT == 0.0f && rotate == 0.0f) {
                 GXSetTexCoordGen2((GXTexCoordID)k, GX_TG_MTX2x4, (GXTexGenSrc)(GX_TG_TEX0 + k), GX_IDENTITY, (GXBool)0, GX_PTIDENTITY);
+                if (k == 0) {
+                    ap_tev_texmtx0 = GX_IDENTITY; // AP: for a recolour's region mask
+                }
                 continue;
             }
             PSMTXIdentity(m);
@@ -2453,6 +2481,9 @@ static void animSetMaterial_Texture(s32 texCount, s32* texIdRemap, AnimPoseTexEn
             PSMTXConcat(m, tmp, m);
             texMtx = GX_TEXMTX0 + j[0];
             GXSetTexCoordGen2((GXTexCoordID)k, GX_TG_MTX2x4, (GXTexGenSrc)(GX_TG_TEX0 + k), texMtx, (GXBool)0, GX_PTIDENTITY);
+            if (k == 0) {
+                ap_tev_texmtx0 = texMtx; // AP: for a recolour's region mask
+            }
             GXLoadTexMtxImm(m, texMtx, GX_MTX2x4);
         }
     }
@@ -2493,6 +2524,9 @@ static void animSetMaterial_Texture(s32 texCount, s32* texIdRemap, AnimPoseTexEn
         switch (flags) {
             case 0:
                 GXSetTexCoordGen2((GXTexCoordID) i[0], GX_TG_MTX2x4, (GXTexGenSrc) (GX_TG_TEX0 + i[0]), GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+                if (i[0] == 0) {
+                    ap_tev_texmtx0 = GX_IDENTITY; // AP: for a recolour's region mask
+                }
                 continue;
             case 1:
                 m = rot;
@@ -2530,6 +2564,9 @@ static void animSetMaterial_Texture(s32 texCount, s32* texIdRemap, AnimPoseTexEn
         j = (u32)i[0] * 3; // FAKE: unsigned multiply (i >= 0, same value) shifts loop-2 colouring toward target
         texMtx = GX_TEXMTX0 + j;
         GXSetTexCoordGen2((GXTexCoordID) i[0], GX_TG_MTX2x4, (GXTexGenSrc) (GX_TG_TEX0 + i[0]), texMtx, GX_FALSE, GX_PTIDENTITY);
+        if (i[0] == 0) {
+            ap_tev_texmtx0 = texMtx; // AP: for a recolour's region mask
+        }
         GXLoadTexMtxImm(m, texMtx, GX_MTX2x4);
     }
 #endif
@@ -2595,6 +2632,14 @@ static s32 tbl[4] = { GX_CULL_BACK, GX_CULL_FRONT, GX_CULL_ALL, GX_CULL_NONE }; 
  * the matrices (JP and later), lighting, cull mode, alpha test and blending, the tint colours and textures,
  * including substituted paper textures.
  */
+/**
+ * AP: the mod's recolour for pose poseId's model draw of texture texId (the TPL index its first texture slot binds:
+ * so a model's mouth, say, can be left as drawn) of model data (fileName and textureName say which model), NULL
+ * for none (mapdrv.c ap_tev_recolor; TTYDAP GhostPeers: ghost
+ * emblems and Mario's own colours on Mario's model). Set by the mod; NULL before.
+ */
+const ApTevRecolor* (*ap_hook_animPoseRecolor)(s32 poseId, s32 texId, const AnimationPoseData* data) = NULL;
+
 static void materialProc(s32 shapeId, s32 xluStage) {
     AnimationPoseData* cd;
     int i;
@@ -2644,7 +2689,10 @@ static void materialProc(s32 shapeId, s32 xluStage) {
                     if (camGetCurPtr() == camera) {
                         mapSetMaterialFog();
                     }
+                    // AP: the mod's recolour of this pose (multiplayer ghost emblems), if it has one
+                    ap_tev_recolor = ap_hook_animPoseRecolor ? ap_hook_animPoseRecolor(wp->curPose - wp->poses, ap_anim_tex_id, wp->curPoseData) : NULL;
                     mapSetMaterialTev(texCount, draw->drawMode, wp->curPose->materialFlag, *getGXModelMtx());
+                    ap_tev_recolor = NULL;
                 }
                 pose = wp->curPose;
                 if (pose->typeFlags != 0) {
@@ -2700,6 +2748,38 @@ static void materialProc(s32 shapeId, s32 xluStage) {
  * Draws shape shapeId of the current pose: points GX at the pose's evaluated vertex positions and normals
  * and the file's colours and texture coordinates, then sends its polygons.
  */
+#ifdef AP_MOD
+/**
+ * AP: the light setup of the model draw in progress (renderProc). mapSetMaterialLight's result depends only on its
+ * flags, the model's position, the camera and the room's lights, which are the same for every part of one draw, and
+ * nothing between two parts changes the light or channel state, so a part with the same flags and position keeps
+ * the previous part's (the nearest-light search and the light loads were ~1.6 us a part: 36 us a Mario-sized model).
+ * The position is the current node's (each part's differs), but lightGetNearObj only reads it with more than 8
+ * lights enabled (it sorts them by distance); with 8 or fewer it returns them all in order, so the position doesn't
+ * matter (ap_light_cache_any_pos, taken once a draw).
+ * Valid within one draw only: _animPoseDrawMtx and the paper overlay path reset it. Not kept for a model whose
+ * material selects a map TEV callback: those may set the channels (end_00's silhouettes, envSetYami).
+ */
+/**
+ * AP: the colour-stage setup (mapSetMaterialTev) of the model draw in progress (renderProc). Consecutive parts of one
+ * model mostly repeat it exactly (90% of parts with 24 ghosts drawn), and nothing between two parts changes the TEV
+ * configuration (the light, texture, blend and fog setup run for every part: the last stage's constant colour,
+ * textures and texture coordinates stay each part's own), so a part with the same inputs keeps the previous part's.
+ * The inputs: texture count, draw mode, material flags, the recolour (by contents: the half-image recolour reuses
+ * one buffer) and texcoord 0's matrix (a recolour's region mask reads it). Not kept, so set every part, for
+ * the setups that read the part's node matrix or keep state (character / projected / depth shadows, projected
+ * textures, the queen's scrolling draw mode 9, map TEV callbacks), nor for paper overlays (their path reprograms
+ * the stages after this). Valid within one draw only: reset with the light cache.
+ */
+static BOOL ap_tev_cache_valid;
+static s32 ap_tev_cache_key[4];
+static ApTevRecolor ap_tev_cache_recolor;
+static BOOL ap_light_cache_valid;
+static BOOL ap_light_cache_any_pos;
+static s32 ap_light_cache_flags;
+static Vec ap_light_cache_pos;
+#endif
+
 static void renderProc(s32 shapeId, s32 unused) {
     AnimationPoseData* cd;
     s32 texIndex;
@@ -2799,18 +2879,78 @@ static void renderProc(s32 shapeId, s32 unused) {
                     lightPos = (Vec){ 0.0f, 0.0f, 0.0f };
                     MTXMultVec(*getGXModelMtx(), &lightPos, &lightPos);
                     lightPos2 = lightPos;
+#ifdef AP_MOD
+                    { extern u32 ap_prof[128]; OSTick ap_t0 = OSGetTick(), ap_t1; // AP PROF
+#endif
+#ifdef AP_MOD
+                    if (!ap_light_cache_valid || ap_light_cache_flags != wp->curPose->materialLightFlag
+                        || (!ap_light_cache_any_pos && (ap_light_cache_pos.x != lightPos2.x
+                                                        || ap_light_cache_pos.y != lightPos2.y
+                                                        || ap_light_cache_pos.z != lightPos2.z))) {
+                        mapSetMaterialLight(wp->curPose->materialLightFlag, lightPos2);
+                        ap_light_cache_valid = !(wp->curPose->materialFlag & MAP_OBJ_TEV_CALLBACK_MASK);
+                        ap_light_cache_flags = wp->curPose->materialLightFlag;
+                        ap_light_cache_pos = lightPos2;
+                    }
+#else
                     mapSetMaterialLight(wp->curPose->materialLightFlag, lightPos2);
+#endif
+#ifdef AP_MOD
+                    ap_t1 = OSGetTick(); ap_prof[58] += ap_t1 - ap_t0; ap_t0 = ap_t1;
+#endif
                     animSetMaterial_Texture(draw->texCount, draw->texDataIds, wp->curPoseData->texData,
                                             wp->curPose->texAnimEntries, wp->curPoseData->texBindCount,
                                             wp->curPoseData->texBinds,
                                             &wp->textures[wp->files[wp->curPose->fileId].textureId]);
+#ifdef AP_MOD
+                    ap_t1 = OSGetTick(); ap_prof[59] += ap_t1 - ap_t0; ap_t0 = ap_t1;
+#endif
                     mapSetMaterialLastStageBlend(wp->curPose->materialFlag, wp->curPose->materialColor,
                                                  wp->curPose->materialColor2);
                     camera = camGetPtr(CAMERA_3D);
                     if (camGetCurPtr() == camera) {
                         mapSetMaterialFog();
                     }
+#ifdef AP_MOD
+                    ap_t1 = OSGetTick(); ap_prof[61] += ap_t1 - ap_t0; ap_t0 = ap_t1;
+#endif
+                    // AP: the mod's recolour of this pose (multiplayer ghost emblems), if it has one
+                    ap_tev_recolor = ap_hook_animPoseRecolor ? ap_hook_animPoseRecolor(wp->curPose - wp->poses, ap_anim_tex_id, wp->curPoseData) : NULL;
+#ifdef AP_MOD
+                    {
+                        s32 key[4];
+                        s32 mf = wp->curPose->materialFlag;
+                        BOOL keep = !(mf & (MAP_OBJ_FLAG_CHAR_SHADOW | MAP_OBJ_FLAG_PROJ_TEX | MAP_OBJ_FLAG_DEPTH_SHADOW
+                                            | MAP_OBJ_FLAG_PROJ_SHADOW | MAP_OBJ_FLAG_DEPTH_SHADOW_2
+                                            | MAP_OBJ_TEV_CALLBACK_MASK))
+                                    && draw->drawMode != 9 && wp->curPose->typeFlags == 0;
+                        key[0] = texCount;
+                        key[1] = draw->drawMode;
+                        key[2] = mf;
+                        key[3] = (s32)ap_tev_texmtx0;
+                        if (!keep || !ap_tev_cache_valid || memcmp(key, ap_tev_cache_key, sizeof(key)) != 0
+                            || (ap_tev_recolor == NULL) != (ap_tev_cache_recolor.count == 0xFF)
+                            || (ap_tev_recolor != NULL
+                                && memcmp(ap_tev_recolor, &ap_tev_cache_recolor, sizeof(ApTevRecolor)) != 0)) {
+                            mapSetMaterialTev(texCount, draw->drawMode, mf, *getGXModelMtx());
+                            ap_tev_cache_valid = keep;
+                            memcpy(ap_tev_cache_key, key, sizeof(key));
+                            if (ap_tev_recolor != NULL) {
+                                ap_tev_cache_recolor = *ap_tev_recolor;
+                            } else {
+                                ap_tev_cache_recolor.count = 0xFF; // none
+                            }
+                        } else {
+                            ap_prof[44]++; // AP PROF: a part that kept the previous part's colour stages
+                        }
+                    }
+#else
                     mapSetMaterialTev(texCount, draw->drawMode, wp->curPose->materialFlag, *getGXModelMtx());
+#endif
+                    ap_tev_recolor = NULL;
+#ifdef AP_MOD
+                    ap_prof[60] += OSGetTick() - ap_t0; ap_prof[62]++; }
+#endif
                 }
                 pose = wp->curPose;
                 if (pose->typeFlags != 0) {
@@ -2898,6 +3038,9 @@ static void renderProc(s32 shapeId, s32 unused) {
                 GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
                 GXSetArray(GX_VA_CLR0, clr0VtxPtr, sizeof(GXColor));
 
+#ifdef AP_MOD
+                { extern u32 ap_prof[128]; OSTick ap_tv = OSGetTick(); // AP PROF: the vertex loops
+#endif
                 if (tc2 == 1) { // one texture: its coordinates come from texIds[0]
                     GXSetVtxDesc(GX_VA_TEX0, GX_INDEX16);
                     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
@@ -2953,6 +3096,9 @@ static void renderProc(s32 shapeId, s32 unused) {
                         }
                     }
                 }
+#ifdef AP_MOD
+                ap_prof[47] += OSGetTick() - ap_tv; }
+#endif
             }
         }
     }
@@ -3048,7 +3194,13 @@ static void dispProc(s32 parentId, s32 groupId, s32 xluStage, s32 nextKeyframe, 
 #endif
                     break;
             }
+#ifdef AP_MOD
+            { extern u32 ap_prof[128]; OSTick ap_t0 = OSGetTick(); // AP PROF
             materialProc(group->shapeId, xluStage);
+            ap_prof[50] += OSGetTick() - ap_t0; ap_prof[51]++; }
+#else
+            materialProc(group->shapeId, xluStage);
+#endif
             vivihimo(*m, mat, speed[0], speed[1], offA, offB);
             wp->curPose->flags &= ~ANIM_POSE_FLAG_VIVIAN;
             for (i = 0; i < 3; i++) {
@@ -3060,7 +3212,13 @@ static void dispProc(s32 parentId, s32 groupId, s32 xluStage, s32 nextKeyframe, 
             if (pose->dispCallback) {
                 pose->dispCallback(pose->dispUserDataCallback, groupId, getGXModelMtx());
             }
+#ifdef AP_MOD
+            { extern u32 ap_prof[128]; OSTick ap_t0 = OSGetTick(); // AP PROF
             renderProc(group->shapeId, xluStage);
+            ap_prof[52] += OSGetTick() - ap_t0; ap_prof[53]++; }
+#else
+            renderProc(group->shapeId, xluStage);
+#endif
             dispProc(groupId, group->childGroupId, xluStage, nextKeyframe, blend);
         }
         popGXModelMtx();
@@ -3085,7 +3243,7 @@ void animPoseMainSub(AnimationPose* pose);
  * applies the event colour and GX callback, turns a paper-turning pose smoothly to face the camera (from behind
  * when seen from the back), scales it, evaluates the animation if needed and draws its group tree.
  */
-void _animPoseDrawMtx(AnimationPose* pose, Mtx matrix, s32 xluMode, f32 rotY, f32 scale) {
+void ap_vanilla__animPoseDrawMtx(AnimationPose* pose, Mtx matrix, s32 xluMode, f32 rotY, f32 scale) {
     Mtx result;
     Mtx tmp2;
     Mtx tmp1;
@@ -3173,12 +3331,25 @@ void _animPoseDrawMtx(AnimationPose* pose, Mtx matrix, s32 xluMode, f32 rotY, f3
         matrix = result;
     }
     if (pose->lastFrameZero == -1) {
+#ifdef AP_MOD
+        extern u32 ap_prof[128]; // AP PROF
+        OSTick ap_t0 = OSGetTick();
         animPoseMainSub(pose);
+        ap_prof[54] += OSGetTick() - ap_t0;
+        ap_prof[55]++;
+#else
+        animPoseMainSub(pose);
+#endif
     }
     setGXModelMtx(matrix);
     wp->curPose = pose;
     wp->curAnimData = anim;
     wp->curPoseData = data;
+#ifdef AP_MOD
+    {
+        extern u32 ap_prof[128]; // AP PROF
+        OSTick ap_t1 = OSGetTick();
+#endif
     if (wp->mbUseFloatScratch != 0) {
         DCFlushRange(wp->vtxArrayPos, animPoseGetBaseData(pose)->bufferPosNum * sizeof(Vec));
         DCFlushRange(wp->vtxArrayNrm, animPoseGetBaseData(pose)->bufferNrmNum * sizeof(Vec));
@@ -3186,8 +3357,37 @@ void _animPoseDrawMtx(AnimationPose* pose, Mtx matrix, s32 xluMode, f32 rotY, f3
         DCFlushRange(pose->vtxArrayPos, animPoseGetBaseData(pose)->bufferPosNum * sizeof(Vec));
         DCFlushRange(pose->vtxArrayNrm, animPoseGetBaseData(pose)->bufferNrmNum * sizeof(Vec));
     }
+#ifdef AP_MOD
+        ap_prof[56] += OSGetTick() - ap_t1;
+    }
+#endif
     GXInvalidateVtxCache();
+#ifdef AP_MOD
+    ap_light_cache_valid = FALSE; // AP: a new model draw sets its lights (renderProc)
+    ap_tev_cache_valid = FALSE; // AP: and its colour stages
+    ap_light_cache_any_pos = lightGetEntryNum() <= 8;
+#endif
     dispProc(-1, data->groupCount - 1, keyframeIdx, nextKeyframeIdx, keyframeBlend);
+}
+
+/** AP: the mod's hook on _animPoseDrawMtx (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook__animPoseDrawMtx)(AnimationPose* pose, Mtx matrix, s32 xluMode, f32 rotY, f32 scale) = NULL;
+
+/** AP: the mod's hook when it is set (animPoseDrawMtxHook), else the game's _animPoseDrawMtx (ap_vanilla__animPoseDrawMtx). */
+void _animPoseDrawMtx(AnimationPose* pose, Mtx matrix, s32 xluMode, f32 rotY, f32 scale) {
+#ifdef AP_MOD
+    extern u32 ap_prof[128]; // AP PROF
+    OSTick ap_t0 = OSGetTick();
+#endif
+    if (ap_hook__animPoseDrawMtx != NULL) {
+        ap_hook__animPoseDrawMtx(pose, matrix, xluMode, rotY, scale);
+    } else {
+        ap_vanilla__animPoseDrawMtx(pose, matrix, xluMode, rotY, scale);
+    }
+#ifdef AP_MOD
+    ap_prof[48] += OSGetTick() - ap_t0;
+    ap_prof[49]++;
+#endif
 }
 
 /** Stores the three paper texture matrices for the next draw (NULL for none). */
@@ -3236,7 +3436,7 @@ void animClearCommonBuf(void) {
  * A pose with a paper overlay is drawn as that overlay,
  * textured with the pose's own image rendered offscreen and stretched to the overlay's shape.
  */
-void animPoseDrawMtx(s32 poseId, Mtx matrix, s32 xluMode, f32 rotY, f32 scale) {
+void ap_vanilla_animPoseDrawMtx(s32 poseId, Mtx matrix, s32 xluMode, f32 rotY, f32 scale) {
     Mtx m1;
     static Mtx mtx;
     Mtx m2;
@@ -3327,6 +3527,18 @@ void animPoseDrawMtx(s32 poseId, Mtx matrix, s32 xluMode, f32 rotY, f32 scale) {
     }
 }
 
+/** AP: the mod's hook on animPoseDrawMtx (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_animPoseDrawMtx)(s32 poseId, Mtx matrix, s32 xluMode, f32 rotY, f32 scale) = NULL;
+
+/** AP: the mod's hook when it is set (DrawHook), else the game's animPoseDrawMtx (ap_vanilla_animPoseDrawMtx). */
+void animPoseDrawMtx(s32 poseId, Mtx matrix, s32 xluMode, f32 rotY, f32 scale) {
+    if (ap_hook_animPoseDrawMtx != NULL) {
+        ap_hook_animPoseDrawMtx(poseId, matrix, xluMode, rotY, scale);
+        return;
+    }
+    ap_vanilla_animPoseDrawMtx(poseId, matrix, xluMode, rotY, scale);
+}
+
 u32 anim_ext_tex_size;
 
 /** Sets the textures (and their data) the next paper overlay draw substitutes, and the paper texture mode. */
@@ -3399,7 +3611,7 @@ void animPaperPoseRelease(s32 poseId) {
  * Releases every pose of type type (0 field, 1 battle, 2 shared), e.g. when leaving a map or a battle;
  * releasing the battle poses also leaves battle mode. Then reallocates the vertex buffers of the rest.
  */
-void animPoseAutoRelease(s32 type) {
+void ap_vanilla_animPoseAutoRelease(s32 type) {
     int i;
     AnimationPose* pose;
 
@@ -3413,6 +3625,18 @@ void animPoseAutoRelease(s32 type) {
         wp->inBattle = FALSE;
     }
     animPoseRefresh();
+}
+
+/** AP: the mod's hook on animPoseAutoRelease (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_animPoseAutoRelease)(s32 type) = NULL;
+
+/** AP: the mod's hook when it is set (animPoseAutoReleaseHook), else the game's animPoseAutoRelease (ap_vanilla_animPoseAutoRelease). */
+void animPoseAutoRelease(s32 type) {
+    if (ap_hook_animPoseAutoRelease != NULL) {
+        ap_hook_animPoseAutoRelease(type);
+        return;
+    }
+    ap_vanilla_animPoseAutoRelease(type);
 }
 
 /** Offscreen draw callback: renders every pose that has a paper overlay into its own texture. */
@@ -3813,6 +4037,9 @@ BOOL animPoseTestOPA(s32 poseId) {
 
 /** Tells whether pose poseId's animation file has translucent parts (ANIM_DATA_STAGE_XLU). */
 BOOL animPoseTestXLU(s32 poseId) {
+    if (poseId < 0) { // AP: no pose
+        return FALSE;
+    }
     return (animPoseGetAnimBaseDataPtr(poseId)->flags >> 3) & 1;
 }
 
@@ -4084,6 +4311,11 @@ void animPoseDrawShape(s32 poseId, s32 shapeId) {
     if (pose->lastFrameZero == -1) {
         animPoseMainSub(pose);
     }
+#ifdef AP_MOD
+    ap_light_cache_valid = FALSE; // AP: this draw sets its own lights (renderProc)
+    ap_tev_cache_valid = FALSE; // AP: and its colour stages
+    ap_light_cache_any_pos = lightGetEntryNum() <= 8;
+#endif
     renderProc(shapeId, pose->keyframeIdx);
 
     wp->curPose = curPose;

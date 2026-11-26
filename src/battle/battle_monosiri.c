@@ -6,6 +6,8 @@
 #include "battle/battle_unit.h"
 #include "driver/swdrv.h"
 #include "battle/battle.h"
+#include "ap/ap.h"
+#include "ap/mod.h"
 
 //.sdata
 #if VERSION >= VERSION_JP
@@ -361,7 +363,7 @@ BOOL battleCheckUnitMonosiriFlag(BattleUnit* unit) {
     BattleWork* wp = _battleWorkPointer;
     BattleUnitType kind = unit->currentKind;
     s32 flag;
-    if (wp->badgeEquippedFlags & BATTLE_BADGE_PEEKABOO) {
+    if (AP_SETTINGS->peekaboo || (wp->badgeEquippedFlags & BATTLE_BADGE_PEEKABOO)) { // AP: the peekaboo setting
         return TRUE;
     }
     flag = swGet(kind + GSWF_TATTLE_BASE);
@@ -385,6 +387,8 @@ void battleSetUnitMonosiriFlag(BattleUnitType kind) {
     BattleWork* wp = _battleWorkPointer;
     BattleUnitType* group;
     s32 i, j, k;
+
+    ap_monosiriItemCheck(kind); // AP: tattlesanity's item for this tattle (TTYDAP AP/main.cpp)
 
     for (i = 0; ; i++) {
         group = battle_monosiri_same_tbl[i];

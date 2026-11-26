@@ -94,7 +94,7 @@ static NpcSetupInfo npc_data[2];
 static const char* access_tbl[5];
 static EvtWord evt_access[14];
 static EvtWord evt_access_entry[23];
-static EvtWord rsh_00_init_evt[194];
+static EvtWord rsh_00_init_evt[47];
 EvtWord rsh_00_a_init_evt[51];
 EvtWord rsh_00_b_init_evt[11];
 static const char* window_tbl[5];
@@ -549,7 +549,7 @@ static EVT_BEGIN(evt_moamoa)
     END_INLINE_EVENT
     CALL(evt_moamoa_set_seq_all, 1)
     WAIT_MS(500)
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_46_ENGINEER)
+    SET_VALUE(GSW(1706), 33)
     LOOP(3)
         CALL(evt_cam3d_evt_set, -2, 86, 230, 126, 38, -13, 350, EASING_SINE_IN_OUT)
         WAIT_MS(350)
@@ -604,8 +604,8 @@ EVT_END()
  * registers the two Smorg NPC models and the sprite effect, and shows all Smorgs at their window spots.
  */
 EVT_BEGIN(evt_rsh_moamoa_on_window)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_46_ENGINEER, STG6_47_ESCAPING_THE_SMORGS)
+    SWITCH(GSW(1706))
+    CASE_BETWEEN(33, 35)
             CALL(evt_snd_sfxon, STRING("SFX_STG6_MOAMOA_VOICE2"), LW(10))
             CALL(evt_snd_sfx_vol, LW(10), 88)
             CALL(evt_npc_entry, STRING("moa_a"), STRING("c_n_moa_a")) // hidden Smorg model A for the window swarm sprites
@@ -694,8 +694,8 @@ static BeroEntry bero_data_c[] = {
  */
 static EVT_BEGIN(evt_handle)
     LOOP(0)
-        IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG6_46_ENGINEER)
-            IF_INT_LESS(GSW_STORY_PROGRESS, STG6_49_POSHLEY_HEIGHTS)
+        IF_INT_GREATER_OR_EQUAL(GSW(1706), 33)
+        IF_INT_LESS(GSW(1706), 38)
                 BREAK_LOOP
             END_IF
         END_IF
@@ -753,63 +753,61 @@ static EVT_BEGIN(regu_unten)
     LOOP(0)
 
         // The driver stays still during the stages when the train is stopped or he is busy.
-        IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG6_27_RIVERSIDE_STATION)
-            IF_INT_LESS(GSW_STORY_PROGRESS, STG6_43_CONDUCTOR_APPEARS)
-                RETURN
-            END_IF
+        IF_INT_GREATER_OR_EQUAL(GSW(1706), 29)
+        IF_INT_LESS(GSW(1706), 30)
+        RETURN
         END_IF
-        IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG6_46_ENGINEER)
-            IF_INT_LESS(GSW_STORY_PROGRESS, STG6_54_WELCOME_BACK)
-                RETURN
-            END_IF
         END_IF
-        IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG6_57_A_MAIL_FROM_PEACH)
-            IF_INT_EQUAL(GSWF_HOM_TRAIN_STOPPED_AT_RIVERSIDE, 1)
-                RETURN
-            END_IF
-            IF_INT_EQUAL(GSWF_HOM_TRAIN_AT_ROGUEPORT, 1)
-                RETURN
-            END_IF
-            IF_INT_EQUAL(GSWF_HOM_TRAIN_AT_POSHLEY, 1)
-                RETURN
-            END_IF
+        IF_INT_GREATER_OR_EQUAL(GSW(1706), 33)
+        IF_INT_LESS(GSW(1706), 43)
+        RETURN
+        END_IF
+        END_IF
+        IF_INT_GREATER_OR_EQUAL(GSW(1706), 50)
+        IF_INT_EQUAL(GSWF_HOM_TRAIN_STOPPED_AT_RIVERSIDE, 1)
+        RETURN
+        END_IF
+        IF_INT_EQUAL(GSWF_HOM_TRAIN_AT_ROGUEPORT, 1)
+        RETURN
+        END_IF
+        IF_INT_EQUAL(GSWF_HOM_TRAIN_AT_POSHLEY, 1)
+        RETURN
+        END_IF
         END_IF
         CALL(evt_sub_random, 300, LW(10))
         SWITCH(LW(10))
-            CASE_LESS(100)
-
-                // Otherwise he moves a handle to a random setting so he seems to steer.
-                IF_INT_LESS(GSW_STORY_PROGRESS, STG6_45_DAY_3_STARTS)
-                END_IF
-                SET_VALUE(LW(2), LW(3))
-                CALL(evt_sub_random, 135, LW(10))
-                SUBTRACT(LW(10), 45)
-                SET_VALUE(LW(3), LW(10))
-                CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, LW(2), LW(3), 1000)
-                LABEL(0)
-                CALL(evt_sub_intpl_msec_get_value)
-                CALL(evt_mapobj_rotate, 1, STRING("handoru_1"), 0, LW(0), 0)
-                WAIT_FRAMES(1)
-                IF_INT_EQUAL(LW(1), 1)
-                    GOTO(0)
-                END_IF
-            CASE_LESS(200)
-                IF_INT_LESS(GSW_STORY_PROGRESS, STG6_45_DAY_3_STARTS)
-                END_IF
-                SET_VALUE(LW(4), LW(5))
-                CALL(evt_sub_random, 40, LW(10))
-                MULTIPLY(LW(10), -1)
-                SET_VALUE(LW(5), LW(10))
-                CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, LW(4), LW(5), 500)
-                LABEL(1)
-                CALL(evt_sub_intpl_msec_get_value)
-                CALL(evt_mapobj_trans, 1, STRING("handoru_3"), LW(0), 0, 0)
-                WAIT_FRAMES(1)
-                IF_INT_EQUAL(LW(1), 1)
-                    GOTO(1)
-                END_IF
-            CASE_DEFAULT
-                IF_INT_LESS(GSW_STORY_PROGRESS, STG6_45_DAY_3_STARTS)
+        CASE_LESS(100)
+        IF_INT_LESS(GSW(1706), 32)
+        END_IF
+        SET_VALUE(LW(2), LW(3))
+        CALL(evt_sub_random, 135, LW(10))
+        SUBTRACT(LW(10), 45)
+        SET_VALUE(LW(3), LW(10))
+        CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, LW(2), LW(3), 1000)
+        LABEL(0)
+        CALL(evt_sub_intpl_msec_get_value)
+        CALL(evt_mapobj_rotate, 1, STRING("handoru_1"), 0, LW(0), 0)
+        WAIT_FRAMES(1)
+        IF_INT_EQUAL(LW(1), 1)
+        GOTO(0)
+        END_IF
+        CASE_LESS(200)
+        IF_INT_LESS(GSW(1706), 32)
+        END_IF
+        SET_VALUE(LW(4), LW(5))
+        CALL(evt_sub_random, 40, LW(10))
+        MULTIPLY(LW(10), -1)
+        SET_VALUE(LW(5), LW(10))
+        CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, LW(4), LW(5), 500)
+        LABEL(1)
+        CALL(evt_sub_intpl_msec_get_value)
+        CALL(evt_mapobj_trans, 1, STRING("handoru_3"), LW(0), 0, 0)
+        WAIT_FRAMES(1)
+        IF_INT_EQUAL(LW(1), 1)
+        GOTO(1)
+        END_IF
+        CASE_DEFAULT
+        IF_INT_LESS(GSW(1706), 32)
                 END_IF
                 SET_VALUE(LW(6), LW(7))
                 CALL(evt_sub_random, 135, LW(10))
@@ -837,8 +835,8 @@ EVT_END()
  * STG6_47_ESCAPING_THE_SMORGS) turns off his automatic movement and talk-pose animations and puts him in the B_2 panic pose.
  */
 static EVT_BEGIN(init_unten)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_46_ENGINEER, STG6_47_ESCAPING_THE_SMORGS)
+    SWITCH(GSW(1706))
+    CASE_BETWEEN(33, 35)
             CALL(evt_npc_flag_onoff, 0, STRING("me"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
             CALL(evt_npc_set_anim, STRING("me"), STRING("B_2"))
     END_SWITCH
@@ -853,6 +851,59 @@ EVT_END()
  * the Smorg scene (evt_moamoa) before STG6_46_ENGINEER, and after the story a line for where the train is.
  */
 static EVT_BEGIN(talk_unten)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SWITCH(GSW(1706))
+    CASE_LESS(8)
+    IF_INT_EQUAL(LSWF_RSH_00_ENGINEER_TALK_TOGGLE, 0)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_00"), 0, 0)
+    SET_VALUE(LSWF_RSH_00_ENGINEER_TALK_TOGGLE, 1)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_01"), 0, 0)
+    SET_VALUE(LSWF_RSH_00_ENGINEER_TALK_TOGGLE, 0)
+    END_IF
+    CASE_LESS(11)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_01_01"), 0, 0)
+    CASE_LESS(13)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_108"), 0, STRING("me"))
+    CALL(evt_npc_set_anim, STRING("me"), STRING("A_1"))
+    WAIT_MS(500)
+    CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG6_DRIVER_SIGN1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_npc_set_anim, STRING("me"), STRING("A_2"))
+    WAIT_MS(2000)
+    CALL(evt_npc_set_anim, STRING("me"), STRING("A_3"))
+    WAIT_MS(500)
+    CALL(evt_item_entry, STRING("sign"), ITEM_AUTOGRAPH, 0, 0, 0, ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_item_get_item, STRING("sign"))
+    CALL(evt_item_get_item_end_wait, STRING("sign"))
+    CALL(evt_npc_set_anim, STRING("me"), STRING("T_1"))
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_110"), 0, STRING("me"))
+    SET_VALUE(GSW(1706), 13)
+    CASE_LESS(14)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_01_01"), 0, 0)
+    CASE_LESS(21)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_01_02"), 0, 0)
+    CASE_LESS(23)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_147_01"), 0, 0)
+    CASE_LESS(29)
+    IF_INT_EQUAL(LSWF_RSH_00_ENGINEER_DAY2_TALKED, 0)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_152"), 0, 0)
+    SET_VALUE(LSWF_RSH_00_ENGINEER_DAY2_TALKED, 1)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_153"), 0, 0)
+    END_IF
+    CASE_LESS(30)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_209"), 0, 0)
+    CASE_LESS(31)
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_217"), 0, 0)
+    CASE_LESS(33)
+    CALL_CHILD(evt_moamoa)
+    CASE_LESS(36)
+    CALL(evt_npc_set_anim, STRING("me"), STRING("T_2"))
+    CALL(evt_msg_print, 0, STRING("stg6_rsh_235"), 0, 0)
+    CALL(evt_npc_set_anim, STRING("me"), STRING("B_2"))
+    CASE_LESS(50)
+#else
     SWITCH(GSW_STORY_PROGRESS)
         CASE_LESS(STG6_06_PENNINGTONS_ASSISTANT)
             IF_INT_EQUAL(LSWF_RSH_00_ENGINEER_TALK_TOGGLE, 0)
@@ -925,6 +976,7 @@ static EVT_BEGIN(talk_unten)
             CALL(evt_msg_print, 0, STRING("stg6_rsh_235"), 0, 0)
             CALL(evt_npc_set_anim, STRING("me"), STRING("B_2"))
         CASE_LESS(STG6_57_A_MAIL_FROM_PEACH)
+#endif
             CALL(evt_msg_print, 0, STRING("stg6_rsh_253"), 0, 0)
         CASE_DEFAULT
 
@@ -1003,6 +1055,76 @@ static EVT_BEGIN(evt_access_entry)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(rsh_00_init_evt_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1720), 1)
+        IF_INT_LESS(GSW(1720), 9)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 37)
+        RETURN
+    END_IF
+    CALL(evt_map_playanim, STRING("yure"), 1, 0)
+    CALL(evt_map_playanim, STRING("hai_sora"), 1, 0)
+    CALL(evt_map_playanim, STRING("hai_yama"), 1, 0)
+    CALL(evt_map_playanim, STRING("hai_iwayama"), 1, 0)
+    CALL(evt_map_playanim, STRING("hai_saboten"), 1, 0)
+    CALL(evt_map_playanim, STRING("hai_hosi"), 1, 0)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(rsh_00_init_evt_music)
+    IF_INT_GREATER_OR_EQUAL(GSW(1720), 1)
+        IF_INT_LESS(GSW(1720), 9)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_HOM1"))
+            CALL(evt_snd_envoff, 512)
+            CALL(evt_snd_bgmoff, 26624)
+            RETURN
+        END_IF
+    END_IF
+    SWITCH(GSW(1706))
+        CASE_BETWEEN(4, 6)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_HOM1"))
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(24, 29)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_POWAN1"))
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(31, 32)
+            CALL(evt_snd_bgmoff, 512)
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(33, 35)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_DANGER4"))
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(38, 48)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_PIK1"))
+            CALL(evt_snd_envoff, 512)
+            CALL(evt_snd_bgmoff, 26624)
+        CASE_END
+        CASE_DEFAULT
+            CALL(evt_sub_get_mapname, LW(0))
+            IF_STR_EQUAL(LW(0), STRING("rsh_00_a"))
+                CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_RSH1"))
+                CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_4"))
+            END_IF
+            IF_STR_EQUAL(LW(0), STRING("rsh_00_b"))
+                CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_RSH3"))
+                CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_4"))
+            END_IF
+            IF_STR_EQUAL(LW(0), STRING("rsh_00_c"))
+                CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_RSH2"))
+                CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_4"))
+            END_IF
+        CASE_END
+    END_SWITCH
+    RETURN
+EVT_END()
+
 /**
  * Shared map init for the three variants of the driver's cab:
  * starts the window and scenery animations unless the train is stopped at a station, registers the driver,
@@ -1010,63 +1132,18 @@ EVT_END()
  * and starts the music and ambience for the current story stage.
  */
 static EVT_BEGIN(rsh_00_init_evt)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_27_RIVERSIDE_STATION, STG6_42_DRAWBRIDGE_DOWN)
-        CASE_GREATER_OR_EQUAL(STG6_49_00_TRAIN_ARRIVAL)
-        CASE_DEFAULT
-            CALL(evt_map_playanim, STRING("yure"), MAP_ANIM_PLAY_LOOP, 0)
-            CALL(evt_map_playanim, STRING("hai_sora"), MAP_ANIM_PLAY_LOOP, 0)
-            CALL(evt_map_playanim, STRING("hai_yama"), MAP_ANIM_PLAY_LOOP, 0)
-            CALL(evt_map_playanim, STRING("hai_iwayama"), MAP_ANIM_PLAY_LOOP, 0)
-            CALL(evt_map_playanim, STRING("hai_saboten"), MAP_ANIM_PLAY_LOOP, 0)
-            CALL(evt_map_playanim, STRING("hai_hosi"), MAP_ANIM_PLAY_LOOP, 0)
-    END_SWITCH
+    CALL_CHILD(rsh_00_init_evt_evt)
     CALL(evt_npc_setup, PTR(npc_data))
     CALL_CHILD(evt_access_entry)
     SPAWN_EVENT(evt_handle)
     CALL(evt_mobj_save_blk, STRING("mobj_save"), -210, 60, -145, 0, 0)
     CALL(evt_sub_get_mapname, LW(0))
     IF_STR_NOT_EQUAL(LW(0), STRING("rsh_00_c"))
-        CALL(evt_mobj_kururing_floor, STRING("kururin1"), -132, 0, -95, STRING("s_zentai"), 125, GSWF_STARPIECE_81)
+    CALL(evt_mobj_kururing_floor, STRING("kururin1"), -132, 0, -95, STRING("s_zentai"), 125, GSWF_STARPIECE_81)
     ELSE
-        CALL(evt_mobj_kururing_floor, STRING("kururin1"), -132, 0, -95, STRING("s_yuka1"), 125, GSWF_STARPIECE_81)
+    CALL(evt_mobj_kururing_floor, STRING("kururin1"), -132, 0, -95, STRING("s_yuka1"), 125, GSWF_STARPIECE_81)
     END_IF
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_02_A_CASE_OF_LOST_STEW, STG6_04_GRILLING_HEFF_T)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_POWAN1"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_4"))
-        CASE_BETWEEN(STG6_22_DOCUMENT, STG6_26_ZIP_TOAD_CAUGHT)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_POWAN1"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_4"))
-        CASE_BETWEEN(STG6_27_RIVERSIDE_STATION, STG6_42_DRAWBRIDGE_DOWN)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG6_HOM1"))
-            CALL(evt_snd_envoff, PSND_FADEOUT)
-            CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
-        CASE_BETWEEN(STG6_44_END_OF_DAY_2, STG6_45_DAY_3_STARTS)
-            CALL(evt_snd_bgmoff, PSND_FADEOUT)
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_4"))
-        CASE_BETWEEN(STG6_46_ENGINEER, STG6_47_ESCAPING_THE_SMORGS)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_4"))
-        CASE_BETWEEN(STG6_49_POSHLEY_HEIGHTS, STG6_55_04_BOWSER_RAWK_HAWK)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG6_PIK1"))
-            CALL(evt_snd_envoff, PSND_FADEOUT)
-            CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
-        CASE_DEFAULT
-            CALL(evt_sub_get_mapname, LW(0))
-            IF_STR_EQUAL(LW(0), STRING("rsh_00_a"))
-                CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG6_RSH1"))
-                CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_4"))
-            END_IF
-            IF_STR_EQUAL(LW(0), STRING("rsh_00_b"))
-                CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG6_RSH3"))
-                CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_4"))
-            END_IF
-            IF_STR_EQUAL(LW(0), STRING("rsh_00_c"))
-                CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG6_RSH2"))
-                CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_4"))
-            END_IF
-    END_SWITCH
+    CALL_CHILD(rsh_00_init_evt_music)
     RETURN
 EVT_END()
 
@@ -1079,14 +1156,14 @@ EVT_BEGIN(rsh_00_a_init_evt)
     CALL(evt_bero_get_info)
     CALL_CHILD(evt_bero_info_run)
     CALL_CHILD(rsh_00_init_evt)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_45_DAY_3_STARTS, STG6_47_ESCAPING_THE_SMORGS)
-            CALL(evt_npc_entry, STRING("moa_a"), STRING("c_n_moa_a"))
-            CALL(evt_npc_set_position, STRING("moa_a"), 0, -1000, 0)
-            CALL(evt_npc_entry, STRING("moa_b"), STRING("c_n_moa_b"))
-            CALL(evt_npc_set_position, STRING("moa_b"), 0, -1000, 0)
-            CALL(evt_ext_entry, 1000, PTR(moamoa_data), PTR(moamoa_init), PTR(moamoa_main), PTR(moamoa_dispent))
-            IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG6_46_ENGINEER)
+    SWITCH(GSW(1706))
+    CASE_BETWEEN(32, 35)
+    CALL(evt_npc_entry, STRING("moa_a"), STRING("c_n_moa_a"))
+    CALL(evt_npc_set_position, STRING("moa_a"), 0, -1000, 0)
+    CALL(evt_npc_entry, STRING("moa_b"), STRING("c_n_moa_b"))
+    CALL(evt_npc_set_position, STRING("moa_b"), 0, -1000, 0)
+    CALL(evt_ext_entry, 1000, PTR(moamoa_data), PTR(moamoa_init), PTR(moamoa_main), PTR(moamoa_dispent))
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 33)
                 CALL(evt_moamoa_set_seq_all, 4)
             END_IF
     END_SWITCH

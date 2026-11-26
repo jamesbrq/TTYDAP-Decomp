@@ -134,7 +134,7 @@ static EVT_BEGIN(first_evt)
     WAIT_MS(200)
     CALL(evt_msg_print_party, STRING("stg7_bom_01"))
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG7_00_START)
+    SET_VALUE(GSW(1707), 1)
     SET_VALUE(GSWF_BOM_FIRST_ARRIVAL_DONE, 1)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_party_run, 0)
@@ -192,16 +192,16 @@ EVT_BEGIN(bom_00_init_evt)
     CALL(evt_mobj_brick, STRING("mobj_badge_gat2"), 215, 65, -75, ITEM_DOUBLE_DIP_P, MOBJ_BRICK_HIDDEN_BADGE, 0, GSWF_BOM_00_DOUBLE_DIP_P_HIDDEN_BLOCK)
     CALL(evt_mobj_kururing_floor, STRING("kururin1"), -300, 5, 0, STRING("S_gra02_dai"), 125, GSWF_STARPIECE_91)
     IF_INT_EQUAL(GSWF_BOM_FIRST_ARRIVAL_DONE, 0)
-        SWITCH(GSW_STORY_PROGRESS)
-            CASE_LESS(STG6_71_01)
-                SPAWN_EVENT(first_evt2)
-            CASE_DEFAULT
-                SPAWN_EVENT(first_evt)
+        SWITCH(GSW(1707))
+        CASE_LESS(0)
+        SPAWN_EVENT(first_evt2)
+        CASE_DEFAULT
+        SPAWN_EVENT(first_evt)
         END_SWITCH
-    ELSE
-        IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG6_71_01)
-            IF_INT_LESS(GSW_STORY_PROGRESS, STG7_00_START)
-                SET_VALUE(GSW_STORY_PROGRESS, STG7_00_START)
+        ELSE
+        IF_INT_GREATER_OR_EQUAL(GSW(1707), 0)
+        IF_INT_LESS(GSW(1707), 1)
+        SET_VALUE(GSW(1707), 1)
             END_IF
         END_IF
     END_IF

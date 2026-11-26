@@ -455,7 +455,7 @@ EVT_END()
 
 /** Items offered in the item menu at the lock: only the Castle Key (0x0F). */
 static s32 key_tbl[] = {
-    ITEM_CASTLE_KEY_0x0F, -1,
+    ITEM_CASTLE_KEY_0x0C, -1, // AP: vanilla ITEM_CASTLE_KEY_0x0F (the mod uses one castle key item)
 };
 
 /**
@@ -463,7 +463,7 @@ static s32 key_tbl[] = {
  * opens the item select window with key_tbl; cancelling it cancels the lock execution so the door stays locked.
  */
 static EVT_BEGIN(evt_chk)
-    CALL(evt_pouch_check_item, ITEM_CASTLE_KEY_0x0F, LW(0))
+    CALL(evt_pouch_check_item, 12, LW(0))
     IF_INT_GREATER(LW(0), 0)
 #if VERSION <= VERSION_DEMO_JP
         CALL(evt_win_item_select, PTR(key_tbl), LW(0))
@@ -484,7 +484,7 @@ EVT_END()
 static EVT_BEGIN(evt_unlock)
     SET_VALUE(LW(0), STRING("e_bero_2"))
     CALL_CHILD(bero_case_switch_on)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_15_02_LOCK_3)
+    SET_VALUE(GSWF(6013), 1)
     RETURN
 EVT_END()
 
@@ -494,7 +494,7 @@ EVT_END()
  * otherwise he stays where the map put him.
  */
 static EVT_BEGIN(nokkosu_init)
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_TRY_TO_FIND_ME)
+    IF_INT_EQUAL(GSW(1737), 1)
 #if VERSION >= VERSION_US
         CALL(evt_npc_set_position, STRING("me"), -185, 500, -165)
 #else
@@ -614,7 +614,7 @@ static EVT_BEGIN(nokkosu_talk)
     // The time is recorded and the request is marked solved.
     CALL(evt_sub_save_playtime, GSW_GON_TRY_TO_FIND_ME_DONE_TIME)
     SET_VALUE(GSW_TROUBLE_ACCEPTED, TROUBLE_NONE)
-    SET_VALUE(GSWF_TROUBLE_DONE(TROUBLE_TRY_TO_FIND_ME), 1)
+    SET_VALUE(GSW(1737), 2)
     CALL(evt_msg_print, 0, STRING("sys_request_finish"), 0, 0)
     RETURN
 EVT_END()
@@ -684,8 +684,8 @@ EVT_BEGIN(gon_08_init_evt)
     CALL(evt_mobj_flag_onoff, 1, STRING("blk_0"), MOBJ_FLAG_NO_CULL)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("fuyu_boxS"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_hitobj_onoff, STRING("a_fuyu_box"), 1, 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_15_02_LOCK_3)
-        CALL(evt_mobj_lock, STRING("mobj_lock00"), 15, 240, 710, 0, 270, PTR(evt_chk), PTR(evt_unlock), GSWF_GON_08_DOOR_UNLOCKED)
+    IF_INT_LESS(GSWF(6013), 1)
+    CALL(evt_mobj_lock, STRING("mobj_lock00"), 12, 240, 710, 0, 270, PTR(evt_chk), PTR(evt_unlock), GSWF_GON_08_DOOR_UNLOCKED)
         SET_VALUE(LW(0), STRING("e_bero_2"))
         CALL_CHILD(bero_case_switch_off)
     END_IF

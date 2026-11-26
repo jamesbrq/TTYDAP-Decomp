@@ -444,7 +444,7 @@ EVT_BEGIN(gor_10_init_evt)
         RETURN
     END_IF
 #endif
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG0_02_MARIOS_HOUSE)
+    IF_INT_LESS(GSW(1700), STG0_02_MARIOS_HOUSE)
         CALL_CHILD(tegami_init_evt)
     ELSE
         CALL_CHILD(mezame_init_evt)

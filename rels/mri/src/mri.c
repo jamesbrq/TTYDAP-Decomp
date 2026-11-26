@@ -40,6 +40,7 @@
 #include "mri_puni.h"
 #include "driver/seqdrv.h"
 #include "manager/fontmgr.h"
+#include "mri_ap.h"
 
 static USER_FUNC(evt_mri_door_naname_func);
 
@@ -61,17 +62,24 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
+    ap_apply_area_groups(&ap_mri_area_groups); // AP: the randomizers' battle groups
+    ap_smart_heap_Checkpoint("MRI relink"); // AP: heap diagnostics (was the subrel's)
+#if defined(AP_MRI2)
+    // AP: the Great Tree is two RELs (ap/rel_splits.json: the REL buffer is sized by the largest area REL, and
+    // mri was 80 KiB over the next): mri2.rel has the entrance, the Elder's room and the mri_08-mri_10 run
+    // (seq_mapchange getAreaName); both have the Puni code
     relSetEvtAddr("mri_00", mri_00_init_evt);
     relSetEvtAddr("mri_01", mri_01_init_evt);
+    relSetEvtAddr("mri_08", mri_08_init_evt);
+    relSetEvtAddr("mri_09", mri_09_init_evt);
+    relSetEvtAddr("mri_10", mri_10_init_evt);
+#else
     relSetEvtAddr("mri_02", mri_02_init_evt);
     relSetEvtAddr("mri_03", mri_03_init_evt);
     relSetEvtAddr("mri_04", mri_04_init_evt);
     relSetEvtAddr("mri_05", mri_05_init_evt);
     relSetEvtAddr("mri_06", mri_06_init_evt);
     relSetEvtAddr("mri_07", mri_07_init_evt);
-    relSetEvtAddr("mri_08", mri_08_init_evt);
-    relSetEvtAddr("mri_09", mri_09_init_evt);
-    relSetEvtAddr("mri_10", mri_10_init_evt);
     relSetEvtAddr("mri_11", mri_11_init_evt);
     relSetEvtAddr("mri_12", mri_12_init_evt);
     relSetEvtAddr("mri_13", mri_13_init_evt);
@@ -82,6 +90,7 @@ void _prolog(void) {
     relSetEvtAddr("mri_18", mri_18_init_evt);
     relSetEvtAddr("mri_19", mri_19_init_evt);
     relSetEvtAddr("mri_20", mri_20_init_evt);
+#endif
     relSetBtlAddr("mri", btlsetup_mri_tbl, btl_mri_setup_no_tbl);
 }
 
@@ -123,7 +132,7 @@ EvtWord mri_punipuni_itemremove[29];
 EvtWord mri_hikari_color[66];
 
 #if VERSION >= VERSION_US
-EvtWord mri_countdown[176];
+EvtWord mri_countdown[173];
 #else
 EvtWord mri_countdown[174];
 #endif
@@ -608,6 +617,44 @@ USER_FUNC(mri_npc_buruburu) {
  * Skipped once the Punies have praised Mario (story progress at or past STG2_26).
  */
 EVT_BEGIN(mri_countdown)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 17)
+    RETURN
+    END_IF
+    IF_INT_EQUAL(GSWF_MRI_COUNTDOWN_START_PENDING, 1)
+    CALL(evt_sub_countdown_start, 300000, 300000)
+    SET_VALUE(GSWF_MRI_COUNTDOWN_START_PENDING, 0)
+    END_IF
+    CALL(evt_sub_get_mapname, LW(0))
+    IF_STR_EQUAL(LW(0), STRING("mri_13"))
+    CALL(evt_sub_countdown_set_restart_time, 300000)
+    END_IF
+    IF_STR_EQUAL(LW(0), STRING("mri_06"))
+    CALL(evt_sub_countdown_set_restart_time, 250000)
+    END_IF
+    IF_STR_EQUAL(LW(0), STRING("mri_01"))
+    CALL(evt_sub_countdown_set_restart_time, 100000)
+    END_IF
+    WAIT_FRAMES(5)
+    LOOP(0)
+    CALL(evt_sub_countdown_get_status, LW(0))
+    CALL(evt_bero_exec_get, LW(1))
+    IF_INT_EQUAL(LW(0), 1)
+    IF_BITS_CLEAR(LW(1), 1)
+    BREAK_LOOP
+    END_IF
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    SUSPEND_TYPES_OTHER(4)
+    CALL(evt_mario_key_onoff, 0)
+    WAIT_FRAMES(5)
+    IF_BITS_SET(LW(1), 1)
+    CALL(evt_mario_key_onoff, 1)
+    RESUME_TYPES_OTHER(4)
+    RETURN
+    END_IF
+#else
     IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG2_26_PRAISE_FROM_THE_PUNI)
         RETURN
     END_IF
@@ -647,6 +694,7 @@ EVT_BEGIN(mri_countdown)
         RETURN
     END_IF
     SET_VALUE(GSW_STORY_PROGRESS, STG3_00_WELCOME_TO_GLITZVILLE)
+#endif
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 500)
     CALL(evt_snd_envoff_f, PSND_FADEOUT, 500)
     CALL(evt_snd_sfxon, STRING("SFX_STG2_QUAKE1"), 0)

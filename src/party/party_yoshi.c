@@ -25,6 +25,7 @@
 #include "party/party_yoshi.h"
 #include "pmario_sound.h"
 #include "sfx_name_word.h"
+#include "ap/mod.h"
 
 typedef struct YoshiWork {
     u8 pad0[0x4];         // 0x0
@@ -541,7 +542,7 @@ void yoshi_use(PartyEntry* party) {
 
 #if VERSION >= VERSION_JP
     if (!mario->keyOffCount) {
-        partyUpdateKeyData(party);
+        ap_yoshiUpdateKeyHook(party); // AP: mirror mode
     } else {
         partyClearCont(party);
     }

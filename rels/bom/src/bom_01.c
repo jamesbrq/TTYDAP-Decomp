@@ -63,6 +63,8 @@
 #include "data_tables.h"
 #include "evt/evt_npc.h"
 #include "driver/seqdrv.h"
+#include "ap/ap.h"
+#include "ap/mod.h"
 
 typedef struct SightWork {
     FileEntry* tpl;
@@ -282,7 +284,7 @@ static const char* oh_data[8];
 #if VERSION <= VERSION_DEMO_JP
 static EvtWord evt_taihou[2440];
 #else
-static EvtWord evt_taihou[2446];
+static EvtWord evt_taihou[2458];
 #endif
 
 static EvtWord init_soncho[13];
@@ -862,7 +864,7 @@ static EVT_BEGIN(first_evt)
     CALL(evt_mario_set_pose, STRING("M_N_2"))
     WAIT_MS(500)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG7_01_FAHR_OUTPOST_1ST_VISIT)
+    SET_VALUE(GSW(1707), 2)
 #if VERSION <= VERSION_DEMO_JP
     SET_VALUE(LW(0), STRING("w_bero"))
     CALL_CHILD(bero_case_switch_on)
@@ -1451,6 +1453,11 @@ static EVT_BEGIN(evt_taihou)
 
     // The scene starts in the cannon room; the music stops.
     CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    // AP: with cutscene skip, straight to the end (the guide is taken, the map changes to moo_03)
+    CALL(ap_evt_get_setting, AP_SETTING_CUTSCENE_SKIP, LW(13))
+    IF_INT_NOT_EQUAL(LW(13), 0)
+        GOTO(100)
+    END_IF
     CALL(evt_msg_print, 0, STRING("stg7_bom_63"), 0, STRING("me"))
     WAIT_MS(300)
     CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_NO_HIT)
@@ -2114,6 +2121,7 @@ static EVT_BEGIN(evt_taihou)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 2000)
     WAIT_MS(300)
     WAIT_MS(2000)
+    LABEL(100) // AP: cutscene skip
     CALL(evt_pouch_remove_item, ITEM_GOLDBOB_GUIDE, LW(0))
     CALL(evt_bero_mapchange, STRING("moo_03"), 0)
     RETURN
@@ -2121,8 +2129,8 @@ EVT_END()
 
 /** Init of the mayor (村長): from STG7_04_BACK_ONLINE on he stands at (-15, 0, -35). */
 static EVT_BEGIN(init_soncho)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG7_04_BACK_ONLINE)
+    SWITCH(GSW(1707))
+    CASE_GREATER_OR_EQUAL(5)
             CALL(evt_npc_set_position, STRING("me"), -15, 0, -35)
     END_SWITCH
     RETURN
@@ -2133,8 +2141,8 @@ EVT_END()
  * until the end of chapter 8's battle he says stg7_bom_59_04_1, and afterwards stg7_bom_59_04_2.
  */
 static EVT_BEGIN(talk_soncho)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG7_05_THE_CANNON)
+    SWITCH(GSW(1707))
+    CASE_LESS(17)
             CALL_CHILD(evt_taihou)
         CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
             CALL(evt_msg_print, 0, STRING("stg7_bom_59_04_1"), 0, STRING("me"))
@@ -2155,12 +2163,12 @@ EVT_END()
  * before STG7_04_BACK_ONLINE, before the cannon, until the end of Chapter 8, and afterwards).
  */
 static EVT_BEGIN(talk_nitoro)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_71_01)
-            CALL(evt_msg_print, 0, STRING("stg7_bom_02_00"), 0, STRING("me"))
-        CASE_LESS(STG7_04_BACK_ONLINE)
-            CALL(evt_msg_print, 0, STRING("stg7_bom_02"), 0, STRING("me"))
-        CASE_LESS(STG7_05_THE_CANNON)
+    SWITCH(GSW(1707))
+    CASE_LESS(1)
+    CALL(evt_msg_print, 0, STRING("stg7_bom_02_00"), 0, STRING("me"))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("stg7_bom_02"), 0, STRING("me"))
+    CASE_LESS(6)
             CALL(evt_msg_print, 0, STRING("stg7_bom_02_1"), 0, STRING("me"))
         CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
             CALL(evt_msg_print, 0, STRING("stg7_bom_03"), 0, STRING("me"))
@@ -2178,12 +2186,12 @@ EVT_END()
 
 /** Talk script for Pentrit: five story-progress dependent lines, in the same stages as Nitoro. */
 static EVT_BEGIN(talk_pentrit)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_71_01)
-            CALL(evt_msg_print, 0, STRING("stg7_bom_04_00"), 0, STRING("me"))
-        CASE_LESS(STG7_04_BACK_ONLINE)
-            CALL(evt_msg_print, 0, STRING("stg7_bom_04"), 0, STRING("me"))
-        CASE_LESS(STG7_05_THE_CANNON)
+    SWITCH(GSW(1707))
+    CASE_LESS(1)
+    CALL(evt_msg_print, 0, STRING("stg7_bom_04_00"), 0, STRING("me"))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("stg7_bom_04"), 0, STRING("me"))
+    CASE_LESS(6)
             CALL(evt_msg_print, 0, STRING("stg7_bom_04_1"), 0, STRING("me"))
         CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
             CALL(evt_msg_print, 0, STRING("stg7_bom_05"), 0, STRING("me"))
@@ -2201,12 +2209,12 @@ EVT_END()
 
 /** Talk script for Surary: five story-progress dependent lines, in the same stages as Nitoro. */
 static EVT_BEGIN(talk_surary)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_71_01)
-            CALL(evt_msg_print, 0, STRING("stg7_bom_06_00"), 0, STRING("me"))
-        CASE_LESS(STG7_04_BACK_ONLINE)
-            CALL(evt_msg_print, 0, STRING("stg7_bom_06"), 0, STRING("me"))
-        CASE_LESS(STG7_05_THE_CANNON)
+    SWITCH(GSW(1707))
+    CASE_LESS(1)
+    CALL(evt_msg_print, 0, STRING("stg7_bom_06_00"), 0, STRING("me"))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("stg7_bom_06"), 0, STRING("me"))
+    CASE_LESS(6)
             CALL(evt_msg_print, 0, STRING("stg7_bom_06_1"), 0, STRING("me"))
         CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
             CALL(evt_msg_print, 0, STRING("stg7_bom_07"), 0, STRING("me"))
@@ -2224,12 +2232,12 @@ EVT_END()
 
 /** Talk script for villager D: five story-progress dependent lines, in the same stages as Nitoro. */
 static EVT_BEGIN(talk_murabito_d)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_71_01)
-            CALL(evt_msg_print, 0, STRING("stg7_bom_08_00"), 0, STRING("me"))
-        CASE_LESS(STG7_04_BACK_ONLINE)
-            CALL(evt_msg_print, 0, STRING("stg7_bom_08"), 0, STRING("me"))
-        CASE_LESS(STG7_05_THE_CANNON)
+    SWITCH(GSW(1707))
+    CASE_LESS(1)
+    CALL(evt_msg_print, 0, STRING("stg7_bom_08_00"), 0, STRING("me"))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("stg7_bom_08"), 0, STRING("me"))
+    CASE_LESS(6)
             CALL(evt_msg_print, 0, STRING("stg7_bom_08_1"), 0, STRING("me"))
         CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
             CALL(evt_msg_print, 0, STRING("stg7_bom_09"), 0, STRING("me"))
@@ -2250,10 +2258,10 @@ EVT_END()
  * then stg7_bom_11.
  */
 static EVT_BEGIN(talk_murabito_e)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_71_01)
-            CALL(evt_msg_print, 0, STRING("stg7_bom_10_00"), 0, STRING("me"))
-        CASE_LESS(STG7_05_THE_CANNON)
+    SWITCH(GSW(1707))
+    CASE_LESS(1)
+    CALL(evt_msg_print, 0, STRING("stg7_bom_10_00"), 0, STRING("me"))
+    CASE_LESS(6)
             CALL(evt_msg_print, 0, STRING("stg7_bom_10"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg7_bom_11"), 0, STRING("me"))
@@ -2272,10 +2280,10 @@ EVT_END()
  * then stg7_bom_13.
  */
 static EVT_BEGIN(talk_murabito_f)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_71_01)
-            CALL(evt_msg_print, 0, STRING("stg7_bom_12_00"), 0, STRING("me"))
-        CASE_LESS(STG7_05_THE_CANNON)
+    SWITCH(GSW(1707))
+    CASE_LESS(1)
+    CALL(evt_msg_print, 0, STRING("stg7_bom_12_00"), 0, STRING("me"))
+    CASE_LESS(6)
             CALL(evt_msg_print, 0, STRING("stg7_bom_12"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg7_bom_13"), 0, STRING("me"))
@@ -2294,10 +2302,10 @@ EVT_END()
  * then stg7_bom_15.
  */
 static EVT_BEGIN(talk_murabito_g)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_71_01)
-            CALL(evt_msg_print, 0, STRING("stg7_bom_14_00"), 0, STRING("me"))
-        CASE_LESS(STG7_05_THE_CANNON)
+    SWITCH(GSW(1707))
+    CASE_LESS(1)
+    CALL(evt_msg_print, 0, STRING("stg7_bom_14_00"), 0, STRING("me"))
+    CASE_LESS(6)
             CALL(evt_msg_print, 0, STRING("stg7_bom_14"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg7_bom_15"), 0, STRING("me"))
@@ -2316,10 +2324,10 @@ EVT_END()
  * then stg7_bom_17.
  */
 static EVT_BEGIN(talk_murabito_h)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_71_01)
-            CALL(evt_msg_print, 0, STRING("stg7_bom_16_00"), 0, STRING("me"))
-        CASE_LESS(STG7_05_THE_CANNON)
+    SWITCH(GSW(1707))
+    CASE_LESS(1)
+    CALL(evt_msg_print, 0, STRING("stg7_bom_16_00"), 0, STRING("me"))
+    CASE_LESS(6)
             CALL(evt_msg_print, 0, STRING("stg7_bom_16"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg7_bom_17"), 0, STRING("me"))
@@ -2338,10 +2346,10 @@ EVT_END()
  * then stg7_bom_19.
  */
 static EVT_BEGIN(talk_murabito_i)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_71_01)
-            CALL(evt_msg_print, 0, STRING("stg7_bom_18_00"), 0, STRING("me"))
-        CASE_LESS(STG7_05_THE_CANNON)
+    SWITCH(GSW(1707))
+    CASE_LESS(1)
+    CALL(evt_msg_print, 0, STRING("stg7_bom_18_00"), 0, STRING("me"))
+    CASE_LESS(6)
             CALL(evt_msg_print, 0, STRING("stg7_bom_18"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg7_bom_19"), 0, STRING("me"))
@@ -2355,8 +2363,8 @@ EVT_END()
  * otherwise, once GSWF_BOM_GENERAL_WHITE_AGREED is set, he stands at (50, 0, -100).
  */
 static EVT_BEGIN(init_white)
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_DELIVERY_PLEASE)
-        IF_INT_EQUAL(GSWF_TROUBLE_WORK(6), 0)
+    IF_INT_EQUAL(GSW(1755), 1)
+    IF_INT_LESS(GSW(1785), 7)
             RETURN
         END_IF
     END_IF
@@ -2375,8 +2383,8 @@ EVT_END()
  * until the end of the chapter 8 battle stg7_bom_59_04, and afterwards stg7_bom_59_05.
  */
 static EVT_BEGIN(talk_white)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG7_05_THE_CANNON)
+    SWITCH(GSW(1707))
+    CASE_LESS(6)
             IF_INT_EQUAL(GSWF_PIK_GOLDBOB_PERMISSION_GIVEN, 0)
                 CALL(evt_msg_print, 0, STRING("stg7_bom_59_02"), 0, 0)
             ELSE
@@ -2395,12 +2403,12 @@ EVT_END()
  * three lines each that change at STG7_02_MAYOR_BOB and STG7_04_BACK_ONLINE.
  */
 static EVT_BEGIN(musume_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG7_02_MAYOR_BOB)
-            CALL(evt_msg_print, 0, STRING("stg7_bom_09_01_01"), 0, STRING("３人娘Ａ"))
-            CALL(evt_msg_print, 0, STRING("stg7_bom_09_01_02"), 0, STRING("３人娘Ｂ"))
-            CALL(evt_msg_print, 0, STRING("stg7_bom_09_01_03"), 0, STRING("３人娘Ｃ"))
-        CASE_LESS(STG7_04_BACK_ONLINE)
+    SWITCH(GSW(1707))
+    CASE_LESS(3)
+    CALL(evt_msg_print, 0, STRING("stg7_bom_09_01_01"), 0, STRING("３人娘Ａ"))
+    CALL(evt_msg_print, 0, STRING("stg7_bom_09_01_02"), 0, STRING("３人娘Ｂ"))
+    CALL(evt_msg_print, 0, STRING("stg7_bom_09_01_03"), 0, STRING("３人娘Ｃ"))
+    CASE_LESS(5)
             CALL(evt_msg_print, 0, STRING("stg7_bom_09_01_04"), 0, STRING("３人娘Ａ"))
             CALL(evt_msg_print, 0, STRING("stg7_bom_09_01_05"), 0, STRING("３人娘Ｂ"))
             CALL(evt_msg_print, 0, STRING("stg7_bom_09_01_06"), 0, STRING("３人娘Ｃ"))
@@ -2707,7 +2715,8 @@ static void jump_minnnanokoe(s32 i, f32 h) {
     wp->bom[i].vy = wp->bom[i].gravity * wp->bom[i].timer / 2 + h / wp->bom[i].timer;
     wp->bom[i].next = 5;
     wp->bom[i].state = 100;
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) != STG8_16_THE_RETURN_OF_THE_QUEEN && i % 5 == 0) {
+    // AP: the mod's chapter-8 progress byte GSW(1708) (vanilla: GSW_STORY_PROGRESS != STG8_16_THE_RETURN_OF_THE_QUEEN)
+    if (evtGetValue(NULL, GSW(1708)) != 17 && i % 5 == 0) {
         Vec pos = (Vec){(*pose->mtx)[0][3], (*pose->mtx)[1][3], (*pose->mtx)[2][3]};
         psndSFXOn_3D("SFX_STG7_BOMB_TOGETHER2", &pos);
     }
@@ -3038,7 +3047,7 @@ static EVT_BEGIN(minnnanokoe_evt)
 #endif
                 CALL(evt_msg_print, 0, LW(3), 0, 0)
             END_INLINE_EVENT
-            WAIT_MS(300)
+            WAIT_MS(400)
         END_LOOP
     END_SIBLING_EVENT
     WAIT_MS(3000)
@@ -3073,26 +3082,26 @@ EVT_END()
 EVT_BEGIN(bom_01_init_evt)
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_71_01)
-            CALL_CHILD(evt_bero_info_run)
-        CASE_LESS(STG7_01_FAHR_OUTPOST_1ST_VISIT)
-            CALL_CHILD(bero_case_entry)
-        CASE_DEFAULT
-            CALL_CHILD(evt_bero_info_run)
+    SWITCH(GSW(1707))
+    CASE_LESS(1)
+    CALL_CHILD(evt_bero_info_run)
+    CASE_LESS(2)
+    CALL_CHILD(bero_case_entry)
+    CASE_DEFAULT
+    CALL_CHILD(evt_bero_info_run)
     END_SWITCH
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_15_GRODUS)
-        SET_VALUE(LF(0), 0)
-        CALL(evt_bero_get_entername, LW(0))
-        IF_STR_EQUAL(LW(0), STRING("minnnanokoe"))
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_STG8_VOICE1"))
-            CALL(evt_snd_envoff, PSND_FADEOUT)
-            SET_VALUE(LF(0), 1)
-        END_IF
+    IF_INT_EQUAL(GSW(1708), 16)
+    SET_VALUE(LF(0), 0)
+    CALL(evt_bero_get_entername, LW(0))
+    IF_STR_EQUAL(LW(0), STRING("minnnanokoe"))
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_STG8_VOICE1"))
+    CALL(evt_snd_envoff, PSND_FADEOUT)
+    SET_VALUE(LF(0), 1)
+    END_IF
     END_IF
     IF_INT_EQUAL(LF(0), 0)
-        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG7_BOM1"))
-        CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG7_BOM2"))
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG7_BOM1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG7_BOM2"))
     END_IF
     SET_VALUE(LW(0), STRING("group10"))
     SPAWN_EVENT(evt_bom_01_karakara)
@@ -3114,21 +3123,21 @@ EVT_BEGIN(bom_01_init_evt)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_yuka3"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_mapobj_trans, 1, STRING("chika_off"), 0, FLOAT(-1.0f), 0)
     CALL(evt_npc_setup, PTR(npcEnt))
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG7_00_START, STG7_05_THE_CANNON)
-            CALL_CHILD(musume_a_entry)
-            CALL_CHILD(musume_b_entry)
-            CALL_CHILD(musume_c_entry)
+    SWITCH(GSW(1707))
+    CASE_BETWEEN(1, 6)
+    CALL_CHILD(musume_a_entry)
+    CALL_CHILD(musume_b_entry)
+    CALL_CHILD(musume_c_entry)
     END_SWITCH
     CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_ie_door"), 0, PTR(evt_door), 0)
     CALL(evt_item_entry, STRING("item_00"), ITEM_STAR_PIECE, -180, 5, 450, ITEM_TYPE_STILL, GSWF_STARPIECE_92, 0)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_71_01)
-            SET_VALUE(GSWF_BOM_01_EARLY_VISIT, 1)
-        CASE_LESS(STG7_01_FAHR_OUTPOST_1ST_VISIT)
-            SPAWN_EVENT(first_evt)
+    SWITCH(GSW(1707))
+    CASE_LESS(1)
+    SET_VALUE(GSWF_BOM_01_EARLY_VISIT, 1)
+    CASE_LESS(2)
+    SPAWN_EVENT(first_evt)
     END_SWITCH
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_15_GRODUS)
+    IF_INT_EQUAL(GSW(1708), 16)
         CALL(evt_bero_get_entername, LW(0))
         IF_STR_EQUAL(LW(0), STRING("minnnanokoe"))
             SPAWN_EVENT(minnnanokoe_evt)

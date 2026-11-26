@@ -219,11 +219,11 @@ void winMain(void) {
                             break;
                         }
 #endif
-                        if ((wp->buttonTrg & PAD_BUTTON_LEFT) && (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) >= STG0_07_GOOMBELLA_JOINS || partyChkJoin(PARTY_GOOMBELLA))) {
+                        if ((wp->buttonTrg & PAD_BUTTON_LEFT) /* AP: always (was: from Goombella joining) */) {
                             wp->menuSel = 1;
                         } else if (wp->buttonTrg & PAD_BUTTON_UP) {
                             wp->menuSel = 2;
-                        } else if ((wp->buttonTrg & PAD_BUTTON_RIGHT) && (swByteGet(GSW_ID(GSW_STORY_PROGRESS)) >= STG0_17_BADGE_TUTORIAL || pouchGetHaveBadgeCnt())) {
+                        } else if ((wp->buttonTrg & PAD_BUTTON_RIGHT) /* AP: always (was: from the badge tutorial) */) {
                             wp->menuSel = 3;
                         } else if (wp->buttonTrg & PAD_BUTTON_DOWN) {
                             wp->menuSel = 4;
@@ -235,7 +235,7 @@ void winMain(void) {
                         break;
                     }
 #if VERSION >= VERSION_US
-                    if ((gp->flags & GW_FLAG_E3) && evtGetValue(NULL, GSW_STORY_PROGRESS) < STG0_07_GOOMBELLA_JOINS) {
+                    if ((gp->flags & GW_FLAG_E3) && FALSE /* AP: never (was: before Goombella joins) */) {
                         break;
                     }
 #endif
@@ -895,7 +895,7 @@ EVT_BEGIN(evt_lecture_msg)
     CALL(evt_msg_continue)
 #if VERSION >= VERSION_US
     LOOP(0)
-        IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG0_17_BADGE_TUTORIAL)
+        IF_INT_GREATER_OR_EQUAL(GSW(1700), 17) // AP: was GSW_STORY_PROGRESS, STG0_17_BADGE_TUTORIAL
             BREAK_LOOP
         END_IF
         WAIT_FRAMES(1)

@@ -15,6 +15,8 @@
 #include "eff/eff_nice.h"
 #include "evt/evt_bero.h"
 #include "seq/seq_mapchange.h"
+#include "ap/ap.h"
+#include <dolphin/os.h>
 #include "data/mapdata.h"
 #include "driver/bgdrv.h"
 #include "driver/mapdrv.h"
@@ -41,10 +43,70 @@
 #include "evt/evt_mario.h"
 #include "evt/evt_nannpc.h"
 #include "evt/evt_save_flags.h"
+#include "driver/swdrv.h"
 
 //.sbss
-static char _next_area[0x20];
-static char _next_map[0x20];
+char _next_area[0x20]; // AP: global (evt_msg.c)
+char _next_map[0x20]; // AP: global (evt_kinopio.c breakfast)
+
+/**
+ * AP: crash fixes for maps entered out of the story's order, run as a map's REL is about to link.
+ * nok_00 before its intro: no greeting animation for an NPC past slot 10; rsh_05_a: the story no further
+ * than 338; aji_13: GW(11) cleared (the conveyor belt not yet on); las_08 at 385: GSW(1121) at most 6.
+ */
+/**
+ * AP: the bytes of a REL file before its relocation and import tables (they come after its sections), the
+ * part that goes to the REL's buffer.
+ */
+static u32 ap_rel_keep(OSModuleHeader* rel) {
+    return rel->relOffset < rel->impOffset ? rel->relOffset : rel->impOffset;
+}
+
+/** AP: the REL buffer bytes for rel: its sections, then a copy of its import table (a few entries). */
+static u32 ap_rel_buffer_size(OSModuleHeader* rel) {
+    return ap_rel_keep(rel) + rel->impSize;
+}
+
+/**
+ * AP: copies the REL file src into dst without its relocation table: the sections, then the import table,
+ * whose entries (OSLink makes them absolute by adding the module's address) are pointed at the relocation
+ * data in the file, made relative to the copy. The file itself is left as it was read: the file manager
+ * hands the same cached file to the next fileAllocf of this REL (the next map of the area), so changing
+ * it would rebase the next link's imports twice.
+ */
+static void ap_rel_copy(OSModuleHeader* dst, OSModuleHeader* src) {
+    u32 keep = ap_rel_keep(src);
+    OSImportInfo* imp = (OSImportInfo*)((u8*)dst + keep);
+    u32 i;
+
+    memcpy(dst, src, keep);
+    memcpy(imp, (u8*)src + src->impOffset, src->impSize);
+    for (i = 0; i < src->impSize / sizeof(OSImportInfo); i++) {
+        imp[i].offset = (u32)src + imp[i].offset - (u32)dst;
+    }
+    dst->impOffset = keep;
+    dst->relOffset = (u32)src + src->relOffset - (u32)dst;
+}
+
+static void ap_fix_map_problems(void) {
+    s32 seq = swByteGet(0);
+
+    if (!strcmp(_next_map, "nok_00")) {
+        if (seq < 26) {
+            fbatGetPointer()->npc = NULL;
+        }
+    } else if (!strcmp(_next_map, "rsh_05_a")) {
+        if (seq > 338) {
+            swByteSet(0, 338);
+        }
+    } else if (!strcmp(_next_map, "aji_13")) {
+        evtGetWork()->gwData[11] = 0;
+    } else if (!strcmp(_next_map, "las_08")) {
+        if (seq == 385 && swByteGet(1121) > 6) {
+            swByteSet(1121, 6);
+        }
+    }
+}
 static char _next_bero[0x20];
 
 /** Started after loading a save: waits for SEQ_GAME and for the fade to end, then gives Mario back key input. */
@@ -77,6 +139,20 @@ static inline const char* getAreaName(void) {
         } else if (!strcmp(_next_map, mc_tou_03)) {
             area_name = mc_tou2;
         }
+    }
+    // AP: Rogueport's gor_02 and gor_03 are in gor2.rel (ap/rel_splits.json: one REL for all of gor
+    // outgrew the others by 100 KiB, and the REL buffer is sized by the largest)
+    if (!strcmp(_next_map, "gor_02") || !strcmp(_next_map, "gor_03")) {
+        area_name = "gor2";
+    }
+    // AP: likewise the Great Tree's entrance, Elder's room and mri_08-mri_10 (mri2.rel), and the Glitz Pit's
+    // tou_01 (tou3.rel)
+    if (!strcmp(_next_map, "mri_00") || !strcmp(_next_map, "mri_01") || !strcmp(_next_map, "mri_08")
+        || !strcmp(_next_map, "mri_09") || !strcmp(_next_map, "mri_10")) {
+        area_name = "mri2";
+    }
+    if (!strcmp(_next_map, "tou_01") && seqGetSeq() != SEQ_TITLE) {
+        area_name = "tou3";
     }
     return area_name;
 }
@@ -262,19 +338,29 @@ void seq_mapChangeMain(SequenceWork* work) {
                 if (fok) {
                     if (mapPreLoad(_next_map)) {
                         FileEntry* file;
+                        FileEntry* relFile = NULL; // AP: the REL's file, until it is linked
                         area_name = getAreaName();
                         file = fileAllocf(FILE_TYPE_RAW, mc_rel_fmt, getMarioStDvdRoot(), area_name);
                         if (file) {
+                            // AP: only the REL's sections (and its small import table) are copied; its relocation
+                            // table (a third of the file) is linked from the file, which is freed once the REL is linked
+                            OSModuleHeader* rel = (OSModuleHeader*)((smartEntry*)file->data)->address;
+                            u32 size = ap_rel_buffer_size(rel);
                             if (!strncmp(area_name, mc_tst, 3)) {
-                                gp->relocationBase = _mapAlloc(((smartEntry*)file->data)->size);
+                                gp->relocationBase = _mapAlloc(size);
                             } else if (!strncmp(area_name, mc_jon, 3)) {
-                                gp->relocationBase = _mapAlloc(((smartEntry*)file->data)->size);
+                                gp->relocationBase = _mapAlloc(size);
                             } else {
+                                if (size > AP_REL_BUFFER_SIZE) {
+                                    OSPanic(__FILE__, __LINE__, "AP: %s.rel's sections (%d bytes) outgrow the REL buffer (%d)",
+                                            area_name, size, AP_REL_BUFFER_SIZE);
+                                }
                                 gp->relocationBase = gp->mapAlloc;
                             }
-                            memcpy(gp->relocationBase, ((smartEntry*)file->data)->address, ((smartEntry*)file->data)->size);
-                            fileFree(file);
+                            ap_rel_copy((OSModuleHeader*)gp->relocationBase, rel);
+                            relFile = file;
                         }
+                        ap_fix_map_problems(); // AP
                         if (gp->relocationBase) {
                             // Not a bug for the shipped RELs, but fragile: rel_bss is a fixed 0xF10-byte buffer and only 0x3C4
                             // bytes are cleared, the REL's bssSize and bssAlign are not checked against it, and OSLink's result is
@@ -282,6 +368,12 @@ void seq_mapChangeMain(SequenceWork* work) {
                             // overruns rel_bss) and its prolog is still called. gp->relocationBase itself is always 0x20-aligned.
                             memset(rel_bss, 0, 0x3c4);
                             OSLink(gp->relocationBase, rel_bss);
+                            if (relFile) {
+                                // AP: area RELs import only themselves and main.dol, so nothing reads the import
+                                // table after the link (OSLinkFixed's cut): the file can go
+                                ((OSModuleHeader*)gp->relocationBase)->impSize = 0;
+                                fileFree(relFile);
+                            }
                             ((void (*)(void))((OSModuleHeader*)gp->relocationBase)->prolog)();
                         }
                         _load(gp->currentMapName, _next_map, _next_bero);
@@ -458,7 +550,7 @@ void seq_mapChangeMain(SequenceWork* work) {
  * else on the ground just inside the entrance (bero) whose name starts with a compass direction,
  * else at the origin. Syncs the camera to him afterwards.
  */
-void _load(const char* prevMapName, const char* newMapName, const char* beroName) {
+void ap_vanilla__load(const char* prevMapName, const char* newMapName, const char* beroName) {
     MapData* map;
     char mapFile[64];
     CameraParams roadOut;
@@ -563,6 +655,18 @@ void _load(const char* prevMapName, const char* newMapName, const char* beroName
         camRoadMain(&roadOut, 1.0f + cam->marioPos.x, 1.0f + cam->marioPos.y, 1.0f + cam->marioPos.z,
                     1.0f + cam->marioAt.x, 1.0f + cam->marioAt.y, 1.0f + cam->marioAt.z, 0.0f);
     }
+}
+
+/** AP: the mod's hook on _load (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook__load)(const char* prevMapName, const char* newMapName, const char* beroName) = NULL;
+
+/** AP: the mod's hook when it is set (_load_Hook), else the game's _load (ap_vanilla__load). */
+void _load(const char* prevMapName, const char* newMapName, const char* beroName) {
+    if (ap_hook__load != NULL) {
+        ap_hook__load(prevMapName, newMapName, beroName);
+        return;
+    }
+    ap_vanilla__load(prevMapName, newMapName, beroName);
 }
 
 #if VERSION <= VERSION_DEMO_JP

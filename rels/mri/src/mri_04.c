@@ -35,7 +35,7 @@
 
 static USER_FUNC(evt_chuchu_back_loop);
 
-static EvtWord bero_custom[13];
+static EvtWord bero_custom[4];
 static BeroEntry bero_entry_data[2];
 static EvtWord chibitoge_init[21];
 static EvtWord chibitoge_talk[111];
@@ -51,18 +51,36 @@ static EvtWord black_shadow[341];
 static EvtWord evt_ueki_02[20];
 static KusaAccess ueki_access_data[5];
 static EvtWord item_mri_04[34];
-EvtWord mri_04_init_evt[178];
+EvtWord mri_04_init_evt[174];
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(bero_custom_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 4)
+        IF_INT_LESS(GSWF(6022), 1)
+            SET_VALUE(LW(0), 1)
+        ELSE
+            SET_VALUE(LW(0), 0)
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(mri_04_init_evt_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1713), 4)
+        IF_INT_EQUAL(GSWF(6022), 0)
+            SPAWN_EVENT(&chuchurina_sogu)
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
 
 /**
  * Door script for the loading zone: returns 1 in LW(0) to skip the default walk-in
  * while the elder is imprisoned (STG2_12_02_PUNI_ELDER_IMPRISONED), otherwise 0.
  */
 static EVT_BEGIN(bero_custom)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_12_02_PUNI_ELDER_IMPRISONED)
-        SET_VALUE(LW(0), 1)
-        RETURN
-    END_IF
-    SET_VALUE(LW(0), 0)
+    CALL_CHILD(bero_custom_evt)
     RETURN
 EVT_END()
 
@@ -92,8 +110,8 @@ static BeroEntry bero_entry_data[] = {
  * after the Puni praise he waits at the left of the room, until he has given his mushroom.
  */
 static EVT_BEGIN(chibitoge_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG2_26_PRAISE_FROM_THE_PUNI)
+    SWITCH(GSW(1713))
+    CASE_GREATER_OR_EQUAL(17)
             IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
                 IF_INT_EQUAL(GSWF_MRI_04_BABY_JABBI_GIFT_THIS_VISIT, 0)
                     CALL(evt_npc_set_position, STRING("me"), -120, 0, -15)
@@ -391,7 +409,7 @@ static EVT_BEGIN(chuchurina_sogu)
     CALL(evt_puni_set_mode, 1, PUNI_MODE_JOIN)
 
     // The story advances and Mario regains control.
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_13_MS_MOWZ)
+    SET_VALUE(GSWF(6022), 1)
 #if VERSION >= VERSION_JP
     CALL(evt_bero_set_mario_bottomless_respawn_pos_to_current_mario_pos)
 #endif
@@ -480,7 +498,7 @@ static EVT_BEGIN(black_shadow)
     CALL(evt_npc_set_anim, LW(8), STRING("PCH_S_1"))
     CALL(evt_msg_print, 0, STRING("stg2_mri_e12_26_00_02"), 0, LW(9))
     WAIT_MS(1000)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_12_01_A_DARK_FIGURE)
+    SET_VALUE(GSW(1713), 4)
     CALL(evt_bero_mapchange, STRING("mri_03"), STRING("dokan"))
     RETURN
 EVT_END()
@@ -544,35 +562,33 @@ EVT_BEGIN(mri_04_init_evt)
     SPAWN_EVENT(mri_countdown)
     SET_VALUE(LW(0), PTR(ueki_access_data))
     CALL_CHILD(evt_sub_kusa_access_entry)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG2_12_RIVAL_ARRIVAL)
-            CALL(evt_snd_bgmoff, PSND_FADEOUT)
-            CALL(evt_snd_envoff, PSND_FADEOUT)
-        CASE_BETWEEN(STG2_23_TIME_BOMB_ACTIVATED, STG2_23_01_X_NAUT_BATTLE)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI9"))
-        CASE_DEFAULT
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI5"))
+    SWITCH(GSW(1713))
+    CASE_EQUAL(3)
+    CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    CALL(evt_snd_envoff, PSND_FADEOUT)
+    CASE_BETWEEN(8, 9)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI9"))
+    CASE_DEFAULT
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI5"))
     END_SWITCH
     CALL(evt_mobj_itembox, STRING("mobj_box00"), -155, 0, 35, MOBJ_ITEMBOX_NORMAL, 0, PTR(item_mri_04), GSWF_MRI_04_ULTRA_SHROOM_CHEST)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_12_RIVAL_ARRIVAL)
-        CALL(evt_mobj_itembox, STRING("mobj_box01"), -105, 0, 70, MOBJ_ITEMBOX_NORMAL, 0, 0, 0)
+    IF_INT_EQUAL(GSW(1713), 3)
+    CALL(evt_mobj_itembox, STRING("mobj_box01"), -105, 0, 70, MOBJ_ITEMBOX_NORMAL, 0, 0, 0)
     ELSE
-        CALL(evt_mobj_itembox, STRING("mobj_box01"), -105, 0, 70, MOBJ_ITEMBOX_NORMAL, 0, 0, 1)
+    CALL(evt_mobj_itembox, STRING("mobj_box01"), -105, 0, 70, MOBJ_ITEMBOX_NORMAL, 0, 0, 1)
     END_IF
     CALL(evt_map_playanim, STRING("mizu_01"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("mizu_02"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("awa_01"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("awa_02"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("hikari_01"), MAP_ANIM_PLAY_LOOP, 0)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_12_RIVAL_ARRIVAL)
-        SPAWN_EVENT(black_shadow)
+    IF_INT_EQUAL(GSW(1713), 3)
+    SPAWN_EVENT(black_shadow)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_12_02_PUNI_ELDER_IMPRISONED)
-        SPAWN_EVENT(chuchurina_sogu)
-    END_IF
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG2_13_MS_MOWZ)
+    CALL_CHILD(mri_04_init_evt_evt)
+    IF_INT_GREATER_OR_EQUAL(GSWF(6022), 1)
         CALL(evt_item_entry, STRING("item_key"), ITEM_RED_KEY, 60, 0, 0, ITEM_TYPE_FALL_NO_PICKUP, GSWF_MRI_04_RED_KEY, 0)
     END_IF
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S"), MAP_OBJ_FLAG_CLIP)

@@ -54,6 +54,8 @@
 #include "driver/hitdrv.h"
 #include "data_tables.h"
 #include "driver/seqdrv.h"
+#include "ap/mod.h"
+#include "muj_ap.h"
 
 static u8* _ap;
 typedef struct TobiWork {
@@ -143,9 +145,9 @@ static EvtWord suifu_e_talk[22];
 static EvtWord korutesu_init[11];
 static EvtWord korutesu_talk[35];
 static EvtWord mony_init[2];
-static EvtWord mony_talk[30];
+static EvtWord mony_talk[4];
 static EvtWord peton_init[2];
-static EvtWord peton_talk[30];
+static EvtWord peton_talk[4];
 
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord koburon_init[];
@@ -160,7 +162,7 @@ static EvtWord koburon_talk[87];
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord koburon_dead[];
 #else
-EvtWord koburon_dead[139];
+EvtWord koburon_dead[239];
 #endif
 
 static EvtWord koburon_evt[24];
@@ -253,7 +255,7 @@ static EvtWord mony_peton_boarding[115];
 static HitDamageReturn hitDmgRetPoints[8];
 
 #if VERSION >= VERSION_US
-EvtWord muj_00_init_evt[550];
+EvtWord muj_00_init_evt[537];
 #else
 EvtWord muj_00_init_evt[548];
 #endif
@@ -612,8 +614,8 @@ EVT_END()
  * (1386, 35, 0); otherwise he is left where his setup puts him.
  */
 static EVT_BEGIN(garawaru_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_40_TRUE_IDENTITY, STG5_41_RETURN_TO_THE_GROTTO)
+    SWITCH(GSW(1717))
+    CASE_BETWEEN(14, 15)
             CALL(evt_npc_set_position, STRING("me"), 1386, 35, 0)
     END_SWITCH
     RETURN
@@ -641,8 +643,8 @@ EVT_END()
  * and STG5_41_RETURN_TO_THE_GROTTO.
  */
 static EVT_BEGIN(odoodo_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_40_TRUE_IDENTITY, STG5_41_RETURN_TO_THE_GROTTO)
+    SWITCH(GSW(1717))
+    CASE_BETWEEN(14, 15)
             CALL(evt_npc_set_position, STRING("me"), 1400, 35, -100)
     END_SWITCH
     RETURN
@@ -679,8 +681,8 @@ EVT_END()
  * and STG5_41_RETURN_TO_THE_GROTTO.
  */
 static EVT_BEGIN(suifu_c_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_40_TRUE_IDENTITY, STG5_41_RETURN_TO_THE_GROTTO)
+    SWITCH(GSW(1717))
+    CASE_BETWEEN(14, 15)
             CALL(evt_npc_set_position, STRING("me"), 1325, 35, -225)
     END_SWITCH
     RETURN
@@ -691,10 +693,10 @@ EVT_END()
  * stg5_muj_117_04 in the later beach stage.
  */
 static EVT_BEGIN(suifu_c_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG5_36_HOLE_IN_THE_WALL)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_94_01"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_40_TRUE_IDENTITY, STG5_41_RETURN_TO_THE_GROTTO)
+    SWITCH(GSW(1717))
+    CASE_EQUAL(13)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_94_01"), 0, STRING("me"))
+    CASE_BETWEEN(14, 15)
             CALL(evt_msg_print, 0, STRING("stg5_muj_117_04"), 0, STRING("me"))
     END_SWITCH
     RETURN
@@ -705,8 +707,8 @@ EVT_END()
  * and STG5_41_RETURN_TO_THE_GROTTO.
  */
 static EVT_BEGIN(suifu_d_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_40_TRUE_IDENTITY, STG5_41_RETURN_TO_THE_GROTTO)
+    SWITCH(GSW(1717))
+    CASE_BETWEEN(14, 15)
             CALL(evt_npc_set_position, STRING("me"), 1350, 35, -150)
     END_SWITCH
     RETURN
@@ -717,10 +719,10 @@ EVT_END()
  * stg5_muj_117_05 in the later beach stage.
  */
 static EVT_BEGIN(suifu_d_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG5_36_HOLE_IN_THE_WALL)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_94_02"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_40_TRUE_IDENTITY, STG5_41_RETURN_TO_THE_GROTTO)
+    SWITCH(GSW(1717))
+    CASE_EQUAL(13)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_94_02"), 0, STRING("me"))
+    CASE_BETWEEN(14, 15)
             CALL(evt_msg_print, 0, STRING("stg5_muj_117_05"), 0, STRING("me"))
     END_SWITCH
     RETURN
@@ -731,8 +733,8 @@ EVT_END()
  * and STG5_41_RETURN_TO_THE_GROTTO.
  */
 static EVT_BEGIN(suifu_e_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_40_TRUE_IDENTITY, STG5_41_RETURN_TO_THE_GROTTO)
+    SWITCH(GSW(1717))
+    CASE_BETWEEN(14, 15)
             CALL(evt_npc_set_position, STRING("me"), 1250, 35, -175)
     END_SWITCH
     RETURN
@@ -743,10 +745,10 @@ EVT_END()
  * stg5_muj_117_06 in the later beach stage.
  */
 static EVT_BEGIN(suifu_e_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG5_36_HOLE_IN_THE_WALL)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_94_03"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_40_TRUE_IDENTITY, STG5_41_RETURN_TO_THE_GROTTO)
+    SWITCH(GSW(1717))
+    CASE_EQUAL(13)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_94_03"), 0, STRING("me"))
+    CASE_BETWEEN(14, 15)
             CALL(evt_msg_print, 0, STRING("stg5_muj_117_06"), 0, STRING("me"))
     END_SWITCH
     RETURN
@@ -757,8 +759,8 @@ EVT_END()
  * (ry 90).
  */
 static EVT_BEGIN(korutesu_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG5_49_BOWSER_TWILIGHT_TOWN_2)
+    SWITCH(GSW(1717))
+    CASE_GREATER_OR_EQUAL(24)
             CALL(evt_npc_set_ry, STRING("me"), 90)
     END_SWITCH
     RETURN
@@ -771,8 +773,8 @@ EVT_END()
  * on no he says hune_01.
  */
 static EVT_BEGIN(korutesu_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG5_58_FAIR_WINDS)
+    SWITCH(GSW(1717))
+    CASE_GREATER_OR_EQUAL(25)
             CALL(evt_msg_print, 0, STRING("hune_00"), 0, STRING("me"))
             CALL(evt_msg_select, 0, STRING("hune_00_yesno"))
             IF_INT_EQUAL(LW(0), 0)
@@ -791,19 +793,68 @@ static EVT_BEGIN(mony_init)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(mony_talk_muj_00_evt)
+    IF_INT_EQUAL(GSW(1709), 8)
+        CALL(evt_msg_print, 0, STRING("stg5_muj_146_02"), 0, STRING("me"))
+    ELSE
+        SWITCH(GSW(1717))
+            CASE_EQUAL(13)
+                CALL(evt_msg_print, 0, STRING("stg5_muj_94_04"), 0, STRING("me"))
+            CASE_END
+            CASE_BETWEEN(14, 15)
+                CALL(evt_msg_print, 0, STRING("stg5_muj_117_07"), 0, STRING("me"))
+            CASE_END
+        END_SWITCH
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(peton_talk_muj_00_evt)
+    IF_INT_EQUAL(GSW(1709), 8)
+        CALL(evt_msg_print, 0, STRING("stg5_muj_146_01"), 0, STRING("me"))
+    ELSE
+        SWITCH(GSW(1717))
+            CASE_EQUAL(13)
+                CALL(evt_msg_print, 0, STRING("stg5_muj_94_05"), 0, STRING("me"))
+            CASE_END
+            CASE_BETWEEN(14, 15)
+                CALL(evt_msg_print, 0, STRING("stg5_muj_117_08"), 0, STRING("me"))
+            CASE_END
+        END_SWITCH
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(muj_00_init_evt_evt)
+    IF_INT_EQUAL(GSW(1705), 9)
+        SPAWN_EVENT(mujinto_hyochaku)
+        CALL(evt_hitobj_onoff, STRING("A_b_bero01"), 1, 0)
+        SET_VALUE(LW(0), 1)
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(muj_00_init_evt_evt_2)
+    CALL_CHILD(&nannpc_mode_setup)
+    CALL(evt_mapobj_flag_onoff, 1, 0, STRING("S_c"), 1)
+    CALL(evt_hitobj_onoff, STRING("A_c"), 1, 1)
+    CALL(evt_hit_bind_mapobj, STRING("A_c"), STRING("S_c"))
+    SPAWN_EVENT(&dai3_shurai)
+    SPAWN_EVENT(&suifu_random_sub)
+    CALL(evt_hitobj_onoff, STRING("A_b_bero01"), 1, 0)
+    RETURN
+EVT_END()
+
 /**
  * Talk event of Francesca: stg5_muj_94_04 at STG5_36_HOLE_IN_THE_WALL,
  * stg5_muj_117_07 in the later beach stage, stg5_muj_146_02 at STG5_64_02_F_F_SAIL_OFF.
  */
 static EVT_BEGIN(mony_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG5_36_HOLE_IN_THE_WALL)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_94_04"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_40_TRUE_IDENTITY, STG5_41_RETURN_TO_THE_GROTTO)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_117_07"), 0, STRING("me"))
-        CASE_EQUAL(STG5_64_02_F_F_SAIL_OFF)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_146_02"), 0, STRING("me"))
-    END_SWITCH
+    CALL_CHILD(mony_talk_muj_00_evt)
     RETURN
 EVT_END()
 
@@ -817,14 +868,7 @@ EVT_END()
  * stg5_muj_117_08 in the later beach stage, stg5_muj_146_01 at STG5_64_02_F_F_SAIL_OFF.
  */
 static EVT_BEGIN(peton_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG5_36_HOLE_IN_THE_WALL)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_94_05"), 0, STRING("me"))
-        CASE_BETWEEN(STG5_40_TRUE_IDENTITY, STG5_41_RETURN_TO_THE_GROTTO)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_117_08"), 0, STRING("me"))
-        CASE_EQUAL(STG5_64_02_F_F_SAIL_OFF)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_146_01"), 0, STRING("me"))
-    END_SWITCH
+    CALL_CHILD(peton_talk_muj_00_evt)
     RETURN
 EVT_END()
 
@@ -942,6 +986,72 @@ EVT_END()
  * (parked off the map) and sets GSWF_MUJ_WHACKA_FIRST_TALK_DONE. JP and later play SFX_BTL_DAMAGED_PLIABLE1.
  */
 EVT_BEGIN(koburon_dead)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    // AP: the Whacka gives the seed's eight items in turn (ap_muj_WhackaPrepare; was a hook over the script)
+    CALL(ap_muj_WhackaPrepare, LW(3))
+    CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_BTL_DAMAGED_PLIABLE1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_npc_set_damage_anim, STRING("me"))
+    WAIT_MS(200)
+    ADD(LW(1), 30)
+    ADD(LW(2), 10)
+    SWITCH(GSW(721))
+        CASE_EQUAL(0)
+            CALL(evt_item_entry, STRING("item_99"), LW(3), LW(0), LW(1), LW(2), 14, GSWF(6082), 0)
+        CASE_EQUAL(1)
+            CALL(evt_item_entry, STRING("item_99"), LW(3), LW(0), LW(1), LW(2), 14, GSWF(6083), 0)
+        CASE_EQUAL(2)
+            CALL(evt_item_entry, STRING("item_99"), LW(3), LW(0), LW(1), LW(2), 14, GSWF(6084), 0)
+        CASE_EQUAL(3)
+            CALL(evt_item_entry, STRING("item_99"), LW(3), LW(0), LW(1), LW(2), 14, GSWF(6085), 0)
+        CASE_EQUAL(4)
+            CALL(evt_item_entry, STRING("item_99"), LW(3), LW(0), LW(1), LW(2), 14, GSWF(6086), 0)
+        CASE_EQUAL(5)
+            CALL(evt_item_entry, STRING("item_99"), LW(3), LW(0), LW(1), LW(2), 14, GSWF(6087), 0)
+        CASE_EQUAL(6)
+            CALL(evt_item_entry, STRING("item_99"), LW(3), LW(0), LW(1), LW(2), 14, GSWF(6088), 0)
+        CASE_EQUAL(7)
+            CALL(evt_item_entry, STRING("item_99"), LW(3), LW(0), LW(1), LW(2), 14, GSWF(6089), 0)
+        CASE_DEFAULT
+            // All 8 checks collected: plain Whacka Bump (LW(3), set by ap_muj_WhackaPrepare)
+            CALL(evt_item_entry, STRING("item_99"), LW(3), LW(0), LW(1), LW(2), 14, -1, 0)
+    END_SWITCH
+    WAIT_MS(400)
+    IF_INT_EQUAL(GSW(721), 7)
+        CALL(evt_msg_print, 0, STRING("koburon_14"), 0, STRING("me"))
+        GOTO(99)
+    END_IF
+    CALL(koburon_get_encount_info, LW(0))
+    SWITCH(LW(0))
+        CASE_OR_EQUAL(131072)
+        CASE_OR_EQUAL(262144)
+        CASE_OR_EQUAL(524288)
+            CALL(evt_msg_print, 0, STRING("koburon_10"), 0, STRING("me"))
+        CASE_END
+        CASE_OR_EQUAL(1048576)
+        CASE_OR_EQUAL(2097152)
+        CASE_OR_EQUAL(4194304)
+            CALL(evt_msg_print, 0, STRING("koburon_10"), 0, STRING("me"))
+        CASE_END
+        CASE_OR_EQUAL(8388608)
+            CALL(evt_msg_print, 0, STRING("koburon_11"), 0, STRING("me"))
+        CASE_END
+        CASE_OR_EQUAL(16777216)
+            CALL(evt_msg_print, 0, STRING("koburon_13"), 0, STRING("me"))
+        CASE_END
+    END_SWITCH
+    LABEL(99)
+    CALL(evt_npc_set_anim, STRING("me"), STRING("S_1"))
+    WAIT_MS(100)
+    SET_VALUE(LSWF(2), 1)
+    CALL(evt_npc_reaction_flag_onoff, 0, STRING("me"), 15)
+    CALL(evt_npc_set_anim, STRING("me"), STRING("A_2"))
+    WAIT_MS(500)
+    CALL(evt_npc_change_interrupt, STRING("me"), 1, 0)
+    CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
+    SET_VALUE(GSWF(3151), 1)
+    RETURN
+#else
 #if VERSION >= VERSION_JP
     CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_BTL_DAMAGED_PLIABLE1"), LW(0), LW(1), LW(2), 0)
@@ -990,6 +1100,7 @@ EVT_BEGIN(koburon_dead)
     CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
     SET_VALUE(GSWF_MUJ_WHACKA_FIRST_TALK_DONE, 1)
     RETURN
+#endif
 EVT_END()
 
 /**
@@ -1329,7 +1440,7 @@ EVT_BEGIN(mujinto_hyochaku)
     CALL(evt_npc_set_position, STRING("ガラの悪い水夫"), 0, -1000, 0)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_11_DESERTED_ISLAND)
+    SET_VALUE(GSW(1705), 10)
     CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_POSE_LOCK)
 #if VERSION >= VERSION_JP
     CALL(evt_bero_set_mario_bottomless_respawn_pos_to_current_mario_pos)
@@ -1785,7 +1896,7 @@ static EVT_BEGIN(dai3_shurai_sub)
     CALL(evt_npc_flag_onoff, 0, STRING("水夫C"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_WALL_COLLISION)
     CALL(evt_npc_flag_onoff, 0, STRING("水夫D"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_WALL_COLLISION)
     CALL(evt_npc_flag_onoff, 0, STRING("水夫E"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_WALL_COLLISION)
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_40_TRUE_IDENTITY)
+    SET_VALUE(GSW(1717), 14)
     CALL(evt_mario_adjust_dir)
     CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_NO_REAR_POSE)
     CALL(evt_party_run, 0)
@@ -3003,6 +3114,146 @@ EVT_BEGIN(kaizoku_vs_dai3)
     SET_VALUE(GW(6), -2000)
     SPAWN_EVENT_GET_ID(PTR(kaizoku_move_every), LW(11))
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_hai"), MAP_OBJ_FLAG_HIDDEN)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    CALL(PTR(ap_ArenaCamera), -847, 334, 977, -847, 78, -475, 0, EASING_SINE_IN_OUT)
+    CALL(evt_seq_wait, SEQ_GAME)
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg5_muj_118"), 0, STRING("第三勢力幹部"))
+    DELETE_EVENT(GW(8))
+    CALL(evt_cam3d_evt_set, 0, 470, -91, 0, 400, -383, 500, EASING_SINE_IN_OUT)
+    WAIT_MS(600)
+    CALL(evt_npc_flag_onoff, 0, STRING("第三勢力幹部"), NPC_FLAG_INSTANT_TURN)
+    CALL(evt_npc_set_position, STRING("第三勢力幹部"), -1105, 60, 30)
+    SPAWN_EVENT(dai3_butai_setup)
+    WAIT_FRAMES(2)
+    SPAWN_EVENT_GET_ID(PTR(dai3_butai_main), LW(12))
+    SPAWN_EVENT_GET_ID(PTR(dai3_kanbu_main), LW(13))
+    SPAWN_EVENT(kaizoku_setup)
+    WAIT_FRAMES(2)
+    SPAWN_EVENT_GET_ID(PTR(kaizoku_main), LW(14))
+    SPAWN_EVENT_GET_ID(PTR(mario_main), LW(15))
+    WAIT_MS(400)
+    CALL(evt_npc_flag_onoff, 1, STRING("コルテス"), NPC_FLAG_NO_VIEW_CORRECTION)
+    CALL(evt_npc_pera_onoff, STRING("コルテス"), 0)
+    CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 2000)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_119"), 0, STRING("コルテス"))
+    CALL(evt_msg_continue)
+    SET_VALUE(GF(0), 1)
+    SET_VALUE(GF(1), 1)
+    BEGIN_INLINE_EVENT
+    SET_VALUE(GF(10), 1)
+    SPAWN_EVENT(kaizoku_move_trace_se)
+    SET_VALUE(LW(0), 20000)
+    CALL_CHILD(kaizoku_move_trace)
+    SET_VALUE(GF(10), 0)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    SET_VALUE(GF(11), 1)
+    SPAWN_EVENT(dai3_move_trace_se)
+    SET_VALUE(LW(0), 15000)
+    CALL_CHILD(dai3_move_trace)
+    SET_VALUE(GF(11), 0)
+    CALL_CHILD(dai3_kurukuru)
+    SET_VALUE(GF(1), 0)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(4000)
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg5_muj_120"), 0, STRING("第三勢力幹部"))
+    CALL(evt_msg_continue)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(500)
+    CALL_CHILD(iwapera_offscreen)
+    CALL(evt_mapobj_get_position, STRING("S_iwa_before"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon, STRING("SFX_OFF5_SHIP_APPEAR1"), 0)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_BOSS_STG5_KORTESS1"))
+    WAIT_MS(3500)
+    CALL(evt_cam3d_evt_set, 0, 2650, 2025, 0, 250, 225, 500, EASING_SINE_IN_OUT)
+    CALL_CHILD(iwapera_offscreen_end)
+    WAIT_MS(4000)
+    SPAWN_EVENT_GET_ID(PTR(cam_dai3_vs_kaizoku), LW(10))
+#if VERSION >= VERSION_DEMO_EU // AP: PAL's 50 Hz timings, as vanilla (ap_ArenaCamera in both)
+    CALL(evt_sub_get_framerate, LW(0))
+    IF_INT_EQUAL(LW(0), 60)
+        WAIT_MS(9500)
+        DELETE_EVENT(LW(10))
+        CALL(evt_cam3d_evt_set, -205, 528, 672, -205, 108, -278, 0, EASING_SINE_IN_OUT)
+        WAIT_MS(1400)
+        CALL(PTR(ap_ArenaCamera), -700, 290, 74, -374, 80, -316, 0, EASING_SINE_IN_OUT)
+        WAIT_MS(200)
+    ELSE
+        WAIT_MS(11400)
+        DELETE_EVENT(LW(10))
+        CALL(evt_cam3d_evt_set, -205, 528, 672, -205, 108, -278, 0, 11)
+        WAIT_MS(1680)
+        CALL(PTR(ap_ArenaCamera), -700, 290, 74, -374, 80, -316, 0, 11)
+        WAIT_MS(240)
+    END_IF
+#else
+    WAIT_MS(9500)
+    DELETE_EVENT(LW(10))
+    CALL(evt_cam3d_evt_set, -205, 528, 672, -205, 108, -278, 0, EASING_SINE_IN_OUT)
+    WAIT_MS(1400)
+    CALL(PTR(ap_ArenaCamera), -700, 290, 74, -374, 80, -316, 0, EASING_SINE_IN_OUT)
+    WAIT_MS(200)
+#endif
+    SET_VALUE(GF(0), 0)
+    END_INLINE_EVENT
+    WAIT_WHILE(GF(0))
+    WAIT_WHILE(GF(1))
+    DELETE_EVENT(LW(10))
+    DELETE_EVENT(LW(11))
+    DELETE_EVENT(LW(12))
+    DELETE_EVENT(LW(13))
+    DELETE_EVENT(LW(14))
+    DELETE_EVENT(LW(15))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg5_muj_121"), 0, STRING("第三勢力幹部"))
+    CALL(evt_mario_cont_onoff, 1)
+    CALL(evt_party_cont_onoff, 0, 1)
+    WAIT_MS(1000)
+    CALL(evt_cam3d_evt_set, -120, 320, 259, -163, 115, -249, 0, EASING_SINE_IN_OUT)
+    WAIT_MS(500)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_122"), 0, STRING("コルテス"))
+    WAIT_MS(500)
+    CALL(evt_cam3d_evt_set, -436, 595, 725, -226, 120, -460, 500, EASING_SINE_IN_OUT)
+    WAIT_MS(1000)
+    CALL(tobikakaru_init)
+    SPAWN_EVENT_GET_ID(PTR(tobikakari_kemuri), LW(15))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG5_ELM_VS_3RD1"), -226, 120, -460, LW(9))
+    CALL(evt_snd_sfx_dist, LW(9), 30)
+    WAIT_MS(2500)
+    CALL(evt_cam3d_evt_set, -369, 245, -37, 0, 67, -303, 0, EASING_SINE_IN_OUT)
+    CALL(evt_npc_flag_onoff, 1, STRING("コルテス"), NPC_FLAG_NO_DRAW)
+    CALL(evt_mario_set_dir, 90, 200, 0)
+    WAIT_MS(500)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_123"), 0, STRING("マルコ"))
+    CALL(evt_cam3d_evt_set, -436, 595, 725, -226, 120, -460, 0, EASING_SINE_IN_OUT)
+    CALL(evt_npc_flag_onoff, 0, STRING("コルテス"), NPC_FLAG_NO_DRAW)
+    WAIT_MS(500)
+    CALL(evt_party_run, 0)
+    BEGIN_INLINE_EVENT_GET_ID(LW(3))
+    CALL(evt_party_set_dir, 0, 270, 200)
+    CALL(evt_party_jump_pos, 0, -405, 60, -237, 1000, 0, 80)
+    END_INLINE_EVENT
+    CALL(evt_mario_set_dir, 270, 200, 0)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_FLD_JUMP3"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_mario_jump_pos, -430, 60, -212, 1000, 0, 80)
+    CALL(evt_snd_sfxoff, LW(9))
+    LOOP(0)
+    IS_EVENT_RUNNING(LW(3), LW(0))
+    IF_INT_EQUAL(LW(0), 0)
+    BREAK_LOOP
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    CALL(evt_npc_release_filednpc, 1)
+    CALL(evt_npc_set_battle_info, STRING("第三勢力幹部"), 5)
+    CALL(evt_npc_battle_start, STRING("第三勢力幹部"))
+    CALL(evt_npc_wait_battle_end)
+    DELETE_EVENT(LW(15))
+    CALL(tobikakaru_end)
+    SET_VALUE(GSW(1717), 17)
+#else
     CALL(evt_cam3d_evt_set, -847, 334, 977, -847, 78, -475, 0, EASING_SINE_IN_OUT)
     CALL(evt_seq_wait, SEQ_GAME)
 
@@ -3161,6 +3412,7 @@ EVT_BEGIN(kaizoku_vs_dai3)
 
     // After the battle the story advances and the X-Naut ship is beaten back.
     SET_VALUE(GSW_STORY_PROGRESS, STG5_42_PIRATES_VS_X_NAUTS)
+#endif
     SET_VALUE(LW(0), 0)
     CALL_CHILD(dai3_beat_back)
     RETURN
@@ -3380,7 +3632,7 @@ static EVT_BEGIN(dai3_beat_back)
     CALL(evt_msg_print_party, STRING("stg5_muj_126"))
     SPAWN_EVENT_GET_ID(PTR(senin_kansei), LW(10))
     WAIT_MS(3000)
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_43_X_NAUTS_RETREAT)
+    SET_VALUE(GSW(1717), 18)
     DELETE_EVENT(LW(10))
     CALL(evt_fade_entry, FADE_OUT_SPOT_3D, 1000, 0, 0, 0)
     CALL(evt_fade_end_wait)
@@ -3811,7 +4063,7 @@ static EVT_BEGIN(leave_island)
     WAIT_MS(2000)
 
     // The story advances and the ship sails to Rogueport (gor_00).
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_58_FAIR_WINDS)
+    SET_VALUE(GSW(1717), 25)
     CALL(evt_bero_mapchange, STRING("gor_00"), STRING(""))
     RETURN
 EVT_END()
@@ -4054,8 +4306,8 @@ EVT_BEGIN(into_muj_ship)
     CALL(evt_bero_set_mario_bottomless_respawn_pos_to_current_mario_pos)
 #endif
     CALL(evt_mario_key_onoff, 1)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_62_AN_ILL_DON_PIANTA)
-        SET_VALUE(GSW_STORY_PROGRESS, STG5_63_KEELHAUL_ANYTIME)
+    IF_INT_EQUAL(GSW(1709), 4)
+    SET_VALUE(GSW(1709), 5)
     END_IF
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG5_MUJ1"))
     RETURN
@@ -4093,32 +4345,32 @@ EVT_END()
  */
 static EVT_BEGIN(mony_peton_boarding)
     SET_VALUE(LW(0), 0)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_64_01_WEDDING_RING_DELIVERY)
-        SET_VALUE(LW(0), 1)
+    IF_INT_EQUAL(GSW(1709), 7)
+    SET_VALUE(LW(0), 1)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_64_02_F_F_SAIL_OFF)
-        SET_VALUE(LW(0), 1)
+    IF_INT_EQUAL(GSW(1709), 8)
+    SET_VALUE(LW(0), 1)
     END_IF
     IF_INT_EQUAL(LW(0), 0)
-        RETURN
+    RETURN
     END_IF
     CALL(evt_npc_set_position, STRING("モニー"), 710, 40, -590)
     CALL(evt_npc_set_ry, STRING("モニー"), 90)
     CALL(evt_npc_set_position, STRING("ピートン"), 745, 40, -575)
     CALL(evt_npc_set_ry, STRING("ピートン"), 90)
     SPAWN_EVENT(mony_peton_boarding_sub)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_64_02_F_F_SAIL_OFF)
-        RETURN
+    IF_INT_EQUAL(GSW(1709), 8)
+    RETURN
     END_IF
     LOOP(0)
-        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-        CALL(evt_mario_get_name_hitobj_ride, LW(10))
-        IF_INT_LESS_OR_EQUAL(LW(0), 790)
-            IF_STR_EQUAL(LW(10), STRING("A_hasi_hon"))
-                BREAK_LOOP
-            END_IF
-        END_IF
-        WAIT_FRAMES(1)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_mario_get_name_hitobj_ride, LW(10))
+    IF_INT_LESS_OR_EQUAL(LW(0), 790)
+    IF_STR_EQUAL(LW(10), STRING("A_hasi_hon"))
+    BREAK_LOOP
+    END_IF
+    END_IF
+    WAIT_FRAMES(1)
     END_LOOP
     CALL(evt_mario_key_onoff, 0)
     CALL(evt_mario_normalize)
@@ -4129,7 +4381,7 @@ static EVT_BEGIN(mony_peton_boarding)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
     CALL(evt_mario_key_onoff, 1)
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_64_02_F_F_SAIL_OFF)
+    SET_VALUE(GSW(1709), 8)
     RETURN
 EVT_END()
 
@@ -4170,6 +4422,137 @@ EVT_BEGIN(muj_00_init_evt)
     END_INLINE_EVENT
 
     // Pick the background music for the current part of the story.
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 25)
+    IF_INT_EQUAL(GSWF_GOR_SAILING_TO_KEELHAUL, 1)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_STG5_GHOST_SHIP1"))
+    ELSE
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG5_MUJ1"))
+    END_IF
+    ELSE
+    IF_INT_NOT_EQUAL(GSW(1705), 9)
+    IF_INT_NOT_EQUAL(GSW(1717), 24)
+    IF_INT_EQUAL(GSW(1717), 17)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_BOSS_STG5_KORTESS1"))
+    ELSE
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG5_MUJ1"))
+    END_IF
+    END_IF
+    END_IF
+    END_IF
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG5_MUJ2"))
+    SET_VALUE(LW(0), PTR(bero_entry_data))
+    CALL(evt_bero_get_info)
+    CALL_CHILD(evt_bero_info_run)
+    CALL(evt_npc_setup, PTR(npcEnt))
+    CALL(evt_npc_set_tribe, STRING("モニー"), STRING("モニー（指輪）"))
+    CALL(evt_npc_set_tribe, STRING("ピートン"), STRING("ピートン（指輪）"))
+    CALL(evt_npc_sound_data_set, STRING("マルコ"), STRING("SFX_STG5_MARCO_MOVE1L"), STRING("SFX_STG5_MARCO_MOVE1R"), EVT_NULLPTR, EVT_NULLPTR, EVT_NULLPTR)
+    IF_INT_GREATER_OR_EQUAL(GSW(1708), 2)
+    CALL_CHILD(kiza_entry)
+    END_IF
+    CALL_CHILD(koburon_evt)
+    CALL(evt_npc_entry, STRING("船ダミー"), STRING("c_suifu_b"))
+    CALL(evt_npc_flag_onoff, 1, STRING("船ダミー"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_DRAW | NPC_FLAG_NO_WALL_COLLISION)
+    CALL(evt_eff64, STRING("sunlight"), STRING("sunlight_n64"), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+    CALL(evt_mobj_kururing_floor, STRING("kururin1"), 1375, 35, -430, STRING("S_ground"), 125, GSWF_STARPIECE_71)
+    CALL(evt_paper_entry, STRING("OFF_d_yabu"))
+    CALL(evt_paper_entry, STRING("OFF_d_kaiten"))
+    CALL(evt_map_playanim, STRING("S_mizu"), MAP_ANIM_PLAY_LOOP, 0)
+    CALL(evt_map_playanim, STRING("fune_c_01"), MAP_ANIM_PLAY_LOOP, 0)
+    CALL(evt_map_playanim, STRING("fune_c_02"), MAP_ANIM_PLAY_LOOP, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_b"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_b"), 1, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_c"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_c"), 1, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_hasi"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_mizu_01"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_mizu_04"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_hasi1"), 1, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_iwa_before"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_iwa_after"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_iwa_s011"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ana_after"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ana_before"), MAP_OBJ_FLAG_HIDDEN)
+    IF_INT_LESS_OR_EQUAL(GSW(1717), 12)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ana_before"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_iwa_s011"), MAP_OBJ_FLAG_HIDDEN)
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ana_after"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_iwa_09"), 1, 0)
+    END_IF
+    IF_INT_LESS(GSW(1717), 17)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_iwa_before"), MAP_OBJ_FLAG_HIDDEN)
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_iwa_after"), MAP_OBJ_FLAG_HIDDEN)
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 14)
+    IF_INT_LESS(GSW(1717), 15)
+    SPAWN_EVENT_GET_ID(PTR(dai3_shurai_after), GW(8))
+    END_IF
+    END_IF
+    CALL(evt_hit_damage_return_set, PTR(hitDmgRetPoints))
+    CALL_CHILD(evt_gazigazi_entry)
+    CALL_CHILD(muj_00_init_evt_evt)
+    IF_INT_EQUAL(LW(0), 1)
+    RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1717), 13)
+    CALL_CHILD(muj_00_init_evt_evt_2)
+    RETURN
+    END_IF
+    SWITCH(GSW(1717))
+    CASE_EQUAL(14)
+    CALL_CHILD(nannpc_mode_setup)
+    SPAWN_EVENT(suifu_random_sub)
+    CASE_EQUAL(16)
+    CALL_CHILD(nannpc_mode_setup)
+    CALL_CHILD(mario_main_init)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_b"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_b"), 1, 1)
+    CALL(evt_hit_bind_mapobj, STRING("A_b"), STRING("S_b"))
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_c"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_c"), 1, 1)
+    CALL(evt_hit_bind_mapobj, STRING("A_c"), STRING("S_c"))
+    SPAWN_EVENT(kaizoku_vs_dai3)
+    CASE_EQUAL(17)
+    CALL_CHILD(nannpc_mode_setup)
+    CALL_CHILD(mario_main_init)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_b"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_b"), 1, 1)
+    CALL(evt_hit_bind_mapobj, STRING("A_b"), STRING("S_b"))
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_c"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_c"), 1, 1)
+    CALL(evt_hit_bind_mapobj, STRING("A_c"), STRING("S_c"))
+    SET_VALUE(LW(0), 1)
+    SPAWN_EVENT(dai3_beat_back)
+    CASE_EQUAL(24)
+    CALL(evt_mario_get_party, LW(15))
+    IF_INT_EQUAL(LW(15), 0)
+    CALL(evt_mario_set_party, 0, 1)
+    CALL(evt_party_run, 0)
+#if VERSION >= VERSION_US
+    END_IF
+    CALL(evt_pouch_mario_recovery)
+    CALL(evt_pouch_all_party_recovery)
+    CALL(evt_sub_status_gauge_force_update)
+#else
+        CALL(evt_pouch_mario_recovery)
+        CALL(evt_pouch_all_party_recovery)
+    END_IF
+#endif
+    CALL_CHILD(nannpc_mode_setup)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_b"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_b"), 1, 1)
+    CALL(evt_hit_bind_mapobj, STRING("A_b"), STRING("S_b"))
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_hasi"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_mizu_01"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_mizu_04"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_mizu_00"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_hasi1"), 1, 1)
+    SPAWN_EVENT(leave_island)
+    CASE_GREATER_OR_EQUAL(25)
+#else
     IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG5_58_FAIR_WINDS)
         IF_INT_EQUAL(GSWF_GOR_SAILING_TO_KEELHAUL, 1)
             CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_STG5_GHOST_SHIP1"))
@@ -4318,6 +4701,7 @@ EVT_BEGIN(muj_00_init_evt)
             CALL(evt_hitobj_onoff, STRING("A_hasi1"), 1, 1)
             SPAWN_EVENT(leave_island)
         CASE_GREATER_OR_EQUAL(STG5_58_FAIR_WINDS)
+#endif
             CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_b"), MAP_OBJ_FLAG_HIDDEN)
             CALL(evt_hitobj_onoff, STRING("A_b"), 1, 1)
             CALL(evt_hit_bind_mapobj, STRING("A_b"), STRING("S_b"))

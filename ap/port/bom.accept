@@ -1,0 +1,2 @@
+# bom: differences from the subrel's run-time result that were reviewed by hand (ap/tools/verify_area.py).
+evt_taihou: cutsceneSkip -> after evt_snd_bgmoff the script jumps to the end (LABEL(100): guide removed, map change to moo_03), as the subrel's GOTO did (script IF on ap_evt_get_setting)

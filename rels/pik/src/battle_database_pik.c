@@ -8,6 +8,7 @@
 #include "battle/battle_stage.h"
 #include "battle/battle_stage_object.h"
 #include "driver/npcdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 static BattleStageObjectData pik_btlobject_data[2];
 static BattleStageData pik_btlstage_data[1];
@@ -64,7 +65,7 @@ static BattleStageData pik_btlstage_data[] = {
 
 static BattleUnitSetup btlparty_pik_pik_06_01_off_1[] = {
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -74,7 +75,7 @@ static BattleUnitSetup btlparty_pik_pik_06_01_off_1[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -98,7 +99,7 @@ static BattleGroupSetup btlgrp_pik_pik_06_01_off_1 = {
 
 static BattleUnitSetup btlparty_pik_pik_06_02_off_1[] = {
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -108,7 +109,7 @@ static BattleUnitSetup btlparty_pik_pik_06_02_off_1[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -118,7 +119,7 @@ static BattleUnitSetup btlparty_pik_pik_06_02_off_1[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -142,7 +143,7 @@ static BattleGroupSetup btlgrp_pik_pik_06_02_off_1 = {
 
 static BattleUnitSetup btlparty_pik_pik_06_03_off_1[] = {
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -166,7 +167,7 @@ static BattleGroupSetup btlgrp_pik_pik_06_03_off_1 = {
 
 static BattleUnitSetup btlparty_pik_pik_06_04_off_1[] = {
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -176,7 +177,7 @@ static BattleUnitSetup btlparty_pik_pik_06_04_off_1[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -200,7 +201,7 @@ static BattleGroupSetup btlgrp_pik_pik_06_04_off_1 = {
 
 static BattleUnitSetup btlparty_pik_pik_06_05_off_1[] = {
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -210,7 +211,7 @@ static BattleUnitSetup btlparty_pik_pik_06_05_off_1[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -234,7 +235,7 @@ static BattleGroupSetup btlgrp_pik_pik_06_05_off_1 = {
 
 static BattleUnitSetup btlparty_pik_pik_06_06_off_1[] = {
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -244,7 +245,7 @@ static BattleUnitSetup btlparty_pik_pik_06_06_off_1[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -254,7 +255,7 @@ static BattleUnitSetup btlparty_pik_pik_06_06_off_1[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -264,7 +265,7 @@ static BattleUnitSetup btlparty_pik_pik_06_06_off_1[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -288,7 +289,7 @@ static BattleGroupSetup btlgrp_pik_pik_06_06_off_1 = {
 
 static BattleUnitSetup btlparty_pik_pik_06_07_off_1[] = {
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -312,7 +313,7 @@ static BattleGroupSetup btlgrp_pik_pik_06_07_off_1 = {
 
 static BattleUnitSetup btlparty_pik_pik_06_08_off_1[] = {
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -322,7 +323,7 @@ static BattleUnitSetup btlparty_pik_pik_06_08_off_1[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -332,7 +333,7 @@ static BattleUnitSetup btlparty_pik_pik_06_08_off_1[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -356,7 +357,7 @@ static BattleGroupSetup btlgrp_pik_pik_06_08_off_1 = {
 
 static BattleUnitSetup btlparty_pik_pik_06_09_off_1[] = {
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -366,7 +367,7 @@ static BattleUnitSetup btlparty_pik_pik_06_09_off_1[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -376,7 +377,7 @@ static BattleUnitSetup btlparty_pik_pik_06_09_off_1[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -386,7 +387,7 @@ static BattleUnitSetup btlparty_pik_pik_06_09_off_1[] = {
         battle_item_purple_teresa, // itemDropTable
     },
     {
-        &unit_purple_teresa, // unitKindParams
+        AP_STUB_pik_unit_purple_teresa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -578,3 +579,22 @@ NpcTerritoryInfo btl_pik_setup_no_tbl[] = {
     {"BTLNO_PIK_03_09", 9},
     {0},
 };
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "pik_ap.h"
+
+static BattleGroupSetup* const ap_groups[] = {
+    &btlgrp_pik_pik_06_01_off_1,
+    &btlgrp_pik_pik_06_02_off_1,
+    &btlgrp_pik_pik_06_03_off_1,
+    &btlgrp_pik_pik_06_04_off_1,
+    &btlgrp_pik_pik_06_05_off_1,
+    &btlgrp_pik_pik_06_06_off_1,
+    &btlgrp_pik_pik_06_07_off_1,
+    &btlgrp_pik_pik_06_08_off_1,
+    &btlgrp_pik_pik_06_09_off_1,
+};
+
+const ApAreaGroups ap_pik_area_groups = {ap_groups, 428, 436, NULL, NULL, 0, -1};
+/* AP: end of battle groups */

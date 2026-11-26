@@ -777,7 +777,7 @@ USER_FUNC(evt_mario_set_normal_pose) {
  * Plays the Mario animation named in arg 0, unless he is a plane, boat, tube or sideways paper.
  * Names not in a_mario_group come from the second animation set. The PAL demo and PAL swap M_I_2 for M_I_3.
  */
-USER_FUNC(evt_mario_set_pose) {
+USER_FUNC(ap_vanilla_evt_mario_set_pose) {
     s32 i;
     BOOL notFound;
     const char* name;
@@ -794,6 +794,17 @@ USER_FUNC(evt_mario_set_pose) {
     }
 #endif
     SETPOSE_BODY
+}
+
+/** AP: the mod's hook on evt_mario_set_pose (ap/dol_hooks.txt; set by the mod, NULL before). */
+s32 (*ap_hook_evt_mario_set_pose)(EventEntry* event, BOOL isFirstCall) = NULL;
+
+/** AP: the mod's hook when it is set (evtMarioSetPoseHook), else the game's evt_mario_set_pose (ap_vanilla_evt_mario_set_pose). */
+s32 evt_mario_set_pose(EventEntry* event, BOOL isFirstCall) {
+    if (ap_hook_evt_mario_set_pose != NULL) {
+        return ap_hook_evt_mario_set_pose(event, isFirstCall);
+    }
+    return ap_vanilla_evt_mario_set_pose(event, isFirstCall);
 }
 
 /**

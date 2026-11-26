@@ -9,6 +9,7 @@
 #include "string.h"
 #include "data/party_data.h"
 #include "gra.h"
+#include "gra_ap.h"
 
 typedef void (*voidfunctionptr)(void);
 extern voidfunctionptr _ctors[];
@@ -42,6 +43,7 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
+    ap_apply_area_groups(&ap_gra_area_groups); // AP: the randomizers' battle groups
     relSetEvtAddr("gra_00", gra_00_init_evt);
     relSetEvtAddr("gra_01", gra_01_init_evt);
     relSetEvtAddr("gra_02", gra_02_init_evt);

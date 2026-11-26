@@ -10,6 +10,7 @@
 #include "manager/evtmgr_cmd.h"
 #include "dolphin/mtx.h"
 #include "tik.h"
+#include "tik_ap.h"
 
 typedef void (*voidfunctionptr)(void);
 extern voidfunctionptr _ctors[];
@@ -32,6 +33,7 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
+    ap_apply_area_groups(&ap_tik_area_groups); // AP: the randomizers' battle groups
     relSetEvtAddr("tik_00", tik_00_init_evt);
     relSetEvtAddr("tik_01", tik_01_init_evt);
     relSetEvtAddr("tik_02", tik_02_init_evt);

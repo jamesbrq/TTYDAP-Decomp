@@ -1,0 +1,2222 @@
+# Roots of the --ap-mod DOL link when dead-stripping (ap/tools/dol_roots.py). One global per line;
+# statics the mod/subrels/apworld use are listed as comments (checked, not forced).
+BattleAlloc  # REL aji
+BattleAudienceAddAudienceNum  # REL gor
+BattleAudienceAddTargetNum  # REL las
+BattleAudienceBaseGetPtr  # REL gor
+BattleAudienceGetPtr  # REL aji
+BattleAudienceItemOn  # REL gor
+BattleAudienceJoySACLecture  # REL gor
+BattleAudience_Delete  # REL gor
+BattleAudience_Entry  # REL gor
+BattleAudience_GetAudienceNum  # REL aji
+BattleAudience_GetExist  # REL aji
+BattleAudience_GetPosition  # REL las
+BattleAudience_GetRotate  # REL muj
+BattleAudience_GetSysCtrl  # REL las
+BattleAudience_SetAnim  # REL aji
+BattleAudience_SetPosition  # REL las
+BattleAudience_SetPresentItemNo  # mod
+BattleAudience_SetPresentItemType  # mod
+BattleAudience_SetPresentTargetUnitId  # mod
+BattleAudience_SetRotate  # REL muj
+BattleBreakSlotGetPtr  # REL gor
+BattleCheckConcluded  # subrel init
+BattleCommandInput  # mod (apdol)
+BattleDrawEnemyHPBar  # subrel init (lst main_BattleDrawEnemyHPBar)
+BattleEnd  # subrel init
+BattleFree  # REL aji
+BattleGetMarioPtr  # REL las
+BattleGetPartyPtr  # mod
+BattleGetUnitPartsPtr  # REL las
+BattleGetUnitPtr  # REL aji
+BattleInformationSetDropMaterial  # subrel init (lst main_BattleInformationSetDropMaterial)
+BattleInit  # subrel init
+BattlePadCheckRepeat  # mod (apdol)
+BattlePartyAnimeLoad  # REL jin
+BattleSearchObjectPtr  # REL aji
+BattleTransID  # REL aji
+BtlPad_WorkInit  # REL gor
+BtlUnit_CanActStatus  # REL jon
+BtlUnit_CheckShadowGuard  # REL las
+BtlUnit_CheckStatus  # REL jin
+BtlUnit_Entry  # subrel init
+BtlUnit_EquipItem  # REL jon
+BtlUnit_GetBaseRotate  # REL aji
+BtlUnit_GetBodyPartsId  # REL aji
+BtlUnit_GetData  # mod
+BtlUnit_GetHeight  # REL aji
+BtlUnit_GetHitPos  # REL aji
+BtlUnit_GetHomePos  # REL jon
+BtlUnit_GetPartsPos  # REL dou
+BtlUnit_GetPartsPtr  # REL aji
+BtlUnit_GetPartsWorldPos  # REL tou2
+BtlUnit_GetPos  # REL aji
+BtlUnit_GetRotate  # REL aji
+BtlUnit_GetScale  # REL jin
+BtlUnit_GetStatus  # REL jon
+BtlUnit_GetUnitId  # mod
+BtlUnit_GetWidth  # REL aji
+BtlUnit_SetAnim  # REL aji
+BtlUnit_SetHomePos  # REL aji
+BtlUnit_SetPartsPos  # REL aji
+BtlUnit_SetPartsRotate  # REL aji
+BtlUnit_SetPartsScale  # REL aji
+BtlUnit_SetPos  # REL aji
+BtlUnit_SetRotate  # REL aji
+BtlUnit_SetScale  # REL jin
+BtlUnit_snd_se  # REL aji
+BtlUnit_snd_se_pos  # REL hei
+C_MTXLightFrustum  # REL rsh
+C_MTXLightPerspective  # REL aji
+C_MTXLookAt  # REL aji
+C_MTXOrtho  # REL aji
+C_MTXPerspective  # REL aji
+C_VECReflect  # REL mri
+DCFlushRange  # REL aji
+DCInvalidateRange  # REL mri
+DVDClose  # mod
+DVDMgrOpen  # subrel init
+DVDOpen  # mod
+DVDReadPrio  # mod
+EXIDeselect  # mod
+EXIImm  # mod
+EXILock  # mod
+EXISelect  # mod
+EXISync  # mod
+EXIUnlock  # mod
+FontDrawColor  # REL gor
+FontDrawEdge  # REL gor
+FontDrawEdgeOff  # REL gor
+FontDrawMessage  # REL gor
+FontDrawMessageMtx  # REL gor
+FontDrawScale  # REL gor
+FontDrawScaleVec  # REL gor
+FontDrawStart  # REL gor
+FontDrawString  # REL gor
+FontDrawStringMtx  # REL gor
+FontDrawStringPitch  # REL gor
+FontGetMessageWidth  # REL end
+FontGetMessageWidthLine  # REL dmo
+GXBegin  # REL aji
+GXBeginDisplayList  # REL mri
+GXCallDisplayList  # REL mri
+GXClearBoundingBox  # REL eki
+GXClearVtxDesc  # REL aji
+GXCopyTex  # REL aji
+GXDrawSphere  # REL tou
+GXEndDisplayList  # REL mri
+GXGetCullMode  # REL aji
+GXGetProjectionv  # REL aaa
+GXGetScissor  # REL aji
+GXGetTexBufferSize  # REL aji
+GXGetTexObjFmt  # REL mri
+GXGetTexObjHeight  # REL bom
+GXGetTexObjWidth  # REL bom
+GXGetViewportv  # REL aaa
+GXInitLightAttn  # REL sys
+GXInitLightColor  # REL sys
+GXInitLightPos  # REL sys
+GXInitTexObj  # REL aji
+GXInitTexObjLOD  # REL aji
+GXInitTexPreLoadRegion  # REL mri
+GXInvalidateTexAll  # REL aji
+GXLoadLightObjImm  # REL sys
+GXLoadNrmMtxImm  # REL sys
+GXLoadPosMtxImm  # REL aji
+GXLoadTexMtxImm  # REL aji
+GXLoadTexObj  # REL aji
+GXLoadTexObjPreLoaded  # REL mri
+GXPixModeSync  # REL aji
+GXPreLoadEntireTexture  # REL mri
+GXProject  # REL dmo
+GXReadBoundingBox  # REL eki
+GXSetAlphaCompare  # REL aji
+GXSetAlphaUpdate  # REL sys
+GXSetArray  # REL mri
+GXSetBlendMode  # REL aji
+GXSetChanAmbColor  # REL aji
+GXSetChanCtrl  # REL aji
+GXSetChanMatColor  # REL aji
+GXSetCullMode  # REL aji
+GXSetCurrentMtx  # REL aji
+GXSetFog  # REL gor
+GXSetIndTexCoordScale  # REL eki
+GXSetIndTexMtx  # REL eki
+GXSetIndTexOrder  # REL eki
+GXSetNumChans  # REL aji
+GXSetNumIndStages  # REL bom
+GXSetNumTevStages  # REL aji
+GXSetNumTexGens  # REL aji
+GXSetProjection  # REL aaa
+GXSetProjectionv  # REL aaa
+GXSetScissor  # REL aji
+GXSetTevAlphaIn  # REL aji
+GXSetTevAlphaOp  # REL aji
+GXSetTevColor  # REL aji
+GXSetTevColorIn  # REL aji
+GXSetTevColorOp  # REL aji
+GXSetTevDirect  # REL eki
+GXSetTevIndWarp  # REL eki
+GXSetTevKAlphaSel  # REL bom
+GXSetTevKColorSel  # REL bom
+GXSetTevOp  # REL bom
+GXSetTevOrder  # REL aji
+GXSetTevSwapMode  # REL bom
+GXSetTevSwapModeTable  # REL muj
+GXSetTexCoordGen2  # REL aji
+GXSetTexCopyDst  # REL aji
+GXSetTexCopySrc  # REL aji
+GXSetViewport  # REL aaa
+GXSetVtxAttrFmt  # REL aji
+GXSetVtxDesc  # REL aji
+GXSetZCompLoc  # REL aji
+GXSetZMode  # REL aji
+GXTexModeSync  # REL aji
+HSV2RGB  # REL mri
+ICInvalidateRange  # mod
+ItemWeaponData_Kameno_Noroi  # mod (apdol)
+ItemWeaponData_Teki_Kyouka  # mod (apdol)
+OSDisableInterrupts  # mod
+OSGetTime  # REL hom
+OSLink  # subrel init
+OSLoadContext  # mod
+OSPanic  # mod
+OSReport  # mod
+OSSaveContext  # mod
+OSTicksToCalendarTime  # REL hom
+OSUnlink  # mod
+PSMTX44MultVec  # mod
+PSMTXConcat  # REL aji
+PSMTXCopy  # REL aji
+PSMTXIdentity  # REL aji
+PSMTXInvXpose  # REL sys
+PSMTXMultVec  # REL aji
+PSMTXRotAxisRad  # REL rsh
+PSMTXRotRad  # REL aji
+PSMTXRotTrig  # mod
+PSMTXScale  # REL aji
+PSMTXTrans  # REL aji
+PSMTXTransApply  # REL mri
+PSVECAdd  # REL bom
+PSVECCrossProduct  # REL las
+PSVECDistance  # REL bom
+PSVECDotProduct  # REL las
+PSVECMag  # REL eki
+PSVECNormalize  # REL bom
+PSVECScale  # REL bom
+PSVECSquareDistance  # REL dou
+PSVECSquareMag  # REL las
+PSVECSubtract  # REL aji
+R_battlemapalloc_base_ptr  # mod
+R_battlemapalloc_size  # mod
+TEXGetGXTexObjFromPalette  # REL bom
+TRK_memcpy  # .init
+TRK_memset  # .init
+__OSInitMemoryProtection  # apworld
+__StringWrite  # mod
+__TRK_reset  # .init
+__cvt_dbl_usll  # REL yuu
+__cvt_sll_flt  # REL yuu
+__cvt_ull_flt  # REL aji
+__div2i  # REL aji
+__div2u  # REL aji
+__fill_mem  # .init
+__float_nan  # REL las
+__flush_cache  # .init
+__init_hardware  # .init
+__memAlloc  # REL mri
+__memFree  # REL mri
+__start  # .init
+_add_star_point_disp_offset  # REL aji
+_animPoseDrawMtx  # subrel init
+_battleWorkPointer  # REL aji
+_fileGarbage  # mod (apdol)
+_ismbblead  # REL gor
+_load  # subrel init
+_mapAlloc  # REL aaa
+_mapFree  # REL aji
+_restfpr_26  # REL tou2
+_restfpr_27  # REL gor
+_restfpr_28  # REL aji
+_restfpr_29  # REL aji
+_savefpr_26  # REL tou2
+_savefpr_27  # REL gor
+_savefpr_28  # REL aji
+_savefpr_29  # REL aji
+_swByteGet  # REL mri
+_swByteSet  # REL mri
+_swGet  # REL mri
+angleABf  # REL aji
+animGetPtr  # REL aji
+animGroupBaseAsync  # REL aji
+animInit  # apworld
+animPaperPoseEntry  # REL gon
+animPaperPoseGetId  # REL gon
+animPaperPoseRelease  # REL gon
+animPoseAutoRelease  # subrel init
+animPoseDisp_MakeExtTexture  # REL mri
+animPoseDrawMtx  # REL aji
+animPoseDrawShape  # REL aji
+animPoseEntry  # REL end
+animPoseGetAnimBaseDataPtr  # REL aji
+animPoseGetAnimDataPtr  # REL aji
+animPoseGetAnimPosePtr  # REL aji
+animPoseGetCurrentAnim  # REL end
+animPoseGetGroupIdx  # REL aji
+animPoseGetGroupName  # REL dou
+animPoseGetLoopTimes  # REL aji
+animPoseGetMaterialFlag  # mod
+animPoseGetMaterialLightFlag  # mod
+animPoseGetShapeIdx  # REL aji
+animPoseGetVivianType  # REL end
+animPoseMain  # REL aji
+animPosePaperPeraOff  # REL jon
+animPosePeraOff  # REL aji
+animPosePeraOn  # REL aji
+animPoseRelease  # REL end
+animPoseSetAnim  # REL aji
+animPoseSetDispCallBack  # REL aji
+animPoseSetGXFunc  # REL end
+animPoseSetLocalTime  # REL aji
+animPoseSetMaterialEvtColor  # REL eki
+animPoseSetMaterialFlagOff  # REL aji
+animPoseSetMaterialFlagOn  # REL bom
+animPoseSetMaterialLightFlagOff  # REL jon
+animPoseSetMaterialLightFlagOn  # REL gra
+animPoseSetPaperAnim  # mod
+animPoseSetPaperAnimGroup  # mod
+animPoseTestXLU  # subrel init (lst main_animPoseTestXLU)
+animPoseVivianMain  # REL end
+animPoseWorldMatrixEvalOn  # REL mri
+animPoseWorldPositionEvalOff  # REL end
+animPoseWorldPositionEvalOn  # REL aji
+animSetPaperTexMtx  # REL tou2
+animSetPaperTexObj  # REL tou2
+animTimeGetTime  # REL gon
+anim_ext_tex_size  # REL mri
+atan  # REL aji
+atan2  # REL gor
+badgeShop_SpecialCheck  # REL gor
+badgeShop_bargainGeneration  # subrel init (lst main_badgeShop_bargainGeneration)
+badgeShop_bteresaGeneration  # REL gor
+badgeShop_getBargainTable  # REL gor
+badgeWeapon_HammerNageru  # mod (apdol)
+badgeWeapon_SuperCharge  # mod (apdol)
+badgeWeapon_SuperChargeP  # mod (apdol)
+badgeWeapon_TsuranukiNaguri  # mod (apdol)
+badge_bottakuru100_table  # mod (apdol)
+badge_bottakuru_table  # mod (apdol)
+badge_bteresa_table  # mod (apdol)
+badge_special_table  # mod (apdol)
+badge_starmaniac_table  # mod (apdol)
+basabasa2_dead_event  # REL jon
+basabasa2_find_event  # REL jon
+basabasa2_init_event  # REL jon
+basabasa2_lost_event  # REL jon
+basabasa2_move_event  # REL jon
+basabasa2_return_event  # REL jon
+battleAcMain_ShotTarget  # mod (apdol)
+battleCheckUnitMonosiriFlag  # subrel init (lst main_battleCheckUnitMonosiriFlag)
+battleGetUnitMonosiriPtr  # REL gor
+battleSeqEndCheck  # REL las
+battleSetUnitMonosiriFlag  # subrel init (lst main_battleSetUnitMonosiriFlag)
+battle_evt_majo_disp_off  # REL las
+battle_evt_majo_disp_on  # REL las
+battle_flower_drop_param_default  # REL aji
+battle_flower_drop_param_default2  # REL dou
+battle_flower_drop_param_default3  # REL aji
+battle_flower_drop_param_default4  # REL jon
+battle_flower_drop_param_default5  # REL jon
+battle_heart_drop_param_default  # REL aji
+battle_heart_drop_param_default2  # REL dou
+battle_heart_drop_param_default3  # REL aji
+battle_heart_drop_param_default4  # REL jon
+battle_heart_drop_param_default5  # REL jon
+battle_item_NONE  # REL las
+battle_item_atmic_teresa  # REL jin
+battle_item_badge_borodo  # REL jon
+battle_item_barriern  # REL aji
+battle_item_barriern_custom  # REL aji
+battle_item_barriern_z  # REL aji
+battle_item_basabasa  # REL jin
+battle_item_basabasa_chururu  # REL jon
+battle_item_basabasa_green  # REL jon
+battle_item_bllizard  # REL bom
+battle_item_bomhei  # REL jon
+battle_item_boomerang_bros  # REL tou2
+battle_item_borodo  # REL jon
+battle_item_borodo_king  # REL tou2
+battle_item_bubble  # REL dou
+battle_item_burst_wanwan  # REL jon
+battle_item_champion  # REL tou2
+battle_item_chorobon  # REL hei
+battle_item_churantalar  # REL jon
+battle_item_cortez  # REL muj
+battle_item_dark_keeper  # REL jon
+battle_item_default_param_list  # REL aji
+battle_item_dokugassun  # REL jon
+battle_item_faker_mario  # REL gra
+battle_item_fire_bros  # REL tou2
+battle_item_flower_chorobon  # REL jon
+battle_item_gesso  # REL tik
+battle_item_giant_bomb  # REL jon
+battle_item_gold_chorobon  # REL hei
+battle_item_gonbaba  # REL gon
+battle_item_green_chorobon  # REL muj
+battle_item_gundan_zako  # REL aji
+battle_item_gundan_zako_elite  # REL aji
+battle_item_gundan_zako_magician  # REL aji
+battle_item_hammer_bros  # REL tik
+battle_item_hannya  # REL jon
+battle_item_heavy_bom  # REL dou
+battle_item_hennya  # REL jon
+battle_item_hermos  # REL dou
+battle_item_hinnya  # REL jon
+battle_item_honenoko  # REL gon
+battle_item_hyper_jyugem  # REL jon
+battle_item_hyper_kuriboo  # REL gra
+battle_item_hyper_patakuri  # REL gra
+battle_item_hyper_sinemon  # REL gra
+battle_item_hyper_sinnosuke  # REL tou2
+battle_item_hyper_togekuri  # REL gra
+battle_item_hyper_togemet  # REL tou2
+battle_item_ice_pakkun  # REL bom
+battle_item_iron_sinemon  # REL tou2
+battle_item_iron_sinemon2  # REL tou2
+battle_item_jyugem  # REL jon
+battle_item_kamec  # REL tik
+battle_item_kanbu1  # REL gor
+battle_item_karon  # REL jon
+battle_item_killer  # REL dou
+battle_item_killer_cannon  # REL dou
+battle_item_kuriboo  # REL hei
+battle_item_kurikuri  # REL tik
+battle_item_kurokumorn  # REL eki
+battle_item_macho_gance  # REL tou2
+battle_item_magnum_battender  # REL mri
+battle_item_mahorn  # REL jon
+battle_item_mahorn_custom  # REL jon
+battle_item_met  # REL jin
+battle_item_moamoa  # REL rsh
+battle_item_monban  # REL gor
+battle_item_monochrome__pakkun  # REL mri
+battle_item_monochrome_kurokumorn  # REL jon
+battle_item_monochrome_sinemon  # REL hei
+battle_item_nokonoko  # REL gon
+battle_item_nokonoko_fighter  # REL tou2
+battle_item_pakkun_flower  # REL jon
+battle_item_pansy  # REL gra
+battle_item_patakuri  # REL gon
+battle_item_patamet  # REL dou
+battle_item_patapata  # REL gon
+battle_item_patapata_fighter  # REL tou2
+battle_item_patatogemet  # REL eki
+battle_item_phantom  # REL jon
+battle_item_piders  # REL jon
+battle_item_poison_pakkun  # REL muj
+battle_item_purple_teresa  # REL jon
+battle_item_rampell  # REL jin
+battle_item_red_honenoko  # REL gon
+battle_item_sambo  # REL jon
+battle_item_sambo_mummy  # REL eki
+battle_item_sinemon  # REL jon
+battle_item_sinnosuke  # REL hei
+battle_item_super_killer  # REL las
+battle_item_super_killer_cannon  # REL las
+battle_item_super_mahorn  # REL jon
+battle_item_teresa  # REL jin
+battle_item_togedaruma  # REL hei
+battle_item_togekuri  # REL gon
+battle_item_togemet  # REL jin
+battle_item_togenoko  # REL tik
+battle_item_togenoko_ace  # REL jon
+battle_item_togezo  # REL tou2
+battle_item_twinkling_pansy  # REL gra
+battle_item_ura_noko  # REL jon
+battle_item_ura_pata  # REL tou2
+battle_item_vivian1  # REL win
+battle_item_wanwan  # REL jon
+battle_item_yami_kuriboo  # REL jon
+battle_item_yami_noko  # REL jon
+battle_item_yami_patakuri  # REL jon
+battle_item_yami_togekuri  # REL jon
+battle_item_yamitogedaruma  # REL jon
+battle_item_zonbaba  # REL jon
+bero_case_entry  # REL aji
+bero_case_exec_door  # subrel init
+bero_case_exec_pipe  # REL gor
+bero_case_switch_off  # REL aji
+bero_case_switch_on  # REL aji
+bero_close_door_play_se  # REL aji
+bero_get_BeroEX  # REL mri
+bero_get_BeroEXEC  # REL jin
+bero_get_BeroEY  # REL mri
+bero_get_BeroEZ  # REL mri
+bero_get_BeroNUM  # REL mri
+bero_get_BeroSX  # REL mri
+bero_get_BeroSY  # REL mri
+bero_get_BeroSZ  # REL mri
+bero_get_position_normal  # REL mri
+bero_get_ptr  # REL mri
+bero_id_filter  # REL mri
+bero_open_door_play_se  # REL aji
+bero_play_enter_anime  # REL gon
+bgReEntry  # REL gor
+bgTransOffsetOff  # REL gor
+bgTransOffsetOn  # REL gor
+btlDispTexPlane  # mod
+btlDispTexPlane2  # mod
+btlMovePos  # REL las
+btl_camera_set_mode  # REL muj
+btl_camera_shake_w  # REL las
+btl_yoshi_yoroyoro_jump_calc_param  # REL jin
+btl_yoshi_yoroyoro_jump_move  # REL jin
+btldefaultevt_Confuse  # REL aji
+btldefaultevt_Damage  # REL aji
+btldefaultevt_Dummy  # REL bom
+btldefaultevt_SuitoruBadgeEffect  # REL gor
+btlevtcmd_ACSuccessEffect  # REL gor
+btlevtcmd_AcGetOutputParam  # REL gor
+btlevtcmd_AcGetParam  # REL gor
+btlevtcmd_AcSetDifficulty  # REL gor
+btlevtcmd_AcSetFlag  # REL gor
+btlevtcmd_AcSetParam  # REL gor
+btlevtcmd_AcSetParamAll  # REL gor
+btlevtcmd_AddHomePos  # REL dou
+btlevtcmd_AddPartsPos  # REL las
+btlevtcmd_AddPartsRotate  # REL gon
+btlevtcmd_AddPartsScale  # REL aji
+btlevtcmd_AddPos  # REL aji
+btlevtcmd_AddRotate  # REL aji
+btlevtcmd_AddScale  # REL bom
+btlevtcmd_AddUnitWork  # REL aji
+btlevtcmd_AfterReactionEntry  # REL dou
+btlevtcmd_AnimeChangeGroup  # REL muj
+btlevtcmd_AnimeChangePose  # REL aji
+btlevtcmd_AnimeChangePoseDirect  # REL gon
+btlevtcmd_AnimeChangePoseFromTable  # REL aji
+btlevtcmd_AnimeChangePoseType  # REL aji
+btlevtcmd_AnimeFlagOnOff  # REL gon
+btlevtcmd_AnimeSetMotionSpeed  # REL hei
+btlevtcmd_AnimeSetPoseSoundTable  # REL dou
+btlevtcmd_AnimeSetPoseTable  # REL aji
+btlevtcmd_AnimeWaitPlayComplete  # REL gon
+btlevtcmd_AnimeWaitPlayLoopTiming  # REL muj
+btlevtcmd_AnnounceMessage  # REL jon
+btlevtcmd_AnnounceSetParam  # REL jon
+btlevtcmd_AttackDeclare  # REL aji
+btlevtcmd_AttackDeclareAll  # REL aji
+btlevtcmd_AudienceDeclareACResult  # REL gor
+btlevtcmd_BtlIconDelete  # REL jon
+btlevtcmd_BtlIconEntry  # REL jon
+btlevtcmd_BtlIconEntryItemId  # REL tou2
+btlevtcmd_BtlIconJumpPosition  # REL jon
+btlevtcmd_BtlIconSetFallAccel  # REL jon
+btlevtcmd_BtlIconSetPosition  # REL tou2
+btlevtcmd_BtlStageObjGetRotate  # mod
+btlevtcmd_BtlStageObjSetRotate  # mod
+btlevtcmd_CalculateFaceDirection  # REL aji
+btlevtcmd_ChangeDataTable  # REL dou
+btlevtcmd_ChangeFaceDirection  # REL aji
+btlevtcmd_ChangeKind  # REL dou
+btlevtcmd_ChangePartsFaceDirection  # REL jon
+btlevtcmd_CheckActStatus  # REL aji
+btlevtcmd_CheckAttribute  # REL bom
+btlevtcmd_CheckDamage  # REL aji
+btlevtcmd_CheckDamageCode  # REL aji
+btlevtcmd_CheckDamagePattern  # REL aji
+btlevtcmd_CheckDataOfDataTable  # REL gor
+btlevtcmd_CheckPartsAttribute  # REL aji
+btlevtcmd_CheckPartsCounterAttribute  # REL bom
+btlevtcmd_CheckPhase  # REL aji
+btlevtcmd_CheckSpace  # REL dou
+btlevtcmd_CheckStatus  # REL aji
+btlevtcmd_CheckToken  # REL aji
+btlevtcmd_CheckUnitFlag  # REL jon
+btlevtcmd_CheckWeaponPluralTarget  # REL tik
+btlevtcmd_ChoiceSamplingEnemy  # REL aji
+btlevtcmd_ClearAllStatus  # REL gon
+btlevtcmd_CommandCheckDamage  # REL gor
+btlevtcmd_CommandGetWeaponActionLv  # REL gor
+btlevtcmd_CommandGetWeaponAddress  # REL gor
+btlevtcmd_CommandPayWeaponCost  # REL gor
+btlevtcmd_ConsumeItemReserve  # REL jon
+btlevtcmd_DispItemIcon  # REL jon
+btlevtcmd_DivePartsPosition  # REL aji
+btlevtcmd_DivePosition  # REL aji
+btlevtcmd_DrawLots  # REL gra
+btlevtcmd_EnemyItemUseCheck  # REL aji
+btlevtcmd_FaceDirectionAdd  # REL aji
+btlevtcmd_FaceDirectionSub  # REL aji
+btlevtcmd_FallPosition  # REL muj
+btlevtcmd_GetBackItem  # REL aji
+btlevtcmd_GetBodyId  # REL aji
+btlevtcmd_GetCoin  # REL aji
+btlevtcmd_GetDamage  # REL eki
+btlevtcmd_GetDamageCode  # REL dou
+btlevtcmd_GetDamagePartsId  # REL gon
+btlevtcmd_GetDataFromDataTable  # REL muj
+btlevtcmd_GetEnemyBelong  # REL aji
+btlevtcmd_GetExp  # REL aji
+btlevtcmd_GetFaceDirection  # REL aji
+btlevtcmd_GetFirstAttackTarget  # REL aji
+btlevtcmd_GetFp  # REL jon
+btlevtcmd_GetFpDamage  # REL jon
+btlevtcmd_GetFriendBelong  # REL eki
+btlevtcmd_GetGuardKouraId  # REL gon
+btlevtcmd_GetHeight  # REL aji
+btlevtcmd_GetHitPos  # REL aji
+btlevtcmd_GetHomePos  # REL aji
+btlevtcmd_GetHp  # REL aji
+btlevtcmd_GetHpDamage  # REL hei
+btlevtcmd_GetHpDamageCount  # REL dou
+btlevtcmd_GetHpGaugeOffset  # REL tou2
+btlevtcmd_GetMarioId  # REL jin
+btlevtcmd_GetMaxFp  # REL jon
+btlevtcmd_GetMaxHp  # REL gon
+btlevtcmd_GetMoveFrame  # REL gor
+btlevtcmd_GetOverTurnCount  # REL dou
+btlevtcmd_GetPartsPos  # REL aji
+btlevtcmd_GetPartsRotate  # REL dou
+btlevtcmd_GetPartsWork  # REL aji
+btlevtcmd_GetPos  # REL aji
+btlevtcmd_GetPosFloat  # REL bom
+btlevtcmd_GetRandomValue  # REL las
+btlevtcmd_GetResultAC  # REL gor
+btlevtcmd_GetResultACDefence  # REL jon
+btlevtcmd_GetResultCountAC  # REL gor
+btlevtcmd_GetResultPrizeLv  # REL gor
+btlevtcmd_GetRotate  # REL gon
+btlevtcmd_GetScale  # REL jin
+btlevtcmd_GetSelectEnemy  # REL aji
+btlevtcmd_GetSelectNextEnemy  # REL aji
+btlevtcmd_GetStageAudienceAreaSize  # REL gon
+btlevtcmd_GetStageSize  # REL aji
+btlevtcmd_GetStatusMg  # REL aji
+btlevtcmd_GetTakeoffPosition  # REL gor
+btlevtcmd_GetTotalDamage  # REL dou
+btlevtcmd_GetUnitId  # REL aji
+btlevtcmd_GetUnitKind  # REL gon
+btlevtcmd_GetUnitWork  # REL aji
+btlevtcmd_GetUnitWorkFloat  # REL tou2
+btlevtcmd_GetWidth  # REL las
+btlevtcmd_InterruptStop  # REL las
+btlevtcmd_InviteApInfoReport  # REL gor
+btlevtcmd_JumpContinue  # REL aji
+btlevtcmd_JumpPartsContinue  # REL aji
+btlevtcmd_JumpPartsPosition  # REL aji
+btlevtcmd_JumpPartsSetting  # REL aji
+btlevtcmd_JumpPosition  # REL aji
+btlevtcmd_JumpSetting  # REL aji
+btlevtcmd_KillUnit  # REL aji
+btlevtcmd_MarioJumpParam  # REL nok
+btlevtcmd_MarioJumpPosition  # REL gor
+btlevtcmd_MoveDirectionAdd  # REL bom
+btlevtcmd_MovePosition  # REL aji
+btlevtcmd_OffAttribute  # REL bom
+btlevtcmd_OffPartsAttribute  # REL aji
+btlevtcmd_OffPartsCounterAttribute  # REL bom
+btlevtcmd_OffStatusFlag  # REL dou
+btlevtcmd_OffUnitFlag  # REL jon
+btlevtcmd_OnAttribute  # REL bom
+btlevtcmd_OnOffStatus  # REL dou
+btlevtcmd_OnPartsAttribute  # REL aji
+btlevtcmd_OnPartsCounterAttribute  # REL bom
+btlevtcmd_OnStatusFlag  # REL dou
+btlevtcmd_OnUnitFlag  # REL aji
+btlevtcmd_PadCheckNow  # REL gor
+btlevtcmd_PadCheckTrigger  # REL gor
+btlevtcmd_PartsFaceDirectionSub  # REL jon
+btlevtcmd_PayWeaponCost  # REL aji
+btlevtcmd_PhaseEventStartDeclare  # REL dou
+btlevtcmd_PreCheckCounter  # REL hei
+btlevtcmd_PreCheckDamage  # REL aji
+btlevtcmd_RecoverFp  # REL hei
+btlevtcmd_RecoverHp  # REL aji
+btlevtcmd_ReplaceParts  # REL dou
+btlevtcmd_ResetFaceDirection  # REL aji
+btlevtcmd_ResultAC  # REL gor
+btlevtcmd_ResultACDefence  # REL aji
+btlevtcmd_RunDataEventChild  # REL gon
+btlevtcmd_RunHitEventDirect  # REL muj
+btlevtcmd_SamplingEnemy  # REL aji
+btlevtcmd_SetAlpha  # REL jin
+btlevtcmd_SetBaseRotate  # REL aji
+btlevtcmd_SetBaseScale  # REL gon
+btlevtcmd_SetBintaHitOffset  # REL las
+btlevtcmd_SetCutBaseOffset  # REL eki
+btlevtcmd_SetCutHeight  # REL eki
+btlevtcmd_SetCutWidth  # REL muj
+btlevtcmd_SetDispOffset  # REL bom
+btlevtcmd_SetDiveSound  # REL jin
+btlevtcmd_SetEventAttack  # REL aji
+btlevtcmd_SetEventCeilFall  # REL bom
+btlevtcmd_SetEventConfusion  # REL aji
+btlevtcmd_SetEventDamage  # REL aji
+btlevtcmd_SetEventEntry  # REL aji
+btlevtcmd_SetEventPhase  # REL dou
+btlevtcmd_SetEventUnisonPhase  # REL aji
+btlevtcmd_SetEventWait  # REL aji
+btlevtcmd_SetFallAccel  # REL dou
+btlevtcmd_SetFp  # REL jon
+btlevtcmd_SetHeight  # REL eki
+btlevtcmd_SetHitCursorOffset  # REL bom
+btlevtcmd_SetHitOffset  # REL bom
+btlevtcmd_SetHomePos  # REL aji
+btlevtcmd_SetHp  # REL gon
+btlevtcmd_SetHpGaugeOffset  # REL las
+btlevtcmd_SetJumpSound  # REL aji
+btlevtcmd_SetJumpSpeed  # REL dou
+btlevtcmd_SetKissHitOffset  # REL bom
+btlevtcmd_SetMaxFp  # REL jon
+btlevtcmd_SetMaxMoveCount  # REL gor
+btlevtcmd_SetMoveSoundDataWork  # REL bom
+btlevtcmd_SetMoveSpeed  # REL aji
+btlevtcmd_SetOverTurnCount  # REL dou
+btlevtcmd_SetPartsBaseRotate  # REL las
+btlevtcmd_SetPartsBaseScale  # REL las
+btlevtcmd_SetPartsBlur  # REL aji
+btlevtcmd_SetPartsDefenceAttrTable  # REL dou
+btlevtcmd_SetPartsDefenceTable  # REL dou
+btlevtcmd_SetPartsDispOffset  # REL muj
+btlevtcmd_SetPartsFallAccel  # REL eki
+btlevtcmd_SetPartsHomePos  # REL las
+btlevtcmd_SetPartsMoveSpeed  # REL eki
+btlevtcmd_SetPartsPos  # REL aji
+btlevtcmd_SetPartsRotate  # REL aji
+btlevtcmd_SetPartsRotateOffset  # REL gor
+btlevtcmd_SetPartsScale  # REL aji
+btlevtcmd_SetPartsWork  # REL aji
+btlevtcmd_SetPos  # REL aji
+btlevtcmd_SetPossessionItemOffset  # REL jin
+btlevtcmd_SetRGB  # REL aji
+btlevtcmd_SetRegistStatus  # REL jin
+btlevtcmd_SetRotate  # REL aji
+btlevtcmd_SetRotateOffset  # REL dou
+btlevtcmd_SetRotateOffsetFromCenterOffset  # REL jon
+btlevtcmd_SetRunSound  # REL aji
+btlevtcmd_SetScale  # REL aji
+btlevtcmd_SetStatusIconOffset  # REL bom
+btlevtcmd_SetStayPose  # REL aji
+btlevtcmd_SetStayPoseType  # REL aji
+btlevtcmd_SetSwallowAttribute  # REL eki
+btlevtcmd_SetSwallowParam  # REL eki
+btlevtcmd_SetTalkBodyId  # REL gon
+btlevtcmd_SetTalkPose  # REL aji
+btlevtcmd_SetTalkPoseType  # REL aji
+btlevtcmd_SetTogeOffset  # REL gon
+btlevtcmd_SetUnitWork  # REL aji
+btlevtcmd_SetUnitWorkFloat  # REL tou2
+btlevtcmd_SetWalkSound  # REL aji
+btlevtcmd_SetupAC  # REL gor
+btlevtcmd_SortPhaseMoveTable  # REL jin
+btlevtcmd_SpawnUnit  # REL aji
+btlevtcmd_StageDispellFog  # REL dou
+btlevtcmd_StartAC  # REL gor
+btlevtcmd_StartAvoid  # REL aji
+btlevtcmd_StartWaitEvent  # REL aji
+btlevtcmd_StatusWindowOnOff  # REL aji
+btlevtcmd_StopAC  # REL gor
+btlevtcmd_StopWaitEvent  # REL aji
+btlevtcmd_StoreCoin  # REL aji
+btlevtcmd_StoreExp  # REL aji
+btlevtcmd_TransStageFloorPosition  # REL eki
+btlevtcmd_WaitAttackEnd  # REL aji
+btlevtcmd_WaitEventEnd  # REL gor
+btlevtcmd_WaitGuardMove  # REL aji
+btlevtcmd_WeaponAftereffect  # REL aji
+btlevtcmd_ac_timing_flag_onoff  # REL gor
+btlevtcmd_ac_timing_get_success_frame  # REL gor
+btlevtcmd_check_battleflag  # REL aji
+btlevtcmd_ftof  # REL tik
+btlevtcmd_ftomsec  # REL gon
+btlevtcmd_get_turn  # REL aji
+btlevtcmd_onoff_battleflag  # REL gon
+btlevtcmd_reset_move_color_lv_all  # REL gon
+btlevtcmd_reset_turn  # REL gon
+btlevtcmd_snd_se  # REL aji
+btlevtcmd_snd_se_offset  # REL gon
+btlevtcmd_snd_voice  # REL gor
+btlseqEnd  # subrel init
+bubble_find_event  # REL dou
+bubble_init_event  # REL dou
+bubble_lost_event  # REL dou
+bubble_move_event  # REL dou
+bubble_return_event  # REL dou
+camCtrlOff  # REL aji
+camFollowYOn  # REL aji
+camGetCurPtr  # REL aaa
+camGetPtr  # REL aaa
+camMain  # mod
+camRoadCurveOff  # REL gra
+camRoadCurveOn  # REL gra
+camRoadGetWorkPtr  # REL dou
+camRoadMain  # REL hei
+camShiftMain  # REL pik
+camShiftReset  # REL yuu
+cardWrite  # mod (apdol)
+caseDelete  # REL gor
+caseEntry  # REL gor
+chorobon_find_event  # REL jon
+chorobon_init_event  # REL jon
+chorobon_lost_event  # REL jon
+chorobon_move_event  # REL hei
+chorobon_return_event  # REL jon
+cloudGetBreathDir  # REL eki
+cloudGetBreathDist  # REL eki
+cloudGetBreathPower  # REL mri
+cloudGetHitBreathout  # REL gon
+clrRollEvtFlag  # REL yuu
+compAngle  # REL eki
+cos  # REL aji
+cosfd  # REL gon
+countDownEnd  # mod
+countDownStop  # REL mri
+dispCalcZ  # REL las
+dispDraw  # mod
+dispEntry  # REL aaa
+dispGetCurWork  # REL mri
+dispInit  # apworld
+distABf  # REL aji
+dokugassun_find_event  # REL jon
+dokugassun_init_event  # REL jon
+dokugassun_lost_event  # REL jon
+dokugassun_move_event  # REL jon
+dokugassun_return_event  # REL jon
+door_close_se  # REL gor
+door_dark  # REL muj
+door_dark_flag  # REL muj
+door_light  # REL muj
+door_light2  # REL usu
+door_open_se  # REL aaa
+door_position_sub  # REL gor
+door_up_se  # REL usu
+effAkariChargeN64Entry  # REL aji
+effBattenEntry  # REL aji
+effBombEntry  # REL gor
+effDelete  # REL aji
+effFallCheckHit  # REL tou2
+effFallEntry  # REL tou2
+effFireEntry  # REL dou
+effFukidashiEntry  # REL mri
+effFunemizuEntry  # REL gor
+effGetTexObj  # REL sys
+effGetTexObjN64  # REL mri
+effGlassN64Entry  # REL aji
+effGuruguruN64Entry  # REL las
+effHokoriN64Entry  # REL mri
+effItemGetEntry  # REL sys
+effKamekiTornadeN64Entry  # REL aji
+effKemuTestDrawCam  # REL usu
+effKemuTestEntry  # REL aji
+effKemuTestSetRxRz  # REL aji
+effKemuri12N64Entry  # REL gor
+effKemuri9N64Entry  # REL gon
+effKemuriEntry  # REL gor
+effKumokumoN64Entry  # REL aji
+effMagic1N64Entry  # REL las
+effMahorn2Entry  # REL jon
+effMarioBalloonEntry  # REL gor
+effMiniGameEntry  # REL gor
+effMistEntry  # REL bom
+effNameToPtr  # REL bom
+effNumberGX  # mod (apdol)
+effOpukuJetwN64Entry  # REL tik
+effPeachFukidashiEntry  # REL aji
+effPokopiPchargeN64Entry  # REL las
+effPokopiThunderN64Entry  # REL las
+effPuniBalloonEntry  # REL mri
+effRadiationN64Entry  # REL las
+effRippleEntry  # REL las
+effRippleN64SetRxRz  # REL bom
+effRippleSetRxRz  # REL las
+effScanningEntry  # REL jin
+effSetName  # REL aji
+effSetPeachFukiBatu  # REL aji
+effShockN64Entry  # REL las
+effSleepEntry  # REL tou
+effSmallStarEntry  # REL las
+effSnowfallN64Entry  # REL bom
+effSoftDelete  # REL eki
+effSpiritEntry  # REL muj
+effSplashEntry  # REL muj
+effStarStoneDraw  # REL gor
+effStarStoneEntry  # REL bom
+effStardust2N64Entry  # REL las
+effStardust2N64SetDrawCam  # REL tik
+effStardustEntry  # REL gor
+effStardustN64Entry  # REL sys
+effStardustN64SetDrawCam  # REL sys
+effSyuryouEntry  # REL aji
+effTeresaEntry  # REL jin
+effThunderflareN64Entry  # REL las
+effTorchEntry  # REL las
+effUranokoEntry  # REL jon
+effVaporN64Entry  # REL jon
+effWaterDamageN64Entry  # REL gor
+enemy_common_blow_event  # REL jon
+enemy_common_dead_event  # REL hei
+enemy_event_dead_event  # REL dou
+enemy_event_dead_event_sub  # REL mri
+entryunit_party  # REL jin
+envAddTev  # REL gor
+envGlareFilter  # REL eki
+envGlareFilterZ  # REL eki
+envSetWater  # REL dou
+envSetYami  # REL bom
+envSetYamiView  # REL bom
+evtCheckID  # REL aji
+evtDelete  # REL rsh
+evtDeleteID  # REL aji
+evtEntry  # REL aji
+evtEntryType  # REL aji
+evtGetFloat  # REL aji
+evtGetPtrID  # REL las
+evtGetValue  # REL aji
+evtGetWork  # REL tik
+evtNpcNameToPtr  # REL gon
+evtNpcNameToPtr_NoAssert  # mod
+evtSetFloat  # REL aji
+evtSetValue  # REL aaa
+evtShopIsActive  # REL mri
+evtStartID  # REL tou
+evtStopID  # REL aji
+evtYuuSetWindowEvt  # REL yuu
+evt_audience_ap_recovery  # REL gor
+evt_audience_base_flag_on  # REL gon
+evt_audience_delete  # REL aji
+evt_audience_entry  # REL gon
+evt_audience_flag_check  # REL gon
+evt_audience_flag_off  # REL gon
+evt_audience_flag_on  # REL gon
+evt_audience_get_position  # REL gon
+evt_audience_joy_ending  # REL nok
+evt_audience_jump_position_firstsp  # REL gon
+evt_audience_jump_position_gravity  # REL aji
+evt_audience_move_position_frame  # REL aji
+evt_audience_move_position_speed  # REL gon
+evt_audience_num_updown_in_event  # REL aji
+evt_audience_set_animpose  # REL gon
+evt_audience_set_position  # REL gon
+evt_audience_set_rotate  # REL gon
+evt_audience_set_rotate_offset  # REL gon
+evt_badgeShop_bottakuru_dec  # REL gor
+evt_badgeShop_bottakuru_get_kind_cnt  # REL gor
+evt_badgeShop_bteresa_get_kind_cnt  # REL gor
+evt_badgeShop_get_special_zaiko  # REL gor
+evt_badgeShop_special_dec  # REL gor
+evt_badgeShop_starmaniac_dec  # REL tik
+evt_badgeShop_starmaniac_get_kind_cnt  # REL tik
+evt_badgeShop_throw_dec  # REL gor
+evt_badgeShop_throw_get_kind_cnt  # REL gor
+evt_badgeShop_throw_inc  # REL gor
+evt_batstage_return_aud_dark_base  # REL aji
+evt_batstage_set_aud_dark  # REL aji
+evt_batstage_set_aud_dark_base  # REL gon
+evt_bero_exec_get  # REL gon
+evt_bero_exec_onoff  # REL mri
+evt_bero_exec_wait  # REL aji
+evt_bero_get_end_position  # REL mri
+evt_bero_get_entername  # REL aaa
+evt_bero_get_info  # REL aaa
+evt_bero_get_info_anime  # REL muj
+evt_bero_get_info_kinddir  # REL mri
+evt_bero_get_info_nextarea  # REL mri
+evt_bero_get_info_num  # REL gor
+evt_bero_get_into_info  # REL mri
+evt_bero_get_now_number  # REL mri
+evt_bero_get_start_position  # REL aji
+evt_bero_id_filter  # REL gor
+evt_bero_info_run  # REL aaa
+evt_bero_mapchange  # REL aaa
+evt_bero_mario_go  # REL mri
+evt_bero_mario_go_init  # REL gon
+evt_bero_mario_go_wait  # REL gon
+evt_bero_overwrite  # REL aji
+evt_bero_set_mario_bottomless_respawn_pos_on_bero_entry  # REL gor
+evt_bero_set_mario_bottomless_respawn_pos_to_current_mario_pos  # REL aji
+evt_bg_auto_scroll_onoff  # REL tou
+evt_bg_disp_onoff  # REL dmo
+evt_bg_set_color  # REL aaa
+evt_bg_set_scrl_offset  # REL tou
+evt_btl_camera_add_zoom  # REL aji
+evt_btl_camera_nomove_y_onoff  # REL aji
+evt_btl_camera_noshake  # REL gon
+evt_btl_camera_set_homing_unit  # REL aji
+evt_btl_camera_set_homing_unitparts  # REL gor
+evt_btl_camera_set_mode  # REL aji
+evt_btl_camera_set_moveSpeedLv  # REL aji
+evt_btl_camera_set_moveto  # REL aji
+evt_btl_camera_set_posoffset  # REL jin
+evt_btl_camera_set_prilimit  # REL aji
+evt_btl_camera_set_zoom  # REL aji
+evt_btl_camera_shake_h  # REL aji
+evt_btl_camera_shake_w  # REL aji
+evt_btl_camera_wait_move_end  # REL gon
+evt_cam3d_event_from_road  # REL aji
+evt_cam3d_evt_off  # REL aji
+evt_cam3d_evt_set  # REL aaa
+evt_cam3d_evt_set_at  # REL gon
+evt_cam3d_evt_set_now  # REL aji
+evt_cam3d_evt_set_npc_rel  # REL jin
+evt_cam3d_evt_set_rel  # REL dou
+evt_cam3d_evt_set_rel_dir  # REL tou
+evt_cam3d_evt_set_xyz  # REL gor
+evt_cam3d_evt_xyz_off  # REL hei
+evt_cam3d_evt_zoom_in  # REL gor
+evt_cam3d_get_shift  # REL aji
+evt_cam3d_road_shift_onoff  # REL aji
+evt_cam_ctrl_onoff  # REL gor
+evt_cam_get_at  # REL dou
+evt_cam_get_pos  # REL mri
+evt_cam_letter_box_camid  # REL aaa
+evt_cam_letter_box_disable  # REL aji
+evt_cam_letter_box_onoff  # REL aaa
+evt_cam_road_reset  # REL aji
+evt_cam_shake  # REL aji
+evt_cam_shift_reset  # REL aji
+evt_cam_type_change  # REL kpa
+evt_cloud_ent  # REL eki
+evt_cloud_get_mode  # REL gor
+evt_cloud_init  # REL eki
+evt_cloud_set_cap_size  # REL gra
+evt_del_case_evt  # REL aji
+evt_door_close  # REL gor
+evt_door_close_roll  # REL gor
+evt_door_data_copy  # REL gor
+evt_door_end_wait  # REL gor
+evt_door_entry  # REL aaa
+evt_door_load_mapflag  # REL usu
+evt_door_open  # REL gor
+evt_door_open_bom_01  # REL bom
+evt_door_open_quick  # REL aaa
+evt_door_open_roll  # REL gor
+evt_door_param  # REL gor
+evt_door_save_mapflag  # REL muj
+evt_door_set_param  # REL gor
+evt_door_setup  # REL nok
+evt_eff  # REL aji
+evt_eff64  # REL aji
+evt_eff_delete  # REL bom
+evt_eff_delete_ptr  # REL nok
+evt_eff_fukidashi  # REL aaa
+evt_eff_softdelete  # REL aji
+evt_eff_softdelete_ptr  # REL eki
+evt_env_blur_on  # REL gor
+evt_exit_case_evt  # REL aji
+evt_ext_entry  # REL bom
+evt_ext_reset  # REL bom
+evt_fade_end_wait  # REL aaa
+evt_fade_entry  # REL aaa
+evt_fade_in  # REL aaa
+evt_fade_out  # REL aji
+evt_fade_set_anim_ofs_pos  # REL muj
+evt_fade_set_anim_virtual_pos  # REL muj
+evt_fade_set_mapchange_type  # REL aaa
+evt_fade_set_spot_pos  # REL aaa
+evt_fade_softfocus_onoff  # REL aji
+evt_fade_tec_onoff  # REL aji
+evt_gazigazi_entry  # REL dou
+evt_get_target_dir  # REL mri
+evt_hit_bind_mapobj  # REL aji
+evt_hit_bind_update  # REL aji
+evt_hit_damage_return_set  # REL aji
+evt_hit_get_position  # REL aji
+evt_hitobj_attr_onoff  # REL aji
+evt_hitobj_flag_onoff  # REL usu
+evt_hitobj_name_callback  # REL tou
+evt_hitobj_onoff  # REL aji
+evt_img_alloc_capture  # REL aji
+evt_img_clear_virtual_point  # REL aji
+evt_img_entry  # REL aji
+evt_img_free_capture  # REL aji
+evt_img_onoff  # REL aji
+evt_img_release  # REL aji
+evt_img_set_color  # REL pik
+evt_img_set_paper  # REL aji
+evt_img_set_paper_anim  # REL aji
+evt_img_set_paper_timerate  # REL hei
+evt_img_set_position  # REL gra
+evt_img_set_shadow  # REL gor
+evt_img_set_virtual_point  # REL dou
+evt_img_set_z  # REL dmo
+evt_img_wait_animend  # REL aji
+evt_item_change_mode  # REL aji
+evt_item_delete  # REL aaa
+evt_item_delete_check  # REL eki
+evt_item_entry  # REL aaa
+evt_item_flag_off  # REL dou
+evt_item_flag_on  # REL aji
+evt_item_get_important_item  # REL eki
+evt_item_get_item  # REL aji
+evt_item_get_item_end_wait  # REL aji
+evt_item_get_position  # REL aji
+evt_item_move_3d_position  # REL aji
+evt_item_set_alpha  # REL muj
+evt_item_set_bound_limit  # REL aji
+evt_item_set_bound_next_dir  # REL aji
+evt_item_set_bound_next_speed  # REL aji
+evt_item_set_bound_rate  # REL aji
+evt_item_set_gravity  # REL aji
+evt_item_set_jump_power  # REL aji
+evt_item_set_move_dir_speed  # REL aji
+evt_item_set_position  # REL aji
+evt_item_set_scale  # REL aaa
+evt_item_status_on  # REL aji
+evt_key_get_button  # REL aji
+evt_key_get_buttontrg  # REL aaa
+evt_key_get_dir  # REL las
+evt_kinopio_setup  # REL bom
+evt_koopa_chk_dead  # REL kpa
+evt_koopa_fire  # REL gor
+evt_koopa_get_level  # REL kpa
+evt_koopa_hip_attack  # REL kpa
+evt_koopa_set_level  # REL kpa
+evt_koopa_weary  # REL gor
+evt_lecture_msg  # subrel init
+evt_light_bind_mapobj  # REL gor
+evt_light_charalight_all_onoff  # REL gon
+evt_light_mario_lighting_onoff  # REL gon
+evt_light_npc_lighting_onoff  # REL gon
+evt_light_party_lighting_onoff  # REL gon
+evt_lottery  # REL gor
+evt_lottery_buy  # REL gor
+evt_lottery_error_check  # REL gor
+evt_lottery_flag  # REL gor
+evt_lottery_todaynum  # REL gor
+evt_map_blend_off  # REL bom
+evt_map_blend_set_flag  # REL aaa
+evt_map_blend_set_mobj_flag  # REL mri
+evt_map_checkanim  # REL aji
+evt_map_entry_airport_harbor  # REL aji
+evt_map_fog_onoff  # REL aji
+evt_map_get_fog  # REL gon
+evt_map_pauseanim  # REL aji
+evt_map_playanim  # REL aji
+evt_map_replace_mapobj  # REL bom
+evt_map_replayanim  # REL aji
+evt_map_set_blend  # REL aaa
+evt_map_set_flush_color  # REL aji
+evt_map_set_flush_onoff  # REL aji
+evt_map_set_fog  # REL aji
+evt_map_set_playrate  # REL gor
+evt_map_set_tevcallback  # REL aji
+evt_mapdisp_onoff  # REL gor
+evt_mapobj_clear_offscreen  # REL aji
+evt_mapobj_color  # REL aji
+evt_mapobj_flag_onoff  # REL aaa
+evt_mapobj_get_position  # REL aaa
+evt_mapobj_rotate  # REL aaa
+evt_mapobj_scale  # REL aji
+evt_mapobj_set_offscreen  # REL aji
+evt_mapobj_trans  # REL aaa
+evt_mario_adjust_dir  # REL aaa
+evt_mario_balloon_bikkuri  # REL aaa
+evt_mario_balloon_off  # REL aaa
+evt_mario_balloon_tenten  # REL jin
+evt_mario_bgmode_off  # REL gra
+evt_mario_bgmode_on  # REL gor
+evt_mario_cam_keep_off  # REL aji
+evt_mario_cam_keep_on  # REL bom
+evt_mario_cam_off  # REL aji
+evt_mario_cam_on  # REL las
+evt_mario_cam_y_off  # REL gra
+evt_mario_cam_y_on  # REL aji
+evt_mario_cancel_roll_motion  # REL gor
+evt_mario_check_key_item  # REL win
+evt_mario_check_landon  # REL las
+evt_mario_chk_hipbump  # REL muj
+evt_mario_chk_join_party  # REL gor
+evt_mario_clear_party  # REL gor
+evt_mario_cont_onoff  # REL aji
+evt_mario_dispflag_onoff  # REL aji
+evt_mario_dump_item  # REL muj
+evt_mario_flag_onoff  # REL aji
+evt_mario_get_dir  # REL aji
+evt_mario_get_dispdir  # REL aji
+evt_mario_get_exparty  # REL gor
+evt_mario_get_mode  # REL aji
+evt_mario_get_motion  # REL dou
+evt_mario_get_mov_spd  # REL mri
+evt_mario_get_name_hitobj_front  # REL gor
+evt_mario_get_name_hitobj_head  # REL aji
+evt_mario_get_name_hitobj_push  # REL jin
+evt_mario_get_name_hitobj_ride  # REL dou
+evt_mario_get_name_hitobj_under  # REL pik
+evt_mario_get_party  # REL aji
+evt_mario_get_pos  # REL aaa
+evt_mario_get_pose  # REL gon
+evt_mario_get_state  # REL gor
+evt_mario_goodbye_party  # REL gon
+evt_mario_hello_exparty_pos  # REL muj
+evt_mario_hello_party  # REL gon
+evt_mario_init_camid  # REL dou
+evt_mario_jump_jumpstand  # REL eki
+evt_mario_jump_pos  # REL aaa
+evt_mario_key_onoff  # REL aaa
+evt_mario_keyon_wait  # REL muj
+evt_mario_kill_party  # REL aaa
+evt_mario_mov_pos  # REL aji
+evt_mario_mov_pos2  # REL aaa
+evt_mario_normalize  # REL aji
+evt_mario_paper_plane  # REL tik
+evt_mario_party_door_move  # REL gor
+evt_mario_party_use_check  # REL dou
+evt_mario_push  # REL jin
+evt_mario_set_camid  # REL dou
+evt_mario_set_dir  # REL aaa
+evt_mario_set_dir_npc  # REL bom
+evt_mario_set_dir_pos  # REL gor
+evt_mario_set_dispdir  # REL aji
+evt_mario_set_enable_key  # REL dou
+evt_mario_set_hosei_xyz  # REL dou
+evt_mario_set_mode  # REL aji
+evt_mario_set_motion  # REL kpa
+evt_mario_set_mov_spd  # REL dou
+evt_mario_set_party  # REL aji
+evt_mario_set_party_pos  # REL gor
+evt_mario_set_pos  # REL aaa
+evt_mario_set_pose  # REL aaa
+evt_mario_set_prev_party  # REL gra
+evt_mario_set_prev_party_pos  # REL gor
+evt_mario_set_reardir  # REL aji
+evt_mario_set_talk_motion  # REL nok
+evt_mario_sleep_off  # REL mri
+evt_mario_sleep_on  # REL mri
+evt_mario_trigflag_onoff  # REL dou
+evt_mario_wait_landon  # REL aji
+evt_mario_wait_movable  # REL gor
+evt_mario_wait_move_end  # REL aji
+evt_mario_wait_rideon  # REL usu
+evt_memcard_save_wrapper  # REL aji
+evt_mobj_badgeblk  # REL aji
+evt_mobj_blk  # REL eki
+evt_mobj_breaking_floor  # REL gra
+evt_mobj_brick  # REL bom
+evt_mobj_check  # REL gor
+evt_mobj_delete  # REL eki
+evt_mobj_entry  # REL gor
+evt_mobj_exec_cancel  # REL dou
+evt_mobj_flag_onoff  # REL dmo
+evt_mobj_float_blk  # REL gon
+evt_mobj_floatswitch_blue  # REL gon
+evt_mobj_floatswitch_red  # REL las
+evt_mobj_get_kindname  # REL gon
+evt_mobj_get_position  # REL aji
+evt_mobj_get_x_position  # REL las
+evt_mobj_get_y_position  # REL gon
+evt_mobj_hit_onoff  # REL gon
+evt_mobj_hitevt_onoff  # REL gon
+evt_mobj_itembox  # REL aji
+evt_mobj_jumpstand_blue  # REL dou
+evt_mobj_jumpstand_red  # REL eki
+evt_mobj_koopa_badgeblk  # REL kpa
+evt_mobj_koopa_blk  # REL kpa
+evt_mobj_koopa_brick  # REL kpa
+evt_mobj_koopa_dokan  # REL kpa
+evt_mobj_koopa_fireber_dodai  # REL kpa
+evt_mobj_koopa_hidden_blk  # REL kpa
+evt_mobj_koopa_ojama_blk  # REL kpa
+evt_mobj_koopa_pole  # REL kpa
+evt_mobj_koopa_sango  # REL kpa
+evt_mobj_koopa_stone_blk  # REL kpa
+evt_mobj_kururing_floor  # REL bom
+evt_mobj_lock  # REL dou
+evt_mobj_lock_unlock  # REL pik
+evt_mobj_lv_blk  # REL gon
+evt_mobj_powerupblk  # REL bom
+evt_mobj_recovery_blk  # REL aji
+evt_mobj_rideswitch_lightblue  # REL mri
+evt_mobj_save_blk  # REL aji
+evt_mobj_set_anim  # REL dou
+evt_mobj_set_camid  # REL gor
+evt_mobj_set_gravity_bound  # REL gor
+evt_mobj_set_position  # REL gor
+evt_mobj_set_scale  # REL eki
+evt_mobj_set_x_position  # REL las
+evt_mobj_set_y_position  # REL gon
+evt_mobj_set_z_position  # REL jon
+evt_mobj_signboard  # REL jon
+evt_mobj_switch_blue  # REL aji
+evt_mobj_switch_float_blk  # REL gon
+evt_mobj_switch_red  # REL dou
+evt_mobj_timerswitch  # REL hei
+evt_mobj_tornadoswitch_blue  # REL tik
+evt_mobj_wait_animation_end  # REL aji
+evt_moving_floor_delete  # REL yuu
+evt_msg_close  # REL gor
+evt_msg_continue  # REL aji
+evt_msg_fmt_int  # REL gor
+evt_msg_fmt_str  # REL gor
+evt_msg_npc  # REL gon
+evt_msg_pri  # REL bom
+evt_msg_print  # REL aaa
+evt_msg_print_add  # REL aji
+evt_msg_print_add_insert  # REL gor
+evt_msg_print_battle_party  # REL aji
+evt_msg_print_insert  # REL gor
+evt_msg_print_party  # REL aji
+evt_msg_print_party_add  # REL tou
+evt_msg_repeat  # REL mri
+evt_msg_select  # REL aji
+evt_msg_toge  # REL aji
+evt_msg_togelr  # REL gor
+evt_nannpc_entry  # REL dou
+evt_nannpc_flag_onoff  # REL dou
+evt_nannpc_get_position  # REL dou
+evt_nannpc_get_work  # REL dou
+evt_nannpc_init  # REL dou
+evt_nannpc_jump_position  # REL dou
+evt_nannpc_move_position2  # REL dou
+evt_nannpc_ppflag_onoff  # REL dou
+evt_nannpc_set_animtbl  # REL dou
+evt_nannpc_set_animtbl_sub  # REL gor
+evt_nannpc_set_color  # REL muj
+evt_nannpc_set_dir  # REL dou
+evt_nannpc_set_func  # REL dou
+evt_nannpc_set_hosei_position  # REL dou
+evt_nannpc_set_position  # REL dou
+evt_nannpc_set_shadow_position  # REL dou
+evt_nannpc_set_size  # REL dou
+evt_nannpc_set_subfunc  # REL dou
+evt_nannpc_set_work  # REL dou
+evt_nannpcwork_flag_onoff  # REL muj
+evt_nonride_airport  # REL dou
+evt_npc_add_dirdist  # REL gor
+evt_npc_add_rotate  # REL las
+evt_npc_battle_start  # REL aji
+evt_npc_blur_onoff  # REL nok
+evt_npc_change_fbat_mode  # REL eki
+evt_npc_change_interrupt  # REL aji
+evt_npc_check  # REL dou
+evt_npc_check_delete  # REL aji
+evt_npc_check_escape_battle  # REL hei
+evt_npc_clear_paper  # REL las
+evt_npc_delete  # REL end
+evt_npc_entry  # REL aaa
+evt_npc_flag_check  # REL gor
+evt_npc_flag_onoff  # REL aaa
+evt_npc_get_ReactionOfLivingBody  # REL eki
+evt_npc_get_battle_result  # REL gor
+evt_npc_get_battle_rule_keep_result  # REL tou2
+evt_npc_get_dir  # REL gor
+evt_npc_get_height  # REL gor
+evt_npc_get_loiter_dir  # REL gor
+evt_npc_get_position  # REL aaa
+evt_npc_get_reglid  # REL gor
+evt_npc_get_rotate  # REL mri
+evt_npc_get_scale  # REL moo
+evt_npc_get_unitwork  # REL jon
+evt_npc_glide_position  # REL aaa
+evt_npc_jump_position  # REL hei
+evt_npc_jump_position_nohit  # REL aaa
+evt_npc_kamek_kemuri1  # REL gor
+evt_npc_kamek_kemuri2  # REL kpa
+evt_npc_kamek_move_position  # REL gor
+evt_npc_majo_disp_off  # REL aji
+evt_npc_majo_disp_on  # REL aji
+evt_npc_move_position  # REL aaa
+evt_npc_pera_onoff  # REL aji
+evt_npc_reaction_flag_onoff  # REL gor
+evt_npc_release_filednpc  # REL las
+evt_npc_restart_regular_event  # REL gor
+evt_npc_return_interrupt  # REL gor
+evt_npc_reverse_ry  # REL aaa
+evt_npc_set_anim  # REL aaa
+evt_npc_set_attack_mode  # REL tou2
+evt_npc_set_autotalkpose  # REL aaa
+evt_npc_set_balloontype  # REL gon
+evt_npc_set_battle_info  # REL aji
+evt_npc_set_battle_rule  # REL tou2
+evt_npc_set_camid  # REL dmo
+evt_npc_set_color  # REL aji
+evt_npc_set_damage_anim  # REL muj
+evt_npc_set_force_regl_anim  # REL las
+evt_npc_set_height  # REL aji
+evt_npc_set_home_position  # REL jon
+evt_npc_set_link  # REL aji
+evt_npc_set_offscreen  # REL pik
+evt_npc_set_paper  # REL aji
+evt_npc_set_paper_anim  # REL aji
+evt_npc_set_position  # REL aaa
+evt_npc_set_rotate  # REL aji
+evt_npc_set_rotate_offset  # REL gon
+evt_npc_set_run_anim  # REL muj
+evt_npc_set_ry  # REL aaa
+evt_npc_set_ry_lr  # REL dou
+evt_npc_set_scale  # REL aji
+evt_npc_set_stay_anim  # REL aji
+evt_npc_set_stop_anim  # REL kpa
+evt_npc_set_tribe  # REL aaa
+evt_npc_set_unitwork  # REL jon
+evt_npc_set_walk_anim  # REL kpa
+evt_npc_set_width  # REL aji
+evt_npc_setup  # REL aaa
+evt_npc_slave_entry  # mod
+evt_npc_sound_data_reset  # REL gor
+evt_npc_sound_data_set  # REL eki
+evt_npc_start_for_event  # REL eki
+evt_npc_start_for_one_event  # REL eki
+evt_npc_status_check  # REL jon
+evt_npc_status_onoff  # REL aaa
+evt_npc_stop_for_event  # REL eki
+evt_npc_stop_for_one_event  # REL gor
+evt_npc_wait_anim  # REL aji
+evt_npc_wait_battle_end  # REL aji
+evt_npc_wait_pera  # REL aaa
+evt_offscreen_delete  # REL aji
+evt_offscreen_entry  # REL aji
+evt_offscreen_get_boundingbox  # REL aji
+evt_offscreen_get_boundingbox2  # REL dou
+evt_offscreen_set_texture_fmt  # REL gor
+evt_paper_delete  # REL aji
+evt_paper_entry  # REL aji
+evt_party_cloud_breathout  # REL win
+evt_party_cloud_lock_animations_on_off  # REL mri
+evt_party_cont_onoff  # REL aji
+evt_party_dispflg_onoff  # REL bom
+evt_party_dokan  # REL jin
+evt_party_flg_onoff  # REL gor
+evt_party_force_reset_outofscreen  # REL gor
+evt_party_get_dispdir  # REL aji
+evt_party_get_name_hitobj_head  # REL las
+evt_party_get_name_hitobj_ride  # REL dou
+evt_party_get_pos  # REL aji
+evt_party_get_status  # REL aji
+evt_party_init_camid  # REL gor
+evt_party_jump_pos  # REL aji
+evt_party_move_behind_mario  # REL hei
+evt_party_move_beside_mario  # REL gor
+evt_party_move_pos  # REL bom
+evt_party_move_pos2  # REL aji
+evt_party_nokotaro_get_status  # REL aji
+evt_party_nokotaro_hold_cancel  # REL hei
+evt_party_nokotaro_kick  # REL hei
+evt_party_nokotaro_kick_hold  # REL hei
+evt_party_outofscreen  # REL gon
+evt_party_run  # REL aji
+evt_party_set_breed_pose  # REL bom
+evt_party_set_camid  # REL gor
+evt_party_set_dir  # REL aji
+evt_party_set_dir_npc  # REL bom
+evt_party_set_dir_pos  # REL gor
+evt_party_set_dispdir  # REL aji
+evt_party_set_homing_dist  # REL gra
+evt_party_set_hosei_xyz  # REL dou
+evt_party_set_pos  # REL aaa
+evt_party_set_pose  # REL bom
+evt_party_sleep_off  # REL mri
+evt_party_sleep_on  # REL mri
+evt_party_stop  # REL aaa
+evt_party_thunders_use  # REL muj
+evt_party_trigflg_onoff  # REL rsh
+evt_party_vivian_hold  # REL usu
+evt_party_vivian_tail  # REL bom
+evt_party_vivian_unhold  # REL usu
+evt_party_wait_landon  # REL dou
+evt_party_yoshi_fly  # REL tou
+evt_party_yoshi_ride  # REL pik
+evt_peach_set_condition  # REL aji
+evt_peach_transform_gundan_off  # REL aji
+evt_peach_transform_gundan_on  # REL aji
+evt_pouch_add_coin  # REL gor
+evt_pouch_add_item  # REL dou
+evt_pouch_add_starpiece  # REL tik
+evt_pouch_all_party_recovery  # REL aji
+evt_pouch_check_item  # REL aji
+evt_pouch_get_coin  # REL gor
+evt_pouch_get_equipbadgecnt  # REL tik
+evt_pouch_get_havebadgecnt  # REL gor
+evt_pouch_get_haveitemcnt  # REL bom
+evt_pouch_get_hp  # REL gor
+evt_pouch_get_max_ap  # REL gor
+evt_pouch_get_starpiece  # REL tik
+evt_pouch_get_starstone  # REL tik
+evt_pouch_get_supercoin  # REL gor
+evt_pouch_get_yoshiname  # REL gor
+evt_pouch_majinai_set  # REL tik
+evt_pouch_mario_recovery  # REL aji
+evt_pouch_open_mail  # REL gor
+evt_pouch_party_join  # REL gor
+evt_pouch_party_left  # REL jin
+evt_pouch_receive_mail  # REL gor
+evt_pouch_remove_item  # REL aji
+evt_pouch_remove_item_index  # REL gor
+evt_pouch_set_ap  # REL gor
+evt_pouch_set_coin  # REL gor
+evt_pouch_set_hp  # REL gor
+evt_pouch_set_supercoin  # REL gor
+evt_pouch_set_yoshiname  # REL tou
+evt_ride_airport  # REL dou
+evt_run_case_evt  # REL aji
+evt_seq_set_seq  # REL dmo
+evt_seq_wait  # REL aaa
+evt_set_case_wrk  # REL aji
+evt_set_dir_to_target  # REL aji
+evt_shop_main_func  # subrel init (lst main_evt_shop_main_func)
+evt_shop_setup  # REL bom
+evt_snd_bgm_freq  # REL muj
+evt_snd_bgm_scope  # REL aaa
+evt_snd_bgmoff  # REL aaa
+evt_snd_bgmoff_f  # REL aaa
+evt_snd_bgmon  # REL aaa
+evt_snd_bgmon_f  # REL aji
+evt_snd_bgmon_f_d  # REL tou
+evt_snd_env_lpf  # REL aaa
+evt_snd_envoff  # REL aaa
+evt_snd_envoff_f  # REL aaa
+evt_snd_envon  # REL aaa
+evt_snd_envon_f  # REL aji
+evt_snd_set_rev_mode  # REL aji
+evt_snd_sfx_all_stop  # REL aji
+evt_snd_sfx_dist  # REL aji
+evt_snd_sfx_pit  # REL rsh
+evt_snd_sfx_pos  # REL aji
+evt_snd_sfx_vol  # REL aji
+evt_snd_sfxchk  # REL gor
+evt_snd_sfxoff  # REL aji
+evt_snd_sfxon  # REL aji
+evt_snd_sfxon_  # REL dmo
+evt_snd_sfxon_3d  # REL aaa
+evt_snd_sfxon_3d_ex  # REL aji
+evt_snd_sfxon__  # REL tik
+evt_sub_animgroup_async  # REL dmo
+evt_sub_area_check  # REL gon
+evt_sub_check_intersect  # REL gor
+evt_sub_countdown_end  # REL gon
+evt_sub_countdown_flag_onoff  # REL mri
+evt_sub_countdown_get_status  # REL gon
+evt_sub_countdown_set_restart_time  # REL mri
+evt_sub_countdown_start  # REL gon
+evt_sub_get_coin  # REL bom
+evt_sub_get_dir  # REL bom
+evt_sub_get_dist  # REL gor
+evt_sub_get_language  # REL gor
+evt_sub_get_mapname  # REL gor
+evt_sub_get_sincos  # REL aji
+evt_sub_get_stopwatch  # REL aji
+evt_sub_get_system_flag  # REL aji
+evt_sub_intpl_get_float  # REL jin
+evt_sub_intpl_get_value  # REL aji
+evt_sub_intpl_get_value_para  # REL jin
+evt_sub_intpl_init  # REL aji
+evt_sub_intpl_init_float  # REL jin
+evt_sub_intpl_msec_get_value  # REL aaa
+evt_sub_intpl_msec_get_value_para  # REL aji
+evt_sub_intpl_msec_init  # REL aaa
+evt_sub_kusa_access_entry  # REL aaa
+evt_sub_load_progresstime  # REL gor
+evt_sub_mail_event  # REL bom
+evt_sub_mail_vibration  # REL aaa
+evt_sub_random  # REL aji
+evt_sub_rumble_onoff  # REL aaa
+evt_sub_save_playtime  # REL bom
+evt_sub_spline_free  # REL muj
+evt_sub_spline_get_value  # REL bom
+evt_sub_spline_get_value_manual  # REL muj
+evt_sub_spline_init  # REL bom
+evt_sub_starstone  # REL aji
+evt_sub_status_gauge_check_update  # REL gor
+evt_sub_status_gauge_force_close  # REL las
+evt_sub_status_gauge_force_open  # REL gor
+evt_sub_status_gauge_force_update  # REL aji
+evt_sub_stopwatch  # REL aji
+evt_sub_system_flag_onoff  # REL aji
+evt_sub_tree_access_entry  # REL aaa
+evt_telop_entry  # REL aji
+evt_twoddisp_entry  # REL kpa
+evt_twoddisp_flag_onoff  # REL kpa
+evt_twoddisp_init  # REL kpa
+evt_twoddisp_set_base_position  # REL kpa
+evt_twoddisp_set_position  # REL kpa
+evt_unitwin_alloc  # REL gor
+evt_unitwin_free  # REL gor
+evt_unitwin_selltable_setup  # REL gor
+evt_win_coin_off  # REL gor
+evt_win_coin_on  # REL gor
+evt_win_coin_wait  # REL gor
+evt_win_item_desttable  # REL mri
+evt_win_item_maketable  # REL mri
+evt_win_item_select  # REL aji
+evt_win_nameent_name  # REL aji
+evt_win_nameent_off  # REL aji
+evt_win_nameent_on  # REL aji
+evt_win_nameent_wait  # REL aji
+evt_win_other_select  # REL gor
+evt_win_party_lankdown_chk  # REL tik
+evt_win_party_lankup_chk  # REL gor
+extDraw  # REL bom
+extDrawShadow  # REL eki
+extGetPoseNum  # REL bom
+extGetPosePtr  # REL bom
+extLoadRenderMode  # REL bom
+extLoadShadowMtx  # REL eki
+extLoadShadowRenderMode  # REL eki
+extLoadShadowTev  # REL eki
+extLoadShadowVertex  # REL eki
+extLoadTev  # REL bom
+extLoadTexture  # REL bom
+extLoadTextureExit  # REL bom
+extLoadVertex  # REL bom
+extPoseDraw  # REL bom
+extReset  # REL eki
+fadeEntry  # REL aji
+fadeIsFinish  # REL dou
+fadeWhiteOutOff  # REL usu
+fadeWhiteOutOn  # REL usu
+faker_mario_makkuro_set  # REL jin
+fbatBattleMode  # subrel init
+fbatGetPointer  # REL muj
+fbatHitCheckAll  # REL rsh
+fbatNpcTalkCheck  # REL gor
+fbatSetAttackAnnounce  # REL tou2
+fbatSetAttackAnnounceEnable  # REL tou2
+fileAllocf  # REL aaa
+fileAsyncf  # REL bom
+fileFree  # REL aaa
+fmod  # REL moo
+fontmgrTexSetup  # subrel init
+gTRKInterruptVectorTable  # .init
+gTRKInterruptVectorTableEnd  # .init
+g_moamoa_chain_max  # REL end
+g_moamoa_chain_tbl  # REL end
+getMarioStDvdRoot  # REL aaa
+getScreenPoint  # REL gon
+gp  # REL aji
+hannya_find_event  # REL jon
+hannya_init_event  # REL jon
+hannya_lost_event  # REL jon
+hannya_move_event  # REL jon
+hannya_return_event  # REL jon
+hbom_find_event  # REL jon
+hbom_init_event  # REL jon
+hbom_lost_event  # REL jon
+hbom_move_event  # REL jon
+hbom_return_event  # REL jon
+heapEnd  # mod
+heapStart  # mod
+hitBindUpdate  # REL mri
+hitCheckFilter  # REL eki
+hitCheckVecFilter  # REL tou
+hitGetName  # REL aji
+hitGrpAttrOff  # REL aji
+hitGrpAttrOn  # REL aji
+hitGrpFlagOn  # REL dou
+hitNameToPtr  # REL aji
+hitObjGetPos  # REL aji
+honenoko2_find_event  # REL jon
+honenoko2_init_event  # REL jon
+honenoko2_lost_event  # REL jon
+honenoko2_move_event  # REL jon
+honenoko2_return_event  # REL jon
+house_close_se  # REL usu
+hypot  # REL gon
+iconDelete  # REL gor
+iconDispGx  # REL gor
+iconDispGx2  # REL aji
+iconDispGxAlpha  # REL dou
+iconDispGxCol  # REL gor
+iconEntry2D  # REL gor
+iconFlagOff  # REL eki
+iconFlagOn  # REL eki
+iconNameToPtr  # REL muj
+iconNumberDispGx  # REL gor
+iconNumberDispGx3D  # mod
+iconSetPos  # REL gor
+iconSetScale  # REL gor
+imgClearVirtualPoint  # REL gon
+imgEntry  # REL gon
+imgFreeCapture  # REL gon
+imgNameToPtr  # REL dmo
+imgRelease  # REL gon
+imgSetShadow  # REL gon
+intplGetValue  # REL aji
+irand  # REL aji
+itemDataTable  # REL gor
+itemDelete  # mod
+itemEntry  # REL gor
+itemFlag  # REL win
+itemForceGet  # mod
+itemMain  # subrel init
+itemNameToPtr  # REL aji
+itemSetPosition  # REL eki
+itemStatusOn  # REL las
+johoya_data_alloc  # REL gor
+johoya_data_free  # REL gor
+johoya_data_make  # subrel init (lst main_johoya_data_make)
+johoya_keti_newjoho_check  # REL tik
+johoya_keti_newjoho_makelabel  # REL tik
+johoya_keti_newjoho_setreadflag  # REL tik
+johoya_keti_oldspeak_check  # REL tik
+johoya_keti_oldspeak_makelabel  # REL tik
+johoya_keti_oldspeak_setreadflag  # REL tik
+johoya_luigi_newjoho_setreadflag  # REL gor
+johoya_perfect_newjoho_setreadflag  # REL gor
+karon_blow_event  # REL jon
+karon_dead_event  # REL jon
+karon_find_event  # REL jon
+karon_init_event  # REL jon
+karon_lost_event  # REL jon
+karon_move_event  # REL jon
+karon_return_event  # REL jon
+keyGetButton  # REL dou
+keyGetButtonRep  # mod
+keyGetButtonTrg  # REL aji
+keyGetDirRep  # REL gor
+keyGetDirTrg  # REL gor
+keyGetStickX  # REL gra
+keyGetStickY  # mod
+kinopio_house_talk_evt  # REL pik
+kpaAddCoinPos  # REL kpa
+kpaAddScore  # REL kpa
+kpaFireDelete  # REL kpa
+kpaGetLevel  # REL kpa
+kpaGetWidth  # REL kpa
+kpaMutekiCheck  # REL kpa
+kpa_chg_pose  # REL gor
+kpa_score_disp_init  # REL kpa
+kuriboo_find_event  # REL hei
+kuriboo_init_event  # REL hei
+kuriboo_lost_event  # REL hei
+kuriboo_move_event  # REL hei
+kuriboo_return_event  # REL hei
+lect_cam_load  # REL dou
+lect_cam_save  # REL dou
+lect_juyoitem_rel_set  # REL eki
+lect_set_systemlevel  # REL dou
+lect_test_systemlevel  # REL dou
+lightGetPaperCraft  # REL gon
+mahoon_dead_event  # REL jon
+mahoon_find_event  # REL jon
+mahoon_init_event  # REL jon
+mahoon_lost_event  # REL jon
+mahoon_move_event  # REL jon
+mahoon_return_event  # REL jon
+mainwindow_opendisable  # REL dou
+mainwindow_openenable  # REL dou
+mapCheckAnimation  # REL hei
+mapDataPtr  # mod
+mapDispOff  # REL tik
+mapDispOn  # REL tik
+mapGetBlend  # REL mri
+mapGetMapObj  # REL dou
+mapGrpClearOffScreen  # REL gon
+mapGrpFlagOff  # REL aji
+mapGrpFlagOn  # REL aji
+mapGrpSetColor  # REL gor
+mapGrpSetOffScreen  # REL gon
+mapObjFlagOff  # REL usu
+mapObjFlagOn  # REL rsh
+mapObjGetPos  # REL aji
+mapObjRotate  # REL gor
+mapObjTranslate  # REL dou
+mapPlayAnimationLv  # REL gor
+mapSearchAnmObj  # REL aji
+mapSetPlayRate  # REL muj
+mapSetProjMtx  # REL hei
+mapSetProjTexObj  # REL hei
+mapSetTevCallback  # REL end
+mapalloc_base_ptr  # REL aaa
+mapalloc_size  # mod
+marioAnimeId  # REL usu
+marioBgmodeChk  # REL aji
+marioCheckMenuDisable  # REL dou
+marioChgMot  # REL eki
+marioChgPaper  # REL tou
+marioChgPose  # REL aji
+marioChgPoseTime  # REL aji
+marioChgRollMotion  # REL yuu
+marioChgShipMotion  # REL yuu
+marioChgStayMotion  # REL eki
+marioChkCtrl  # REL tou
+marioChkKey  # REL gor
+marioChkSts  # REL bom
+marioChkSwirlPower  # REL yuu
+marioCtrlOffChk  # REL eki
+marioEntry  # subrel init
+marioGetAngleKaitenHammer  # REL jin
+marioGetColor  # REL pik
+marioGetExtraPartyId  # REL aji
+marioGetPartyId  # REL aji
+marioGetPtr  # REL aji
+marioGetStick  # mod
+marioGetTouchNpcPtr  # REL gon
+marioKeyOff  # REL gra
+marioKeyOffChk  # REL eki
+marioKeyOn  # REL gra
+marioMain  # subrel init
+marioPaperOff  # REL tou
+marioPaperOn  # REL tou
+marioPartyEntry  # mod
+marioPartyHello  # mod
+marioResetRollSpd  # REL yuu
+marioRollCancelDisable  # REL gra
+marioRollFixOn  # REL yuu
+marioRollKeyDisable  # REL dou
+marioRollTryCancel  # REL dou
+marioSearchUnder  # REL pik
+marioSetCamId  # REL eki
+marioSetFamicomMode  # REL aji
+marioSetSwirlPower  # REL yuu
+marioShipChanging  # REL gor
+marioShipForceStop  # REL dou
+marioSlitContinueChk  # REL rsh
+marioSlitForceCancel  # REL yuu
+marioSt  # mod (apdol)
+marioStGetSystemLevel  # REL gon
+marioStMain  # subrel init
+marioStSystemLevel  # REL eki
+marioWeapon_KaitenHammerInvolved  # REL eki
+marioWeapon_UltraHammerFinish  # REL eki
+marioWeapon_UltraHammerInvolved  # REL eki
+memInit  # apworld
+memcmp  # mod
+memcpy  # REL gor
+memmove  # mod
+memset  # REL aaa
+met_find_event  # REL jon
+met_init_event  # REL jon
+met_lost_event  # REL jon
+met_move_event  # REL jon
+met_return_event  # REL jon
+mobjCalcMtx  # REL eki
+mobjCalcMtx2  # REL pik
+mobjDelete  # mod
+mobjEntry  # REL eki
+mobjKoopaOn  # REL kpa
+mobjNameToPtr  # REL bom
+mobjNameToPtrNoAssert  # REL gor
+monteCountDisp  # REL gor
+motSlitCancel3  # REL dou
+mot_plane  # mod
+mot_plane_post  # mod
+mot_roll  # mod
+movePos  # REL gor
+moving_floor  # REL tik
+msgAnalize  # subrel init
+msgLoad  # mod
+msgSearch  # REL aji
+msgWindow_Continue  # REL end
+msgWindow_Entry  # REL end
+mtxGetRotationElement  # REL aji
+nanNPCOption  # REL dou
+nanNPCWork  # REL gor
+nannpc_ext_main_sub_fast  # REL dou
+nokonokoGetStatus  # REL eki
+nokonoko_find_event  # REL jon
+nokonoko_init_event  # REL jon
+nokonoko_lost_event  # REL jon
+nokonoko_move_event  # REL jon
+nokonoko_return_event  # REL jon
+npcDelete  # REL gor
+npcDeleteGroup  # REL aji
+npcEntry  # REL aji
+npcExecAllInitEvt  # mod
+npcGetTribe  # REL jon
+npcGetWorkPtr  # REL bom
+npcGroupDead  # REL hei
+npcNameToPtr  # REL aji
+npcNameToPtr_NoAssert  # REL aji
+npcSetColor  # REL rsh
+npcSetStayPose  # REL las
+npcSetTalkPose  # REL las
+npcSetupBattleInfo  # subrel init
+npcTribe  # REL jon
+npcTuningRy  # REL las
+npcWaitAllInitEvtEnd  # mod
+npc_ai_type_table  # mod (apdol)
+npc_init_evt  # REL aji
+npc_urouro_init_event  # REL rsh
+npc_urouro_move_event  # REL rsh
+npc_urouro_return_event  # REL rsh
+offscreenAddBoundingBox  # REL eki
+offscreenDelete  # REL gon
+offscreenEntry  # REL gon
+offscreenGetBoundingBox_BeforeFrame  # REL mri
+offscreenNameToId  # REL eki
+offscreenNameToPtr  # REL gon
+pakkun_find_event  # REL jon
+pakkun_init_event  # REL jon
+pakkun_move_event  # REL jon
+pakkun_return_event  # REL jon
+pansy_find_event  # REL jon
+pansy_init_event  # REL jon
+pansy_lost_event  # REL jon
+pansy_move_event  # REL jon
+pansy_return_event  # REL jon
+partyChgPose  # REL gon
+partyChkJoin  # REL las
+partyCtrlNo  # REL gon
+partyGetPtr  # REL aji
+partyJoin  # mod
+partyKeyOff  # REL gra
+partyKeyOn  # REL gra
+partyKill2  # mod
+partyLeft  # mod
+partyPoseTbl  # REL gra
+partyRun  # mod
+partySetFamicomMode  # REL aji
+partySetForceMove  # subrel init
+partyUpdateKeyData  # mod (apdol)
+partyWeapon_YoshiNomikomi_Involved  # mod (apdol)
+patakuri_find_event  # REL jon
+patakuri_init_event  # REL jon
+patakuri_lost_event  # REL jon
+patakuri_move_event  # REL jon
+patakuri_return_event  # REL jon
+patamet_find_event  # REL jon
+patamet_init_event  # REL jon
+patamet_lost_event  # REL jon
+patamet_move_event  # REL jon
+patamet_return_event  # REL jon
+patapata_find_event  # REL jon
+patapata_init_event  # REL jon
+patapata_lost_event  # REL jon
+patapata_move_event  # REL jon
+patapata_return_event  # REL jon
+piders_blow_event  # REL jon
+piders_find_event  # REL jon
+piders_init_event  # REL jon
+piders_move_event  # REL jon
+pose_table_christine_stay  # REL gor
+pose_table_chuchurina_stay  # REL las
+pose_table_clauda_stay  # REL jin
+pose_table_nokotarou_stay  # REL jin
+pose_table_nokotarou_turn  # REL jin
+pose_table_sanders_stay  # REL las
+pose_table_vivian_stay  # REL las
+pose_table_yoshi_stay  # REL jin
+pouchAddCoin  # REL kpa
+pouchAddKeepItem  # mod
+pouchCheckItem  # REL aji
+pouchGetAP  # mod
+pouchGetCoin  # REL jon
+pouchGetHammerLv  # mod
+pouchGetHaveItemCnt  # REL gor
+pouchGetItem  # mod
+pouchGetJumpLv  # mod
+pouchGetKpaCoin  # REL kpa
+pouchGetKpaScore  # REL kpa
+pouchGetMaxAP  # mod
+pouchGetMaxFP  # REL tou
+pouchGetMaxHP  # REL tou
+pouchGetPartyColor  # REL gor
+pouchGetPtr  # REL gor
+pouchGetStarStone  # mod
+pouchHaveItem  # REL gor
+pouchInit  # subrel init
+pouchRemoveItem  # REL gor
+pouchReviseMarioParam  # REL jon
+pouchRevisePartyParam  # REL jon
+pouchSetCoin  # REL jon
+pouchSetFP  # REL tou
+pouchSetHP  # REL tou
+pouchSetPartyColor  # REL tou
+pouchSetYoshiName  # mod
+psbgmlist  # mod (lst main_psbgmlist)
+psnd  # apworld
+psndBGMOff  # REL aji
+psndBGMOff_f_d  # subrel init (lst main_psndBGMOff_f_d)
+psndBGMOn  # REL aji
+psndBGMOn_f_d  # subrel init (lst main_psndBGMOn_f_d)
+psndBGMStartCheck  # REL aji
+psndClearFlag  # REL dmo
+psndMapChange  # REL tou2
+psndSFXChk  # REL las
+psndSFXOff  # REL aji
+psndSFXOn  # REL aji
+psndSFXOnEx_3D  # REL muj
+psndSFXOn_3D  # REL aji
+psndSFX_get_vol  # REL aji
+psndSFX_pos  # REL mri
+psndSFX_vol  # REL aji
+psndSetFlag  # REL dmo
+psndStopAllFadeOut  # REL sys
+qqsort  # REL mri
+rand  # REL aji
+relSetBtlAddr  # REL aji
+relSetEvtAddr  # REL aaa
+reviseAngle  # REL aji
+ridedown_floor  # REL tik
+sambo_find_event  # REL jon
+sambo_init_event  # REL jon
+sambo_lost_event  # REL jon
+sambo_move_event  # REL jon
+sambo_return_event  # REL jon
+search_evt_moji  # REL gor
+search_evt_no  # REL gor
+seqCheckSeq  # mod
+seqGetNextSeq  # mod
+seqGetSeq  # mod
+seqSetSeq  # mod
+seq_battleInit  # subrel init (lst main_seq_battleInit)
+seq_gameInit  # subrel init
+seq_logoMain  # subrel init
+seq_mapChangeMain  # subrel init
+set_damage_root_ypos  # REL las
+set_new_goods_list  # REL gor
+setupDataLoad  # subrel init (lst main_setupDataLoad)
+shadowEntry  # REL gor
+shadowEntryMode  # REL las
+shadowSetCollision  # REL gor
+shadowSetVolumeDecay  # REL las
+sin  # REL aji
+sinemon_find_event  # REL jon
+sinemon_init_event  # REL jon
+sinemon_lost_event  # REL jon
+sinemon_move_event  # REL jon
+sinemon_return_event  # REL jon
+sinfd  # REL dou
+sinnosuke_find_event  # REL jon
+sinnosuke_init_event  # REL jon
+sinnosuke_lost_event  # REL jon
+sinnosuke_move_event  # REL jon
+sinnosuke_return_event  # REL jon
+smartAlloc  # REL aji
+smartAutoFree  # mod (apdol)
+smartFree  # REL tik
+smartTexObj  # REL mri
+snprintf  # subrel init
+sound  # REL bom
+spline_getvalue  # REL aji
+spline_maketable  # REL aji
+sprintf  # REL aji
+sqrt  # REL gon
+sscanf  # REL aji
+statusAPBlink  # REL gor
+statusWinDispOff  # REL dmo
+statusWinDispOn  # REL dmo
+statusWinForceClose  # REL dou
+statusWinForceCloseClear  # REL dou
+statusWinForceOff  # REL gor
+statusWinForceOpen  # REL gor
+stg0_00_init  # apworld
+strcat  # REL aji
+strchr  # mod
+strcmp  # REL aji
+strcpy  # REL aji
+strlen  # REL aji
+strncmp  # REL aji
+strncpy  # REL aji
+strstr  # mod
+subsetevt_confuse_flustered  # REL aji
+subsetevt_counter_damage  # REL dou
+subsetevt_damage  # REL tik
+subsetevt_dead  # REL tik
+subsetevt_dead_core  # REL aji
+subsetevt_dead_core_nospin_norotate  # REL jin
+subsetevt_nodamage_motion  # REL eki
+subsetevt_shot_damage  # REL eki
+swByteGet  # REL gor
+swByteSet  # REL gor
+swClear  # REL aji
+swGet  # REL aji
+swSet  # REL gor
+sysFrame2SecFloat  # REL gor
+sysMsec2Frame  # REL muj
+sysMsec2FrameFloat  # REL gor
+sysWaitDrawSync  # REL bom
+systemErrorHandler  # subrel init
+tan  # REL end
+teresa_find_event  # REL jon
+teresa_init_event  # REL jon
+teresa_lost_event  # REL jon
+teresa_move_event  # REL jon
+teresa_return_event  # REL jon
+test_kururing_mapdisp  # REL tou2
+titleInit  # subrel init
+togedaruma_find_event  # REL jon
+togedaruma_init_event  # REL jon
+togedaruma_lost_event  # REL jon
+togedaruma_move_event  # REL jon
+togedaruma_return_event  # REL jon
+togenoko_find_event  # REL jon
+togenoko_init_event  # REL jon
+togenoko_lost_event  # REL jon
+togenoko_move_event  # REL jon
+togenoko_return_event  # REL jon
+tou_gamen_screen_tev  # REL tou2
+tou_gamen_screen_tev_init  # REL tou2
+unitdata_Party_Christine  # REL nok
+unitwin_get_work_ptr  # REL gor
+unitwin_getpartylank  # REL gor
+unitwin_lottery_disp_onoff  # REL gor
+unitwin_set_bought  # REL gor
+unitwin_setmariolevel  # REL tik
+unitwin_setpartylank  # REL gor
+unitwincoin_disp_onoff  # REL gor
+unitwincoin_wait  # REL gor
+uranaisi_data_alloc  # REL tik
+uranaisi_data_free  # REL tik
+uranaisi_data_make_next  # subrel init (lst main_uranaisi_data_make_next)
+uranaisi_data_make_starpiece  # subrel init (lst main_uranaisi_data_make_starpiece)
+uranaisi_data_make_supercoin  # subrel init (lst main_uranaisi_data_make_supercoin)
+uranaisi_next_check  # REL tik
+uranaisi_next_makelabel  # REL tik
+uranaisi_ryokin  # REL tik
+uranaisi_ryokin_rtn  # REL tik
+uranaisi_starpiece_check  # REL tik
+uranaisi_starpiece_makelabel  # REL tik
+uranaisi_starpiece_setreadflag  # REL tik
+uranaisi_supercoin_check  # REL tik
+uranaisi_supercoin_makelabel  # REL tik
+uranaisi_supercoin_setreadflag  # REL tik
+uranaisi_table_clear  # REL tik
+urouro_init_func  # REL dmo
+urouro_main_func  # REL dmo
+vivianGetStatus  # REL bom
+vivian_shadow_tail_event  # REL las
+wanwan_find_event  # REL jon
+wanwan_init_event  # REL jon
+wanwan_move_event  # REL jon
+weaponGetFPPowerDefault  # REL jon
+weaponGetPowerDefault  # REL aji
+weaponGetPowerFromGulliblePartyAttackLv  # REL jin
+weaponGetPowerFromMarioHammerLv  # REL gor
+weaponGetPowerFromMarioJumpLv  # REL gor
+winCheck  # REL mri
+winGetMapTplName  # subrel init (lst main_winGetMapTplName)
+winGetPtr  # mod (lst main_winGetPtr)
+winGhostDiaryChk  # REL rsh
+winHakoGX  # subrel init (lst main_winHakoGX)
+winItemMain  # subrel init
+winLectureCheck  # REL gor
+winLectureOn  # REL gor
+winLogDisp  # subrel init (lst main_winLogDisp)
+winLogInit  # subrel init (lst main_winLogInit)
+winLogMain  # subrel init (lst main_winLogMain)
+winMain  # subrel init (lst main_winMain)
+winPartyDt  # mod
+winRootMain  # subrel init (lst main_winRootMain)
+winTexInit  # REL aaa
+winTexSet  # REL aaa
+winTexSetNearest  # REL muj
+windowCheckID  # REL end
+windowDeleteID  # mod
+windowDispGX_System  # REL tou
+windowDispGX_Waku_col  # REL gor
+windowGetPointer  # mod
+yoshi_original_color_anim_set  # REL jin
+yoshi_use  # mod (apdol)
+yuugijou_add_montemedal  # REL gor
+yuugijou_add_montemedal_moto  # REL gor
+yuugijou_get_montemedal  # REL gor
+yuugijou_get_montemedal_keep  # REL gor
+yuugijou_get_takeoutflag  # REL gor
+yuugijou_montemedal_disp_onoff  # REL gor
+yuugijou_montemedal_keep  # REL gor
+yuugijou_montemedal_return  # REL gor
+yuugijou_montemedal_wait  # REL gor
+yuugijou_set_yupflag  # REL gor
+yuwp  # REL gor
+# static OSAlloc:DLInsert  (mod (lst DLInsert))
+# static OSAlloc:HeapArray  (mod (lst OSAlloc_HeapArray))
+# static OSAlloc:NumHeaps  (mod (lst OSAlloc_NumHeaps))
+# static OSContext:__OSLoadFPUContext  (mod (lst __OSLoadFPUContext))
+# static OSContext:__OSSaveFPUContext  (mod (lst __OSSaveFPUContext))
+# static OSLink:Link  (mod (lst Link))
+# static OSMemory:Config48MB  (apworld)
+# static ac_repeatedly:_init_param  (subrel init (lst main_init_param_80137004))
+# static animdrv:animPose_AllocBuffer  (apworld)
+# static animdrv:initTestHeap  (apworld)
+# static animdrv:testAlloc  (apworld)
+# static animdrv:work  (apworld)
+# static battle_attack_audience:btlataudevtPresentItem_Get  (mod (lst btlataudevtPresentItem_Get))
+# static battle_damage:BattleCalculateDamage  (subrel init)
+# static battle_seq:_rule_disp  (subrel init (lst main_rule_disp))
+# static battle_seq:btlseqFirstAct  (subrel init)
+# static battle_seq_command:_btlcmd_MakeMultiItemTable  (subrel init)
+# static battle_seq_end:_ExecAllUnitBattleEndEvent  (subrel init (lst _ExecAllUnitBattleEndEvent))
+# static battle_seq_end:_lvup_select_object_disp  (subrel init (lst _lvup_select_object_disp))
+# static battle_stage:screen_wp  (subrel aji (lst main_tou_gamen_screen_wp))
+# static eff_damage_star:effDamageStarDisp  (subrel init (lst effDamageStarDisp))
+# static eff_miss_star:effMissStarDisp  (subrel init (lst effMissStarDisp))
+# static eff_nice:effAcrobatDisp  (subrel init (lst effAcrobatDisp))
+# static eff_nice:effNiceDisp  (subrel init (lst effNiceDisp))
+# static eff_recovery:effRecoveryDisp  (subrel init (lst effRecoveryDisp))
+# static eff_recovery:effRecoveryDisp3  (subrel init (lst effRecoveryDisp3))
+# static eff_recovery:effRecoveryDisp4  (subrel init (lst effRecoveryDisp4))
+# static evt_bero:bero_case_init_check  (mod (lst bero_case_init_check))
+# static evt_door:door_entry  (mod (apdol))
+# static evt_kinopio:@289  (mod (lst str_breakfast_802ed418))
+# static evt_kinopio:breakfast  (subrel init (lst main_breakfast))
+# static evt_kinopio:wp  (mod (lst main_wp_breakfast))
+# static evt_mobj:mobj_kururing_floor  (subrel init (lst main_mobj_kururing_floor))
+# static evt_mobj:mobj_powerupblk  (subrel init (lst main_mobj_powerupblk))
+# static evt_mobj:mobj_save_blk_sysevt  (mod (lst main_mobj_save_blk_sysevt))
+# static evt_shop:_wp  (mod (apdol))
+# static evt_shop:buy_evt  (subrel init (lst main_buy_evt))
+# static evt_shop:get_buy_evt  (mod (lst get_buy_evt))
+# static evt_shop:get_ptr  (mod (lst get_ptr))
+# static evt_shop:help_disp  (subrel init (lst help_disp))
+# static evt_sub:mail_evt_bom_01  (subrel init (lst main_mail_evt_bom_01))
+# static evt_sub:mail_evt_gor_01  (subrel init (lst main_mail_evt_gor_01))
+# static evt_sub:mail_evt_gor_01_2  (subrel init (lst main_mail_evt_gor_01_2))
+# static evt_sub:mail_evt_gor_02  (subrel init (lst main_mail_evt_gor_02))
+# static evt_sub:mail_evt_gor_02_2  (subrel init (lst main_mail_evt_gor_02_2))
+# static evt_sub:mail_evt_gor_03  (subrel init (lst main_mail_evt_gor_03))
+# static evt_sub:mail_evt_gor_04  (subrel init (lst main_mail_evt_gor_04))
+# static evt_sub:mail_evt_hom_00  (subrel init (lst main_mail_evt_hom_00))
+# static evt_sub:mail_evt_nok_01  (subrel init (lst main_mail_evt_nok_01))
+# static evt_sub:mail_evt_pik_00  (subrel init (lst main_mail_evt_pik_00))
+# static evt_sub:mail_evt_rsh_03_a  (subrel init (lst main_mail_evt_rsh_03_a))
+# static evt_sub:mail_evt_rsh_03_a_2  (subrel init (lst main_mail_evt_rsh_03_a_2))
+# static evt_sub:mail_evt_tik_00  (subrel init (lst main_mail_evt_tik_00))
+# static evt_sub:mail_evt_tou_01  (subrel init (lst main_mail_evt_tou_01))
+# static evt_sub:mail_evt_usu_01  (subrel init (lst main_mail_evt_usu_01))
+# static evt_sub:mail_evt_win_01  (subrel init (lst main_mail_evt_win_01))
+# static evt_sub:stone_bg  (mod (lst stone_bg))
+# static evt_sub:stone_ry  (mod (lst stone_ry))
+# static imgdrv:imgCapture_Prim  (mod (apdol))
+# static imgdrv:imgDisp  (mod (apdol))
+# static imgdrv:imgDisp_ProjPlane  (mod (apdol))
+# static itemdrv:itemseq_GetItem  (mod (lst itemseq_GetItem))
+# static itemdrv:work  (mod (apdol))
+# static mapdata:@165  (mod (lst str_pik_04_802c075c))
+# static mapdata:@52  (mod (lst str_bom_02_802c0378))
+# static mapdrv:culling$448  (mod (lst main_cullingDlTable))
+# static mario:mp  (apworld)
+# static mario_hit:chkfilterVec  (mod (apdol))
+# static mario_pouch:mpp  (mod (apdol))
+# static memory:size_table  (apworld)
+# static memory:wp  (mod (lst _smartWorkPtr))
+# static mobjdrv:work  (mod (apdol))
+# static mot_plane:paper_plane  (mod (apdol))
+# static mot_ship:paper_ship  (mod (apdol))
+# static msgdrv:msgDisp  (mod (lst msgDisp))
+# static msgdrv:msgMain  (mod (lst msgMain))
+# static msgdrv:msgWindow_Disp  (subrel init)
+# static msgdrv:msgWindow_Main  (subrel init)
+# static msgdrv:msgWork  (subrel init (lst msgWork))
+# static msgdrv:msgw  (subrel init (lst msgw))
+# static npcdrv:_npcHitCheckHammerAllMotion  (mod (lst _npcHitCheckHammerAllMotion))
+# static pmario_sound:__psndSFXOn  (subrel init (lst main__psndSFXOn))
+# static pmario_sound:calc3D  (mod (apdol))
+# static pmario_sound:pssfx  (mod (apdol))
+# static printf:__pformatter  (mod (lst __pformatter))
+# static rand:next  (subrel init (lst main_next))
+# static sac_muki:main_cursor  (mod (apdol))
+# static seq_battle:battle_exit  (subrel init (lst main_battle_exit))
+# static seq_load:loadDraw  (subrel init (lst loadDraw))
+# static seq_mapchange:_next_area  (mod (lst _next_area))
+# static seq_mapchange:_next_map  (mod (apdol))
+# static seq_title:wp2  (subrel init (lst seqTitleWorkPtr2))
+# static seqdrv:seqWork  (mod (lst seqWork))
+# static statuswindow:gaugeDisp  (subrel init (lst gaugeDisp))
+# static statuswindow:gauge_back  (mod (lst gauge_back))
+# static statuswindow:gauge_wakka  (mod (lst gauge_wakka))
+# static statuswindow:statusWinDisp  (subrel init (lst statusWinDisp))
+# static statuswindow:wp  (mod (lst g_StatusWindowWork))
+# static unit_mario:init_event  (subrel init (lst main_init_event))
+# static unit_party_christine:partyChristineAttack_Monosiri  (subrel init (lst main_partyChristineAttack_Monosiri))
+# static unit_party_sanders:_get_bomb_hit_position  (subrel init (lst main_sanders_get_bomb_hit_position))
+# static win_item:itemUseDisp  (subrel init (lst main_itemUseDisp))
+# static win_log:mapGX  (subrel init (lst main_mapGX))
+# static win_log:monoshiriGX  (subrel init (lst main_monoshiriGX))
+# static win_log:monosiri_disp  (subrel init (lst main_monosiri_disp))
+# static win_log:name$412  (mod (lst main_win_log_name))
+# static win_log:tubuDt  (mod (lst mapMarkers))
+# static win_party:chri_waza  (subrel init (lst partnerBattleWeaponArr))
+# static win_root:compare_func3  (subrel init (lst main_compare_func3))
+# static win_root:compare_func3_r  (subrel init (lst main_compare_func3_r))

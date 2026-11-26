@@ -8,6 +8,7 @@
 #include "battle/battle_stage.h"
 #include "battle/battle_stage_object.h"
 #include "driver/npcdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 static BattleStageObjectData eki_btlobject_data[24];
 static BattleStageData eki_btlstage_data[4];
@@ -149,7 +150,7 @@ static BattleStageData eki_btlstage_data[] = {
 
 static BattleUnitSetup btlparty_eki_eki_06_01_off_1[] = {
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_eki_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -159,7 +160,7 @@ static BattleUnitSetup btlparty_eki_eki_06_01_off_1[] = {
         NULL, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_eki_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -169,7 +170,7 @@ static BattleUnitSetup btlparty_eki_eki_06_01_off_1[] = {
         NULL, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_eki_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -193,7 +194,7 @@ static BattleGroupSetup btlgrp_eki_eki_06_01_off_1 = {
 
 static BattleUnitSetup btlparty_eki_eki_02_01_off_1[] = {
     {
-        &unit_kurokumorn, // unitKindParams
+        AP_STUB_eki_unit_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -203,7 +204,7 @@ static BattleUnitSetup btlparty_eki_eki_02_01_off_1[] = {
         battle_item_kurokumorn, // itemDropTable
     },
     {
-        &unit_kurokumorn, // unitKindParams
+        AP_STUB_eki_unit_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -227,7 +228,7 @@ static BattleGroupSetup btlgrp_eki_eki_02_01_off_1 = {
 
 static BattleUnitSetup btlparty_eki_eki_02_02_off_1[] = {
     {
-        &unit_kurokumorn, // unitKindParams
+        AP_STUB_eki_unit_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -237,7 +238,7 @@ static BattleUnitSetup btlparty_eki_eki_02_02_off_1[] = {
         battle_item_kurokumorn, // itemDropTable
     },
     {
-        &unit_kurokumorn, // unitKindParams
+        AP_STUB_eki_unit_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -247,7 +248,7 @@ static BattleUnitSetup btlparty_eki_eki_02_02_off_1[] = {
         battle_item_kurokumorn, // itemDropTable
     },
     {
-        &unit_kurokumorn, // unitKindParams
+        AP_STUB_eki_unit_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -271,7 +272,7 @@ static BattleGroupSetup btlgrp_eki_eki_02_02_off_1 = {
 
 static BattleUnitSetup btlparty_eki_eki_02_03_off_1[] = {
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_eki_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -281,7 +282,7 @@ static BattleUnitSetup btlparty_eki_eki_02_03_off_1[] = {
         battle_item_patatogemet, // itemDropTable
     },
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_eki_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -305,7 +306,7 @@ static BattleGroupSetup btlgrp_eki_eki_02_03_off_1 = {
 
 static BattleUnitSetup btlparty_eki_eki_03_01_off_1[] = {
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -315,7 +316,7 @@ static BattleUnitSetup btlparty_eki_eki_03_01_off_1[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -339,7 +340,7 @@ static BattleGroupSetup btlgrp_eki_eki_03_01_off_1 = {
 
 static BattleUnitSetup btlparty_eki_eki_03_02_off_1[] = {
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -349,7 +350,7 @@ static BattleUnitSetup btlparty_eki_eki_03_02_off_1[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -359,7 +360,7 @@ static BattleUnitSetup btlparty_eki_eki_03_02_off_1[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -383,7 +384,7 @@ static BattleGroupSetup btlgrp_eki_eki_03_02_off_1 = {
 
 static BattleUnitSetup btlparty_eki_eki_03_03_off_1[] = {
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -393,7 +394,7 @@ static BattleUnitSetup btlparty_eki_eki_03_03_off_1[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_kurokumorn, // unitKindParams
+        AP_STUB_eki_unit_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -403,7 +404,7 @@ static BattleUnitSetup btlparty_eki_eki_03_03_off_1[] = {
         battle_item_kurokumorn, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -427,7 +428,7 @@ static BattleGroupSetup btlgrp_eki_eki_03_03_off_1 = {
 
 static BattleUnitSetup btlparty_eki_eki_03_05_off_1[] = {
     {
-        &unit_kurokumorn, // unitKindParams
+        AP_STUB_eki_unit_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -437,7 +438,7 @@ static BattleUnitSetup btlparty_eki_eki_03_05_off_1[] = {
         battle_item_kurokumorn, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -461,7 +462,7 @@ static BattleGroupSetup btlgrp_eki_eki_03_05_off_1 = {
 
 static BattleUnitSetup btlparty_eki_eki_03_07_off_1[] = {
     {
-        &unit_kurokumorn, // unitKindParams
+        AP_STUB_eki_unit_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -471,7 +472,7 @@ static BattleUnitSetup btlparty_eki_eki_03_07_off_1[] = {
         battle_item_kurokumorn, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -481,7 +482,7 @@ static BattleUnitSetup btlparty_eki_eki_03_07_off_1[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -491,7 +492,7 @@ static BattleUnitSetup btlparty_eki_eki_03_07_off_1[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_kurokumorn, // unitKindParams
+        AP_STUB_eki_unit_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -515,7 +516,7 @@ static BattleGroupSetup btlgrp_eki_eki_03_07_off_1 = {
 
 static BattleUnitSetup btlparty_eki_eki_04_01_off_1[] = {
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_eki_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -525,7 +526,7 @@ static BattleUnitSetup btlparty_eki_eki_04_01_off_1[] = {
         battle_item_patatogemet, // itemDropTable
     },
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_eki_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -535,7 +536,7 @@ static BattleUnitSetup btlparty_eki_eki_04_01_off_1[] = {
         battle_item_patatogemet, // itemDropTable
     },
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_eki_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -559,7 +560,7 @@ static BattleGroupSetup btlgrp_eki_eki_04_01_off_1 = {
 
 static BattleUnitSetup btlparty_eki_eki_04_02_off_1[] = {
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_eki_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -569,7 +570,7 @@ static BattleUnitSetup btlparty_eki_eki_04_02_off_1[] = {
         battle_item_patatogemet, // itemDropTable
     },
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_eki_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -579,7 +580,7 @@ static BattleUnitSetup btlparty_eki_eki_04_02_off_1[] = {
         battle_item_patatogemet, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -603,7 +604,7 @@ static BattleGroupSetup btlgrp_eki_eki_04_02_off_1 = {
 
 static BattleUnitSetup btlparty_eki_eki_04_06_off_1[] = {
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_eki_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -613,7 +614,7 @@ static BattleUnitSetup btlparty_eki_eki_04_06_off_1[] = {
         battle_item_patatogemet, // itemDropTable
     },
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_eki_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -637,7 +638,7 @@ static BattleGroupSetup btlgrp_eki_eki_04_06_off_1 = {
 
 static BattleUnitSetup btlparty_eki_eki_04_03_off_1[] = {
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -647,7 +648,7 @@ static BattleUnitSetup btlparty_eki_eki_04_03_off_1[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -671,7 +672,7 @@ static BattleGroupSetup btlgrp_eki_eki_04_03_off_1 = {
 
 static BattleUnitSetup btlparty_eki_eki_04_04_off_1[] = {
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -681,7 +682,7 @@ static BattleUnitSetup btlparty_eki_eki_04_04_off_1[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -691,7 +692,7 @@ static BattleUnitSetup btlparty_eki_eki_04_04_off_1[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -701,7 +702,7 @@ static BattleUnitSetup btlparty_eki_eki_04_04_off_1[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -725,7 +726,7 @@ static BattleGroupSetup btlgrp_eki_eki_04_04_off_1 = {
 
 static BattleUnitSetup btlparty_eki_eki_04_05_off_1[] = {
     {
-        &unit_sambo_mummy, // unitKindParams
+        AP_STUB_eki_unit_sambo_mummy, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -735,7 +736,7 @@ static BattleUnitSetup btlparty_eki_eki_04_05_off_1[] = {
         battle_item_sambo_mummy, // itemDropTable
     },
     {
-        &unit_patatogemet, // unitKindParams
+        AP_STUB_eki_unit_patatogemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1072,3 +1073,28 @@ NpcTerritoryInfo btl_eki_setup_no_tbl[] = {
     {"BTLNO_EKI_04_05", 18},
     {0},
 };
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "eki_ap.h"
+
+static BattleGroupSetup* const ap_groups[] = {
+    &btlgrp_eki_eki_06_01_off_1,
+    &btlgrp_eki_eki_02_01_off_1,
+    &btlgrp_eki_eki_02_02_off_1,
+    &btlgrp_eki_eki_02_03_off_1,
+    &btlgrp_eki_eki_03_01_off_1,
+    &btlgrp_eki_eki_03_02_off_1,
+    &btlgrp_eki_eki_03_03_off_1,
+    &btlgrp_eki_eki_03_05_off_1,
+    &btlgrp_eki_eki_03_07_off_1,
+    &btlgrp_eki_eki_04_01_off_1,
+    &btlgrp_eki_eki_04_02_off_1,
+    &btlgrp_eki_eki_04_06_off_1,
+    &btlgrp_eki_eki_04_03_off_1,
+    &btlgrp_eki_eki_04_04_off_1,
+    &btlgrp_eki_eki_04_05_off_1,
+};
+
+const ApAreaGroups ap_eki_area_groups = {ap_groups, 46, 60, NULL, NULL, 0, -1};
+/* AP: end of battle groups */

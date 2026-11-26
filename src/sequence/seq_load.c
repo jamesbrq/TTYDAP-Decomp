@@ -1201,7 +1201,7 @@ static void loadDraw(CameraId camera, void* param) {
                 str = msgSearch("msg_mcard_new_game");
             }
             FontDrawString(win1[0]->x - FontGetMessageWidth(str) / 2.0f, 12.0f + win1[0]->y, str);
-        } else if (gsw0 == 0) {
+        } else if (FALSE) { // AP: a file's stats even at GSW(0) 0 (was gsw0 == 0: "start from the beginning")
             if (gp->language == LANGUAGE_JP) {
                 str = "はじめから";
             } else {
@@ -1219,7 +1219,7 @@ static void loadDraw(CameraId camera, void* param) {
         } else if (flags & CARD_SAVE_FLAG_ERASED) {
             str = "ニューゲーム";
             FontDrawString(win1->x - FontGetMessageWidth(str) / 2.0f, 12.0f + win1->y, str);
-        } else if (gsw0 == 0) {
+        } else if (FALSE) { // AP: a file's stats even at GSW(0) 0 (was gsw0 == 0: "start from the beginning")
             str = "はじめから";
             FontDrawString(win1->x - FontGetMessageWidth(str) / 2.0f, 12.0f + win1->y, str);
             if (strlen(name) != 0) {

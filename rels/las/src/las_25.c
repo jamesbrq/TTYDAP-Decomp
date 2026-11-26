@@ -228,7 +228,7 @@ static BeroEntry w_bero_mapchg[] = {
 
 /** Item list for the key window: only Palace Key 0x30 (-1 ends the list). */
 static s32 key_tbl[] = {
-    ITEM_PALACE_KEY_0x30, -1,
+    ITEM_PALACE_KEY_0x2E, -1, // AP: vanilla ITEM_PALACE_KEY_0x30 (the mod uses one palace key item)
 };
 
 /**
@@ -237,7 +237,7 @@ static s32 key_tbl[] = {
  * if the player backs out.
  */
 static EVT_BEGIN(key_check_evt)
-    CALL(evt_pouch_check_item, ITEM_PALACE_KEY_0x30, LW(0))
+    CALL(evt_pouch_check_item, 46, LW(0))
     IF_INT_GREATER(LW(0), 0)
 #if VERSION <= VERSION_DEMO_JP
         CALL(evt_win_item_select, PTR(key_tbl), LW(0))
@@ -256,7 +256,7 @@ EVT_END()
  * Sets the story progress to STG8_14_LOCK and switches the e_bero_2 door on.
  */
 static EVT_BEGIN(unlock_evt)
-    SET_VALUE(GSW_STORY_PROGRESS, STG8_14_LOCK)
+    SET_VALUE(GSW(1708), 14)
     SET_VALUE(LW(0), STRING("e_bero_2"))
     CALL_CHILD(bero_case_switch_on)
     RETURN
@@ -269,6 +269,44 @@ EVT_END()
  * After STG8_06_MOVING_PLANETS it uses the moved layout with a Plane Mode panel.
  */
 EVT_BEGIN(las_25_init_evt)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_LESS(GSW(1708), 8)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG8_LST1"))
+    ELSE
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG8_LST3"))
+    END_IF
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG8_LAS1"))
+    CALL(evt_snd_set_rev_mode, 2)
+    SET_VALUE(LW(0), PTR(bero_entry_data))
+    CALL(evt_bero_get_info)
+    CALL_CHILD(evt_bero_info_run)
+    IF_INT_LESS(GSWF(6112), 1)
+    CALL(evt_npc_check_delete, STRING("ファントム３"))
+    CALL(evt_npc_check_delete, STRING("ファントム４"))
+    CALL(evt_npc_check_delete, STRING("ファントム５"))
+    CALL(evt_npc_check_delete, STRING("ファントム６"))
+    ELSE
+    CALL(evt_npc_check_delete, STRING("ファントム１"))
+    CALL(evt_npc_check_delete, STRING("ファントム２"))
+    END_IF
+    IF_INT_LESS(GSWF(6112), 1)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_under"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_under"), 1, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("hikou"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_hi"), 1, 0)
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_yuka"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_be"), 1, 0)
+    CALL(evt_map_entry_airport_harbor, 0, STRING("hikou"), STRING("a_hi"))
+    SET_VALUE(LW(0), STRING("w_bero"))
+    CALL_CHILD(bero_case_switch_off)
+    CALL(evt_bero_overwrite, STRING("w_bero"), PTR(w_bero_mapchg))
+    SET_VALUE(LW(0), STRING("w_bero"))
+    CALL_CHILD(bero_case_switch_on)
+    SPAWN_EVENT(hikari_evt)
+    END_IF
+    CALL(evt_mobj_lock, STRING("lock"), 46, 690, -380, 0, -90, PTR(key_check_evt), PTR(unlock_evt), GSWF_LAS_25_DOOR_UNLOCKED)
+#else
     IF_INT_LESS(GSW_STORY_PROGRESS, STG8_06_MOVING_PLANETS)
         CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG8_LST1"))
     ELSE
@@ -307,6 +345,7 @@ EVT_BEGIN(las_25_init_evt)
         SPAWN_EVENT(hikari_evt)
     END_IF
     CALL(evt_mobj_lock, STRING("lock"), 48, 690, -380, 0, -90, PTR(key_check_evt), PTR(unlock_evt), GSWF_LAS_25_DOOR_UNLOCKED)
+#endif
     IF_INT_EQUAL(GSWF_LAS_25_DOOR_UNLOCKED, 0)
         SET_VALUE(LW(0), STRING("e_bero_2"))
         CALL_CHILD(bero_case_switch_off)

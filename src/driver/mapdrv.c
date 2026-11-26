@@ -1131,12 +1131,22 @@ void bmapUnLoad(void) {
         if (entry->datAram) {
             entry->dat = _mapAllocTail(entry->datSize);
             entry->tpl = _mapAllocTail(entry->tplSize);
+            // AP: a field map that no longer fits the map heap after a battle stops here, with its sizes,
+            // instead of the ARAM copy writing it to address 0 (low memory: a crash with no trace of why)
+            if (entry->dat == NULL || entry->tpl == NULL) {
+                OSPanic(__FILE__, __LINE__, "AP: the map heap can't take the field map back after the battle "
+                        "(dat %d, tpl %d bytes)", entry->datSize, entry->tplSize);
+            }
             aramMgrToMram(entry->datAram, entry->dat);
             aramMgrToMram(entry->tplAram, entry->tpl);
             entry->datAram = NULL;
             entry->tplAram = NULL;
         } else {
             entry->arcData = _mapAllocTail(entry->arcSize);
+            if (entry->arcData == NULL) { // AP: as above
+                OSPanic(__FILE__, __LINE__, "AP: the map heap can't take the field map back after the battle "
+                        "(arc %d bytes)", entry->arcSize);
+            }
             aramMgrToMram(entry->arcAram, entry->arcData);
             entry->arcAram = NULL;
         }
@@ -1969,7 +1979,7 @@ static void mapDispMapGrp_off(CameraId cam, void* payload) {
  * whose kururing_capture renders that floor from above into the panel's texture;
  * the sac_deka action command uses it the same way to photograph the stage floor.
  */
-void test_kururing_mapdisp(CameraId cam) {
+void ap_vanilla_test_kururing_mapdisp(CameraId cam) {
     MapEntry* entry;
     MapWork* wp = mapGetWork();
     u32 flags;
@@ -1989,6 +1999,18 @@ void test_kururing_mapdisp(CameraId cam) {
             }
         }
     }
+}
+
+/** AP: the mod's hook on test_kururing_mapdisp (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_test_kururing_mapdisp)(CameraId cam) = NULL;
+
+/** AP: the mod's hook when it is set (testKururingMapdispHook), else the game's test_kururing_mapdisp (ap_vanilla_test_kururing_mapdisp). */
+void test_kururing_mapdisp(CameraId cam) {
+    if (ap_hook_test_kururing_mapdisp != NULL) {
+        ap_hook_test_kururing_mapdisp(cam);
+        return;
+    }
+    ap_vanilla_test_kururing_mapdisp(cam);
 }
 
 /**
@@ -2275,6 +2297,223 @@ static u32 texture_0[64] ATTRIBUTE_ALIGN(32) = {
     0xE9F2C212, 0x55FFAA00, 0x00000000, 0x00000000,
 };
 
+/** AP: the recolour of the current model draw, NULL for none (animdrv.c materialProc sets it per pose). */
+const ApTevRecolor* ap_tev_recolor = NULL;
+
+u32 ap_tev_texmtx0 = GX_IDENTITY;
+
+/** AP: region masks, 8x4 I8 (one tile): AP_TEV_REGION_RIGHT's right half 255, AP_TEV_REGION_LEFT's left half. */
+static u8 ap_tev_region_mask[2][32] ATTRIBUTE_ALIGN(32) = {
+    {0, 0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 255, 255,
+     0, 0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 255, 255},
+    {255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0,
+     255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0},
+};
+
+/** AP: swap tables 1-3 as planned for one recolour: colour channels for a target, alpha channel for a condition. */
+typedef struct ApTevSwapPlan {
+    s8 rgb[3][3]; // rgb[i][0] -1: not asked for (any)
+    s8 alpha[3];  // -1: not asked for
+    s32 used;
+} ApTevSwapPlan;
+
+/** AP: a swap table whose colour channels are (r, g, b), or -1 if all three are taken. */
+static s32 ap_tevSwapRgb(ApTevSwapPlan* p, s8 r, s8 g, s8 b) {
+    s32 i;
+    for (i = 0; i < p->used; i++) {
+        if (p->rgb[i][0] == r && p->rgb[i][1] == g && p->rgb[i][2] == b) {
+            return i;
+        }
+    }
+    for (i = 0; i < p->used; i++) {
+        if (p->rgb[i][0] < 0) {
+            break;
+        }
+    }
+    if (i == p->used) {
+        if (p->used >= 3) {
+            return -1;
+        }
+        p->alpha[p->used++] = -1;
+    }
+    p->rgb[i][0] = r;
+    p->rgb[i][1] = g;
+    p->rgb[i][2] = b;
+    return i;
+}
+
+/** AP: a swap table whose alpha is colour channel ch (a condition's input), or -1 if all three are taken. */
+static s32 ap_tevSwapAlpha(ApTevSwapPlan* p, s8 ch) {
+    s32 i;
+    for (i = 0; i < p->used; i++) {
+        if (p->alpha[i] == ch) {
+            return i;
+        }
+    }
+    for (i = 0; i < p->used; i++) {
+        if (p->alpha[i] < 0) {
+            p->alpha[i] = ch;
+            return i;
+        }
+    }
+    if (p->used >= 3) {
+        return -1;
+    }
+    p->rgb[p->used][0] = -1;
+    p->alpha[p->used] = ch;
+    return p->used++;
+}
+
+/** AP: one TEV stage on the texture (coord/map 0) through swap table tex. */
+static void ap_tevTexStage(s32 st, GXTevSwapSel tex) {
+    GXSetTevOrder((GXTevStageID)st, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+    GXSetTevSwapMode((GXTevStageID)st, GX_TEV_SWAP0, tex);
+}
+
+/** AP: a stage's colour side keeping PREV as it is. */
+static void ap_tevKeepColor(s32 st) {
+    GXSetTevColorIn((GXTevStageID)st, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_CPREV);
+    GXSetTevColorOp((GXTevStageID)st, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+}
+
+/** AP: a stage's alpha side keeping PREV as it is. */
+static void ap_tevKeepAlpha(s32 st) {
+    GXSetTevAlphaIn((GXTevStageID)st, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_APREV);
+    GXSetTevAlphaOp((GXTevStageID)st, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+}
+
+/** AP: TEV stages a recolour may use; mapSetMaterialTev's own stages after it fit in the rest of the 16. */
+#define AP_TEV_RECOLOR_MAX_STAGES 12
+
+/** AP: a rule whose target is a konst colour times a texture channel (AP_TEV_TARGET_KONST2/3). */
+static BOOL ap_tevKonstTarget(const ApTevRecolorRule* r) {
+    return r->target[0] == AP_TEV_TARGET_KONST2 || r->target[0] == AP_TEV_TARGET_KONST3;
+}
+
+/** AP: TEV stages one rule takes (see ap_tevRecolor); masked: one more. */
+static s32 ap_tevRuleStages(const ApTevRecolorRule* r, BOOL masked) {
+    return 3 + (ap_tevKonstTarget(r) ? 1 : 0) + (r->amount != GX_TEV_KCSEL_1 ? 1 : 0) + (masked ? 1 : 0);
+}
+
+/**
+ * AP: draw mode 0's stage (texture x lit colour) with the recolour rc in between. The texture goes into PREV; per
+ * rule a soft mask is built in alpha registers, (1) A1 = condB + floor, (2) A0 = (condA - A1) x 4, (2b) A0 x amount,
+ * a konst target is made in C2, (t) C2 = konst x the channel (all three swapped to it), and (3) PREV = lerp(PREV,
+ * target, A0 spread to RGB). Swap tables route channels: a target's into colour, a condition's into alpha (one table
+ * can carry both). With a region mask (texcoord maskCoord, GX_TEXCOORD_NULL for none) each rule's A0 is also
+ * (2c) x the mask (map 7). Then PREV x lit colour. Returns the next free stage.
+ */
+static s32 ap_tevRecolor(const ApTevRecolor* rc, GXTexCoordID maskCoord) {
+    ApTevSwapPlan plan;
+    s32 sel[3][3]; // per rule: target, condA, condB swap tables (0-based, tables 1-3)
+    s32 rules = 0;
+    s32 stages = 2; // the texture stage and the lit-colour stage
+    s32 st;
+    s32 i;
+
+    plan.used = 0;
+    for (i = 0; i < rc->count && i < 3; i++) {
+        const ApTevRecolorRule* r = &rc->rules[i];
+        ApTevSwapPlan save = plan;
+        if (stages + ap_tevRuleStages(r, maskCoord != GX_TEXCOORD_NULL) > AP_TEV_RECOLOR_MAX_STAGES) {
+            break;
+        }
+        if (ap_tevKonstTarget(r)) {
+            sel[i][0] = ap_tevSwapRgb(&plan, (s8)r->target[1], (s8)r->target[1], (s8)r->target[1]);
+        } else {
+            sel[i][0] = ap_tevSwapRgb(&plan, (s8)r->target[0], (s8)r->target[1], (s8)r->target[2]);
+        }
+        sel[i][1] = ap_tevSwapAlpha(&plan, (s8)r->condA);
+        sel[i][2] = ap_tevSwapAlpha(&plan, (s8)r->condB);
+        if (sel[i][0] < 0 || sel[i][1] < 0 || sel[i][2] < 0) {
+            plan = save; // out of swap tables: this rule and the rest are left out
+            break;
+        }
+        stages += ap_tevRuleStages(r, maskCoord != GX_TEXCOORD_NULL);
+        rules++;
+    }
+    for (i = 0; i < plan.used; i++) {
+        BOOL anyRgb = plan.rgb[i][0] < 0;
+        GXSetTevSwapModeTable((GXTevSwapSel)(GX_TEV_SWAP1 + i),
+                              (GXTevColorChan)(anyRgb ? 0 : plan.rgb[i][0]),
+                              (GXTevColorChan)(anyRgb ? 1 : plan.rgb[i][1]),
+                              (GXTevColorChan)(anyRgb ? 2 : plan.rgb[i][2]),
+                              (GXTevColorChan)(plan.alpha[i] < 0 ? 3 : plan.alpha[i]));
+    }
+    GXSetTevKColor(GX_KCOLOR2, rc->konst[0]); // konst colours 2 and 3: unused by the game
+    GXSetTevKColor(GX_KCOLOR3, rc->konst[1]);
+
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+    GXSetTevSwapMode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_TEXC);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_TEXA);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    st = GX_TEVSTAGE1;
+
+    for (i = 0; i < rules; i++) {
+        const ApTevRecolorRule* r = &rc->rules[i];
+        BOOL konst = ap_tevKonstTarget(r);
+        // (1) A1 = condB + floor
+        ap_tevTexStage(st, (GXTevSwapSel)(GX_TEV_SWAP1 + sel[i][2]));
+        ap_tevKeepColor(st);
+        if (r->floor != 0xFF) {
+            GXSetTevKAlphaSel((GXTevStageID)st, (GXTevKAlphaSel)r->floor);
+            GXSetTevAlphaIn((GXTevStageID)st, GX_CA_KONST, GX_CA_ZERO, GX_CA_ZERO, GX_CA_TEXA);
+        } else {
+            GXSetTevAlphaIn((GXTevStageID)st, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_TEXA);
+        }
+        GXSetTevAlphaOp((GXTevStageID)st, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVREG1);
+        st++;
+        // (2) A0 = (condA - A1) x 4
+        ap_tevTexStage(st, (GXTevSwapSel)(GX_TEV_SWAP1 + sel[i][1]));
+        ap_tevKeepColor(st);
+        GXSetTevAlphaIn((GXTevStageID)st, GX_CA_A1, GX_CA_ZERO, GX_CA_ZERO, GX_CA_TEXA);
+        GXSetTevAlphaOp((GXTevStageID)st, GX_TEV_SUB, GX_TB_ZERO, GX_CS_SCALE_4, GX_TRUE, GX_TEVREG0);
+        st++;
+        if (r->amount != GX_TEV_KCSEL_1) { // (2b) A0 x amount
+            GXSetTevOrder((GXTevStageID)st, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL);
+            GXSetTevSwapMode((GXTevStageID)st, GX_TEV_SWAP0, GX_TEV_SWAP0);
+            ap_tevKeepColor(st);
+            GXSetTevKAlphaSel((GXTevStageID)st, (GXTevKAlphaSel)r->amount);
+            GXSetTevAlphaIn((GXTevStageID)st, GX_CA_ZERO, GX_CA_A0, GX_CA_KONST, GX_CA_ZERO);
+            GXSetTevAlphaOp((GXTevStageID)st, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVREG0);
+            st++;
+        }
+        if (maskCoord != GX_TEXCOORD_NULL) { // (2c) A0 x region mask
+            GXSetTevOrder((GXTevStageID)st, maskCoord, GX_TEXMAP7, GX_COLOR_NULL);
+            GXSetTevSwapMode((GXTevStageID)st, GX_TEV_SWAP0, GX_TEV_SWAP0);
+            ap_tevKeepColor(st);
+            GXSetTevAlphaIn((GXTevStageID)st, GX_CA_ZERO, GX_CA_A0, GX_CA_TEXA, GX_CA_ZERO);
+            GXSetTevAlphaOp((GXTevStageID)st, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVREG0);
+            st++;
+        }
+        if (konst) { // (t) C2 = konst x channel
+            ap_tevTexStage(st, (GXTevSwapSel)(GX_TEV_SWAP1 + sel[i][0]));
+            GXSetTevKColorSel((GXTevStageID)st,
+                              r->target[0] == AP_TEV_TARGET_KONST2 ? GX_TEV_KCSEL_K2 : GX_TEV_KCSEL_K3);
+            GXSetTevColorIn((GXTevStageID)st, GX_CC_ZERO, GX_CC_TEXC, GX_CC_KONST, GX_CC_ZERO);
+            GXSetTevColorOp((GXTevStageID)st, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVREG2);
+            ap_tevKeepAlpha(st);
+            st++;
+        }
+        // (3) PREV = lerp(PREV, target, A0)
+        ap_tevTexStage(st, (GXTevSwapSel)(GX_TEV_SWAP1 + sel[i][0]));
+        GXSetTevColorIn((GXTevStageID)st, GX_CC_CPREV, konst ? GX_CC_C2 : GX_CC_TEXC, GX_CC_A0, GX_CC_ZERO);
+        GXSetTevColorOp((GXTevStageID)st, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+        ap_tevKeepAlpha(st);
+        st++;
+    }
+
+    GXSetTevOrder((GXTevStageID)st, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+    GXSetTevSwapMode((GXTevStageID)st, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    GXSetTevColorIn((GXTevStageID)st, GX_CC_ZERO, GX_CC_CPREV, GX_CC_RASC, GX_CC_ZERO);
+    GXSetTevColorOp((GXTevStageID)st, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn((GXTevStageID)st, GX_CA_ZERO, GX_CA_APREV, GX_CA_RASA, GX_CA_ZERO);
+    GXSetTevAlphaOp((GXTevStageID)st, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    return st + 1;
+}
+
 #pragma push
 // FAKE: lifetimes optimisation off for mapSetMaterialTev only; with it on the object changes
 #pragma opt_lifetimes off
@@ -2301,6 +2540,23 @@ void mapSetMaterialTev(int texCount, s32 drawMode, s32 flags, Mtx mtx) {
     if (texCount > 0) {
         switch (drawMode) {
             case 0:
+                if (ap_tev_recolor != NULL && texCount == 1) { // AP: a model drawn recoloured (ghost emblems)
+                    GXTexCoordID maskCoord = GX_TEXCOORD_NULL;
+                    if (ap_tev_recolor->region == AP_TEV_REGION_RIGHT || ap_tev_recolor->region == AP_TEV_REGION_LEFT) {
+                        // the mask through its own texcoord (a texcoord scales to one texture size): coord 0's copy
+                        GXTexObj maskObj;
+                        GXInitTexObj(&maskObj, ap_tev_region_mask[ap_tev_recolor->region - 1], 8, 4, GX_TF_I8,
+                                     GX_CLAMP, GX_CLAMP, GX_FALSE);
+                        GXInitTexObjLOD(&maskObj, GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+                        GXLoadTexObj(&maskObj, GX_TEXMAP7);
+                        GXSetTexCoordGen2((GXTexCoordID)coord, GX_TG_MTX2x4, GX_TG_TEX0, ap_tev_texmtx0, GX_FALSE,
+                                          GX_PTIDENTITY);
+                        maskCoord = (GXTexCoordID)coord;
+                        coord = (GXTexCoordID)(coord + 1);
+                    }
+                    tevStage = ap_tevRecolor(ap_tev_recolor, maskCoord);
+                    break;
+                }
                 GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
                 GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
                 GXSetTevSwapMode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);

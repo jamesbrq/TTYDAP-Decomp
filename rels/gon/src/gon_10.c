@@ -140,7 +140,7 @@ EVT_BEGIN(gon_10_init_evt)
     CALL(evt_npc_change_fbat_mode, FBAT_MODE_FIELD)
     CALL(evt_mobj_save_blk, STRING("mobj_save"), -460, 1010, -145, 0, 0)
     CALL(evt_mobj_recovery_blk, STRING("mobj_recover"), 6, -400, 1010, -146, 0, 0)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG1_16_HOOKTAIL)
+    IF_INT_GREATER_OR_EQUAL(GSW(1711), 7)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("en"), MAP_OBJ_FLAG_HIDDEN)
     END_IF
     RETURN

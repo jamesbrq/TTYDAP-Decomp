@@ -319,8 +319,19 @@ static BOOL Link(OSModuleInfo* newModule, void* bss, BOOL fixed) {
     return TRUE;
 }
 
-BOOL OSLink(OSModuleInfo* newModule, void* bss) {
+BOOL ap_vanilla_OSLink(OSModuleInfo* newModule, void* bss) {
     return Link(newModule, bss, FALSE);
+}
+
+/** AP: the mod's hook on OSLink (ap/dol_hooks.txt; set by the mod, NULL before). */
+BOOL (*ap_hook_OSLink)(OSModuleInfo* newModule, void* bss) = NULL;
+
+/** AP: the mod's hook when it is set (OSLinkHook), else the game's OSLink (ap_vanilla_OSLink). */
+BOOL OSLink(OSModuleInfo* newModule, void* bss) {
+    if (ap_hook_OSLink != NULL) {
+        return ap_hook_OSLink(newModule, bss);
+    }
+    return ap_vanilla_OSLink(newModule, bss);
 }
 
 BOOL OSLinkFixed(OSModuleInfo* newModule, void* bss) {

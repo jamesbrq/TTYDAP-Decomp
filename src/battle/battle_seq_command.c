@@ -47,6 +47,9 @@
 #include "eff/eff_recovery.h"
 #include "battle/battle_database_common.h"
 #include "battle/battle_detect.h"
+#include "ap/ap.h"
+#include "evt/evt_story.h"
+#include "ap/mod.h"
 
 #define BATTLE_COMMAND_UNIT_CAPACITY ((s32)(sizeof(((BattleWork*)0)->units) / sizeof(((BattleWork*)0)->units[0])))
 #define BATTLE_COMMAND_WEAPON_CAPACITY ((s32)(sizeof(((BattleCommand*)0)->weapon) / sizeof(((BattleCommand*)0)->weapon[0])))
@@ -988,9 +991,11 @@ static void _btlcmd_MakeMultiItemTable(BattleWork* wp) {
         cmd->multiItem[num].dipMode = 3;
         if (unit->currentKind == UNIT_MARIO) {
             cmd->multiItem[num].enabled = BtlUnit_CheckWeaponCost(unit, &badgeWeapon_3KaiItem);
-            cmd->multiItem[num].name = msgSearch(itemDataTable[ITEM_TRIPLE_DIP].name);
-            cmd->multiItem[num].icon = itemDataTable[ITEM_TRIPLE_DIP].icon_id;
-            cmd->multiItem[num].help = itemDataTable[ITEM_TRIPLE_DIP].description;
+            // AP: the vanilla Triple Dip text and icon (the mod's Save Block took over ITEM_TRIPLE_DIP's entry),
+            // as the partner branch below hardcodes its own
+            cmd->multiItem[num].name = msgSearch("in_3kai_item");
+            cmd->multiItem[num].icon = ICON_TRIPLE_DIP;
+            cmd->multiItem[num].help = "msg_3kai_item";
             cmd->multiItem[num].cost = (u8)BtlUnit_GetWeaponCost(unit, &badgeWeapon_3KaiItem);
         } else {
             cmd->multiItem[num].enabled = BtlUnit_CheckWeaponCost(unit, &badgeWeapon_3KaiItem);
@@ -1355,7 +1360,7 @@ s32 BattleCommandInput(BattleWork* work) {
                 }
                 targets->currentTarget = i;
                 if (cmd->weapon[cursor->absPos].weapon->targetClassFlags & TARGET_CLASS_SINGLE) {
-                    if (BattlePadCheckRepeat(BATTLE_PAD_STICK_RIGHT)) {
+                    if (ap_mirrorBattleTargetRepeat(BATTLE_PAD_STICK_RIGHT)) { // AP: mirror mode
                         targets->currentTarget++;
                         if (targets->currentTarget >= targets->numTargets) {
                             targets->currentTarget = 0;
@@ -1364,7 +1369,7 @@ s32 BattleCommandInput(BattleWork* work) {
                             psndSFXOn(SFX_NAME_WORD("SFX_BTL_CURSOR_MOVE2"));
                         }
                     }
-                    if (BattlePadCheckRepeat(BATTLE_PAD_STICK_LEFT)) {
+                    if (ap_mirrorBattleTargetRepeat(BATTLE_PAD_STICK_LEFT)) { // AP: mirror mode
                         targets->currentTarget--;
                         if (targets->currentTarget < 0) {
                             targets->currentTarget = targets->numTargets - 1;
@@ -2873,11 +2878,13 @@ void BattleDrawEnemyHP(CameraId camId, void* param) {
 void BattleDrawEnemyHPBar(Vec pos, BattleUnit* unit, GXColor color) {
     CameraEntry* cam = camGetPtr(CAMERA_2D);
     f32 x, y;
+    // AP: a tattled enemy's bar (its back, and the bar outside mode 1) in cyan
+    GXColor tattled = swGet(unit->initialKind + GSWF_TATTLE_BASE) == 1 ? (GXColor){0x22, 0xFF, 0xFF, 0xFF} : color;
 
     btlDispGXInit2DRasta();
     GXLoadPosMtxImm(cam->view, GX_PNMTX0);
     pos.x -= 10.0f;
-    btlDispTexPlane(19.0f + pos.x, pos.y - 3.0f, 0.0f, 1.0f, 1.0f, VERSION_PICK(10, 17), color, 0);
+    btlDispTexPlane(19.0f + pos.x, pos.y - 3.0f, 0.0f, 1.0f, 1.0f, VERSION_PICK(10, 17), tattled, 0);
     switch (unit->hpGauge.mode) {
         case 1:
             if (unit->hpGauge.drainTimer > 0) {
@@ -2893,7 +2900,7 @@ void BattleDrawEnemyHPBar(Vec pos, BattleUnit* unit, GXColor color) {
             break;
         default:
             x = unit->hpGauge.barRatio;
-            btlDispTexPlane(19.0f + pos.x - 20.0f * (1.0f - x), pos.y - 3.0f, 0.0f, x, 1.0f, VERSION_PICK(11, 18), color, 0);
+            btlDispTexPlane(19.0f + pos.x - 20.0f * (1.0f - x), pos.y - 3.0f, 0.0f, x, 1.0f, VERSION_PICK(11, 18), tattled, 0);
             break;
     }
 }

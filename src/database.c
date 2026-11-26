@@ -18,6 +18,7 @@
 #include "manager/evtmgr_cmd.h"
 #include "driver/animdrv.h"
 #include "mario/mariost.h"
+#include "ap/ap.h"
 
 //.sbss
 static void* ptr;
@@ -40,7 +41,8 @@ void setupDataLoad(const char* mapName) {
     if (strcmp(mapName, "muj_20") || evtGetValue(NULL, GSW_STORY_PROGRESS) != STG0_02_MARIOS_HOUSE) {
 #else
     sprintf(path, "%s/m/%s/s", getMarioStDvdRoot(), mapName);
-    if (strcmp(mapName, "muj_20") || evtGetValue(NULL, GSW_STORY_PROGRESS) != STG0_02_MARIOS_HOUSE) {
+    // AP: the mod's prologue progress byte, GSW(1700)
+    if (strcmp(mapName, "muj_20") || evtGetValue(NULL, GSW(AP_GSW(0))) != STG0_02_MARIOS_HOUSE) {
 #endif
         arcOpen(path, &ptr, &size);
         if (!ptr) {

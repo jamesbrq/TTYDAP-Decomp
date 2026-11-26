@@ -5,6 +5,7 @@
 
 #include "data/mapdata.h"
 #include "moo.h"
+#include "moo_ap.h"
 
 typedef void (*voidfunctionptr)(void);
 extern voidfunctionptr _ctors[];
@@ -24,6 +25,7 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
+    ap_apply_area_groups(&ap_moo_area_groups); // AP: the randomizers' battle groups
     relSetEvtAddr("moo_00", moo_00_init_evt);
     relSetEvtAddr("moo_01", moo_01_init_evt);
     relSetEvtAddr("moo_02", moo_02_init_evt);

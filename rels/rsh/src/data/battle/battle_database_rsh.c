@@ -10,6 +10,7 @@
 #include "battle/battle_database_common.h"
 #include "battle/battle_stage.h"
 #include "driver/npcdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 static USER_FUNC(_set_destroy_flag);
 static USER_FUNC(_set_offset);
@@ -57,7 +58,7 @@ static BattleStageData rsh_btlstage_data[] = {
 
 static BattleUnitSetup btlparty_rsh_rsh_06_01_off_1[] = {
     {
-        &unit_boss_moamoa, // unitKindParams
+        AP_STUB_rsh_unit_boss_moamoa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -174,3 +175,18 @@ static USER_FUNC(_set_destroy_flag) {
     _battleWorkPointer->stageObjectWork.flags |= STAGE_FLAG_NO_BG_B_DESTROY;
     return EVT_RETURN_DONE;
 }
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "rsh_ap.h"
+
+static BattleGroupSetup* const ap_boss_groups[] = {
+    &btlgrp_rsh_rsh_06_01_off_1,
+};
+
+static NpcBattleSelect* const ap_boss_setups[] = {
+    btlgrpsel_rsh_btlno_rsh_06_01_off,
+};
+
+const ApAreaGroups ap_rsh_area_groups = {NULL, 0, -1, ap_boss_groups, ap_boss_setups, 18, 18};
+/* AP: end of battle groups */

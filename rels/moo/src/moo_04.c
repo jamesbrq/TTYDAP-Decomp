@@ -36,7 +36,7 @@ static EvtWord mario_fly[168];
 static EvtWord kanbu_fly[198];
 static NpcSetupInfo npcEnt[2];
 static EvtWord epilogue_evt[64];
-EvtWord moo_04_init_evt[220];
+EvtWord moo_04_init_evt[167];
 
 /** Three control points (x, y, z) of the path Mario and his partner fly along during the five seconds of the flight scene. */
 static f32 spline_dt[] = {
@@ -236,6 +236,38 @@ static EVT_BEGIN(epilogue_evt)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(moo_04_init_evt_evt)
+    IF_INT_EQUAL(GSW(1708), 18)
+        CALL(evt_mario_kill_party, 0)
+        SPAWN_EVENT(&epilogue_evt)
+        SET_VALUE(LW(4), 1)
+        RETURN
+    END_IF
+    SWITCH(GSW(1707))
+        CASE_LESS(15)
+            CALL(evt_cam3d_evt_set, 0, 134, 533, 0, 38, -8, 0, 11)
+            SPAWN_EVENT(&mario_fly)
+            WAIT_FRAMES(1)
+            SET_VALUE(LW(4), 1)
+            RETURN
+        CASE_END
+        CASE_LESS(16)
+            CALL(evt_cam3d_evt_set, 20, 200, 533, 20, 104, -8, 0, 11)
+            CALL(evt_mario_cont_onoff, 0)
+            CALL(evt_party_cont_onoff, 0, 0)
+            CALL(evt_mario_set_pos, 0, -1000, 0)
+            CALL(evt_party_set_pos, 0, 0, -1000, 0)
+            WAIT_FRAMES(1)
+            SPAWN_EVENT(&kanbu_fly)
+            SET_VALUE(LW(4), 1)
+            RETURN
+        CASE_END
+    END_SWITCH
+    SET_VALUE(LW(4), 0)
+    RETURN
+EVT_END()
+
 /**
  * Map init script for moo_04, the space backdrop.
  * By story progress: before the Moon it runs the flight (mario_fly);
@@ -245,56 +277,43 @@ EVT_END()
  * and changes to tik_00 with the teleporter arrival flag.
  */
 EVT_BEGIN(moo_04_init_evt)
-    IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG8_END_AFTER_THE_BATTLE)
-        CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG7_MON1"))
-        CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG7_MOO4"))
+    IF_INT_NOT_EQUAL(GSW(1708), 18)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG7_MON1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG7_MOO4"))
     END_IF
     CALL(evt_npc_setup, PTR(npcEnt))
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG7_06_TO_THE_MOON)
-            CALL(evt_cam3d_evt_set, 0, 134, 533, 0, 38, -8, 0, EASING_SINE_IN_OUT)
-            SPAWN_EVENT(mario_fly)
-            WAIT_FRAMES(1)
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_cam3d_evt_set, 20, 200, 533, 20, 104, -8, 0, EASING_SINE_IN_OUT)
-            CALL(evt_mario_cont_onoff, 0)
-            CALL(evt_party_cont_onoff, 0, 0)
-            CALL(evt_mario_set_pos, 0, -1000, 0)
-            CALL(evt_party_set_pos, 0, 0, -1000, 0)
-            WAIT_FRAMES(1)
-            SPAWN_EVENT(kanbu_fly)
-        CASE_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_mario_kill_party, 0)
-            SPAWN_EVENT(epilogue_evt)
-        CASE_DEFAULT
-            CALL(evt_cam3d_evt_set, 75, 160, 533, 75, 65, -8, 0, EASING_SINE_IN_OUT)
-            BEGIN_INLINE_EVENT
-                CALL(evt_mario_cont_onoff, 0)
-                CALL(evt_party_cont_onoff, 0, 0)
-                CALL(evt_mario_set_pos, 0, -1000, 0)
-                CALL(evt_party_set_pos, 0, 0, -1000, 0)
-                WAIT_FRAMES(1)
-                CALL(evt_seq_wait, SEQ_GAME)
-                WAIT_MS(3000)
-                CALL(evt_msg_print, 0, STRING("stg7_aji_63"), 0, 0)
-                WAIT_MS(2000)
-                CALL(evt_eff64, 0, STRING("crystal_n64"), 0, 30, 90, -75, FLOAT(1.0f), 50, 0, 0, 0, 0, 0, 0)
-                CALL(evt_eff64, 0, STRING("crystal_n64"), 6, 30, 90, -75, FLOAT(1.0f), 50, 0, 0, 0, 0, 0, 0)
-                WAIT_MS(1000)
-                CALL(evt_eff64, STRING("hikari"), STRING("radiation_n64"), 2, 30, 90, -75, FLOAT(1.0f), 0, 0, 0, 0, 0, 0, 0)
-                SET_VALUE(GSW_STORY_PROGRESS, STG7_26_THE_HIDEOUT_EXPLODES)
-                CALL(evt_fade_entry, FADE_OUT_WHITE, 2000, 255, 255, 255)
-                CALL(evt_fade_end_wait)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_bg_disp_onoff, 0)
-                CALL(evt_eff_delete, STRING("hikari"))
-                CALL(evt_fade_entry, FADE_IN_WHITE, 2000, 255, 255, 255)
-                CALL(evt_fade_end_wait)
-                CALL(evt_fade_set_mapchange_type, 1, FADE_OUT_BLACK, 1000, FADE_IN_BLACK, 1000)
-                SET_VALUE(GSWF_AJI_TELEPORT_TO_TIK_PENDING, 1)
-                CALL(evt_bero_mapchange, STRING("tik_00"), 0)
-            END_INLINE_EVENT
+    CALL_CHILD(moo_04_init_evt_evt)
+    IF_INT_EQUAL(LW(4), 1)
+    RETURN
+    END_IF
     END_SWITCH
+    CALL(evt_cam3d_evt_set, 75, 160, 533, 75, 65, -8, 0, EASING_SINE_IN_OUT)
+    BEGIN_INLINE_EVENT
+    CALL(evt_mario_cont_onoff, 0)
+    CALL(evt_party_cont_onoff, 0, 0)
+    CALL(evt_mario_set_pos, 0, -1000, 0)
+    CALL(evt_party_set_pos, 0, 0, -1000, 0)
+    WAIT_FRAMES(1)
+    CALL(evt_seq_wait, SEQ_GAME)
+    WAIT_MS(3000)
+    CALL(evt_msg_print, 0, STRING("stg7_aji_63"), 0, 0)
+    WAIT_MS(2000)
+    CALL(evt_eff64, 0, STRING("crystal_n64"), 0, 30, 90, -75, FLOAT(1.0f), 50, 0, 0, 0, 0, 0, 0)
+    CALL(evt_eff64, 0, STRING("crystal_n64"), 6, 30, 90, -75, FLOAT(1.0f), 50, 0, 0, 0, 0, 0, 0)
+    WAIT_MS(1000)
+    CALL(evt_eff64, STRING("hikari"), STRING("radiation_n64"), 2, 30, 90, -75, FLOAT(1.0f), 0, 0, 0, 0, 0, 0, 0)
+    SET_VALUE(GSW_STORY_PROGRESS, STG7_26_THE_HIDEOUT_EXPLODES)
+    CALL(evt_fade_entry, FADE_OUT_WHITE, 2000, 255, 255, 255)
+    CALL(evt_fade_end_wait)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_bg_disp_onoff, 0)
+    CALL(evt_eff_delete, STRING("hikari"))
+    CALL(evt_fade_entry, FADE_IN_WHITE, 2000, 255, 255, 255)
+    CALL(evt_fade_end_wait)
+    CALL(evt_fade_set_mapchange_type, 1, FADE_OUT_BLACK, 1000, FADE_IN_BLACK, 1000)
+    SET_VALUE(GSWF_AJI_TELEPORT_TO_TIK_PENDING, 1)
+    CALL(evt_bero_mapchange, STRING("tik_00"), 0)
+    END_INLINE_EVENT
     RETURN
 EVT_END()
 

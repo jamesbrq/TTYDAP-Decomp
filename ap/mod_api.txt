@@ -1,0 +1,89 @@
+# Functions and data of the AP mod (main.dol, TTYDAP rel/) that decomp C code uses.
+# ap/tools/mod_api.py turns this into include/ap/mod.h: each C name is #defined to the mod's
+# (GCC-mangled) symbol, so area scripts and C call the mod directly, at no cost.
+#
+# <C name>  <qualified mod name>  <kind: native | decl "C declaration with @ for the name">
+# Lines starting with ">" are copied into the header as they are.
+ap_SceneDialogue          mod::boss_preview::SceneDialogue          native
+ap_SceneCamera            mod::boss_preview::SceneCamera            native
+ap_ArenaCamera            mod::boss_preview::ArenaCamera            native
+ap_SceneTextAnchor        mod::boss_preview::SceneTextAnchor        native
+ap_SmorgCamera            mod::boss_preview::SmorgCamera            native
+ap_SceneRelativeCamera    mod::boss_preview::SceneRelativeCamera    native
+ap_MagnusTransformCamera  mod::boss_preview::MagnusTransformCamera  native
+ap_Magnus2Camera          mod::boss_preview::Magnus2Camera          native
+ap_evt_msg_numselect      evt_msg_numselect                         native
+
+# C functions of the mod (source/area_api.cpp): extern "C", so the name is the symbol
+ap_evt_get_setting        ap_evt_get_setting                        native
+> /** An area's battle groups for the enemy and boss randomizers (ap/tools/area_groups.py; the mod's
+>  *  struct ApAreaGroups in source/area_api.cpp). */
+> typedef struct ApAreaGroups {
+>     BattleGroupSetup* const* groups;         // battleGroupList[groupStart..groupEnd]
+>     s32 groupStart;
+>     s32 groupEnd;
+>     BattleGroupSetup* const* bosses;         // bossGroupList[bossStart..bossEnd]
+>     NpcBattleSelect* const* bossSetups;      // bossSetupList[bossStart..bossEnd]
+>     s32 bossStart;
+>     s32 bossEnd;
+> } ApAreaGroups;
+ap_apply_area_groups      ap_apply_area_groups                      decl "void @(const ApAreaGroups* groups)"
+
+# mirror mode (source/MirrorMode.cpp)
+ap_mirrorKeyGetStickX     mod::mirror::mirrorKeyGetStickX           decl "s32 @(s32 padId)"
+
+# natives of the mod (source/AP/main.cpp)
+ap_irai_complete_item_get irai_complete_item_get                    native
+
+# heap diagnostics (source/SmartHeap.cpp)
+ap_smart_heap_Checkpoint  mod::smart_heap::Checkpoint                decl "void @(const char* reason)"
+
+# pointers into area RELs the mod needs; the area sets them in _prolog, clears them in _epilog (area_api.cpp)
+ap_las17_groups           ap_las17_groups                           decl "extern BattleGroupSetup* @[4]"
+ap_tou_ranking_reset      ap_tou_ranking_reset                      decl "extern void (*@)(void)"
+
+# helpers of the mod for the DOL's code (source/AP/main.cpp, OWR.cpp; extern "C", KEEP_FUNC)
+ap_checkShopFlag              checkShopFlag              decl "void @(u32 item, u32 index)"
+ap_shopItemDescription        shopItemDescription        decl "const char* @(const char* desc)"
+ap_monosiriItemCheck          monosiriItemCheck          decl "void @(s32 unitKind)"
+ap_applyExpMultiplier         applyExpMultiplier         decl "s32 @(s32 exp)"
+ap_getBlockVisibility         getBlockVisibility         decl "s32 @(s32 brickType)"
+ap_itemHandleStarstone        itemHandleStarstone        decl "s32 @(void* item)"
+ap_powerupBlkStarstoneRotation powerupBlkStarstoneRotation decl "void @(const char* name, s32 itemId)"
+ap_GetFieldBattleLevel        GetFieldBattleLevel        decl "s32 @(void* group)"
+ap_cFixEvtMapSetFlagCrash     cFixEvtMapSetFlagCrash     decl "void* @(void* party, BOOL isPartner)"
+
+# call sites the mod redirects (its hooks take the callee's arguments; installed at boot, so direct calls)
+> #include <dolphin/mtx.h>
+> #include <dolphin/gx.h>
+ap_mirrorEffLoadPosMtx        mod::mirror::mirrorEffLoadPosMtx       decl "void @(const f32 mtx[3][4], u32 id)"
+ap_mirrorEffAnimPoseDrawMtx   mod::mirror::mirrorEffAnimPoseDrawMtx  decl "void @(s32 poseId, Mtx matrix, s32 xluMode, f32 rotY, f32 scale)"
+ap_mirrorEffConcatReflect     mod::mirror::mirrorEffConcatReflect    decl "void @(const Mtx a, const Mtx b, Mtx ab)"
+ap_mirrorLvupTexPlane2        mod::mirror::mirrorLvupTexPlane2       decl "void @(Mtx mtx, u32 id, GXColor color, s32 unused)"
+ap_mirrorLvupTexPlane         mod::mirror::mirrorLvupTexPlane        decl "void @(f32 tX, f32 tY, f32 tZ, f32 sX, f32 sY, u32 id, GXColor color, s32 unused)"
+ap_mirrorLvupIconNumber       mod::mirror::mirrorLvupIconNumber      decl "void @(Mtx mtx, s32 number, BOOL small, GXColor color)"
+ap_mirrorLvupIconCol          mod::mirror::mirrorLvupIconCol         decl "void @(Mtx pos, u16 flags, s32 iconId, GXColor color)"
+ap_moonPaperTexMtxHook        mod::mirror::moonPaperTexMtxHook       decl "void @(Mtx mtx1, Mtx mtx2, Mtx mtx3)"
+ap_touScreenTexMtxHook        mod::mirror::touScreenTexMtxHook       decl "void @(const f32 mtx[][4], u32 id, u32 type)"
+ap_yoshiUpdateKeyHook         mod::mirror::yoshiUpdateKeyHook        decl "void @(void* party)"
+ap_numberDigitTransHook       mod::mirror::numberDigitTransHook      decl "void @(Mtx m, f32 xT, f32 yT, f32 zT)"
+ap_mirrorBattleTargetRepeat   mod::mirror::mirrorBattleTargetRepeat  decl "s32 @(s32 mask)"
+ap_mirrorPowerLiftDirTrigger  mod::mirror::mirrorPowerLiftDirTrigger decl "u32 @(u32 chan)"
+ap_copySaveWork               mod::save_block::copySaveWork          decl "void* @(void* dst, const void* src, u32 size)"
+ap_pouchRemoveDiscardedItem   mod::owr::pouchRemoveDiscardedItem     decl "BOOL @(s32 type)"
+ap_DisplayStarPowerOrbs       mod::owr::DisplayStarPowerOrbs         decl "void @(f32 x, f32 y, s32 starPower)"
+ap_SmartReturnFailedRecord    SmartReturnFailedRecord                decl "void @(void* node)"
+ap_winItemBuildPartyList      winItemBuildPartyList                  decl "void @(void* list, s32 currentId)"
+
+# scripts and natives of the mod the DOL's scripts run (source/AP/main.cpp)
+ap_giveShopItem               giveShopItem                           native
+ap_main_buy_evt_evt           main_buy_evt_evt                       decl "extern EvtWord @[]"
+ap_main_evt_sub_starstone_evt main_evt_sub_starstone_evt             decl "extern EvtWord @[]"
+ap_main_partyChristineAttack_Monosiri_evt main_partyChristineAttack_Monosiri_evt decl "extern EvtWord @[]"
+ap_starstone_end_evt          starstone_end_evt                      decl "extern EvtWord @[]"
+ap_starstone_cam_z            starstone_cam_z                        decl "extern EvtWord @[]"
+ap_starstone_eff_z            starstone_eff_z                        decl "extern EvtWord @[]"
+ap_starstone_interpolate_angle starstone_interpolate_angle           decl "extern EvtWord @[]"
+ap_starstone_item_handler     starstone_item_handler                 decl "extern EvtWord @[]"
+ap_starstone_item_z           starstone_item_z                       decl "extern EvtWord @[]"
+ap_bero_las_deny              bero_las_deny                          decl "extern EvtWord @[]"

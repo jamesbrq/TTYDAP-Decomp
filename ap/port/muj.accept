@@ -1,0 +1,2 @@
+# muj: differences from the subrel's run-time result that were reviewed by hand (ap/tools/verify_area.py).
+koburon_dead: the subrel's hook over the whole script (RUN_CHILD koburon_dead_evt + RETURN); the US arm now is that child's body. The eight Whacka items Rom.py wrote into the dead words (6 11 16 21 27 32 37 43) are in ap_muj_whacka_items (json/locations.json Whacka Bump 1..8)

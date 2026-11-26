@@ -27,6 +27,7 @@
 #include "mario/mario_pouch.h"
 #include "pmario_sound.h"
 #include "driver/itemdrv.h"
+#include "tik_ap.h"
 
 #if VERSION <= VERSION_DEMO_JP
 static BeroEntry bero_entry_data[8];
@@ -42,7 +43,7 @@ static EvtWord tik04_wall_blow_evt[5];
 static EvtWord kaidan_pera[122];
 static EvtWord tik_04_switch_evt[41];
 static EvtWord mobj_box00[34];
-EvtWord tik_04_init_evt[220];
+EvtWord tik_04_init_evt[223];
 
 static BeroEntry bero_entry_data[] = {
     {
@@ -262,7 +263,7 @@ static EVT_BEGIN(puni_soguu_2)
     WAIT_MS(200)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_party_run, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_32_PUNI_ENCOUNTER_2)
+    SET_VALUE(GSW(1718), 1)
     RETURN
 EVT_END()
 
@@ -371,7 +372,7 @@ static EVT_BEGIN(tik_04_switch_evt)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     CALL(evt_hitobj_onoff, STRING("a_dai_nise"), 1, 0)
     CALL(evt_hitobj_onoff, STRING("a_dai_6"), 1, 1)
-    SET_VALUE(GSW_STORY_PROGRESS, STG0_12_01_PAPER_STAIR_SWITCH)
+    SET_VALUE(GSWF(6054), 1)
     CALL(evt_mario_key_onoff, 1)
     RETURN
 EVT_END()
@@ -408,6 +409,51 @@ EVT_BEGIN(tik_04_init_evt)
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
     CALL_CHILD(evt_bero_info_run)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_LESS_OR_EQUAL(GSW(1700), 0)
+    SPAWN_EVENT(puni_soguu_1)
+    END_IF
+    IF_INT_EQUAL(GSW(1718), 0)
+    SPAWN_EVENT(puni_soguu_2)
+    END_IF
+    CALL(evt_map_entry_airport_harbor, 0, STRING("hikou"), STRING("a_hikou"))
+    IF_INT_LESS_OR_EQUAL(GSWF(6055), 1)
+    IF_INT_EQUAL(GSWF_TIK_04_PLANE_FLIGHT_LANDED, 0)
+    SPAWN_EVENT(plane_tobashi_check)
+    END_IF
+    END_IF
+    IF_INT_EQUAL(GSWF_TIK_04_WALL_BLOWN_AWAY, 0)
+    CALL(evt_cloud_init)
+    CALL(evt_cloud_ent, 0, STRING("win_1"), STRING("a_win_1"), PTR(tik04_wall_blow_evt))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("win_1"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_win_1"), 1, 0)
+    END_IF
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("s_dai_nise"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_dai_nise"), 1, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("dai_toreru"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("dai_6"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_dai_6"), 1, 0)
+    IF_INT_EQUAL(GSWF_TIK_04_STAIRS_SWITCH_PRESSED, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("s_dai_nise"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_dai_nise"), 1, 1)
+    CALL(evt_mobj_switch_blue, 0, STRING("mobj_switch00"), 275, 0, 100, PTR(tik_04_switch_evt), GSWF_TIK_04_STAIRS_SWITCH_PRESSED)
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("dai_6"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_dai_6"), 1, 1)
+    END_IF
+    CALL(evt_item_entry, STRING("blackkey"), ITEM_BLACK_KEY_0x21, 175, 125, -100, ITEM_TYPE_STILL, GSWF_TIK_04_BLACK_KEY, 0)
+    CALL(evt_mobj_jumpstand_blue, 0, STRING("mobj_jump00"), 150, -450, 0, 0, 0, 0)
+    CALL(evt_mobj_lv_blk, STRING("block"), -425, 0, 0, 0, GSWF_TIK_04_LV1_BIGBIG_BLOCK_BROKEN, STRING("MOBJ_Lv1BigBigBlock"))
+    IF_INT_EQUAL(GSWF_TIK_04_LV1_BIGBIG_BLOCK_BROKEN, 0)
+    CALL(evt_mobj_flag_onoff, 1, STRING("block"), MOBJ_FLAG_NO_CULL)
+    END_IF
+    CALL(evt_mobj_itembox, STRING("mobj_box00"), 310, 0, -25, MOBJ_ITEMBOX_NORMAL, 0, PTR(mobj_box00), GSWF_TIK_04_HAPPY_HEART_P_CHEST)
+    CALL(evt_mobj_brick, STRING("mobj_box01"), -150, 60, 130, ITEM_PRETTY_LUCKY, MOBJ_BRICK_HIDDEN_BADGE, 0, GSWF_TIK_04_PRETTY_LUCKY_HIDDEN_BLOCK)
+    CALL(evt_item_entry, STRING("item_02"), ITEM_STAR_PIECE, -460, 25, -100, ITEM_TYPE_STILL, GSWF_STARPIECE_24, 0)
+    CALL(ap_tik_Ch5Threshold, LW(13)) // AP: 99 with the enemy randomizer, else 18 (the subrel chose when the area loaded)
+    IF_INT_LESS(GSW(1717), LW(13))
+#else
     IF_INT_LESS_OR_EQUAL(GSW_STORY_PROGRESS, STG0_11_3_GOOMBA_GOONS)
         SPAWN_EVENT(puni_soguu_1)
     END_IF
@@ -454,6 +500,7 @@ EVT_BEGIN(tik_04_init_evt)
 #endif
     CALL(evt_item_entry, STRING("item_02"), ITEM_STAR_PIECE, -460, 25, -100, ITEM_TYPE_STILL, GSWF_STARPIECE_24, 0)
     IF_INT_LESS(GSW_STORY_PROGRESS, STG5_43_X_NAUTS_RETREAT)
+#endif
         CALL(evt_npc_check_delete, STRING("カメック"))
         CALL(evt_npc_check_delete, STRING("トゲノコ"))
     ELSE

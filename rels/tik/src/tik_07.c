@@ -25,6 +25,7 @@
 #include "driver/seqdrv.h"
 #include "pmario_sound.h"
 #include "driver/itemdrv.h"
+#include "tik_ap.h"
 #include <dolphin/pad.h>
 
 static EvtWord bero_00_open_door[12];
@@ -35,7 +36,7 @@ EvtWord tik_07_down_evt[];
 static EvtWord peach_mail[188];
 static EvtWord evt_block[8];
 static EvtWord mobj_box00[34];
-EvtWord tik_07_init_evt[323];
+EvtWord tik_07_init_evt[326];
 
 /** Opening hook of the door at bero_00: rotates door_1 about Y by the door's progress (LW(0)) times -0.444. */
 static EVT_BEGIN(bero_00_open_door)
@@ -310,7 +311,7 @@ static EVT_BEGIN(peach_mail)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_cam_shift_reset)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_17_A_MAIL_FROM_PEACH)
+    SET_VALUE(GSW(1715), 15)
     CALL(evt_pouch_receive_mail, 3)
     CALL(evt_pouch_open_mail, 3)
     RETURN
@@ -439,27 +440,24 @@ EVT_BEGIN(tik_07_init_evt)
     SET_RAW_VALUE(LW(6), GW(0))
     SET_RAW_VALUE(LW(7), GW(1))
     SPAWN_EVENT(ridedown_floor)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG5_43_X_NAUTS_RETREAT)
-        CALL(evt_npc_check_delete, STRING("トゲノコ"))
-        CALL(evt_npc_check_delete, STRING("ハンマーブロス"))
+    CALL(ap_tik_Ch5Threshold, LW(13)) // AP: 99 with the enemy randomizer, else 18 (the subrel chose when the area loaded)
+    IF_INT_LESS(GSW(1717), LW(13))
+    CALL(evt_npc_check_delete, STRING("トゲノコ"))
+    CALL(evt_npc_check_delete, STRING("ハンマーブロス"))
     ELSE
-        CALL(evt_npc_check_delete, STRING("ハンニャー１"))
-        CALL(evt_npc_check_delete, STRING("ハンニャー２"))
+    CALL(evt_npc_check_delete, STRING("ハンニャー１"))
+    CALL(evt_npc_check_delete, STRING("ハンニャー２"))
     END_IF
-
-    // Between chapters 6 and 7 the Fahr Outpost pipe leads to the chapter 7 title screen instead.
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG6_71_01)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG7_00_START)
-            SET_VALUE(LW(0), STRING("dokan__1"))
-            CALL_CHILD(bero_case_switch_off)
-            CALL(evt_bero_overwrite, STRING("dokan__1"), PTR(bero_entry_data2))
-            SET_VALUE(LW(0), STRING("dokan__1"))
-            CALL_CHILD(bero_case_switch_on)
-        END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 0)
+    IF_INT_LESS(GSW(1707), 1)
+    SET_VALUE(LW(0), STRING("dokan__1"))
+    CALL_CHILD(bero_case_switch_off)
+    CALL(evt_bero_overwrite, STRING("dokan__1"), PTR(bero_entry_data2))
+    SET_VALUE(LW(0), STRING("dokan__1"))
+    CALL_CHILD(bero_case_switch_on)
     END_IF
-
-    // Peach's e-mail arrives here on the way back from Twilight Town.
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_16_LEAVING_TWILIGHT_TOWN)
+    END_IF
+    IF_INT_EQUAL(GSW(1715), 99)
         SPAWN_EVENT(peach_mail)
     END_IF
     RETURN

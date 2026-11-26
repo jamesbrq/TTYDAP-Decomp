@@ -33,6 +33,7 @@
 #include "evt/evt_npc.h"
 #include "aji.h"
 #include "driver/seqdrv.h"
+#include "aji_ap.h"
 
 typedef struct MonitorWork {
     void* buf;
@@ -77,7 +78,7 @@ static NpcSetupInfo npcEnt[9];
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord aji_10_init_evt[];
 #else
-EvtWord aji_10_init_evt[279];
+EvtWord aji_10_init_evt[127];
 #endif
 
 /**
@@ -437,7 +438,7 @@ EVT_END()
 static EVT_BEGIN(monitor_init)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("monitor"), MAP_OBJ_FLAG_HIDDEN)
     CALL(monitor_cap_init)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_43_X_NAUTS_RETREAT)
+    IF_INT_EQUAL(GSW(1717), 18)
         CALL(monitor_kanbu_flag_onoff, 1)
     ELSE
         CALL(monitor_kanbu_flag_onoff, 0)
@@ -1075,7 +1076,7 @@ static EVT_BEGIN(peach_evt_stg3_syuryo_talk)
     CALL(evt_msg_print, 0, STRING("peach_aji_150"), 0, STRING("シュリョー"))
     CALL(evt_msg_print, 0, STRING("peach_aji_151"), 0, STRING("mario"))
     CALL(evt_mario_mov_pos2, -300, 0, FLOAT(80.0f))
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_33_03_PEACH_GRODUS)
+    SET_VALUE(GSW(1703), 24)
     CALL(evt_bero_mapchange, STRING("aji_09"), STRING("s_bero"))
     RETURN
 EVT_END()
@@ -1338,7 +1339,7 @@ EVT_END()
  */
 static EVT_BEGIN(syuryo_init)
     CALL_CHILD(npc_init_evt)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_02_PEACH_INCOGNITO)
+    IF_INT_EQUAL(GSW(1703), 23)
         CALL(evt_npc_set_position, STRING("me"), -100, 0, 0)
         CALL(evt_npc_change_interrupt, STRING("me"), 6, PTR(peach_evt_stg3_syuryo_talk))
         CALL(evt_npc_flag_onoff, 0, STRING("me"), NPC_FLAG_NO_HIT)
@@ -1427,6 +1428,86 @@ static NpcSetupInfo npcEnt[] = {
     {0},
 };
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(aji_10_init_evt_evt2)
+    CALL(ap_aji_checkIntermission, LW(0))
+    IF_INT_GREATER_OR_EQUAL(LW(0), 1)
+        CALL(evt_npc_setup, PTR(npcEnt))
+        CALL(evt_npc_check_delete, STRING("\x83\x6F\x83\x8A\x83\x41\x81\x5B\x83\x93\x83\x4A\x83\x58\x83\x5E\x83\x80"))
+        CALL(evt_shuryolight_init, STRING("\x83\x56\x83\x85\x83\x8A\x83\x87\x81\x5B"))
+        CALL(evt_shuryolight_run_evt, PTR(shuryolight_pow_normal), PTR(shuryolight_head_normal), PTR(shuryolight_tue_normal))
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(aji_10_init_evt_evt)
+    IF_INT_EQUAL(GSW(1711), 8)
+        CALL(evt_mario_set_mode, 1)
+        CALL_CHILD(monitor_init)
+        SPAWN_EVENT(peach_evt_stg1)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1713), 11)
+        CALL(evt_mario_set_mode, 1)
+        CALL(evt_npc_entry, STRING("\x8C\xA4\x8B\x86\x88\xF5"), STRING("c_zako_m"))
+        CALL(evt_npc_set_tribe, STRING("\x8C\xA4\x8B\x86\x88\xF5"), STRING("\x91\xE6\x8E\x4F\x90\xA8\x97\xCD\x8C\xA4\x8B\x86\x88\xF5"))
+        CALL(evt_npc_set_stay_anim, STRING("\x8C\xA4\x8B\x86\x88\xF5"))
+        CALL(evt_npc_flag_onoff, 1, STRING("\x8C\xA4\x8B\x86\x88\xF5"), 1536)
+        SPAWN_EVENT(peach_evt_stg2)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1703), 20)
+        CALL(evt_mario_set_mode, 1)
+        SPAWN_EVENT(peach_evt_stg3)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1703), 23)
+        CALL(evt_mario_set_mode, 1)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1715), 9)
+        CALL(evt_mario_set_mode, 1)
+        CALL(evt_npc_entry, STRING("\x8C\xA4\x8B\x86\x88\xF5"), STRING("c_zako_m"))
+        CALL(evt_npc_set_tribe, STRING("\x8C\xA4\x8B\x86\x88\xF5"), STRING("\x91\xE6\x8E\x4F\x90\xA8\x97\xCD\x8C\xA4\x8B\x86\x88\xF5"))
+        CALL(evt_npc_set_stay_anim, STRING("\x8C\xA4\x8B\x86\x88\xF5"))
+        CALL(evt_npc_flag_onoff, 1, STRING("\x8C\xA4\x8B\x86\x88\xF5"), 1536)
+        SPAWN_EVENT(peach_evt_stg4)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1717), 18)
+        CALL(evt_mario_set_mode, 1)
+        CALL_CHILD(monitor_init)
+        SPAWN_EVENT(peach_evt_stg5)
+        RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 20)
+        IF_INT_LESS_OR_EQUAL(GSW(1717), 21)
+            CALL(evt_mario_set_mode, 1)
+            CALL(peach_evt_toumei, 0)
+            CALL(evt_npc_entry, STRING("\x82\xDD\x82\xCD\x82\xE8"), STRING("c_baria_c"))
+            CALL(evt_npc_set_tribe, STRING("\x82\xDD\x82\xCD\x82\xE8"), STRING("\x83\x6F\x83\x8A\x83\x41\x81\x5B\x83\x93\x83\x4A\x83\x58\x83\x5E\x83\x80"))
+            CALL(evt_npc_set_position, STRING("\x82\xDD\x82\xCD\x82\xE8"), 370, 60, -65)
+            CALL(evt_npc_set_ry, STRING("\x82\xDD\x82\xCD\x82\xE8"), 270)
+            CALL(evt_npc_flag_onoff, 1, STRING("\x82\xDD\x82\xCD\x82\xE8"), 1536)
+            BEGIN_INLINE_EVENT
+                CALL(evt_bero_exec_wait, 65536)
+                SET_VALUE(LW(0), STRING("e_bero"))
+                CALL_CHILD(bero_case_switch_off)
+                CALL(evt_bero_overwrite, STRING("e_bero"), PTR(bero_peach_data))
+                SET_VALUE(LW(0), STRING("e_bero"))
+                CALL_CHILD(bero_case_switch_on)
+            END_INLINE_EVENT
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_EQUAL(GSW(1706), 43)
+        CALL(evt_mario_set_mode, 1)
+        SPAWN_EVENT(peach_evt_stg6)
+    END_IF
+    RETURN
+EVT_END()
+
 /**
  * Init script of aji_10, Sir Grodus's room: plays BGM_STG7_DUN1 before STG7_00_START and BGM_STG7_DUN2
  * after, lights up the control wall and the monitor animations,
@@ -1448,61 +1529,8 @@ EVT_BEGIN(aji_10_init_evt)
     CALL(evt_snd_set_rev_mode, 1)
 #endif
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("monitor"), MAP_OBJ_FLAG_HIDDEN)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG7_00_START)
-        DEBUG_PUT_MSG(STRING("npc setup"))
-        CALL(evt_npc_setup, PTR(npcEnt))
-        CALL(evt_npc_check_delete, STRING("バリアーンカスタム"))
-        CALL(evt_shuryolight_init, STRING("シュリョー"))
-        CALL(evt_shuryolight_run_evt, PTR(shuryolight_pow_normal), PTR(shuryolight_head_normal), PTR(shuryolight_tue_normal))
-    END_IF
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG1_17_FATHER_SON_REUNITED)
-            CALL(evt_mario_set_mode, 1)
-            CALL_CHILD(monitor_init)
-            SPAWN_EVENT(peach_evt_stg1)
-        CASE_EQUAL(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_mario_set_mode, 1)
-            CALL(evt_npc_entry, STRING("研究員"), STRING("c_zako_m")) // an X-Naut PhD (researcher) reporting to Grodus
-            CALL(evt_npc_set_tribe, STRING("研究員"), STRING("第三勢力研究員"))
-            CALL(evt_npc_set_stay_anim, STRING("研究員"))
-            CALL(evt_npc_flag_onoff, 1, STRING("研究員"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-            SPAWN_EVENT(peach_evt_stg2)
-        CASE_EQUAL(STG3_32_BOSS_BATTLE)
-            CALL(evt_mario_set_mode, 1)
-            SPAWN_EVENT(peach_evt_stg3)
-        CASE_EQUAL(STG3_33_02_PEACH_INCOGNITO)
-            CALL(evt_mario_set_mode, 1)
-        CASE_EQUAL(STG4_15_04_SHADOW_SIRENS_DOOPLISS)
-            CALL(evt_mario_set_mode, 1)
-            CALL(evt_npc_entry, STRING("研究員"), STRING("c_zako_m"))
-            CALL(evt_npc_set_tribe, STRING("研究員"), STRING("第三勢力研究員"))
-            CALL(evt_npc_set_stay_anim, STRING("研究員"))
-            CALL(evt_npc_flag_onoff, 1, STRING("研究員"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-            SPAWN_EVENT(peach_evt_stg4)
-        CASE_EQUAL(STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_mario_set_mode, 1)
-            CALL_CHILD(monitor_init)
-            SPAWN_EVENT(peach_evt_stg5)
-        CASE_BETWEEN(STG5_45_PEACH_POTION_PUZZLE, STG5_46_PEACH_DISK_SEARCH)
-            CALL(evt_mario_set_mode, 1)
-            CALL(peach_evt_toumei)
-            CALL(evt_npc_entry, STRING("みはり"), STRING("c_baria_c")) // an X-Yux guarding Peach's door
-            CALL(evt_npc_set_tribe, STRING("みはり"), STRING("バリアーンカスタム"))
-            CALL(evt_npc_set_position, STRING("みはり"), 370, 60, -65)
-            CALL(evt_npc_set_ry, STRING("みはり"), 270)
-            CALL(evt_npc_flag_onoff, 1, STRING("みはり"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-            BEGIN_INLINE_EVENT
-                CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
-                SET_VALUE(LW(0), STRING("e_bero"))
-                CALL_CHILD(bero_case_switch_off)
-                CALL(evt_bero_overwrite, STRING("e_bero"), PTR(bero_peach_data))
-                SET_VALUE(LW(0), STRING("e_bero"))
-                CALL_CHILD(bero_case_switch_on)
-            END_INLINE_EVENT
-        CASE_EQUAL(STG6_54_WELCOME_BACK)
-            CALL(evt_mario_set_mode, 1)
-            SPAWN_EVENT(peach_evt_stg6)
-    END_SWITCH
+    CALL_CHILD(aji_10_init_evt_evt2)
+    CALL_CHILD(aji_10_init_evt_evt)
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
     CALL_CHILD(evt_bero_info_run)
@@ -1511,30 +1539,27 @@ EVT_BEGIN(aji_10_init_evt)
     CALL(evt_map_playanim, STRING("sikaku"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("mozaiku"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("moji"), MAP_ANIM_PLAY_LOOP, 0)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG7_20_LORD_CRUMP_DEFEATED)
-        CALL(evt_npc_check_delete, STRING("バリアーンカスタム"))
+    IF_INT_GREATER_OR_EQUAL(GSW(1707), 16)
+    CALL(evt_npc_check_delete, STRING("バリアーンカスタム"))
     END_IF
-
-    // BUG: the visited flag is set on the line before its test for 0, so the branch below (the east-door lock)
-    // never runs.
     SET_VALUE(GSWF_AJI_10_VISITED, 1)
     IF_INT_EQUAL(GSWF_AJI_10_VISITED, 0)
-        SET_VALUE(LW(0), STRING("e_bero"))
-        CALL_CHILD(bero_case_switch_off)
+    SET_VALUE(LW(0), STRING("e_bero"))
+    CALL_CHILD(bero_case_switch_off)
     END_IF
     SPAWN_EVENT(evt_emergency)
     CALL(evt_mario_get_mode, LW(0))
     IF_INT_EQUAL(LW(0), 1)
-        CALL(evt_mario_kill_party, 0)
-        IF_INT_EQUAL(GSWF_AJI_PEACH_IN_UNIFORM, 1)
-            CALL(evt_peach_transform_gundan_on)
-        END_IF
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_33_02_PEACH_INCOGNITO)
-            SET_VALUE(LW(0), STRING("e_bero"))
-            CALL_CHILD(bero_case_switch_off)
-        END_IF
-        IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG5_45_PEACH_POTION_PUZZLE)
-            IF_INT_LESS_OR_EQUAL(GSW_STORY_PROGRESS, STG5_46_PEACH_DISK_SEARCH)
+    CALL(evt_mario_kill_party, 0)
+    IF_INT_EQUAL(GSWF_AJI_PEACH_IN_UNIFORM, 1)
+    CALL(evt_peach_transform_gundan_on)
+    END_IF
+    IF_INT_EQUAL(GSW(1703), 23)
+    SET_VALUE(LW(0), STRING("e_bero"))
+    CALL_CHILD(bero_case_switch_off)
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 20)
+    IF_INT_LESS_OR_EQUAL(GSW(1717), 21)
                 SET_VALUE(LW(0), STRING("e_bero"))
                 CALL_CHILD(bero_case_switch_on)
             END_IF

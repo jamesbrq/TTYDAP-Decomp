@@ -12,6 +12,7 @@
 #include "driver/npcdrv.h"
 #include "evt/evt_map.h"
 #include "driver/mapdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 extern BattleUnitKind unit_jyugem;
 
@@ -155,7 +156,7 @@ static BattleStageData tou_btlstage_data[] = {
 /** Enemy lineup of the Goomba Bros. match (BTLNO_TOU_01_01): Goomba Bros. x5. */
 static BattleUnitSetup btlparty_tou_tou_rank_19[] = {
     {
-        &unit_kurikuri, // unitKindParams
+        AP_STUB_tou2_unit_kurikuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -165,7 +166,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_19[] = {
         battle_item_kurikuri, // itemDropTable
     },
     {
-        &unit_kurikuri, // unitKindParams
+        AP_STUB_tou2_unit_kurikuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -175,7 +176,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_19[] = {
         battle_item_kurikuri, // itemDropTable
     },
     {
-        &unit_kurikuri, // unitKindParams
+        AP_STUB_tou2_unit_kurikuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -185,7 +186,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_19[] = {
         battle_item_kurikuri, // itemDropTable
     },
     {
-        &unit_kurikuri, // unitKindParams
+        AP_STUB_tou2_unit_kurikuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -195,7 +196,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_19[] = {
         battle_item_kurikuri, // itemDropTable
     },
     {
-        &unit_kurikuri, // unitKindParams
+        AP_STUB_tou2_unit_kurikuri, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -223,7 +224,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_19 = {
 /** Enemy lineup of the KP Koopas match (BTLNO_TOU_01_02): KP Koopa x2, KP Paratroopa. */
 static BattleUnitSetup btlparty_tou_tou_rank_18[] = {
     {
-        &unit_nokonoko_fighter, // unitKindParams
+        AP_STUB_tou2_unit_nokonoko_fighter, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -233,7 +234,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_18[] = {
         battle_item_nokonoko_fighter, // itemDropTable
     },
     {
-        &unit_nokonoko_fighter, // unitKindParams
+        AP_STUB_tou2_unit_nokonoko_fighter, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -243,7 +244,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_18[] = {
         battle_item_nokonoko_fighter, // itemDropTable
     },
     {
-        &unit_patapata_fighter, // unitKindParams
+        AP_STUB_tou2_unit_patapata_fighter, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -271,7 +272,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_18 = {
 /** Enemy lineup of the Pokey Triplets match (BTLNO_TOU_01_03): Pokey x3. */
 static BattleUnitSetup btlparty_tou_tou_rank_17[] = {
     {
-        &unit_sambo, // unitKindParams
+        AP_STUB_tou2_unit_sambo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -281,7 +282,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_17[] = {
         battle_item_sambo, // itemDropTable
     },
     {
-        &unit_sambo, // unitKindParams
+        AP_STUB_tou2_unit_sambo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -291,7 +292,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_17[] = {
         battle_item_sambo, // itemDropTable
     },
     {
-        &unit_sambo, // unitKindParams
+        AP_STUB_tou2_unit_sambo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -319,7 +320,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_17 = {
 /** Enemy lineup of the Dead Bones match (BTLNO_TOU_01_04): Dull Bones x3. */
 static BattleUnitSetup btlparty_tou_tou_rank_16[] = {
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_tou2_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -329,7 +330,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_16[] = {
         battle_item_bomhei, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_tou2_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -339,7 +340,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_16[] = {
         battle_item_bomhei, // itemDropTable
     },
     {
-        &unit_honenoko, // unitKindParams
+        AP_STUB_tou2_unit_honenoko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -367,7 +368,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_16 = {
 /** Enemy lineup of the Spike Storm match (BTLNO_TOU_01_05): Spiny x2, Lakitu. */
 static BattleUnitSetup btlparty_tou_tou_rank_15[] = {
     {
-        &unit_togezo, // unitKindParams
+        AP_STUB_tou2_unit_togezo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -377,7 +378,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_15[] = {
         battle_item_kurokumorn, // itemDropTable
     },
     {
-        &unit_togezo, // unitKindParams
+        AP_STUB_tou2_unit_togezo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -387,7 +388,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_15[] = {
         battle_item_dokugassun, // itemDropTable
     },
     {
-        &unit_jyugem, // unitKindParams
+        AP_STUB_tou2_unit_jyugem, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -415,7 +416,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_15 = {
 /** Enemy lineup of the Mind-Bogglers match (BTLNO_TOU_01_06): Pale Piranha, Dark Puff, Pider. */
 static BattleUnitSetup btlparty_tou_tou_rank_14[] = {
     {
-        &unit_monochrome_pakkun, // unitKindParams
+        AP_STUB_tou2_unit_monochrome_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -425,7 +426,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_14[] = {
         battle_item_togezo, // itemDropTable
     },
     {
-        &unit_monochrome_kurokumorn, // unitKindParams
+        AP_STUB_tou2_unit_monochrome_kurokumorn, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -435,7 +436,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_14[] = {
         battle_item_togezo, // itemDropTable
     },
     {
-        &unit_piders, // unitKindParams
+        AP_STUB_tou2_unit_piders, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -463,7 +464,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_14 = {
 /** Enemy lineup of the Punk Rocks match (BTLNO_TOU_01_07): H. Bald Cleft x3. */
 static BattleUnitSetup btlparty_tou_tou_rank_13[] = {
     {
-        &unit_hyper_sinnosuke, // unitKindParams
+        AP_STUB_tou2_unit_hyper_sinnosuke, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -473,7 +474,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_13[] = {
         battle_item_hyper_sinnosuke, // itemDropTable
     },
     {
-        &unit_hyper_sinnosuke, // unitKindParams
+        AP_STUB_tou2_unit_hyper_sinnosuke, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -483,7 +484,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_13[] = {
         battle_item_hyper_sinnosuke, // itemDropTable
     },
     {
-        &unit_hyper_sinnosuke, // unitKindParams
+        AP_STUB_tou2_unit_hyper_sinnosuke, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -511,7 +512,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_13 = {
 /** Enemy lineup of the Bob-omb Squad match (BTLNO_TOU_01_08): Bob-omb x4. */
 static BattleUnitSetup btlparty_tou_tou_rank_12[] = {
     {
-        &unit_bomhei, // unitKindParams
+        AP_STUB_tou2_unit_bomhei, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -521,7 +522,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_12[] = {
         battle_item_bomhei, // itemDropTable
     },
     {
-        &unit_bomhei, // unitKindParams
+        AP_STUB_tou2_unit_bomhei, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -531,7 +532,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_12[] = {
         battle_item_bomhei, // itemDropTable
     },
     {
-        &unit_bomhei, // unitKindParams
+        AP_STUB_tou2_unit_bomhei, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -541,7 +542,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_12[] = {
         battle_item_bomhei, // itemDropTable
     },
     {
-        &unit_bomhei, // unitKindParams
+        AP_STUB_tou2_unit_bomhei, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -569,7 +570,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_12 = {
 /** Enemy lineup of the Hand-It-Overs match (BTLNO_TOU_01_09): Bandit x2, Big Bandit x2. */
 static BattleUnitSetup btlparty_tou_tou_rank_11[] = {
     {
-        &unit_borodo, // unitKindParams
+        AP_STUB_tou2_unit_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -579,7 +580,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_11[] = {
         battle_item_borodo, // itemDropTable
     },
     {
-        &unit_borodo, // unitKindParams
+        AP_STUB_tou2_unit_borodo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -589,7 +590,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_11[] = {
         battle_item_borodo, // itemDropTable
     },
     {
-        &unit_borodo_king, // unitKindParams
+        AP_STUB_tou2_unit_borodo_king, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -599,7 +600,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_11[] = {
         battle_item_borodo_king, // itemDropTable
     },
     {
-        &unit_borodo_king, // unitKindParams
+        AP_STUB_tou2_unit_borodo_king, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -627,7 +628,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_11 = {
 /** Enemy lineup of the Armored Harriers match (BTLNO_TOU_01_10): Iron Cleft x2. */
 static BattleUnitSetup btlparty_tou_tou_rank_10[] = {
     {
-        &unit_iron_sinemon, // unitKindParams
+        AP_STUB_tou2_unit_iron_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -637,7 +638,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_10[] = {
         battle_item_iron_sinemon, // itemDropTable
     },
     {
-        &unit_iron_sinemon2, // unitKindParams
+        AP_STUB_tou2_unit_iron_sinemon2, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -665,7 +666,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_10 = {
 /** Enemy lineup of the Tiny Spinies match (BTLNO_TOU_01_11): R. S. Buzzy x2. */
 static BattleUnitSetup btlparty_tou_tou_rank_9[] = {
     {
-        &unit_crimson_togemet, // unitKindParams
+        AP_STUB_tou2_unit_crimson_togemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -675,7 +676,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_9[] = {
         battle_item_hyper_togemet, // itemDropTable
     },
     {
-        &unit_crimson_togemet, // unitKindParams
+        AP_STUB_tou2_unit_crimson_togemet, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -703,7 +704,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_9 = {
 /** Enemy lineup of the Poker Faces match (BTLNO_TOU_01_12): Bristle x2. */
 static BattleUnitSetup btlparty_tou_tou_rank_8[] = {
     {
-        &unit_togedaruma, // unitKindParams
+        AP_STUB_tou2_unit_togedaruma, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -713,7 +714,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_8[] = {
         NULL, // itemDropTable
     },
     {
-        &unit_togedaruma, // unitKindParams
+        AP_STUB_tou2_unit_togedaruma, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -741,7 +742,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_8 = {
 /** Enemy lineup of the Shellshockers match (BTLNO_TOU_01_13): Shady Koopa x2, S. Paratroopa. */
 static BattleUnitSetup btlparty_tou_tou_rank_7[] = {
     {
-        &unit_ura_noko, // unitKindParams
+        AP_STUB_tou2_unit_ura_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -751,7 +752,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_7[] = {
         battle_item_ura_noko, // itemDropTable
     },
     {
-        &unit_ura_pata, // unitKindParams
+        AP_STUB_tou2_unit_ura_pata, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -761,7 +762,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_7[] = {
         battle_item_ura_noko, // itemDropTable
     },
     {
-        &unit_ura_noko, // unitKindParams
+        AP_STUB_tou2_unit_ura_noko, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -789,7 +790,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_7 = {
 /** Enemy lineup of The Fuzz match (BTLNO_TOU_01_14): Fuzzy, Green Fuzzy, Flower Fuzzy. */
 static BattleUnitSetup btlparty_tou_tou_rank_6[] = {
     {
-        &unit_chorobon, // unitKindParams
+        AP_STUB_tou2_unit_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -799,7 +800,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_6[] = {
         battle_item_kamec, // itemDropTable
     },
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_tou2_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -809,7 +810,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_6[] = {
         battle_item_kamec, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_tou2_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -839,7 +840,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_6 = {
  */
 static BattleUnitSetup btlparty_tou_tou_rank_5[] = {
     {
-        &unit_kamec_red, // unitKindParams
+        AP_STUB_tou2_unit_kamec_red, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -849,7 +850,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_5[] = {
         battle_item_hammer_bros, // itemDropTable
     },
     {
-        &unit_kamec_white, // unitKindParams
+        AP_STUB_tou2_unit_kamec_white, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -859,7 +860,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_5[] = {
         battle_item_fire_bros, // itemDropTable
     },
     {
-        &unit_kamec_green, // unitKindParams
+        AP_STUB_tou2_unit_kamec_green, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -887,7 +888,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_5 = {
 /** Enemy lineup of the Craw-Daddy match (BTLNO_TOU_01_16): Dark Craw. */
 static BattleUnitSetup btlparty_tou_tou_rank_4[] = {
     {
-        &unit_dark_keeper, // unitKindParams
+        AP_STUB_tou2_unit_dark_keeper, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -917,7 +918,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_4 = {
  */
 static BattleUnitSetup btlparty_tou_tou_rank_3[] = {
     {
-        &unit_hammer_bros, // unitKindParams
+        AP_STUB_tou2_unit_hammer_bros, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -927,7 +928,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_3[] = {
         battle_item_bomhei, // itemDropTable
     },
     {
-        &unit_fire_bros, // unitKindParams
+        AP_STUB_tou2_unit_fire_bros, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -937,7 +938,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_3[] = {
         battle_item_bomhei, // itemDropTable
     },
     {
-        &unit_boomerang_bros, // unitKindParams
+        AP_STUB_tou2_unit_boomerang_bros, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -965,7 +966,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_3 = {
 /** Enemy lineup of the Chomp Country match (BTLNO_TOU_01_18): Red Chomp x2. */
 static BattleUnitSetup btlparty_tou_tou_rank_2[] = {
     {
-        &unit_burst_wanwan, // unitKindParams
+        AP_STUB_tou2_unit_burst_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -975,7 +976,7 @@ static BattleUnitSetup btlparty_tou_tou_rank_2[] = {
         battle_item_burst_wanwan, // itemDropTable
     },
     {
-        &unit_burst_wanwan, // unitKindParams
+        AP_STUB_tou2_unit_burst_wanwan, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1003,7 +1004,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_2 = {
 /** Enemy lineup of the Koopinator match (BTLNO_TOU_01_19): D. Koopatrol. */
 static BattleUnitSetup btlparty_tou_tou_rank_1[] = {
     {
-        &unit_togenoko_ace, // unitKindParams
+        AP_STUB_tou2_unit_togenoko_ace, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1031,7 +1032,7 @@ static BattleGroupSetup btlgrp_tou_tou_rank_1 = {
 /** Enemy lineup of the Wings of Night match (BTLNO_TOU_01_20): Swooper x4. */
 static BattleUnitSetup btlparty_tou_tou_add_1[] = {
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_tou2_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1041,7 +1042,7 @@ static BattleUnitSetup btlparty_tou_tou_add_1[] = {
         battle_item_basabasa, // itemDropTable
     },
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_tou2_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1051,7 +1052,7 @@ static BattleUnitSetup btlparty_tou_tou_add_1[] = {
         battle_item_basabasa, // itemDropTable
     },
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_tou2_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1061,7 +1062,7 @@ static BattleUnitSetup btlparty_tou_tou_add_1[] = {
         battle_item_basabasa, // itemDropTable
     },
     {
-        &unit_basabasa, // unitKindParams
+        AP_STUB_tou2_unit_basabasa, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1089,7 +1090,7 @@ static BattleGroupSetup btlgrp_tou_tou_add_1 = {
 /** Enemy lineup of the Destructors match (BTLNO_TOU_01_21): Spinia x2, Spania x2. */
 static BattleUnitSetup btlparty_tou_tou_add_2[] = {
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tou2_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1099,7 +1100,7 @@ static BattleUnitSetup btlparty_tou_tou_add_2[] = {
         battle_item_monban, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tou2_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1109,7 +1110,7 @@ static BattleUnitSetup btlparty_tou_tou_add_2[] = {
         battle_item_monban, // itemDropTable
     },
     {
-        &unit_hinnya, // unitKindParams
+        AP_STUB_tou2_unit_hinnya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1119,7 +1120,7 @@ static BattleUnitSetup btlparty_tou_tou_add_2[] = {
         battle_item_monban, // itemDropTable
     },
     {
-        &unit_hannya, // unitKindParams
+        AP_STUB_tou2_unit_hannya, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1147,7 +1148,7 @@ static BattleGroupSetup btlgrp_tou_tou_add_2 = {
 /** Enemy lineup of the boss fight against Macho Grubba (BTLNO_TOU_01_23): Macho Grubba. */
 static BattleUnitSetup btlparty_tou_tou_boss[] = {
     {
-        &unit_boss_macho_gance, // unitKindParams
+        AP_STUB_tou2_unit_boss_macho_gance, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1175,7 +1176,7 @@ static BattleGroupSetup btlgrp_tou_tou_boss = {
 /** Enemy lineup of the title match against Rawk Hawk (BTLNO_TOU_01_22): Rawk Hawk. */
 static BattleUnitSetup btlparty_tou_tou_champ[] = {
     {
-        &unit_boss_champion, // unitKindParams
+        AP_STUB_tou2_unit_boss_champion, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1203,7 +1204,7 @@ static BattleGroupSetup btlgrp_tou_tou_champ = {
 /** Enemy lineup of Bowser's surprise intrusion fight (BTLNO_TOU_01_24): Bowser. */
 static BattleUnitSetup btlparty_tou_tou_koopa[] = {
     {
-        &unit_boss_koopa_tou, // unitKindParams
+        AP_STUB_tou2_unit_boss_koopa_tou, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1798,3 +1799,45 @@ static EVT_BEGIN(bgset_tou_screen_evt)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("gamen"), MAP_OBJ_FLAG_DISPLAY_LIST)
     RETURN
 EVT_END()
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "tou2_ap.h"
+
+static BattleGroupSetup* const ap_groups[] = {
+    &btlgrp_tou_tou_rank_19,
+    &btlgrp_tou_tou_rank_18,
+    &btlgrp_tou_tou_rank_17,
+    &btlgrp_tou_tou_rank_16,
+    &btlgrp_tou_tou_rank_15,
+    &btlgrp_tou_tou_rank_14,
+    &btlgrp_tou_tou_rank_13,
+    &btlgrp_tou_tou_rank_12,
+    &btlgrp_tou_tou_rank_11,
+    &btlgrp_tou_tou_rank_9,
+    &btlgrp_tou_tou_rank_8,
+    &btlgrp_tou_tou_rank_7,
+    &btlgrp_tou_tou_rank_6,
+    &btlgrp_tou_tou_rank_5,
+    &btlgrp_tou_tou_rank_4,
+    &btlgrp_tou_tou_rank_3,
+    &btlgrp_tou_tou_rank_2,
+    &btlgrp_tou_tou_rank_1,
+    &btlgrp_tou_tou_add_1,
+    &btlgrp_tou_tou_add_2,
+};
+
+static BattleGroupSetup* const ap_boss_groups[] = {
+    &btlgrp_tou_tou_boss,
+    &btlgrp_tou_tou_champ,
+    &btlgrp_tou_tou_koopa,
+};
+
+static NpcBattleSelect* const ap_boss_setups[] = {
+    btlgrpsel_tou_btlno_tou_01_23_off,
+    btlgrpsel_tou_btlno_tou_01_22_off,
+    btlgrpsel_tou_btlno_tou_01_24_off,
+};
+
+const ApAreaGroups ap_tou2_area_groups = {ap_groups, 461, 480, ap_boss_groups, ap_boss_setups, 20, 22};
+/* AP: end of battle groups */

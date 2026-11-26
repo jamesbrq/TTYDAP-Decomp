@@ -57,6 +57,7 @@
 #include "mot/mot_hammer.h"
 #include "driver/mapdrv.h"
 #include "mario/mario_sbr.h"
+#include "ap/mod.h"
 
 static EvtWord _evt_majinai_coin_up_effect[31];
 
@@ -599,7 +600,7 @@ NpcTribeInfo* npcGetTribe(const char* tribeName) {
  * Removes one NPC: unlinks its slaves and its prev/next group links, frees its animation pose and slot,
  * and lowers the list count.
  */
-void npcDelete(NpcEntry* entry) {
+void ap_vanilla_npcDelete(NpcEntry* entry) {
     int i;
     NpcEntry* slave;
 
@@ -630,6 +631,18 @@ void npcDelete(NpcEntry* entry) {
     npcGetWorkPtrInline()->count--;
 }
 
+/** AP: the mod's hook on npcDelete (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_npcDelete)(NpcEntry* entry) = NULL;
+
+/** AP: the mod's hook when it is set (DeleteHook), else the game's npcDelete (ap_vanilla_npcDelete). */
+void npcDelete(NpcEntry* entry) {
+    if (ap_hook_npcDelete != NULL) {
+        ap_hook_npcDelete(entry);
+        return;
+    }
+    ap_vanilla_npcDelete(entry);
+}
+
 /** Deletes this NPC, everything linked after it with next, and all their slaves, last link first. */
 static void _npcDeleteGroup(NpcEntry* entry) {
     int i;
@@ -651,7 +664,7 @@ static void _npcDeleteGroup(NpcEntry* entry) {
  * Deletes an NPC's whole group: goes to its master, then back along prev to the first link,
  * and deletes the chain with all slaves.
  */
-void npcDeleteGroup(NpcEntry* entry) {
+void ap_vanilla_npcDeleteGroup(NpcEntry* entry) {
     if (entry->master) {
         entry = entry->master;
     }
@@ -659,6 +672,18 @@ void npcDeleteGroup(NpcEntry* entry) {
         entry = entry->prev;
     }
     _npcDeleteGroup(entry);
+}
+
+/** AP: the mod's hook on npcDeleteGroup (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_npcDeleteGroup)(NpcEntry* entry) = NULL;
+
+/** AP: the mod's hook when it is set (DeleteGroupHook), else the game's npcDeleteGroup (ap_vanilla_npcDeleteGroup). */
+void npcDeleteGroup(NpcEntry* entry) {
+    if (ap_hook_npcDeleteGroup != NULL) {
+        ap_hook_npcDeleteGroup(entry);
+        return;
+    }
+    ap_vanilla_npcDeleteGroup(entry);
 }
 
 static void _fbatFirstAttackAnnouceDisp(CameraId camId, void* param);
@@ -1069,7 +1094,7 @@ void npcMain(void) {
  * Finds a live NPC by name in the current list.
  * If none matches it returns the slot past the end of the list, so callers must know the NPC exists.
  */
-NpcEntry* npcNameToPtr(const char* name) {
+NpcEntry* ap_vanilla_npcNameToPtr(const char* name) {
     NpcWork* wp;
     s32 i;
     s32 total;
@@ -1084,6 +1109,17 @@ NpcEntry* npcNameToPtr(const char* name) {
         }
     }
     return entry;
+}
+
+/** AP: the mod's hook on npcNameToPtr (ap/dol_hooks.txt; set by the mod, NULL before). */
+NpcEntry* (*ap_hook_npcNameToPtr)(const char* name) = NULL;
+
+/** AP: the mod's hook when it is set (checkForNpcNameToPtrError), else the game's npcNameToPtr (ap_vanilla_npcNameToPtr). */
+NpcEntry* npcNameToPtr(const char* name) {
+    if (ap_hook_npcNameToPtr != NULL) {
+        return ap_hook_npcNameToPtr(name);
+    }
+    return ap_vanilla_npcNameToPtr(name);
 }
 
 /** Finds a live NPC by name in the current list; NULL if none matches. */
@@ -2310,13 +2346,13 @@ void fbatBattleMode(void) {
             info = &data->info;
             if (!(cur->battleInfo.battleFlags & NPC_BATTLE_NO_BUMP_ATTACK)) {
                 if (pouchEquipCheckBadge(ITEM_BUMP_ATTACK) &&
-                    cur->battleInfo.groupSetup->enemyData->unitKindParams->level < pouch->level) {
+                    ap_GetFieldBattleLevel(cur->battleInfo.groupSetup) < pouch->level) { // AP: the randomized group's level
                     skip = TRUE;
                     win = TRUE;
                     goto decided;
                 }
                 if (pouchEquipCheckBadge(ITEM_FIRST_ATTACK) && ((u32)data->hitKind & FBAT_HIT_MARIO_FIRST) &&
-                    cur->battleInfo.groupSetup->enemyData->unitKindParams->level < pouch->level) {
+                    ap_GetFieldBattleLevel(cur->battleInfo.groupSetup) < pouch->level) { // AP: the randomized group's level
                     skip = TRUE;
                     win = TRUE;
                     goto decided;
@@ -3212,7 +3248,7 @@ void npcSetupBattleAudienceRate(NpcBattleInfo* info, NpcSetupBattleInfo* setup) 
  * picked at random by weight (from altSelect when the setup's saved flag is set), a held item rolled from each enemy's
  * drop table, and the first enemy's base coins. Then marks npc NPC_FLAG_STOP_FOR_EVENT.
  */
-void npcSetupBattleInfo(NpcEntry* npc, NpcSetupBattleInfo* setup) {
+void ap_vanilla_npcSetupBattleInfo(NpcEntry* npc, NpcSetupBattleInfo* setup) {
     s32 i;
     s32 num;
     NpcBattleInfo* info;
@@ -3294,6 +3330,18 @@ void npcSetupBattleInfo(NpcEntry* npc, NpcSetupBattleInfo* setup) {
         }
         npc->flags |= NPC_FLAG_STOP_FOR_EVENT;
     }
+}
+
+/** AP: the mod's hook on npcSetupBattleInfo (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_npcSetupBattleInfo)(NpcEntry* npc, NpcSetupBattleInfo* setup) = NULL;
+
+/** AP: the mod's hook when it is set (npcSetupBattleInfoHook), else the game's npcSetupBattleInfo (ap_vanilla_npcSetupBattleInfo). */
+void npcSetupBattleInfo(NpcEntry* npc, NpcSetupBattleInfo* setup) {
+    if (ap_hook_npcSetupBattleInfo != NULL) {
+        ap_hook_npcSetupBattleInfo(npc, setup);
+        return;
+    }
+    ap_vanilla_npcSetupBattleInfo(npc, setup);
 }
 
 /** Sets (on) or clears battle setup flags (battleInfo.battleFlags, NpcBattleFlags) on an NPC. */
@@ -3460,7 +3508,7 @@ NpcTerritoryType dbGetDefData(NpcTerritoryInfo* info, const char* description) {
  * On map load (seq_mapchange): starts the init event of every NPC that has one (replacing an old one);
  * the NPCs stay inactive until npcWaitAllInitEvtEnd sees it finish.
  */
-void npcExecAllInitEvt(void) {
+void ap_vanilla_npcExecAllInitEvt(void) {
     NpcWork* wp;
     s32 i;
     s32 total;
@@ -3488,11 +3536,23 @@ void npcExecAllInitEvt(void) {
     }
 }
 
+/** AP: the mod's hook on npcExecAllInitEvt (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_npcExecAllInitEvt)(void) = NULL;
+
+/** AP: the mod's hook when it is set (ExecInitHook), else the game's npcExecAllInitEvt (ap_vanilla_npcExecAllInitEvt). */
+void npcExecAllInitEvt(void) {
+    if (ap_hook_npcExecAllInitEvt != NULL) {
+        ap_hook_npcExecAllInitEvt();
+        return;
+    }
+    ap_vanilla_npcExecAllInitEvt();
+}
+
 /**
  * On map load: activates each NPC whose init event has finished (or that has none).
  * Returns TRUE once no inactive NPC had a nonzero init-event ID at the start of the check.
  */
-BOOL npcWaitAllInitEvtEnd(void) {
+BOOL ap_vanilla_npcWaitAllInitEvtEnd(void) {
     NpcWork* wp;
     BOOL done;
     s32 i;
@@ -3518,6 +3578,17 @@ BOOL npcWaitAllInitEvtEnd(void) {
         }
     }
     return done;
+}
+
+/** AP: the mod's hook on npcWaitAllInitEvtEnd (ap/dol_hooks.txt; set by the mod, NULL before). */
+BOOL (*ap_hook_npcWaitAllInitEvtEnd)(void) = NULL;
+
+/** AP: the mod's hook when it is set (WaitInitHook), else the game's npcWaitAllInitEvtEnd (ap_vanilla_npcWaitAllInitEvtEnd). */
+BOOL npcWaitAllInitEvtEnd(void) {
+    if (ap_hook_npcWaitAllInitEvtEnd != NULL) {
+        return ap_hook_npcWaitAllInitEvtEnd();
+    }
+    return ap_vanilla_npcWaitAllInitEvtEnd();
 }
 
 /** On map load, after the init events: starts every NPC's move (regular) event, replacing any running one. */

@@ -41,6 +41,9 @@
 #include "manager/evtmgr_cmd.h"
 #include "driver/seqdrv.h"
 #include <dolphin/pad.h>
+#include "ap/ap.h"
+#include "ap/mod.h"
+#include "tou_ap.h"
 
 static s32* tbl;
 
@@ -184,7 +187,7 @@ static EVT_BEGIN(evt_kontena)
     WAIT_MS(2000)
     CALL(evt_snd_bgmoff, PSND_FADEOUT | PSND_SLOT(1))
     CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_FADEIN, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_20_09_BLOWING_CONTAINERS)
+    SET_VALUE(GSWF(6031), 1)
     RETURN
 EVT_END()
 
@@ -213,7 +216,7 @@ static EVT_BEGIN(evt_kaidan)
     CALL(evt_img_wait_animend, STRING("img"))
     CALL(evt_img_onoff, STRING("img"), 0)
     CALL(evt_img_release, STRING("img"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_20_10_HIDDEN_STAIRWAY)
+    SET_VALUE(GSWF(6032), 1)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     CALL(evt_mario_key_onoff, 1)
     RETURN
@@ -239,7 +242,7 @@ EVT_END()
 
 /** Run when the floor block is broken: sets the story stage to STG3_20_11_HOLE_IN_THE_FLOOR. */
 static EVT_BEGIN(evt_block_broken)
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_20_11_HOLE_IN_THE_FLOOR)
+    SET_VALUE(GSWF(6033), 1)
     RETURN
 EVT_END()
 
@@ -272,7 +275,7 @@ EVT_END()
  * switches on its entrance and removes ITEM_STORAGE_KEY_0x13 from the pouch.
  */
 static EVT_BEGIN(evt_lock)
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_20_15_UNLOCKING_THE_DOOR)
+    SET_VALUE(GSWF(6034), 1)
     SET_VALUE(LW(0), 1)
     CALL_CHILD(bero_case_switch_on)
     CALL(evt_pouch_remove_item, ITEM_STORAGE_KEY_0x13, LW(0))
@@ -474,7 +477,7 @@ EVT_BEGIN(evt_chuchu)
     WAIT_MS(500)
     CALL(evt_pouch_receive_mail, 12)
     CALL(evt_pouch_open_mail, 12)
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_20_08_MS_MOWZ)
+    SET_VALUE(GSWF(6035), 1)
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
     RETURN
@@ -496,6 +499,9 @@ static s32 list[] = {
     0, 105, 158, 0, 112, -78, 0, 131,
     -116, 0, -111,
 };
+
+/** AP: the trunks' spots, for the area's C++ (ap_tou_iri_13_item_entry). */
+const s32* const ap_tou_iri_13_pos = list;
 
 /** Trouble Center job 13 pickup handler: sets GSWF_TROUBLE_WORK_3 when the Battle Trunks are collected. */
 static EVT_BEGIN(iri_13_pants_00_evt)
@@ -651,6 +657,37 @@ static EVT_BEGIN(mobj_box00)
     RETURN
 EVT_END()
 
+/** AP: the trunks of troublesanity: each at its fixed vanilla spot with the seed's item (the subrel's iri_13_init_evt). */
+static EVT_BEGIN(ap_iri_13_init)
+    IF_INT_EQUAL(GSWF(5406), 1)
+        RETURN
+    END_IF
+    SET_VALUE(LW(2), 0)
+    SET_VALUE(LW(8), 0)
+    LOOP(20)
+        CALL(iri_13_make_name, LW(2), LW(6))
+        CALL(ap_tou_iri_13_get_item, LW(2), LW(1), LW(7))
+        IF_INT_NOT_EQUAL(LW(1), -1)
+            CALL(ap_tou_iri_13_item_entry, LW(2), LW(6))
+            CALL(evt_mapobj_flag_onoff, 1, 0, STRING("gor_hae"), 1)
+            ADD(LW(8), 1)
+        END_IF
+        ADD(LW(2), 1)
+    END_LOOP
+    IF_INT_NOT_EQUAL(LW(8), 0)
+        BEGIN_INLINE_EVENT
+            LOOP(0)
+                CALL(evt_sub_random, 1000, LW(0))
+                ADD(LW(0), 3000)
+                WAIT_MS(LW(0))
+                CALL(evt_mapobj_get_position, STRING("gor_hae"), LW(0), LW(1), LW(2))
+                CALL(evt_snd_sfxon_3d, STRING("SFX_STG3_FLY1"), LW(0), LW(1), LW(2), 0)
+            END_LOOP
+        END_INLINE_EVENT
+    END_IF
+    RETURN
+EVT_END()
+
 /**
  * Map init for tou_06, the storage room: NPCs, the floor hole (evt_ana), the containers (cloud-blown),
  * the Lv1 big blocks, the job 13 trunks, and the scene to run from story progress.
@@ -664,6 +701,165 @@ EVT_BEGIN(tou_06_init_evt)
     CALL(evt_run_case_evt, CASE_STAND_ON, 1, STRING("ana"), 0, PTR(evt_ana), 0)
 
     // Flurrie can blow away each container; the labelled second container has its own removal flag.
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_LESS(GSWF(6031), 1)
+    CALL(evt_cloud_init)
+    CALL(evt_cloud_ent, 0, STRING("kontena"), STRING("a_kon_H"), PTR(evt_kontena))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("kontena"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_kon_H"), 1, 0)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_06_CONTAINER_2_BLOWN_AWAY, 0)
+    IF_INT_GREATER_OR_EQUAL(GSWF(6031), 1)
+    CALL(evt_cloud_init)
+    END_IF
+    CALL(evt_cloud_ent, 1, PTR(&cloud_kontena2_list), STRING("a_kon_N"), PTR(evt_kontena2))
+    ELSE
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("kontena_2"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("fuda_1"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("fuda_2"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("fuda_3"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_kon_N"), 1, 0)
+    END_IF
+    CALL(evt_mobj_lv_blk, STRING("i"), 126, -1, -126, 0, GSWF_TOU_06_BIG_BLOCK_I_BROKEN, STRING("MOBJ_Lv1BigBlock"))
+    CALL(evt_mobj_lv_blk, STRING("j"), 176, -1, -76, 0, GSWF_TOU_06_BIG_BLOCK_J_BROKEN, STRING("MOBJ_Lv1BigBlock"))
+    IF_INT_EQUAL(GSWF_TOU_06_BIG_BLOCK_I_BROKEN, 0)
+    CALL(evt_mobj_flag_onoff, 0, STRING("i"), MOBJ_FLAG_GRAVITY)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_06_BIG_BLOCK_J_BROKEN, 0)
+    CALL(evt_mobj_flag_onoff, 0, STRING("j"), MOBJ_FLAG_GRAVITY)
+    END_IF
+    CALL(evt_mobj_lv_blk, STRING("a"), -126, -1, -126, 0, GSWF_TOU_06_BIG_BLOCK_A_BROKEN, STRING("MOBJ_Lv1BigBlock"))
+    CALL(evt_mobj_lv_blk, STRING("b"), -76, -1, -126, 0, GSWF_TOU_06_BIG_BLOCK_B_BROKEN, STRING("MOBJ_Lv1BigBlock"))
+    CALL(evt_mobj_lv_blk, STRING("c"), -176, -1, -76, 0, GSWF_TOU_06_BIG_BLOCK_C_BROKEN, STRING("MOBJ_Lv1BigBlock"))
+    CALL(evt_mobj_lv_blk, STRING("d"), -126, -1, -76, 0, GSWF_TOU_06_BIG_BLOCK_D_BROKEN, STRING("MOBJ_Lv1BigBlock"))
+    CALL(evt_mobj_lv_blk, STRING("e"), -76, -1, -76, 0, GSWF_TOU_06_BIG_BLOCK_E_BROKEN, STRING("MOBJ_Lv1BigBlock"))
+    CALL(evt_mobj_lv_blk, STRING("f"), -176, -1, -26, 0, GSWF_TOU_06_BIG_BLOCK_F_BROKEN, STRING("MOBJ_Lv1BigBlock"))
+    CALL(evt_mobj_lv_blk, STRING("g"), -126, -1, -26, 0, GSWF_TOU_06_BIG_BLOCK_G_BROKEN, STRING("MOBJ_Lv1BigBlock"))
+    CALL(evt_mobj_lv_blk, STRING("h"), -76, -1, -26, 0, GSWF_TOU_06_BIG_BLOCK_H_BROKEN, STRING("MOBJ_Lv1BigBlock"))
+    IF_INT_EQUAL(GSWF_TOU_06_BIG_BLOCK_A_BROKEN, 0)
+    CALL(evt_mobj_flag_onoff, 0, STRING("a"), MOBJ_FLAG_GRAVITY)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_06_BIG_BLOCK_B_BROKEN, 0)
+    CALL(evt_mobj_flag_onoff, 0, STRING("b"), MOBJ_FLAG_GRAVITY)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_06_BIG_BLOCK_C_BROKEN, 0)
+    CALL(evt_mobj_flag_onoff, 0, STRING("c"), MOBJ_FLAG_GRAVITY)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_06_BIG_BLOCK_D_BROKEN, 0)
+    CALL(evt_mobj_flag_onoff, 0, STRING("d"), MOBJ_FLAG_GRAVITY)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_06_BIG_BLOCK_E_BROKEN, 0)
+    CALL(evt_mobj_flag_onoff, 0, STRING("e"), MOBJ_FLAG_GRAVITY)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_06_BIG_BLOCK_F_BROKEN, 0)
+    CALL(evt_mobj_flag_onoff, 0, STRING("f"), MOBJ_FLAG_GRAVITY)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_06_BIG_BLOCK_G_BROKEN, 0)
+    CALL(evt_mobj_flag_onoff, 0, STRING("g"), MOBJ_FLAG_GRAVITY)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_06_BIG_BLOCK_H_BROKEN, 0)
+    CALL(evt_mobj_flag_onoff, 0, STRING("h"), MOBJ_FLAG_GRAVITY)
+    END_IF
+    IF_INT_LESS(GSWF(6032), 1)
+    CALL(evt_mobj_switch_blue, 0, STRING("sw"), -165, 0, -115, PTR(evt_kaidan), GSWF_TOU_06_SWITCH_PRESSED)
+    CALL(evt_mobj_flag_onoff, 0, STRING("sw"), MOBJ_FLAG_GRAVITY)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("kaidan"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_kaidan"), 1, 0)
+    CALL(evt_paper_entry, STRING("OFF_d_ori"))
+    CALL(evt_img_entry, STRING("img"))
+    CALL(evt_img_set_paper, STRING("img"), STRING("OFF_d_ori"))
+    CALL(evt_img_onoff, STRING("img"), 0)
+    END_IF
+    IF_INT_LESS(GSWF(6032), 1)
+    CALL(evt_mobj_lv_blk, STRING("aa"), -450, 200, 55, PTR(evt_block_broken), GSWF_TOU_06_BIG_BIG_BLOCK_BROKEN, STRING("MOBJ_Lv1BigBigBlock"))
+    CALL(evt_mobj_flag_onoff, 0, STRING("aa"), MOBJ_FLAG_GRAVITY)
+    END_IF
+    IF_INT_LESS(GSWF(6034), 1)
+    CALL(evt_mobj_lock, STRING("lock"), ITEM_STORAGE_KEY_0x13, 95, 210, 50, -80, PTR(evt_chk), PTR(evt_lock), GSWF_TOU_06_DOOR_UNLOCKED)
+    SET_VALUE(LW(0), 1)
+    CALL_CHILD(bero_case_switch_off)
+    END_IF
+    CALL(evt_mobj_powerupblk, STRING("pblk00"), -30, 260, -30, 0, GSWF_SHINE_22, 0)
+    CALL(evt_mobj_kururing_floor, STRING("kururin1"), 50, 0, 0, STRING("tou_6_sita"), 125, GSWF_STARPIECE_59)
+    CALL(evt_hitobj_attr_onoff, 0, 1, STRING("MOBJ_kururin1"), 4194304)
+    CALL(evt_item_entry, STRING("item_01"), ITEM_HP_PLUS_P, -450, 250, -25, ITEM_TYPE_STILL, GSWF_TOU_06_HP_PLUS_P, 0)
+    CALL(evt_item_entry, STRING("item_02"), ITEM_CHARGE_P, 175, 0, -125, ITEM_TYPE_STILL, GSWF_TOU_06_CHARGE_P, 0)
+    CALL(evt_bero_get_entername, LW(0))
+    IF_STR_EQUAL(LW(0), STRING("fall"))
+    CALL(evt_mario_key_onoff, 0)
+    CALL(evt_mario_set_pos, 125, 0, -30)
+    CALL(evt_cam_road_reset)
+    CALL(evt_mario_cam_off)
+    CALL(evt_mario_set_pos, 125, 100, -30)
+    CALL(evt_party_set_pos, 0, 125, 100, -30)
+    CALL(evt_mario_cont_onoff, 0)
+    CALL(evt_party_cont_onoff, 0, 0)
+#if VERSION >= VERSION_DEMO_EU
+    BEGIN_INLINE_EVENT
+        CALL(evt_seq_wait, SEQ_GAME)
+        CALL(evt_mario_cont_onoff, 1)
+        CALL(evt_party_cont_onoff, 0, 1)
+        CALL(evt_mario_wait_landon)
+        LOOP(30)
+            CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+            CALL(evt_party_get_pos, 0, LW(3), LW(4), LW(5))
+            ADD(LW(1), 20)
+            IF_INT_LESS(LW(1), LW(4))
+                SUBTRACT(LW(4), 10)
+                CALL(evt_party_set_pos, 0, LW(3), LW(4), LW(5))
+            ELSE
+                BREAK_LOOP
+            END_IF
+            WAIT_FRAMES(1)
+        END_LOOP
+        CALL(evt_mario_key_onoff, 1)
+        CALL(evt_mario_cam_on)
+        CALL(evt_cam_letter_box_disable, 0)
+    END_INLINE_EVENT
+#else
+    BEGIN_INLINE_EVENT
+        CALL(evt_seq_wait, SEQ_GAME)
+        CALL(evt_mario_cont_onoff, 1)
+        CALL(evt_mario_wait_landon)
+        CALL(evt_mario_key_onoff, 1)
+        CALL(evt_mario_cam_on)
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+        CALL(evt_seq_wait, SEQ_GAME)
+        CALL(evt_party_cont_onoff, 0, 1)
+    END_INLINE_EVENT
+#endif
+    END_IF
+    CALL(evt_map_playanim, STRING("anm_hae"), MAP_ANIM_PLAY_LOOP, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("gor_hae"), MAP_OBJ_FLAG_HIDDEN)
+    IF_INT_EQUAL(GSW(1743), 1)
+    CALL(ap_evt_get_setting, AP_SETTING_TROUBLES, LW(13)) // AP: troublesanity's trunks
+    IF_INT_NOT_EQUAL(LW(13), 0)
+        CALL_CHILD(ap_iri_13_init)
+    ELSE
+        CALL_CHILD(iri_13_init)
+    END_IF
+    END_IF
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("kaidan"), MAP_OBJ_FLAG_CLIP)
+    CALL(evt_sub_get_system_flag, LW(0))
+    IF_BITS_SET(LW(0), GW_FLAG_NO_ENTRANCE)
+    RETURN
+    END_IF
+    IF_INT_LESS(GSWF(6035), 1)
+    SPAWN_EVENT(evt_chuchu)
+    ELSE
+    IF_INT_EQUAL(GSW(1703), 19)
+    CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    CALL(evt_snd_envoff, PSND_FADEOUT)
+    ELSE
+    SWITCH(GSW(1703))
+    CASE_BETWEEN(1, 11)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU6"))
+    CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
+    CASE_GREATER_OR_EQUAL(21)
+#else
     IF_INT_LESS(GSW_STORY_PROGRESS, STG3_20_09_BLOWING_CONTAINERS)
         CALL(evt_cloud_init)
         CALL(evt_cloud_ent, 0, STRING("kontena"), STRING("a_kon_H"), PTR(evt_kontena))
@@ -837,6 +1033,7 @@ EVT_BEGIN(tou_06_init_evt)
 #endif
                     CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
                 CASE_GREATER_OR_EQUAL(STG3_33_PEACH_THE_SECRET_WEAPON)
+#endif
                     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
 #if VERSION <= VERSION_DEMO_JP
                     CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG3_TOU2"))

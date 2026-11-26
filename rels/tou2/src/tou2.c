@@ -36,6 +36,7 @@
 #include "libc_decls.h"
 #include "evt/evt_save_flags.h"
 #include "rels/tou/include/tou_ranking.h"
+#include "tou2_ap.h"
 
 typedef void (*voidfunctionptr)(void);
 extern voidfunctionptr _ctors[];
@@ -181,6 +182,7 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
+    ap_apply_area_groups(&ap_tou2_area_groups); // AP: the randomizers' battle groups
     relSetEvtAddr("tou_03", tou_03_init_evt);
     relSetBtlAddr("tou", btlsetup_tou_tbl, btl_tou_setup_no_tbl);
     rankingInit();
@@ -220,9 +222,9 @@ static void rankingInit(void) {
     memset(rank_wp, 0, sizeof(RankWork));
 
     // We need to handle the excluded entries if we're doing rematches
-    temp = evtGetValue(NULL, GSW_STORY_PROGRESS);
+    temp = evtGetValue(NULL, GSW(1703)); // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
     count = 21;
-    if (temp < STG3_34_RETURN_TO_ROGUEPORT) {
+    if (temp < 28) {
         count = 23;
     }
     rank_wp->count = count;
@@ -251,7 +253,7 @@ static void rankingInit(void) {
     swSet(GSWF_ID(GSWF_GLITZ_PIT_RANKING_SAVED));
 
     // Set up the initial run-through
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT) {
+    if (evtGetValue(NULL, GSW(1703)) < 28) { // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
         rank_wp->entries[FIGHTER_SWOOPS].flags |= RANK_FLAG_HIDDEN;
         rank_wp->entries[FIGHTER_SPINIA].flags |= RANK_FLAG_HIDDEN;
 
@@ -674,7 +676,7 @@ USER_FUNC(evt_tou_get_next_match) {
 USER_FUNC(evt_tou_get_fighter_info) {
     EvtWord* args = event->args;
     s32 id = evtGetValue(event, args[0]);
-    FighterData* fighters = evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT ? fighterDt : fighterDt_re;
+    FighterData* fighters = evtGetValue(NULL, GSW(1703)) < 28 ? fighterDt : fighterDt_re; // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
 
     evtSetValue(event, args[1], (EvtWord)msgSearch(fighters[id].name));
     evtSetValue(event, args[2], fighterDt[id].setupId);
@@ -688,7 +690,7 @@ USER_FUNC(evt_tou_get_fighter_info) {
 USER_FUNC(evt_tou_get_fighter_name2) {
     EvtWord* args = event->args;
     s32 id = evtGetValue(event, args[0]);
-    FighterData* fighters = evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT ? fighterDt : fighterDt_re;
+    FighterData* fighters = evtGetValue(NULL, GSW(1703)) < 28 ? fighterDt : fighterDt_re; // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
 
     evtSetValue(event, args[1], (EvtWord)msgSearch(fighters[id].title));
     return EVT_RETURN_DONE;
@@ -724,7 +726,7 @@ USER_FUNC(evt_tou_get_fighter_rank) {
 USER_FUNC(evt_tou_get_fighter_battle_msg) {
     EvtWord* args = event->args;
     s32 id = evtGetValue(event, args[0]);
-    FighterData* fighters = evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT ? fighterDt : fighterDt_re;
+    FighterData* fighters = evtGetValue(NULL, GSW(1703)) < 28 ? fighterDt : fighterDt_re; // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
 
     evtSetValue(event, args[1], (EvtWord)fighters[id].taunt);
     evtSetValue(event, args[2], (EvtWord)fighters[id].victory);
@@ -807,7 +809,7 @@ USER_FUNC(evt_tou_get_rule_info) {
     s32 i;
     s32 rank;
 
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT) {
+    if (evtGetValue(NULL, GSW(1703)) < 28) { // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
         rank = 0;
         for (i = 0; i < rank_wp->count; i++) {
 #if VERSION >= VERSION_JP
@@ -873,7 +875,7 @@ USER_FUNC(evt_tou_get_rule_msg2) {
     s32 i;
     s32 rank;
 
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT) {
+    if (evtGetValue(NULL, GSW(1703)) < 28) { // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
         rank = 0;
         for (i = 0; i < rank_wp->count; i++) {
 #if VERSION >= VERSION_JP
@@ -1027,7 +1029,7 @@ static void disp_proc(CameraId cameraId, void* param) {
     f32 nameW;
 #endif
 
-    fighters = evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT ? fighterDt : fighterDt_re;
+    fighters = evtGetValue(NULL, GSW(1703)) < 28 ? fighterDt : fighterDt_re; // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
     winW = 250.0f;
     left = -winW / 2.0f;
     windowDispGX_System(0, 0xFF, left - 30.0f, 165.0f, 310.0f, 330.0f);

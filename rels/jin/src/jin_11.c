@@ -87,7 +87,7 @@ static BeroEntry bero_entry_data[] = {
 
 /** Script run when Mario breaks the weak floor: sets the story to "Breaking the floor". */
 static EVT_BEGIN(evt_yuka)
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_13_03_BREAKING_THE_FLOOR)
+    SET_VALUE(GSWF(6048), 1)
     RETURN
 EVT_END()
 
@@ -106,7 +106,7 @@ EVT_BEGIN(jin_11_init_evt)
     CALL_CHILD(evt_usu_kagemario_party_kill)
     CALL(evt_mobj_save_blk, STRING("mobj_save"), -50, 60, -40, 0, 0)
     CALL(evt_mobj_powerupblk, STRING("pblk00"), 40, 60, -40, 0, GSWF_SHINE_26, 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG4_13_03_BREAKING_THE_FLOOR)
+    IF_INT_LESS(GSWF(6048), 1)
         CALL(evt_mobj_breaking_floor, STRING("mobj_bf00"), 845, 115, 5, 0, PTR(evt_yuka), GSWF_JIN_11_BREAKING_FLOOR_BROKEN)
     END_IF
     RETURN

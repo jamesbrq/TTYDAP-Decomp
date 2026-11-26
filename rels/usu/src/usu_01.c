@@ -66,21 +66,21 @@ static USER_FUNC(sleep_voice);
 static void majin_callback(s32 type);
 
 static EvtWord villagerF_init[7];
-static EvtWord villagerF_talk[52];
+static EvtWord villagerF_talk[4];
 static EvtWord villagerG_init[7];
-static EvtWord villagerG_talk[52];
+static EvtWord villagerG_talk[4];
 static EvtWord villagerH_init[7];
-static EvtWord villagerH_talk[44];
+static EvtWord villagerH_talk[4];
 static EvtWord villagerI_init[19];
 static EvtWord villagerI_pig_init[19];
-static EvtWord villagerI_talk[57];
+static EvtWord villagerI_talk[4];
 static EvtWord villagerJ_init[19];
 static EvtWord villagerJ_pig_init[19];
-static EvtWord villagerJ_talk[57];
+static EvtWord villagerJ_talk[4];
 static EvtWord shop_man_init[36];
-static EvtWord shop_man_talk[28];
+static EvtWord shop_man_talk[4];
 static EvtWord shop_woman_init[7];
-static EvtWord shop_woman_talk[163];
+static EvtWord shop_woman_talk[140];
 static EvtWord kizayarou_init[38];
 static EvtWord kizayarou_pig_init[14];
 static EvtWord kizayarou_talk[33];
@@ -88,26 +88,26 @@ static EvtWord childABC_talk_01[28];
 static EvtWord childABC_talk_02[28];
 static EvtWord childABC_talk_03[28];
 static EvtWord childABC_talk_04[28];
-static EvtWord aunt_init[22];
-static EvtWord aunt_pig_init[29];
+static EvtWord aunt_init[9];
+static EvtWord aunt_pig_init[9];
 EvtWord iri_20_out_house[407];
 static EvtWord iri_20_aunt_to_house[149];
 
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord aunt_talk[];
 #else
-EvtWord aunt_talk[687];
+EvtWord aunt_talk[679];
 #endif
 
 static EvtWord childA_init[7];
-static EvtWord childA_talk[31];
+static EvtWord childA_talk[27];
 static EvtWord childB_init[7];
-static EvtWord childB_talk[31];
+static EvtWord childB_talk[27];
 static EvtWord childC_init[7];
-static EvtWord childC_talk[31];
-static EvtWord gatekeeper_init[38];
-static EvtWord gatekeeper_pig_init[33];
-static EvtWord gatekeeper_talk[145];
+static EvtWord childC_talk[27];
+static EvtWord gatekeeper_init[9];
+static EvtWord gatekeeper_pig_init[9];
+static EvtWord gatekeeper_talk[95];
 static EvtWord crow_f_init[8];
 static EvtWord crow_g_init[8];
 static EvtWord crow_h_init[8];
@@ -143,9 +143,9 @@ static EvtWord usu01_crowFG_talk_event[347];
 static EvtWord usu01_crowHI_talk_event[246];
 static EvtWord usu01_crowJ_talk_event[222];
 #else
-static EvtWord usu01_crowFG_talk_event[VERSION_PICK(355, 394)];
-static EvtWord usu01_crowHI_talk_event[VERSION_PICK(250, 289)];
-static EvtWord usu01_crowJ_talk_event[VERSION_PICK(226, 265)];
+static EvtWord usu01_crowFG_talk_event[394];
+static EvtWord usu01_crowHI_talk_event[289];
+static EvtWord usu01_crowJ_talk_event[265];
 #endif
 
 static const char* minka_npc[6];
@@ -206,7 +206,7 @@ static EvtWord evt_majin[325];
 static EvtWord evt_majin2[239];
 #else
 static EvtWord evt_majin[330];
-static EvtWord evt_majin2[237];
+static EvtWord evt_majin2[45];
 #endif
 
 static EvtWord tree_onoff[57];
@@ -224,6 +224,252 @@ static EVT_BEGIN(villagerF_init)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(villagerF_talk_evt)
+    SWITCH(GSW(1715))
+        CASE_LESS(2)
+            CALL(evt_msg_print, 0, STRING("stg4_usu_82"), 0, STRING("me"))
+            RETURN
+        CASE_END
+        CASE_LESS(14)
+            CALL(evt_msg_print, 0, STRING("stg4_usu_30"), 0, STRING("me"))
+            CALL(evt_msg_select, 0, STRING("stg4_usu_30_yn"))
+            CALL(evt_msg_print_add, 0, STRING("stg4_usu_30_00"))
+            RETURN
+        CASE_END
+        CASE_LESS(17)
+            CALL(evt_msg_print, 0, STRING("stg4_usu_84"), 0, STRING("me"))
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_LESS_OR_EQUAL(GSW(1708), 18)
+        CALL(evt_msg_print, 0, STRING("stg4_usu_84_1"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg4_usu_84_1_1"), 0, STRING("me"))
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(villagerG_talk_evt)
+    SWITCH(GSW(1715))
+        CASE_LESS(2)
+            CALL(evt_msg_print, 0, STRING("stg4_usu_85"), 0, STRING("me"))
+            RETURN
+        CASE_END
+        CASE_LESS(14)
+            CALL(evt_msg_print, 0, STRING("stg4_usu_86"), 0, STRING("me"))
+            CALL(evt_msg_select, 0, STRING("stg4_usu_86_yn"))
+            CALL(evt_msg_print_add, 0, STRING("stg4_usu_86_00"))
+            RETURN
+        CASE_END
+        CASE_LESS(17)
+            CALL(evt_msg_print, 0, STRING("stg4_usu_87"), 0, STRING("me"))
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_LESS_OR_EQUAL(GSW(1708), 18)
+        CALL(evt_msg_print, 0, STRING("stg4_usu_87_1"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg4_usu_87_1_1"), 0, STRING("me"))
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(villagerH_talk_evt)
+    SWITCH(GSW(1715))
+        CASE_LESS(2)
+            CALL(evt_msg_print, 0, STRING("stg4_usu_88"), 0, STRING("me"))
+            RETURN
+        CASE_END
+        CASE_LESS(14)
+            CALL(evt_msg_print, 0, STRING("stg4_usu_89"), 0, STRING("me"))
+            RETURN
+        CASE_END
+        CASE_LESS(17)
+            CALL(evt_msg_print, 0, STRING("stg4_usu_90"), 0, STRING("me"))
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_LESS_OR_EQUAL(GSW(1708), 18)
+        CALL(evt_msg_print, 0, STRING("stg4_usu_90_1"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg4_usu_90_1_1"), 0, STRING("me"))
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(villagerI_talk_evt)
+    SWITCH(GSW(1715))
+        CASE_LESS(2)
+            CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
+            CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_VOICE_PIG1"), LW(0), LW(1), LW(2), 0)
+            CALL(evt_msg_print, 0, STRING("stg4_usu_91"), 0, STRING("me"))
+            RETURN
+        CASE_END
+        CASE_LESS(14)
+            CALL(evt_msg_print, 0, STRING("stg4_usu_92"), 0, STRING("me"))
+            RETURN
+        CASE_END
+        CASE_LESS(17)
+            CALL(evt_msg_print, 0, STRING("stg4_usu_93"), 0, STRING("me"))
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_LESS_OR_EQUAL(GSW(1708), 18)
+        CALL(evt_msg_print, 0, STRING("stg4_usu_93_1"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg4_usu_93_1_1"), 0, STRING("me"))
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(villagerJ_talk_evt)
+    SWITCH(GSW(1715))
+        CASE_LESS(2)
+            CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
+            CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_VOICE_PIG1"), LW(0), LW(1), LW(2), 0)
+            CALL(evt_msg_print, 0, STRING("stg4_usu_94"), 0, STRING("me"))
+            RETURN
+        CASE_END
+        CASE_LESS(14)
+            CALL(evt_msg_print, 0, STRING("stg4_usu_95"), 0, STRING("me"))
+            RETURN
+        CASE_END
+        CASE_LESS(17)
+            CALL(evt_msg_print, 0, STRING("stg4_usu_96"), 0, STRING("me"))
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_LESS_OR_EQUAL(GSW(1708), 18)
+        CALL(evt_msg_print, 0, STRING("stg4_usu_96_1"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg4_usu_96_1_1"), 0, STRING("me"))
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(shop_man_talk_evt)
+    IF_INT_LESS(GSW(1715), 14)
+        CALL(evt_msg_print, 0, STRING("stg4_usu_61_5"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS_OR_EQUAL(GSW(1708), 18)
+        CALL(evt_msg_print, 0, STRING("stg4_usu_61_6"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg4_usu_61_7"), 0, STRING("me"))
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(shop_woman_talk_evt)
+    IF_INT_LESS(GSWF(6042), 1)
+        CALL(evt_msg_print, 0, STRING("stg4_usu_58"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1704), 2)
+        CALL(evt_msg_print, 0, STRING("stg4_usu_58_01"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg4_usu_59"), 0, STRING("me"))
+    // stg4_usu_59 ends in <o>; without this its "Sniff..." window stays open
+    // over every later textbox until the next room load.
+    CALL(evt_msg_continue)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(aunt_init_evt)
+    IF_INT_EQUAL(GSW(1750), 1)
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1715), 2)
+        IF_INT_EQUAL(GSWF(1927), 1)
+            CALL(evt_npc_set_position, STRING("me"), 0, -2000, 0)
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(aunt_pig_init_evt)
+    IF_INT_EQUAL(GSW(1750), 1)
+        CALL(evt_npc_set_position, STRING("me"), 0, -2000, 0)
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1715), 2)
+        IF_INT_EQUAL(GSWF(1927), 0)
+            CALL(evt_npc_set_position, STRING("me"), 0, -2000, 0)
+        END_IF
+    ELSE
+        CALL(evt_npc_set_position, STRING("me"), 0, -2000, 0)
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(gatekeeper_init_evt)
+    IF_INT_LESS(GSW(1704), 5)
+        SET_VALUE(LW(0), STRING("e_bero"))
+        CALL_CHILD(&bero_case_switch_off)
+        CALL(evt_npc_set_position, STRING("\x96\xE5\x94\xD4"), 400, 0, -55)
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1715), 2)
+        CALL(evt_npc_set_position, STRING("\x96\xE5\x94\xD4"), 0, -2000, 0)
+        RETURN
+    END_IF
+    CALL(evt_npc_set_position, STRING("\x96\xE5\x94\xD4"), 400, 0, -55)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(gatekeeper_pig_init_evt)
+    IF_INT_LESS(GSW(1704), 5)
+        CALL(evt_npc_set_position, STRING("\x83\x75\x83\x5E\x96\xE5\x94\xD4"), 0, -2000, 0)
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1715), 2)
+        CALL(evt_npc_set_position, STRING("\x83\x75\x83\x5E\x96\xE5\x94\xD4"), 400, 0, -55)
+        RETURN
+    END_IF
+    CALL(evt_npc_set_position, STRING("\x83\x75\x83\x5E\x96\xE5\x94\xD4"), 0, -2000, 0)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(gatekeeper_talk_evt)
+    SWITCH(GSW(1715))
+        CASE_LESS(2)
+            IF_INT_GREATER_OR_EQUAL(GSW(1704), 5)
+                CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
+                CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_VOICE_PIG1"), LW(0), LW(1), LW(2), 0)
+                CALL(evt_msg_print, 0, STRING("stg4_usu_48"), 0, STRING("me"))
+                RETURN
+            END_IF
+        CASE_END
+        CASE_LESS(14)
+            CALL(evt_msg_print, 0, STRING("stg4_usu_49"), 0, STRING("me"))
+            RETURN
+        CASE_END
+        CASE_LESS(17)
+            CALL(evt_msg_print, 0, STRING("stg4_usu_49_1"), 0, STRING("me"))
+            RETURN
+        CASE_END
+    END_SWITCH
+    IF_INT_LESS(GSW(1708), 18)
+        CALL(evt_msg_print, 0, STRING("stg4_usu_49_2"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg4_usu_49_2_1"), 0, STRING("me"))
+    RETURN
+EVT_END()
+
 /**
  * Talk script of villager F, the novelist: text by story progress.
  * Before the Doopliss fight he wonders whether pigs can read;
@@ -232,20 +478,7 @@ EVT_END()
  * and its film adaptation (after).
  */
 static EVT_BEGIN(villagerF_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_82"), 0, STRING("me"))
-        CASE_LESS(STG4_16_LEAVING_TWILIGHT_TOWN)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_30"), 0, STRING("me"))
-            CALL(evt_msg_select, 0, STRING("stg4_usu_30_yn"))
-            CALL(evt_msg_print_add, 0, STRING("stg4_usu_30_00"))
-        CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_84"), 0, STRING("me"))
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_84_1"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg4_usu_84_1_1"), 0, STRING("me"))
-    END_SWITCH
+    CALL_CHILD(villagerF_talk_evt)
     RETURN
 EVT_END()
 
@@ -260,20 +493,7 @@ EVT_END()
  * later).
  */
 static EVT_BEGIN(villagerG_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_85"), 0, STRING("me"))
-        CASE_LESS(STG4_16_LEAVING_TWILIGHT_TOWN)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_86"), 0, STRING("me"))
-            CALL(evt_msg_select, 0, STRING("stg4_usu_86_yn"))
-            CALL(evt_msg_print_add, 0, STRING("stg4_usu_86_00"))
-        CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_87"), 0, STRING("me"))
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_87_1"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg4_usu_87_1_1"), 0, STRING("me"))
-    END_SWITCH
+    CALL_CHILD(villagerG_talk_evt)
     RETURN
 EVT_END()
 
@@ -288,18 +508,7 @@ EVT_END()
  * later).
  */
 static EVT_BEGIN(villagerH_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_88"), 0, STRING("me"))
-        CASE_LESS(STG4_16_LEAVING_TWILIGHT_TOWN)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_89"), 0, STRING("me"))
-        CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_90"), 0, STRING("me"))
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_90_1"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg4_usu_90_1_1"), 0, STRING("me"))
-    END_SWITCH
+    CALL_CHILD(villagerH_talk_evt)
     RETURN
 EVT_END()
 
@@ -309,8 +518,8 @@ EVT_END()
  */
 static EVT_BEGIN(villagerI_init)
     CALL(evt_npc_flag_onoff, 1, STRING("村人Ｉ"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
+    SWITCH(GSW(1715))
+    CASE_LESS(2)
             CALL(evt_npc_set_position, STRING("村人Ｉ"), 0, -2000, 0)
         CASE_DEFAULT
     END_SWITCH
@@ -320,8 +529,8 @@ EVT_END()
 /** Init script of the pig form of villager I: shown until STG4_10, then moved below the map. */
 static EVT_BEGIN(villagerI_pig_init)
     CALL(evt_npc_flag_onoff, 1, STRING("ブタ村人Ｉ"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
+    SWITCH(GSW(1715))
+    CASE_LESS(2)
         CASE_DEFAULT
             CALL(evt_npc_set_position, STRING("ブタ村人Ｉ"), 0, -2000, 0)
     END_SWITCH
@@ -330,20 +539,7 @@ EVT_END()
 
 /** Talk script of villager I: an oink plus pig text before the Doopliss fight, then human text by story progress. */
 static EVT_BEGIN(villagerI_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
-            CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
-            CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_VOICE_PIG1"), LW(0), LW(1), LW(2), 0)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_91"), 0, STRING("me"))
-        CASE_LESS(STG4_16_LEAVING_TWILIGHT_TOWN)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_92"), 0, STRING("me"))
-        CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_93"), 0, STRING("me"))
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_93_1"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg4_usu_93_1_1"), 0, STRING("me"))
-    END_SWITCH
+    CALL_CHILD(villagerI_talk_evt)
     RETURN
 EVT_END()
 
@@ -353,8 +549,8 @@ EVT_END()
  */
 static EVT_BEGIN(villagerJ_init)
     CALL(evt_npc_flag_onoff, 1, STRING("村人Ｊ"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
+    SWITCH(GSW(1715))
+    CASE_LESS(2)
             CALL(evt_npc_set_position, STRING("村人Ｊ"), 0, -2000, 0)
         CASE_DEFAULT
     END_SWITCH
@@ -364,8 +560,8 @@ EVT_END()
 /** Init script of the pig form of villager J: shown until STG4_10, then moved below the map. */
 static EVT_BEGIN(villagerJ_pig_init)
     CALL(evt_npc_flag_onoff, 1, STRING("ブタ村人Ｊ"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
+    SWITCH(GSW(1715))
+    CASE_LESS(2)
         CASE_DEFAULT
             CALL(evt_npc_set_position, STRING("ブタ村人Ｊ"), 0, -2000, 0)
     END_SWITCH
@@ -374,20 +570,7 @@ EVT_END()
 
 /** Talk script of villager J: an oink plus pig text before the Doopliss fight, then human text by story progress. */
 static EVT_BEGIN(villagerJ_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
-            CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
-            CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_VOICE_PIG1"), LW(0), LW(1), LW(2), 0)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_94"), 0, STRING("me"))
-        CASE_LESS(STG4_16_LEAVING_TWILIGHT_TOWN)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_95"), 0, STRING("me"))
-        CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_96"), 0, STRING("me"))
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_96_1"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg4_usu_96_1_1"), 0, STRING("me"))
-    END_SWITCH
+    CALL_CHILD(villagerJ_talk_evt)
     RETURN
 EVT_END()
 
@@ -399,9 +582,9 @@ EVT_END()
  */
 static EVT_BEGIN(shop_man_init)
     CALL(evt_npc_flag_onoff, 1, STRING("店の主人"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
-        CASE_LESS(STG4_16_LEAVING_TWILIGHT_TOWN)
+    SWITCH(GSW(1715))
+    CASE_LESS(2)
+    CASE_LESS(14)
             CALL(evt_npc_set_position, STRING("店の主人"), -125, 0, -475)
             CALL(evt_npc_set_ry, STRING("店の主人"), 90)
             CALL(evt_npc_flag_onoff, 1, STRING("店の主人"), NPC_FLAG_RESUME_AFTER_TALK)
@@ -416,14 +599,7 @@ EVT_END()
  * then stg4_usu_61_6 through the story's end and stg4_usu_61_7 afterwards.
  */
 static EVT_BEGIN(shop_man_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_16_LEAVING_TWILIGHT_TOWN)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_61_5"), 0, STRING("店の主人"))
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_61_6"), 0, STRING("店の主人"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg4_usu_61_7"), 0, STRING("店の主人"))
-    END_SWITCH
+    CALL_CHILD(shop_man_talk_evt)
     RETURN
 EVT_END()
 
@@ -462,60 +638,54 @@ static USER_FUNC(sleep_voice) {
  * STG4_04_STORAGE_ROOM_UNLOCKED), 58_01 (before STG4_10_DOOPLISS_BATTLE), then 59.
  */
 static EVT_BEGIN(shop_woman_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_03_SHOP_KEY)
-            IF_INT_EQUAL(GSWF_USU_01_SHOP_WIFE_FIRST_TALK_DONE, 0)
-                CALL(evt_msg_print, 0, STRING("stg4_usu_52"), 0, STRING("me"))
-                WAIT_MS(200)
-                CALL(evt_mario_set_pose, STRING("M_I_2"))
-                WAIT_MS(1000)
-                CALL(evt_msg_print, 0, STRING("stg4_usu_53"), 0, STRING("me"))
-                CALL(evt_mario_set_pose, STRING("M_I_N"))
-                WAIT_MS(1000)
-                CALL(evt_mario_set_pose, STRING("M_S_1"))
-                BEGIN_INLINE_EVENT_GET_ID(LW(10))
-                    CALL(sleep_voice)
-                END_INLINE_EVENT
-                SET_VALUE(GF(0), 0)
-                CALL(evt_msg_print, 0, STRING("stg4_usu_54"), 0, STRING("me"))
-                BEGIN_INLINE_EVENT
-                    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-                    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_YAWN1"), LW(0), LW(1), LW(2), 0)
-                    CALL(evt_mario_set_pose, STRING("M_I_5"))
-                    WAIT_MS(1000)
-                    CALL(evt_mario_set_pose, STRING("M_N_5A"))
-                    WAIT_MS(1000)
-                    SET_VALUE(GF(0), 1)
-                END_INLINE_EVENT
-                CALL(evt_msg_continue)
-                LOOP(0)
-                    WAIT_FRAMES(1)
-                    IF_INT_EQUAL(GF(0), 1)
-                        BREAK_LOOP
-                    END_IF
-                END_LOOP
-                DELETE_EVENT(LW(10))
-                CALL(evt_snd_sfxoff, GW(10))
-                WAIT_MS(200)
-                CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-                CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_AWAKE1"), LW(0), LW(1), LW(2), 0)
-                CALL(evt_mario_set_pose, STRING("M_N_5B"))
-                WAIT_MS(600)
-                CALL(evt_mario_set_pose, STRING("M_N_2"))
-                WAIT_MS(600)
-                CALL(evt_msg_print, 0, STRING("stg4_usu_55"), 0, STRING("me"))
-                SET_VALUE(GSWF_USU_01_SHOP_WIFE_FIRST_TALK_DONE, 1)
-            ELSE
-                CALL(evt_msg_print, 0, STRING("stg4_usu_56"), 0, STRING("me"))
-            END_IF
-        CASE_LESS(STG4_04_STORAGE_ROOM_UNLOCKED)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_58"), 0, STRING("me"))
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_58_01"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg4_usu_59"), 0, STRING("me"))
-            CALL(evt_msg_continue)
-    END_SWITCH
+    IF_INT_EQUAL(GSWF(1925), 0)
+    IF_INT_EQUAL(GSWF_USU_01_SHOP_WIFE_FIRST_TALK_DONE, 0)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_52"), 0, STRING("me"))
+    WAIT_MS(200)
+    CALL(evt_mario_set_pose, STRING("M_I_2"))
+    WAIT_MS(1000)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_53"), 0, STRING("me"))
+    CALL(evt_mario_set_pose, STRING("M_I_N"))
+    WAIT_MS(1000)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    BEGIN_INLINE_EVENT_GET_ID(LW(10))
+    CALL(sleep_voice)
+    END_INLINE_EVENT
+    SET_VALUE(GF(0), 0)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_54"), 0, STRING("me"))
+    BEGIN_INLINE_EVENT
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_YAWN1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_mario_set_pose, STRING("M_I_5"))
+    WAIT_MS(1000)
+    CALL(evt_mario_set_pose, STRING("M_N_5A"))
+    WAIT_MS(1000)
+    SET_VALUE(GF(0), 1)
+    END_INLINE_EVENT
+    CALL(evt_msg_continue)
+    LOOP(0)
+    WAIT_FRAMES(1)
+    IF_INT_EQUAL(GF(0), 1)
+    BREAK_LOOP
+    END_IF
+    END_LOOP
+    DELETE_EVENT(LW(10))
+    CALL(evt_snd_sfxoff, GW(10))
+    WAIT_MS(200)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_AWAKE1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_mario_set_pose, STRING("M_N_5B"))
+    WAIT_MS(600)
+    CALL(evt_mario_set_pose, STRING("M_N_2"))
+    WAIT_MS(600)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_55"), 0, STRING("me"))
+    SET_VALUE(GSWF_USU_01_SHOP_WIFE_FIRST_TALK_DONE, 1)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg4_usu_56"), 0, STRING("me"))
+    END_IF
+    RETURN
+    END_IF
+    CALL_CHILD(shop_woman_talk_evt)
     RETURN
 EVT_END()
 
@@ -526,10 +696,10 @@ EVT_END()
  */
 static EVT_BEGIN(kizayarou_init)
     CALL(evt_npc_flag_onoff, 1, STRING("キザ野郎"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
-            CALL(evt_npc_set_position, STRING("キザ野郎"), 0, -2000, 0)
-        CASE_LESS(STG4_16_LEAVING_TWILIGHT_TOWN)
+    SWITCH(GSW(1715))
+    CASE_LESS(2)
+    CALL(evt_npc_set_position, STRING("キザ野郎"), 0, -2000, 0)
+    CASE_LESS(14)
             CALL(evt_npc_set_position, STRING("キザ野郎"), -100, 0, -450)
             CALL(evt_npc_flag_onoff, 1, STRING("キザ野郎"), NPC_FLAG_RESUME_AFTER_TALK)
         CASE_DEFAULT
@@ -543,8 +713,8 @@ EVT_END()
  * shown until STG4_10, then moved below the map.
  */
 static EVT_BEGIN(kizayarou_pig_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
+    SWITCH(GSW(1715))
+    CASE_LESS(2)
         CASE_DEFAULT
             CALL(evt_npc_set_position, STRING("ブタキザ野郎"), 0, -2000, 0)
     END_SWITCH
@@ -558,8 +728,8 @@ EVT_END()
  * and does not know why he is in the shop (stg4_usu_61).
  */
 static EVT_BEGIN(kizayarou_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
+    SWITCH(GSW(1715))
+    CASE_LESS(2)
             CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
             CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_VOICE_PIG1"), LW(0), LW(1), LW(2), 0)
             CALL(evt_msg_print, 0, STRING("stg4_usu_61_00"), 0, STRING("me"))
@@ -644,12 +814,7 @@ EVT_END()
  */
 static EVT_BEGIN(aunt_init)
     CALL(evt_npc_flag_onoff, 1, STRING("おばさん"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
-            IF_INT_EQUAL(GSWF_USU_01_AUNT_TURNED_INTO_PIG, 1)
-                CALL(evt_npc_set_position, STRING("おばさん"), 0, -2000, 0)
-            END_IF
-    END_SWITCH
+    CALL_CHILD(aunt_init_evt)
     RETURN
 EVT_END()
 
@@ -659,14 +824,7 @@ EVT_END()
  */
 static EVT_BEGIN(aunt_pig_init)
     CALL(evt_npc_flag_onoff, 1, STRING("ブタおばさん"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
-            IF_INT_EQUAL(GSWF_USU_01_AUNT_TURNED_INTO_PIG, 0)
-                CALL(evt_npc_set_position, STRING("ブタおばさん"), 0, -2000, 0)
-            END_IF
-        CASE_DEFAULT
-            CALL(evt_npc_set_position, STRING("ブタおばさん"), 0, -2000, 0)
-    END_SWITCH
+    CALL_CHILD(aunt_pig_init_evt)
     RETURN
 EVT_END()
 
@@ -948,6 +1106,209 @@ static USER_FUNC(check_tabemono) {
  * as a pig she oinks. Later talks give story text.
  */
 EVT_BEGIN(aunt_talk)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_EQUAL(GSW(1750), 1)
+    IF_INT_EQUAL(GSW(1780), 0)
+    CALL(evt_msg_print, 0, STRING("irai_20_001"), 0, STRING("me"))
+    CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_NO_HIT)
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_move_position, STRING("me"), -390, -130, 0, 60, 0)
+    END_INLINE_EVENT
+    CALL(evt_mario_mov_pos2, -390, -100, 60)
+    WAIT_MS(500)
+    CALL(evt_npc_flag_onoff, 0, STRING("me"), NPC_FLAG_NO_HIT)
+    SET_VALUE(LW(0), PTR(&door_1))
+    SET_VALUE(LW(14), 0)
+    SET_VALUE(LW(15), 0)
+    CALL_CHILD(iri_20_out_house)
+    CALL(evt_snd_bgmoff_f, PSND_PAUSE, 2000)
+    WAIT_MS(1000)
+    BEGIN_INLINE_EVENT
+    WAIT_MS(2000)
+    CALL(evt_snd_bgmoff, PSND_PAUSE)
+    CALL(evt_snd_bgmon, PSND_SLOT(1), STRING("BGM_EVT_ORGEL1"))
+    END_INLINE_EVENT
+    CALL(evt_msg_print, 0, STRING("irai_20_002"), 0, STRING("me"))
+    CALL(evt_mario_set_pose, STRING("M_N_1"))
+    WAIT_MS(500)
+    CALL(evt_msg_print, 0, STRING("irai_20_003"), 0, STRING("me"))
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    CALL(evt_snd_bgmoff_f, PSND_FADEOUT | PSND_SLOT(1), 3000)
+    CALL_CHILD(iri_20_aunt_to_house)
+    CALL(evt_snd_bgmoff_f, PSND_FADEOUT | PSND_SLOT(1), 2000)
+    CALL(evt_snd_bgmon_f, PSND_CONTINUE | PSND_FADEIN, 0, 2000)
+    CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_UNSILENT, 0)
+    CALL(evt_snd_envon, PSND_CONTINUE | PSND_UNSILENT, 0)
+    CALL(evt_snd_env_lpf, 0, 0)
+    SET_VALUE(GSW(1780), 1)
+    ELSE
+    IF_INT_EQUAL(GSW(1780), 1)
+    CALL(evt_msg_print, 0, STRING("irai_20_004"), 0, STRING("me"))
+    ELSE
+    CALL(evt_npc_flag_onoff, 1, STRING("おばさん"), NPC_FLAG_NO_HIT)
+    CALL(evt_npc_flag_onoff, 1, STRING("子供Ｂ"), NPC_FLAG_NO_HIT)
+    SET_VALUE(GF(0), 1)
+    BEGIN_INLINE_EVENT
+    CALL(evt_party_move_pos2, 0, -443, -140, 60)
+    CALL(evt_party_set_dir_npc, 0, STRING("おばさん"))
+    WAIT_MS(300)
+    SET_VALUE(GF(0), 0)
+    END_INLINE_EVENT
+    CALL(evt_mario_mov_pos2, -415, -150, 60)
+    CALL(evt_mario_set_dir_npc, STRING("おばさん"))
+    WAIT_MS(400)
+    CALL(evt_set_dir_to_target, STRING("me"), STRING("mario"))
+    WAIT_FRAMES(1)
+    CALL(evt_npc_wait_pera, STRING("me"))
+    WAIT_WHILE(GF(0))
+    CALL(evt_npc_flag_onoff, 0, STRING("おばさん"), NPC_FLAG_NO_HIT)
+    CALL(evt_npc_flag_onoff, 0, STRING("子供Ｂ"), NPC_FLAG_NO_HIT)
+    CALL(evt_msg_print, 0, STRING("irai_20_005"), 0, STRING("me"))
+    CALL(evt_msg_select, 0, STRING("irai_20_006"))
+    IF_INT_EQUAL(LW(0), 0)
+    CALL(evt_msg_print_add, 0, STRING("irai_20_007"))
+    ELSE
+    CALL(evt_msg_continue)
+    CALL(evt_mario_set_pose, STRING("M_I_2"))
+    WAIT_MS(1200)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    CALL(evt_msg_print, 0, STRING("irai_20_008"), 0, STRING("me"))
+    END_IF
+    BEGIN_INLINE_EVENT
+    CALL(evt_msg_print, 0, STRING("irai_20_009"), 0, STRING("子供Ａ"))
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(500)
+    CALL(evt_msg_print, 0, STRING("irai_20_010"), 0, STRING("子供Ｂ"))
+    END_INLINE_EVENT
+    WAIT_MS(1000)
+    CALL(evt_msg_print, 0, STRING("irai_20_011"), 0, STRING("子供Ｃ"))
+    CALL(evt_msg_print, 0, STRING("irai_20_012"), 0, STRING("me"))
+    CALL(evt_pouch_get_haveitemcnt, LW(0))
+    CALL(evt_pouch_check_item, ITEM_STRANGE_SACK, LW(1))
+    IF_INT_EQUAL(LW(1), 0)
+    SET_VALUE(LW(1), HELD_ITEM_COUNT_BASE)
+    ELSE
+    SET_VALUE(LW(1), MAX_HELD_ITEMS)
+    END_IF
+    IF_INT_LESS(LW(0), LW(1))
+    CALL(evt_msg_continue)
+    CALL(evt_item_entry, STRING("sd"), ITEM_METEOR_MEAL, 0, -1000, 0, ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_item_get_item, STRING("sd"))
+    CALL(evt_item_get_item_end_wait, STRING("sd"))
+    SET_VALUE(GSWF_USU_01_METEOR_MEAL, 1)
+    ELSE
+    CALL(evt_msg_print_add, 0, STRING("irai_20_012_1"))
+    CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
+    CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
+    CALL(evt_npc_move_position, STRING("me"), -363, -152, 0, 40, 0)
+    WAIT_MS(300)
+    CALL(evt_item_entry, STRING("iri_20"), ITEM_METEOR_MEAL, -345, 20, -132, ITEM_TYPE_STILL, GSWF_USU_01_METEOR_MEAL, 0)
+    WAIT_MS(300)
+    CALL(evt_npc_move_position, STRING("me"), LW(0), LW(2), 0, 40, 0)
+    CALL(evt_set_dir_to_target, STRING("me"), STRING("mario"))
+    END_IF
+    CALL(evt_msg_print, 0, STRING("irai_20_014"), 0, STRING("me"))
+    CALL(evt_sub_save_playtime, GSW_USU_TROUBLE_20_DONE_TIME)
+    SET_VALUE(GSW_TROUBLE_ACCEPTED, TROUBLE_NONE)
+    SET_VALUE(GSW(1750), 2)
+    CALL(evt_msg_print, 0, STRING("sys_request_finish"), 0, 0)
+    BEGIN_INLINE_EVENT
+    CALL(evt_msg_print, 0, STRING("irai_20_015"), 0, STRING("子供Ａ"))
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(500)
+    CALL(evt_msg_print, 0, STRING("irai_20_016"), 0, STRING("子供Ｂ"))
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(1000)
+    CALL(evt_msg_print, 0, STRING("irai_20_017"), 0, STRING("子供Ｃ"))
+    END_INLINE_EVENT
+    END_IF
+    END_IF
+    RETURN
+    END_IF
+    SWITCH(GSW(1715))
+    CASE_LESS(2)
+    IF_INT_EQUAL(GSWF_USU_01_AUNT_TURNED_INTO_PIG, 0)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_62"), 0, STRING("me"))
+    CALL_CHILD(childABC_talk_01)
+    WAIT_MS(1400)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_66"), 0, STRING("me"))
+    CALL(evt_msg_select, 0, STRING("stg4_usu_66_yn"))
+    CALL(evt_msg_continue)
+    WAIT_FRAMES(1)
+    CALL(evt_pouch_get_haveitemcnt, LW(1))
+    IF_INT_EQUAL(LW(1), 0)
+    SET_VALUE(LW(0), 1)
+    END_IF
+    IF_INT_EQUAL(LW(0), 0)
+    CALL(get_item_list, LW(0))
+    LOOP(0)
+    CALL(evt_win_item_select, 0, LW(0), LW(1), 0)
+    IF_INT_NOT_EQUAL(LW(1), -1)
+    CALL(check_tabemono, LW(1), LW(2))
+    IF_INT_EQUAL(LW(2), 1)
+    CALL(evt_pouch_remove_item, LW(1), LW(2))
+    BREAK_LOOP
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg4_usu_67"), 0, 0)
+    END_IF
+    ELSE
+    BREAK_LOOP
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    CALL(delete_item_list, LW(0))
+    IF_INT_NOT_EQUAL(LW(1), -1)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_68"), 0, STRING("me"))
+    CALL(evt_item_entry, STRING("orei"), ITEM_SHOOTING_STAR, 0, 0, 0, ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_item_get_item, STRING("orei"))
+    CALL(evt_item_get_item_end_wait, STRING("orei"))
+    CALL(evt_msg_print, 0, STRING("stg4_usu_69"), 0, STRING("me"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg4_usu_70"), 0, STRING("me"))
+    END_IF
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg4_usu_70"), 0, STRING("me"))
+    END_IF
+    WAIT_MS(500)
+    CALL(evt_snd_sfxon, STRING("SFX_STG4_TEMPLE_BELL1"), 0)
+    WAIT_MS(2000)
+    CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_CHANGE_PIG1"), LW(0), LW(1), LW(2), 0)
+    BEGIN_INLINE_EVENT
+    ADD(LW(2), 20)
+    CALL(evt_eff, 0, STRING("kemuri_test"), 7, LW(0), LW(1), LW(2), FLOAT(1.5f), 0, 0, 0, 0, 0, 0, 0)
+    END_INLINE_EVENT
+    WAIT_MS(300)
+    CALL(evt_npc_set_position, STRING("ブタおばさん"), LW(0), LW(1), LW(2))
+    CALL(evt_npc_set_position, STRING("me"), 0, -2000, 0)
+    CALL(evt_npc_get_reglid, STRING("ブタおばさん"), LW(0))
+    DELETE_EVENT(LW(0))
+    CALL(evt_npc_restart_regular_event, STRING("ブタおばさん"))
+    BEGIN_INLINE_EVENT
+    CALL(evt_msg_print, 0, STRING("stg4_usu_71"), 0, STRING("子供Ａ"))
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(400)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_72"), 0, STRING("子供Ｂ"))
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    WAIT_MS(600)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_73"), 0, STRING("子供Ｃ"))
+    END_INLINE_EVENT
+    SET_VALUE(GSWF_USU_01_AUNT_TURNED_INTO_PIG, 1)
+    ELSE
+    CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_VOICE_PIG1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_73_01"), 0, STRING("me"))
+    END_IF
+    CASE_LESS(14)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_77"), 0, STRING("me"))
+    CASE_LESS(17)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_78"), 0, STRING("me"))
+#else
     IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_TELL_THAT_PERSON)
         IF_INT_EQUAL(GSWF_TROUBLE_WORK(0), 0)
             // Trouble 20 (Podley's old flame): the aunt asks Mario to step outside because she can't talk in
@@ -1205,6 +1566,7 @@ EVT_BEGIN(aunt_talk)
             CALL(evt_msg_print, 0, STRING("stg4_usu_78"), 0, STRING("me"))
         CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
             CALL(evt_msg_print, 0, STRING("stg4_usu_81_1"), 0, STRING("me"))
+#endif
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg4_usu_81_4_1"), 0, STRING("me"))
     END_SWITCH
@@ -1219,17 +1581,15 @@ EVT_END()
 
 /** Talk script of child A: a line about the mother turning into a pig, the three-children chat, or later story text. */
 static EVT_BEGIN(childA_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
-            IF_INT_EQUAL(GSWF_USU_01_AUNT_TURNED_INTO_PIG, 1)
-                CALL(evt_msg_print, 0, STRING("stg4_usu_74"), 0, STRING("me"))
-            ELSE
-                CALL_CHILD(childABC_talk_01)
-            END_IF
-        CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
-            CALL_CHILD(childABC_talk_02)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL_CHILD(childABC_talk_03)
+    SWITCH(GSW(1715))
+    CASE_LESS(2)
+    IF_INT_EQUAL(GSWF_USU_01_AUNT_TURNED_INTO_PIG, 1)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_74"), 0, STRING("me"))
+    ELSE
+    CALL_CHILD(childABC_talk_01)
+    END_IF
+    CASE_LESS(17)
+    CALL_CHILD(childABC_talk_02)
         CASE_DEFAULT
             CALL_CHILD(childABC_talk_04)
     END_SWITCH
@@ -1244,17 +1604,15 @@ EVT_END()
 
 /** Talk script of child B: a line about the mother turning into a pig, the three-children chat, or later story text. */
 static EVT_BEGIN(childB_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
-            IF_INT_EQUAL(GSWF_USU_01_AUNT_TURNED_INTO_PIG, 1)
-                CALL(evt_msg_print, 0, STRING("stg4_usu_75"), 0, STRING("me"))
-            ELSE
-                CALL_CHILD(childABC_talk_01)
-            END_IF
-        CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
-            CALL_CHILD(childABC_talk_02)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL_CHILD(childABC_talk_03)
+    SWITCH(GSW(1715))
+    CASE_LESS(2)
+    IF_INT_EQUAL(GSWF_USU_01_AUNT_TURNED_INTO_PIG, 1)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_75"), 0, STRING("me"))
+    ELSE
+    CALL_CHILD(childABC_talk_01)
+    END_IF
+    CASE_LESS(17)
+    CALL_CHILD(childABC_talk_02)
         CASE_DEFAULT
             CALL_CHILD(childABC_talk_04)
     END_SWITCH
@@ -1269,17 +1627,15 @@ EVT_END()
 
 /** Talk script of child C: a line about the mother turning into a pig, the three-children chat, or later story text. */
 static EVT_BEGIN(childC_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
-            IF_INT_EQUAL(GSWF_USU_01_AUNT_TURNED_INTO_PIG, 1)
-                CALL(evt_msg_print, 0, STRING("stg4_usu_76"), 0, STRING("me"))
-            ELSE
-                CALL_CHILD(childABC_talk_01)
-            END_IF
-        CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
-            CALL_CHILD(childABC_talk_02)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL_CHILD(childABC_talk_03)
+    SWITCH(GSW(1715))
+    CASE_LESS(2)
+    IF_INT_EQUAL(GSWF_USU_01_AUNT_TURNED_INTO_PIG, 1)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_76"), 0, STRING("me"))
+    ELSE
+    CALL_CHILD(childABC_talk_01)
+    END_IF
+    CASE_LESS(17)
+    CALL_CHILD(childABC_talk_02)
         CASE_DEFAULT
             CALL_CHILD(childABC_talk_04)
     END_SWITCH
@@ -1292,16 +1648,7 @@ EVT_END()
  */
 static EVT_BEGIN(gatekeeper_init)
     CALL(evt_npc_flag_onoff, 1, STRING("門番"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_02_DINGE)
-            SET_VALUE(LW(0), STRING("e_bero"))
-            CALL_CHILD(bero_case_switch_off)
-            CALL(evt_npc_set_position, STRING("門番"), 400, 0, -55)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
-            CALL(evt_npc_set_position, STRING("門番"), 0, -2000, 0)
-        CASE_DEFAULT
-            CALL(evt_npc_set_position, STRING("門番"), 400, 0, -55)
-    END_SWITCH
+    CALL_CHILD(gatekeeper_init_evt)
     RETURN
 EVT_END()
 
@@ -1311,14 +1658,7 @@ EVT_END()
  */
 static EVT_BEGIN(gatekeeper_pig_init)
     CALL(evt_npc_flag_onoff, 1, STRING("ブタ門番"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_02_DINGE)
-            CALL(evt_npc_set_position, STRING("ブタ門番"), 0, -2000, 0)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
-            CALL(evt_npc_set_position, STRING("ブタ門番"), 400, 0, -55)
-        CASE_DEFAULT
-            CALL(evt_npc_set_position, STRING("ブタ門番"), 0, -2000, 0)
-    END_SWITCH
+    CALL_CHILD(gatekeeper_pig_init_evt)
     RETURN
 EVT_END()
 
@@ -1332,43 +1672,32 @@ EVT_END()
  * oinks as a pig (until the Doopliss fight) and then gives story text.
  */
 static EVT_BEGIN(gatekeeper_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_01_00_GATEKEEPER_CONVERSATION)
-            CALL(evt_mario_mov_pos2, 350, -50, 120)
-            WAIT_FRAMES(1)
-            CALL(evt_mario_set_dir, 90, 300, 0)
-            CALL(evt_party_move_behind_mario, 0)
-            CALL(evt_cam3d_evt_set, 372, 124, 321, 372, 57, -61, 500, EASING_SINE_IN_OUT)
-            WAIT_MS(500)
-            CALL(evt_npc_set_ry, STRING("me"), 270)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_44"), 0, STRING("me"))
-            CALL(evt_cam3d_evt_set, 342, 124, 321, 342, 57, -61, 500, EASING_SINE_IN_OUT)
-            WAIT_MS(500)
-            CALL(evt_party_stop, 0)
-            WAIT_MS(200)
-            CALL(evt_msg_print_party, STRING("stg4_usu_45"))
-            CALL(evt_party_run, 0)
-            CALL(evt_cam3d_evt_off, 1000, EASING_SINE_IN_OUT)
-            SPAWN_EVENT(village_chief_change_pig_event)
-            SET_VALUE(GSW_STORY_PROGRESS, STG4_01_00_GATEKEEPER_CONVERSATION)
-            RETURN
-        CASE_LESS(STG4_01_THE_MAYORS_A_PIG)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_45_01"), 0, STRING("me"))
-        CASE_LESS(STG4_02_DINGE)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_46"), 0, STRING("me"))
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
-            CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
-            CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_VOICE_PIG1"), LW(0), LW(1), LW(2), 0)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_48"), 0, STRING("me"))
-        CASE_LESS(STG4_16_LEAVING_TWILIGHT_TOWN)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_49"), 0, STRING("me"))
-        CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_49_1"), 0, STRING("me"))
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_49_2"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg4_usu_49_2_1"), 0, STRING("me"))
+    SWITCH(GSW(1704))
+    CASE_LESS(3)
+    CALL(evt_mario_mov_pos2, 350, -50, 120)
+    WAIT_FRAMES(1)
+    CALL(evt_mario_set_dir, 90, 300, 0)
+    CALL(evt_party_move_behind_mario, 0)
+    CALL(evt_cam3d_evt_set, 372, 124, 321, 372, 57, -61, 500, EASING_SINE_IN_OUT)
+    WAIT_MS(500)
+    CALL(evt_npc_set_ry, STRING("me"), 270)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_44"), 0, STRING("me"))
+    CALL(evt_cam3d_evt_set, 342, 124, 321, 342, 57, -61, 500, EASING_SINE_IN_OUT)
+    WAIT_MS(500)
+    CALL(evt_party_stop, 0)
+    WAIT_MS(200)
+    CALL(evt_msg_print_party, STRING("stg4_usu_45"))
+    CALL(evt_party_run, 0)
+    CALL(evt_cam3d_evt_off, 1000, EASING_SINE_IN_OUT)
+    SPAWN_EVENT(village_chief_change_pig_event)
+    SET_VALUE(GSW(1704), 3)
+    RETURN
+    CASE_LESS(4)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_45_01"), 0, STRING("me"))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_46"), 0, STRING("me"))
     END_SWITCH
+    CALL_CHILD(gatekeeper_talk_evt)
     RETURN
 EVT_END()
 
@@ -1408,18 +1737,18 @@ EVT_END()
  * until the Peach report (STG4_15_05).
  */
 static EVT_BEGIN(musume_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
-            CALL(evt_npc_get_position, STRING("ブタ３人娘Ａ"), LW(0), LW(1), LW(2))
-            CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_VOICE_PIG1"), LW(0), LW(1), LW(2), 0)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_148_1_01"), 0, STRING("ブタ３人娘Ａ"))
-            CALL(evt_npc_get_position, STRING("ブタ３人娘Ｂ"), LW(0), LW(1), LW(2))
-            CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_VOICE_PIG1"), LW(0), LW(1), LW(2), 0)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_148_1_02"), 0, STRING("ブタ３人娘Ｂ"))
-            CALL(evt_npc_get_position, STRING("ブタ３人娘Ｃ"), LW(0), LW(1), LW(2))
-            CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_VOICE_PIG1"), LW(0), LW(1), LW(2), 0)
-            CALL(evt_msg_print, 0, STRING("stg4_usu_148_1_03"), 0, STRING("ブタ３人娘Ｃ"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
+    SWITCH(GSW(1715))
+    CASE_LESS(2)
+    CALL(evt_npc_get_position, STRING("ブタ３人娘Ａ"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_VOICE_PIG1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_148_1_01"), 0, STRING("ブタ３人娘Ａ"))
+    CALL(evt_npc_get_position, STRING("ブタ３人娘Ｂ"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_VOICE_PIG1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_148_1_02"), 0, STRING("ブタ３人娘Ｂ"))
+    CALL(evt_npc_get_position, STRING("ブタ３人娘Ｃ"), LW(0), LW(1), LW(2))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_VOICE_PIG1"), LW(0), LW(1), LW(2), 0)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_148_1_03"), 0, STRING("ブタ３人娘Ｃ"))
+    CASE_LESS(10)
             CALL(evt_msg_print, 0, STRING("stg4_usu_148_1_04"), 0, STRING("３人娘Ａ"))
             CALL(evt_msg_print, 0, STRING("stg4_usu_148_1_05"), 0, STRING("３人娘Ｂ"))
             CALL(evt_msg_print, 0, STRING("stg4_usu_148_1_06"), 0, STRING("３人娘Ｃ"))
@@ -1899,35 +2228,35 @@ EVT_END()
  * afterwards the gate halves rotate open and the story moves to STG4_02_03_OPENING_THE_GATE.
  */
 static EVT_BEGIN(evt_mon_open)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG4_02_02_THE_GATEKEEPERS_A_PIG)
-        CALL(evt_mario_key_onoff, 0)
-        CALL(evt_msg_print, 0, STRING("stg4_usu_45_02"), 0, STRING("門番"))
-        CALL(evt_mario_key_onoff, 1)
+    IF_INT_LESS(GSW(1704), 6)
+    CALL(evt_mario_key_onoff, 0)
+    CALL(evt_msg_print, 0, STRING("stg4_usu_45_02"), 0, STRING("門番"))
+    CALL(evt_mario_key_onoff, 1)
     ELSE
-        CALL(evt_cam_letter_box_disable, 1)
-        CALL(evt_mario_key_onoff, 0)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_monato"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_mapobj_get_position, STRING("S_mon01"), LW(10), LW(11), LW(12))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_FENCE_OPEN1"), LW(10), LW(11), LW(12), LW(9))
-        CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 0, 900, 1000)
-        LABEL(123)
-        CALL(evt_sub_intpl_msec_get_value)
-        SET_FLOAT_VALUE(LW(2), LW(0))
-        MULTIPLY_FLOAT(LW(2), FLOAT(0.0546875f))
-        SET_FLOAT_VALUE(LW(3), LW(0))
-        MULTIPLY_FLOAT(LW(3), FLOAT(-0.09375f))
-        CALL(evt_mapobj_rotate, 1, STRING("S_mon01"), 0, LW(2), 0)
-        CALL(evt_mapobj_rotate, 1, STRING("S_mon02"), 0, LW(3), 0)
-        WAIT_FRAMES(1)
-        IF_INT_EQUAL(LW(1), 1)
-            GOTO(123)
-        END_IF
-        CALL(evt_hitobj_onoff, STRING("A_mon"), 1, 0)
-        CALL(evt_hitobj_onoff, STRING("A_mon02"), 1, 1)
-        CALL(evt_snd_sfxoff, LW(9))
-        CALL(evt_mario_key_onoff, 1)
-        CALL(evt_cam_letter_box_disable, 0)
-        SET_VALUE(GSW_STORY_PROGRESS, STG4_02_03_OPENING_THE_GATE)
+    CALL(evt_cam_letter_box_disable, 1)
+    CALL(evt_mario_key_onoff, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_monato"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_get_position, STRING("S_mon01"), LW(10), LW(11), LW(12))
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_FENCE_OPEN1"), LW(10), LW(11), LW(12), LW(9))
+    CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 0, 900, 1000)
+    LABEL(123)
+    CALL(evt_sub_intpl_msec_get_value)
+    SET_FLOAT_VALUE(LW(2), LW(0))
+    MULTIPLY_FLOAT(LW(2), FLOAT(0.0546875f))
+    SET_FLOAT_VALUE(LW(3), LW(0))
+    MULTIPLY_FLOAT(LW(3), FLOAT(-0.09375f))
+    CALL(evt_mapobj_rotate, 1, STRING("S_mon01"), 0, LW(2), 0)
+    CALL(evt_mapobj_rotate, 1, STRING("S_mon02"), 0, LW(3), 0)
+    WAIT_FRAMES(1)
+    IF_INT_EQUAL(LW(1), 1)
+    GOTO(123)
+    END_IF
+    CALL(evt_hitobj_onoff, STRING("A_mon"), 1, 0)
+    CALL(evt_hitobj_onoff, STRING("A_mon02"), 1, 1)
+    CALL(evt_snd_sfxoff, LW(9))
+    CALL(evt_mario_key_onoff, 1)
+    CALL(evt_cam_letter_box_disable, 0)
+    SET_VALUE(GSW(1704), 7)
         CALL(evt_exit_case_evt)
     END_IF
     RETURN
@@ -2077,6 +2406,51 @@ static EVT_BEGIN(usu01_crowFG_talk_event)
     IF_INT_EQUAL(LW(15), 1)
         CALL(evt_mario_balloon_off)
         SET_VALUE(LW(15), 0)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+        IF_INT_GREATER_OR_EQUAL(GSW(1704), 1)
+        CALL(evt_mario_key_onoff, 0)
+        CALL(evt_party_cont_onoff, 0, 0)
+        CALL(mainwindow_opendisable)
+        CALL_CHILD(cam_up)
+        WAIT_MS(1000)
+        CALL(evt_npc_get_position, STRING("カラスＦ"), LW(0), LW(1), LW(2))
+        CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_CROW_HOWL1"), LW(0), LW(1), LW(2), 0)
+        SWITCH(GSW(1717))
+        CASE_LESS(5)
+        CALL(evt_msg_print, 0, STRING("stg4_usu_137"), 0, STRING("カラスＦ"))
+        CALL(evt_msg_print, 0, STRING("stg4_usu_138"), 0, STRING("カラスＧ"))
+        CALL(evt_msg_print, 0, STRING("stg4_usu_139"), 0, STRING("カラスＦ"))
+        CALL(evt_msg_print, 0, STRING("stg4_usu_140"), 0, STRING("カラスＧ"))
+        CALL_CHILD(cam_down)
+        IF_INT_EQUAL(GSWF_USU_01_CROWS_FG_PARTNER_TALK_DONE, 0)
+        CALL(evt_party_cont_onoff, 0, 1)
+        LOOP(0)
+        CALL(evt_party_get_status, 6, LW(0))
+        IF_INT_EQUAL(LW(0), 0)
+        BREAK_LOOP
+        END_IF
+        WAIT_FRAMES(1)
+        END_LOOP
+        WAIT_MS(400)
+        CALL(evt_party_stop, 0)
+        CALL(evt_party_move_pos2, 0, 280, 350, FLOAT(80.0f))
+        WAIT_FRAMES(1)
+        CALL(evt_party_set_dir, 0, 270, 200)
+        CALL(evt_mario_set_dir, 90, 200, 0)
+        WAIT_MS(300)
+        CALL(evt_msg_print_party, STRING("stg4_usu_149"))
+        WAIT_MS(300)
+        CALL(evt_mario_set_pose, STRING("M_N_2"))
+        WAIT_MS(500)
+        CALL(evt_mario_set_pose, STRING("M_S_1"))
+        CALL(evt_msg_print_party, STRING("stg4_usu_150"))
+        WAIT_MS(300)
+        SET_VALUE(GSWF_USU_01_CROWS_FG_PARTNER_TALK_DONE, 1)
+        CALL(evt_party_cont_onoff, 0, 0)
+        CALL(evt_party_run, 0)
+        END_IF
+        CASE_LESS(17)
+#else
         IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG4_13_VIVIAN_JOINS)
             CALL(evt_mario_key_onoff, 0)
             CALL(evt_party_cont_onoff, 0, 0)
@@ -2129,6 +2503,7 @@ static EVT_BEGIN(usu01_crowFG_talk_event)
                         CALL(evt_party_run, 0)
                     END_IF
                 CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
+#endif
 
                     // Later the crows gossip about Peach being kidnapped again (stg4_usu_141 and 142),
                     // repeated in new versions after Franklys's house (142_1, 142_2) and after the ending (142_2_1, 142_2_2).
@@ -2250,6 +2625,21 @@ static EVT_BEGIN(usu01_crowHI_talk_event)
     IF_INT_EQUAL(LW(15), 1)
         CALL(evt_mario_balloon_off)
         SET_VALUE(LW(15), 0)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+        IF_INT_GREATER_OR_EQUAL(GSW(1704), 1)
+        CALL(evt_mario_key_onoff, 0)
+        CALL(evt_party_cont_onoff, 0, 0)
+        CALL(mainwindow_opendisable)
+        CALL_CHILD(cam_up)
+        WAIT_MS(1000)
+        CALL(evt_npc_get_position, STRING("カラスＨ"), LW(0), LW(1), LW(2))
+        CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_CROW_HOWL1"), LW(0), LW(1), LW(2), 0)
+        SWITCH(GSW(1717))
+        CASE_LESS(5)
+        CALL(evt_msg_print, 0, STRING("stg4_usu_143"), 0, STRING("カラスＨ"))
+        CALL(evt_msg_print, 0, STRING("stg4_usu_144"), 0, STRING("カラスＩ"))
+        CASE_LESS(17)
+#else
         IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG4_13_VIVIAN_JOINS)
             CALL(evt_mario_key_onoff, 0)
             CALL(evt_party_cont_onoff, 0, 0)
@@ -2268,6 +2658,7 @@ static EVT_BEGIN(usu01_crowHI_talk_event)
                     CALL(evt_msg_print, 0, STRING("stg4_usu_143"), 0, STRING("カラスＨ"))
                     CALL(evt_msg_print, 0, STRING("stg4_usu_144"), 0, STRING("カラスＩ"))
                 CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
+#endif
 
                     // Later, crow H says he is even going to a test prep center (145) and crow I thinks about a
                     // college fund for little Billy (146).
@@ -2389,6 +2780,20 @@ static EVT_BEGIN(usu01_crowJ_talk_event)
     IF_INT_EQUAL(LW(15), 1)
         CALL(evt_mario_balloon_off)
         SET_VALUE(LW(15), 0)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+        IF_INT_GREATER_OR_EQUAL(GSW(1704), 0)
+        CALL(evt_mario_key_onoff, 0)
+        CALL(evt_party_cont_onoff, 0, 0)
+        CALL(mainwindow_opendisable)
+        CALL_CHILD(cam_up)
+        WAIT_MS(1000)
+        CALL(evt_npc_get_position, STRING("カラスＪ"), LW(0), LW(1), LW(2))
+        CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_CROW_HOWL1"), LW(0), LW(1), LW(2), 0)
+        SWITCH(GSW(1717))
+        CASE_LESS(5)
+        CALL(evt_msg_print, 0, STRING("stg4_usu_147"), 0, STRING("カラスＪ"))
+        CASE_LESS(17)
+#else
         IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG4_13_VIVIAN_JOINS)
             CALL(evt_mario_key_onoff, 0)
             CALL(evt_party_cont_onoff, 0, 0)
@@ -2406,6 +2811,7 @@ static EVT_BEGIN(usu01_crowJ_talk_event)
                     // full of pain (stg4_usu_147).
                     CALL(evt_msg_print, 0, STRING("stg4_usu_147"), 0, STRING("カラスＪ"))
                 CASE_LESS(STG4_31_FRANKLYS_HOUSE_STG_4)
+#endif
 
                     // Later it finds small sparks of hope in the gloom (stg4_usu_148),
                     // then (after Franklys's house) decides to go on an epic journey (148_1 and 148_1_1).
@@ -2620,10 +3026,10 @@ static USER_FUNC(chk_fuki) {
  * while that speaker is the NPC Mario would talk to (chk_fuki), so he can be spoken to.
  */
 static EVT_BEGIN(loop_msg)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG4_10_DOOPLISS_BATTLE)
-        RETURN
+    IF_INT_LESS(GSW(1715), 2)
+    RETURN
     END_IF
-    IF_INT_GREATER(GSW_STORY_PROGRESS, STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
+    IF_INT_GREATER(GSW(1715), 10)
         RETURN
     END_IF
     CALL(evt_mario_wait_movable)
@@ -2689,7 +3095,7 @@ EVT_END()
  * ("S_usu01_ie3") for one second, and restores the BGM and ambience.
  */
 static EVT_BEGIN(mawari_house_delay)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_01_THE_MAYORS_A_PIG)
+    IF_INT_EQUAL(GSW(1704), 4)
         IF_INT_EQUAL(GSWF_USU_01_SHOP_WIFE_FIRST_TALK_DONE, 1)
             SPAWN_EVENT(evt_monban_buta2)
         END_IF
@@ -2901,7 +3307,7 @@ static EVT_BEGIN(evt_ie2_door2_1)
     DELETE_EVENT(GW(3))
     CALL(evt_msg_close, STRING("stg4_usu_61_3"))
     CALL(evt_msg_close, STRING("stg4_usu_61_4"))
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG4_04_STORAGE_ROOM_UNLOCKED)
+    IF_INT_GREATER_OR_EQUAL(GSWF(6042), 1)
         CALL(shop_item_disp_off)
     END_IF
     CALL(ie2_npc_disp_off)
@@ -2966,7 +3372,7 @@ static EVT_BEGIN(evt_ie2_door2_2)
         WAIT_FRAMES(1)
     END_LOOP
     WAIT_MS(500)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG4_04_STORAGE_ROOM_UNLOCKED)
+    IF_INT_GREATER_OR_EQUAL(GSWF(6042), 1)
         CALL(shop_item_disp_on)
     END_IF
     CALL(ie2_npc_disp_on)
@@ -3139,18 +3545,18 @@ static BeroEntry bero_entry_data[] = {
  * stg4_usu_51 before STG4_10_DOOPLISS_BATTLE, or stg4_usu_61_1 and 61_2 after it.
  */
 static EVT_BEGIN(usu01_gusun)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG4_16_LEAVING_TWILIGHT_TOWN)
-        RETURN
+    IF_INT_GREATER_OR_EQUAL(GSW(1715), 14)
+    RETURN
     END_IF
     IF_INT_EQUAL(GSWF_JIN_08_PARROT_SECRET_HEARD, 1)
-        RETURN
+    RETURN
     END_IF
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     LABEL(0)
     CALL(evt_mario_get_pos, 0, LW(3), LW(4), LW(5))
     IF_INT_GREATER_OR_EQUAL(LW(3), 0)
-        IF_INT_LESS_OR_EQUAL(LW(3), 100)
-            IF_INT_LESS(GSW_STORY_PROGRESS, STG4_10_DOOPLISS_BATTLE)
+    IF_INT_LESS_OR_EQUAL(LW(3), 100)
+    IF_INT_LESS(GSW(1715), 2)
                 CALL(evt_msg_toge, MSG_TOGE_AT_POS, 37, 30, -244)
                 CALL(evt_msg_print, 0, STRING("stg4_usu_51"), 0, 0)
             ELSE
@@ -3180,7 +3586,7 @@ static EVT_BEGIN(evt_monban_buta_main)
     CALL(evt_mario_key_onoff, 1)
     SET_VALUE(LW(0), STRING("e_bero"))
     CALL_CHILD(bero_case_switch_on)
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_02_DINGE)
+    SET_VALUE(GSW(1704), 5)
     RETURN
 EVT_END()
 
@@ -3190,7 +3596,7 @@ EVT_END()
  * then runs the gatekeeper-turns-pig scene (evt_monban_buta_main) unless STG4_02_DINGE is reached.
  */
 static EVT_BEGIN(evt_monban_buta)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG4_02_DINGE)
+    IF_INT_GREATER_OR_EQUAL(GSW(1704), 5)
         RETURN
     END_IF
     CALL(evt_mario_key_onoff, 0)
@@ -3205,7 +3611,7 @@ EVT_END()
  * waits one second instead of for the entry move.
  */
 static EVT_BEGIN(evt_monban_buta2)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG4_02_DINGE)
+    IF_INT_GREATER_OR_EQUAL(GSW(1704), 5)
         RETURN
     END_IF
     CALL(evt_mario_key_onoff, 0)
@@ -3221,33 +3627,33 @@ EVT_END()
  */
 static EVT_BEGIN(evt_monban_look)
     LOOP(0)
-        IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG4_02_02_THE_GATEKEEPERS_A_PIG)
-            RETURN
+        IF_INT_GREATER_OR_EQUAL(GSW(1704), 6)
+        RETURN
         END_IF
-        IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG4_02_DINGE)
-            SET_VALUE(LW(0), 420)
-            SET_VALUE(LW(1), 0)
-            SET_VALUE(LW(2), 0)
-            CALL(evt_mario_get_pos, 0, LW(3), LW(4), LW(5))
-            CALL(evt_sub_get_dist, LW(0), LW(2), LW(3), LW(5), LW(6))
-            IF_INT_LESS(LW(6), 100)
-                CALL(evt_mario_key_onoff, 0)
-                CALL(evt_mario_normalize)
-                CALL(evt_party_yoshi_ride, 0, 0)
-                CALL(evt_mario_wait_rideon)
-                CALL(evt_mario_set_dir_npc, STRING("ブタ門番"))
-                CALL(evt_party_set_dir_npc, 0, STRING("ブタ門番"))
-                CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-                CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_SURPRISED2"), LW(0), LW(1), LW(2), 0)
-                CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, STRING(""), 0, 0, 0, 0, 0, 0, 0, 0, 60)
-                CALL(evt_eff_fukidashi, FUKIDASHI_AT_PARTNER, STRING(""), 0, 0, 0, 0, 0, 0, 0, 0, 60)
-                WAIT_MS(1000)
-                CALL(evt_party_stop, 0)
-                WAIT_MS(200)
-                CALL(evt_msg_print_party, STRING("stg4_usu_47"))
-                CALL(evt_party_run, 0)
-                CALL(evt_mario_key_onoff, 1)
-                SET_VALUE(GSW_STORY_PROGRESS, STG4_02_02_THE_GATEKEEPERS_A_PIG)
+        IF_INT_GREATER_OR_EQUAL(GSW(1704), 5)
+        SET_VALUE(LW(0), 420)
+        SET_VALUE(LW(1), 0)
+        SET_VALUE(LW(2), 0)
+        CALL(evt_mario_get_pos, 0, LW(3), LW(4), LW(5))
+        CALL(evt_sub_get_dist, LW(0), LW(2), LW(3), LW(5), LW(6))
+        IF_INT_LESS(LW(6), 100)
+        CALL(evt_mario_key_onoff, 0)
+        CALL(evt_mario_normalize)
+        CALL(evt_party_yoshi_ride, 0, 0)
+        CALL(evt_mario_wait_rideon)
+        CALL(evt_mario_set_dir_npc, STRING("ブタ門番"))
+        CALL(evt_party_set_dir_npc, 0, STRING("ブタ門番"))
+        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+        CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_SURPRISED2"), LW(0), LW(1), LW(2), 0)
+        CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, STRING(""), 0, 0, 0, 0, 0, 0, 0, 0, 60)
+        CALL(evt_eff_fukidashi, FUKIDASHI_AT_PARTNER, STRING(""), 0, 0, 0, 0, 0, 0, 0, 0, 60)
+        WAIT_MS(1000)
+        CALL(evt_party_stop, 0)
+        WAIT_MS(200)
+        CALL(evt_msg_print_party, STRING("stg4_usu_47"))
+        CALL(evt_party_run, 0)
+        CALL(evt_mario_key_onoff, 1)
+        SET_VALUE(GSW(1704), 6)
                 RETURN
             END_IF
         END_IF
@@ -3294,7 +3700,7 @@ EVT_END()
  */
 static EVT_BEGIN(unlock)
     CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_usu01_ie2_door3"), 0, PTR(evt_ie2_door2_1), 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_04_STORAGE_ROOM_UNLOCKED)
+    SET_VALUE(GSWF(6042), 1)
     RETURN
 EVT_END()
 
@@ -3551,6 +3957,20 @@ static USER_FUNC(bgm_start_wait) {
  * BGM_EVT_PERAMAJIN1 and the curse lecture. The early demos normalize Mario first.
  */
 static EVT_BEGIN(evt_majin2)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SET_VALUE(LW(3), 0)
+    CALL(evt_mario_key_onoff, 0)
+    CALL(evt_mobj_wait_animation_end, STRING("pera_box"))
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_item_entry, STRING("item01"), LW(3), LW(0), LW(1), LW(2), 16, -1, 0)
+    CALL(evt_item_get_item, STRING("item01"))
+    WAIT_MS(800)
+    SET_VALUE(GSWF(6043), 1)
+    SET_VALUE(GSWF(1931), 1)
+    CALL(evt_cam3d_evt_off, 500, 11)
+    CALL(evt_mario_key_onoff, 1)
+    RETURN
+#else
     CALL(evt_mario_key_onoff, 0)
 #if VERSION <= VERSION_DEMO_JP
     CALL(evt_mario_normalize)
@@ -3623,6 +4043,7 @@ static EVT_BEGIN(evt_majin2)
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
     RETURN
+#endif
 EVT_END()
 
 /** Script helper: turns the "mobj_box00" chest to face 135 degrees. */
@@ -3752,23 +4173,21 @@ EVT_BEGIN(usu_01_init_evt)
     CALL(evt_npc_setup, PTR(npcEnt))
 
     // The three young women appear as pigs before the Doopliss fight and as dancers until the Peach report.
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG4_00_WELCOME_TO_STAGE_4, STG4_10_DOOPLISS_BATTLE)
-            CALL_CHILD(musume_a_pig_entry)
-            CALL_CHILD(musume_b_pig_entry)
-            CALL_CHILD(musume_c_pig_entry)
-        CASE_BETWEEN(STG4_10_DOOPLISS_BATTLE, STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL_CHILD(musume_a_entry)
-            CALL_CHILD(musume_b_entry)
-            CALL_CHILD(musume_c_entry)
+    SWITCH(GSW(1715))
+    CASE_BETWEEN(0, 2)
+    CALL_CHILD(musume_a_pig_entry)
+    CALL_CHILD(musume_b_pig_entry)
+    CALL_CHILD(musume_c_pig_entry)
+    CASE_BETWEEN(2, 10)
+    CALL_CHILD(musume_a_entry)
+    CALL_CHILD(musume_b_entry)
+    CALL_CHILD(musume_c_entry)
     END_SWITCH
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG4_04_STORAGE_ROOM_UNLOCKED)
-        CALL(evt_mobj_lock, STRING("usu_00_lock"), ITEM_SHOP_KEY, FLOAT(-263.5f), FLOAT(10.099609f), FLOAT(-432.0498f), 135, PTR(lock_item_check), PTR(unlock), GSWF_USU_01_STOREROOM_UNLOCKED)
+    IF_INT_LESS(GSWF(6042), 1)
+    CALL(evt_mobj_lock, STRING("usu_00_lock"), ITEM_SHOP_KEY, FLOAT(-263.5f), FLOAT(10.099609f), FLOAT(-432.0498f), 135, PTR(lock_item_check), PTR(unlock), GSWF_USU_01_STOREROOM_UNLOCKED)
     ELSE
-        CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_usu01_ie2_door3"), 0, PTR(evt_ie2_door2_1), 0)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_usu01_ie2_door3"), 0, PTR(evt_ie2_door2_1), 0)
     END_IF
-
-    // Register the doors of the three houses.
     SET_VALUE(LW(0), PTR(&door_1))
     CALL_CHILD(evt_door_entry)
     SET_VALUE(LW(0), PTR(&door_2_1))
@@ -3776,29 +4195,24 @@ EVT_BEGIN(usu_01_init_evt)
     SET_VALUE(LW(0), PTR(&door_3))
     CALL_CHILD(evt_door_entry)
     CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_usu01_ie2_door3_u"), 0, PTR(evt_ie2_door2_2), 0)
-
-    // Gatekeeper-pig scenes, the shop sounds and the shop itself (from the storeroom unlock on).
     SPAWN_EVENT(evt_monban_look)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_01_THE_MAYORS_A_PIG)
-        IF_INT_EQUAL(GSWF_USU_01_SHOP_WIFE_FIRST_TALK_DONE, 1)
-            SPAWN_EVENT(evt_monban_buta)
-        END_IF
+    IF_INT_EQUAL(GSW(1704), 4)
+    IF_INT_EQUAL(GSWF_USU_01_SHOP_WIFE_FIRST_TALK_DONE, 1)
+    SPAWN_EVENT(evt_monban_buta)
+    END_IF
     END_IF
     SPAWN_EVENT_GET_ID(PTR(usu01_gusun), GW(4))
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG4_04_STORAGE_ROOM_UNLOCKED)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG4_10_DOOPLISS_BATTLE)
-            CALL(set_fook_evt, PTR(&shopper_data), PTR(shopper_talk1))
-        ELSE
-            IF_INT_LESS(GSW_STORY_PROGRESS, STG4_15_03_THE_RUBY_STAR)
-                CALL(set_fook_evt, PTR(&shopper_data), PTR(shopper_talk2))
-            END_IF
-        END_IF
-        CALL(evt_shop_setup, PTR(obj_list), PTR(goods_list), PTR(&shopper_data), PTR(trade_list))
+    IF_INT_GREATER_OR_EQUAL(GSWF(6042), 1)
+    IF_INT_LESS(GSW(1715), 2)
+    CALL(set_fook_evt, PTR(&shopper_data), PTR(shopper_talk1))
+    ELSE
+    IF_INT_LESS(GSW(1715), 8)
+    CALL(set_fook_evt, PTR(&shopper_data), PTR(shopper_talk2))
+    END_IF
+    END_IF
+    CALL(evt_shop_setup, PTR(obj_list), PTR(goods_list), PTR(&shopper_data), PTR(trade_list))
     END_IF
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("mi02_S_items"), MAP_OBJ_FLAG_DISABLED)
-
-    // Reset the crow gates and start the watchers that let the crows talk when Mario hides in Vivian's
-    // shadow.
     SET_VALUE(GW(0), 0)
     SET_VALUE(GW(1), 0)
     SET_VALUE(GW(2), 0)
@@ -3806,19 +4220,17 @@ EVT_BEGIN(usu_01_init_evt)
     SPAWN_EVENT(usu01_crowFG_talk_event)
     SPAWN_EVENT(usu01_crowHI_talk_event)
     SPAWN_EVENT(usu01_crowJ_talk_event)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG4_02_03_OPENING_THE_GATE)
-        CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_mon"), 0, PTR(evt_mon_open), 0)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_monato"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_hitobj_onoff, STRING("A_mon02"), 1, 0)
+    IF_INT_LESS(GSW(1704), 7)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_mon"), 0, PTR(evt_mon_open), 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_monato"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_mon02"), 1, 0)
     ELSE
-        CALL(evt_mapobj_rotate, 1, STRING("S_mon01"), 0, 50, 0)
-        CALL(evt_mapobj_rotate, 1, STRING("S_mon02"), 0, -85, 0)
-        CALL(evt_hitobj_onoff, STRING("A_mon"), 1, 0)
+    CALL(evt_mapobj_rotate, 1, STRING("S_mon01"), 0, 50, 0)
+    CALL(evt_mapobj_rotate, 1, STRING("S_mon02"), 0, -85, 0)
+    CALL(evt_hitobj_onoff, STRING("A_mon"), 1, 0)
     END_IF
-
-    // Light the pig NPCs, set up the trees and start the tree-distance check.
     BEGIN_INLINE_EVENT
-        CALL(booboo_main)
+    CALL(booboo_main)
     END_INLINE_EVENT
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("ki1"), MAP_OBJ_FLAG_CLIP)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("ki2"), MAP_OBJ_FLAG_CLIP)
@@ -3829,9 +4241,6 @@ EVT_BEGIN(usu_01_init_evt)
     SET_VALUE(LW(10), STRING("ki3"))
     SET_VALUE(LW(11), 450)
     SPAWN_EVENT(tree_onoff)
-
-    // Place the items: a Star Piece, a Life Shroom, a Boo's Sheet,
-    // a Jammin' Jelly and an Inn Coupon, plus the Defend Plus chest.
     CALL(evt_item_entry, STRING("item_01"), ITEM_STAR_PIECE, 210, 0, 265, ITEM_TYPE_STILL, GSWF_STARPIECE_63, 0)
     CALL(evt_item_entry, STRING("item_02"), ITEM_LIFE_SHROOM, -275, 0, -310, ITEM_TYPE_STILL, GSWF_USU_01_LIFE_SHROOM, 0)
     CALL(evt_item_entry, STRING("item_03"), ITEM_BOOS_SHEET, -305, 0, -380, ITEM_TYPE_STILL, GSWF_USU_01_BOOS_SHEET, 0)
@@ -3840,18 +4249,15 @@ EVT_BEGIN(usu_01_init_evt)
     CALL(evt_mobj_itembox, STRING("mobj_box00"), -255, 0, -288, MOBJ_ITEMBOX_NORMAL, 0, PTR(mobj_box00), GSWF_USU_01_DEFEND_PLUS_CHEST)
     CALL(mobj_ry)
     BEGIN_INLINE_EVENT
-        CALL(npc_process)
+    CALL(npc_process)
     END_INLINE_EVENT
-
-    // The black chest holds the Tube Curse and opens with the Black Key;
-    // the aunt's Meteor Meal is placed if trouble 20 is solved.
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG4_04_01_PAPER_MAGE_TUBE_MOD)
-        SET_VALUE(GSWF_USU_01_BLACK_CHEST_OPENED, 1)
+    IF_INT_GREATER_OR_EQUAL(GSWF(6043), 1)
+    SET_VALUE(GSWF_USU_01_BLACK_CHEST_OPENED, 1)
     END_IF
     CALL(evt_mobj_itembox, STRING("pera_box"), -289, 0, -341, MOBJ_ITEMBOX_BLACK, PTR(evt_majin), PTR(evt_majin2), GSWF_USU_01_BLACK_CHEST_OPENED)
     CALL(evt_mobj_flag_onoff, 0, STRING("pera_box"), MOBJ_FLAG_GRAVITY)
     CALL(box_r)
-    IF_INT_EQUAL(GSWF_TROUBLE_DONE(TROUBLE_TELL_THAT_PERSON), 1)
+    IF_INT_EQUAL(GSW(1750), 2)
         CALL(evt_item_entry, STRING("iri_20"), ITEM_METEOR_MEAL, -345, 20, -132, ITEM_TYPE_STILL, GSWF_USU_01_METEOR_MEAL, 0)
     END_IF
     SPAWN_EVENT(evt_sub_mail_event)

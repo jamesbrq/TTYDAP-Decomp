@@ -71,6 +71,7 @@
 // differs (12 forms tried). See FAKES.md.
 static inline f32 fid(f32 x) { return x; }
 #include "cam_kaiten.h"
+#include "tik_ap.h"
 typedef struct BrokenPiece {
     s32 state;
     s32 delay;
@@ -131,7 +132,7 @@ static USER_FUNC(starstone_set_scale);
 static EvtWord n_door_close[22];
 static EvtWord n_door_open[22];
 static BeroEntry bero_entry_data[4];
-static EvtWord kurihakase_init[27];
+static EvtWord kurihakase_init[4];
 static EvtWord kurihakase_talk[23];
 static NpcSetupInfo npcEnt[2];
 static EvtWord mahojin_alpha[70];
@@ -168,8 +169,12 @@ static EvtWord starstone_circle_link[70];
 static EvtWord lastdungeon_anim_init[52];
 static EvtWord lastdungeon_init[36];
 static EvtWord lastdungeon[103];
-static EvtWord mahojin_event7[VERSION_PICK(2537, 2541)];
-EvtWord tik_05_init_evt[VERSION_PICK(289, 287)];
+#if defined(AP_MOD) && VERSION == VERSION_JP // AP: the AP script's length on JP
+static EvtWord mahojin_event7[2537];
+#else
+static EvtWord mahojin_event7[2541];
+#endif
+EvtWord tik_05_init_evt[];
 
 /**
  * Door callback of the Thousand-Year Door (bero n_bero):
@@ -254,6 +259,58 @@ static BeroEntry bero_entry_data[] = {
     {0},
 };
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(tik_kurihakase_init_evt)
+    CALL(ap_tik_checkChapterRequirements, LW(0))
+    IF_INT_EQUAL(LW(0), 1)
+        CALL(evt_npc_set_position, STRING("me"), -30, 23, -190)
+        CALL(evt_npc_set_ry, STRING("me"), 90)
+        RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1708), 1)
+        IF_INT_LESS_OR_EQUAL(GSW(1708), 6)
+            CALL(evt_npc_set_position, STRING("me"), -30, 23, -170)
+            RETURN
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(tik_05_init_evt_evt)
+    IF_INT_LESS(GSW(1708), 1)
+        CALL(ap_tik_doorStarsCheck)
+        CALL(ap_tik_checkChapterRequirements, LW(0))
+        IF_INT_EQUAL(LW(0), 1)
+            CALL(evt_run_case_evt, 0, 1, STRING("a_dai"), 0, PTR(mahojin_event7), 0)
+            RETURN
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(tik_05_init_evt_evt2)
+    IF_INT_LESS(GSW(1708), 1)
+        SET_VALUE(LW(0), STRING("n_bero"))
+        CALL_CHILD(bero_case_switch_off)
+        RETURN
+    END_IF
+    IF_INT_EQUAL(GSW(1708), 1)
+        SET_VALUE(LW(0), STRING("n_bero"))
+        CALL_CHILD(bero_case_switch_off)
+        CALL_CHILD(lastdungeon_anim_init)
+        CALL_CHILD(lastdungeon_init)
+        CALL(evt_run_case_evt, 10, 1, STRING("n_bero"), 0, PTR(lastdungeon), 0)
+        RETURN
+    END_IF
+    IF_INT_GREATER(GSW(1708), 1)
+        CALL_CHILD(lastdungeon_anim_init)
+        RETURN
+    END_IF
+    RETURN
+EVT_END()
+
 /**
  * Init script of Professor Frankly (クリハカセ) in the Thousand-Year Door room.
  * Places him at (-30, 23, -190) facing the pedestal from STG7_50_A_WAITING_PROF_FRANKLY to
@@ -261,13 +318,7 @@ static BeroEntry bero_entry_data[] = {
  * STG8_03_THE_PALACE_GARDEN.
  */
 static EVT_BEGIN(kurihakase_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG7_50_A_WAITING_PROF_FRANKLY, STG7_51_THOUSAND_YEAR_DOOR)
-            CALL(evt_npc_set_position, STRING("me"), -30, 23, -190)
-            CALL(evt_npc_set_ry, STRING("me"), 90)
-        CASE_BETWEEN(STG7_52_THE_PEDESTAL, STG8_03_THE_PALACE_GARDEN)
-            CALL(evt_npc_set_position, STRING("me"), -30, 23, -170)
-    END_SWITCH
+    CALL_CHILD(tik_kurihakase_init_evt)
     RETURN
 EVT_END()
 
@@ -530,7 +581,7 @@ static EVT_BEGIN(large_door_stg0)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     CALL(evt_party_run, 0)
     CALL(evt_party_run, 1)
-    SET_VALUE(GSW_STORY_PROGRESS, STG0_13_FIRST_FLIGHT)
+    SET_VALUE(GSW(1700), 13)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_snd_bgm_scope, 0, 0)
     RETURN
@@ -543,8 +594,8 @@ EVT_END()
  * otherwise returns 0.
  */
 static EVT_BEGIN(look_large_door)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG0_12_02_PAPER_MAGE_1)
+    SWITCH(GSW(1700))
+    CASE_EQUAL(99)
             SPAWN_EVENT(large_door_stg0)
             SET_VALUE(LW(0), 1)
             RETURN
@@ -585,7 +636,7 @@ static EVT_BEGIN(kaidan_event)
         WAIT_FRAMES(1)
     END_LOOP
     CALL(evt_party_run, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG0_14_FRONT_OF_THE_PEDESTAL)
+    SET_VALUE(GSW(1700), 14)
     CALL(evt_mario_key_onoff, 1)
     RETURN
 EVT_END()
@@ -2241,7 +2292,7 @@ static EVT_BEGIN(mahojin_event)
     CALL(evt_fade_entry, FADE_OUT_IRIS, 500, 0, 0, 0)
     CALL(evt_fade_end_wait)
     CALL(evt_fade_set_mapchange_type, 1, FADE_OUT_BLACK, 0, FADE_IN_IRIS, 500)
-    SET_VALUE(GSW_STORY_PROGRESS, STG0_15_THE_PEDESTAL)
+    SET_VALUE(GSW(1700), 15)
     CALL(evt_bero_mapchange, STRING("gor_02"), 0)
     RETURN
 EVT_END()
@@ -2277,7 +2328,7 @@ static EVT_BEGIN(mahojin_event1)
     CALL(evt_mario_set_pose, STRING("M_I_2"))
     WAIT_MS(1200)
     CALL(evt_msg_print_party, STRING("mac_1_003"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_30_ZESS_T)
+    SET_VALUE(GSW(1711), 16)
     CALL_CHILD(fake_fade)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_snd_envoff_f, PSND_FADEOUT, 1000)
@@ -2314,7 +2365,7 @@ static EVT_BEGIN(mahojin_event2)
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_THINK1"), LW(0), LW(1), LW(2), 0)
     CALL(evt_mario_set_pose, STRING("M_I_Z"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_40_THOUSAND_YEAR_DOOR)
+    SET_VALUE(GSW(1713), 19)
     CALL_CHILD(fake_fade)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_snd_envoff_f, PSND_FADEOUT, 1000)
@@ -2349,7 +2400,7 @@ static EVT_BEGIN(mahojin_event3)
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_NOD1_4"), LW(0), LW(1), LW(2), 0)
     CALL(evt_mario_set_pose, STRING("M_N_2"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_50_THOUSAND_YEAR_DOOR)
+    SET_VALUE(GSW(1703), 30)
     CALL_CHILD(fake_fade)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_snd_envoff_f, PSND_FADEOUT, 1000)
@@ -2384,7 +2435,7 @@ static EVT_BEGIN(mahojin_event4)
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_NOD1_4"), LW(0), LW(1), LW(2), 0)
     CALL(evt_mario_set_pose, STRING("M_N_2"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_30_THOUSAND_YEAR_DOOR)
+    SET_VALUE(GSW(1715), 16)
     CALL_CHILD(fake_fade)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_snd_envoff_f, PSND_FADEOUT, 1000)
@@ -2419,7 +2470,7 @@ static EVT_BEGIN(mahojin_event5)
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_NOD1_4"), LW(0), LW(1), LW(2), 0)
     CALL(evt_mario_set_pose, STRING("M_N_2"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_60_RETURN_TO_KEELHAUL)
+    SET_VALUE(GSW(1717), 28)
     CALL_CHILD(fake_fade)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_snd_envoff_f, PSND_FADEOUT, 1000)
@@ -2455,7 +2506,7 @@ static EVT_BEGIN(mahojin_event6)
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_THINK1"), LW(0), LW(1), LW(2), 0)
     CALL(evt_mario_set_pose, STRING("M_N_2"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_70_THOUSAND_YEAR_DOOR)
+    SET_VALUE(GSW(1706), 51)
     CALL_CHILD(fake_fade)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_snd_envoff_f, PSND_FADEOUT, 1000)
@@ -3109,7 +3160,7 @@ static EVT_BEGIN(mahojin_event7)
     // Mario jumps down, the open Door becomes the way to the Palace of Shadow, and the music returns.
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_mario_jump_pos, LW(0), LW(1), LW(2), 300, 0, -1000)
-    SET_VALUE(GSW_STORY_PROGRESS, STG7_52_THE_PEDESTAL)
+    SET_VALUE(GSW(1708), 1)
     CALL(evt_party_run, 0)
     CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_NO_REAR_POSE)
     CALL(evt_mario_adjust_dir)
@@ -3148,42 +3199,8 @@ EVT_BEGIN(tik_05_init_evt)
     CALL(evt_run_case_evt, CASE_STAND_ON, 1, STRING("a_dai"), 0, PTR(mahojin_alpha_up), 0)
     CALL(evt_run_case_evt, CASE_NOT_STAND_ON, 1, STRING("a_dai"), 0, PTR(mahojin_alpha_down), 0)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_doa_l"), MAP_OBJ_FLAG_CLIP)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG0_12_02_PAPER_MAGE_1, STG0_14_FRONT_OF_THE_PEDESTAL)
-            SPAWN_EVENT(kaidan_event)
-            CALL(evt_run_case_evt, CASE_STAND_ON, 1, STRING("a_dai"), 0, PTR(mahojin_event), 0)
-        CASE_EQUAL(STG1_21_A_MAIL_FROM_PEACH)
-            CALL(evt_run_case_evt, CASE_STAND_ON, 1, STRING("a_dai"), 0, PTR(mahojin_event1), 0)
-        CASE_EQUAL(STG2_27_A_MAIL_FROM_PEACH)
-            CALL(evt_run_case_evt, CASE_STAND_ON, 1, STRING("a_dai"), 0, PTR(mahojin_event2), 0)
-        CASE_EQUAL(STG3_35_A_MAIL_FROM_PEACH)
-            CALL(evt_run_case_evt, CASE_STAND_ON, 1, STRING("a_dai"), 0, PTR(mahojin_event3), 0)
-        CASE_EQUAL(STG4_17_A_MAIL_FROM_PEACH)
-            CALL(evt_run_case_evt, CASE_STAND_ON, 1, STRING("a_dai"), 0, PTR(mahojin_event4), 0)
-        CASE_EQUAL(STG5_59_01_A_MAIL_FROM_PEACH)
-            CALL(evt_run_case_evt, CASE_STAND_ON, 1, STRING("a_dai"), 0, PTR(mahojin_event5), 0)
-        CASE_EQUAL(STG6_57_A_MAIL_FROM_PEACH)
-            CALL(evt_run_case_evt, CASE_STAND_ON, 1, STRING("a_dai"), 0, PTR(mahojin_event6), 0)
-        CASE_BETWEEN(STG7_50_A_WAITING_PROF_FRANKLY, STG7_51_THOUSAND_YEAR_DOOR)
-            CALL(evt_run_case_evt, CASE_STAND_ON, 1, STRING("a_dai"), 0, PTR(mahojin_event7), 0)
-    END_SWITCH
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG0_12_02_PAPER_MAGE_1)
-            SET_VALUE(LW(0), STRING("n_bero"))
-            CALL_CHILD(bero_case_switch_off)
-            CALL_CHILD(large_door_stg0_init)
-        CASE_LESS(STG7_52_THE_PEDESTAL)
-            SET_VALUE(LW(0), STRING("n_bero"))
-            CALL_CHILD(bero_case_switch_off)
-        CASE_EQUAL(STG7_52_THE_PEDESTAL)
-            SET_VALUE(LW(0), STRING("n_bero"))
-            CALL_CHILD(bero_case_switch_off)
-            SPAWN_EVENT(lastdungeon_anim_init)
-            SPAWN_EVENT(lastdungeon_init)
-            CALL(evt_run_case_evt, CASE_PUSH, 1, STRING("n_bero"), 0, PTR(lastdungeon), 0)
-        CASE_GREATER(STG7_52_THE_PEDESTAL)
-            SPAWN_EVENT(lastdungeon_anim_init)
-    END_SWITCH
+    CALL_CHILD(tik_05_init_evt_evt)
+    CALL_CHILD(tik_05_init_evt_evt2)
     CALL(evt_map_entry_airport_harbor, 0, STRING("hikou1"), STRING("hikou1_a"))
     CALL(evt_map_entry_airport_harbor, 0, STRING("hikou2"), STRING("hikou2_a"))
     CALL(evt_mobj_powerupblk, STRING("pblk00"), -580, 380, -225, 0, GSWF_SHINE_07, 0)

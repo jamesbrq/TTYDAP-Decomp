@@ -5,6 +5,7 @@
 
 #include "data/mapdata.h"
 #include "gon.h"
+#include "gon_ap.h"
 
 typedef void (*voidfunctionptr)(void);
 extern voidfunctionptr _ctors[];
@@ -38,6 +39,7 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
+    ap_apply_area_groups(&ap_gon_area_groups); // AP: the randomizers' battle groups
     relSetEvtAddr("gon_00", gon_00_init_evt);
     relSetEvtAddr("gon_01", gon_01_init_evt);
     relSetEvtAddr("gon_02", gon_02_init_evt);

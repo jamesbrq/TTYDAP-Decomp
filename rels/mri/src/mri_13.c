@@ -145,16 +145,16 @@ EVT_END()
 static EVT_BEGIN(punipuni_ball00_init)
     CALL_CHILD(mri_punipuni_setup)
     IF_INT_EQUAL(GSWF_MRI_13_PUNI_ORB_PLACED, 1)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG2_21_06_WATER_SWITCH)
-            CALL(evt_item_set_position, LW(10), -55, 30, 0)
+        IF_INT_LESS(GSW(1713), 6)
+        CALL(evt_item_set_position, LW(10), -55, 30, 0)
         ELSE
-            CALL(evt_item_set_position, LW(10), -55, -279, 0)
+        CALL(evt_item_set_position, LW(10), -55, -279, 0)
         END_IF
         CALL(evt_target_flag_onoff, LW(11), 0, 3)
-    ELSE
+        ELSE
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_sui_hikari"), MAP_OBJ_FLAG_HIDDEN)
-    END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG2_21_06_WATER_SWITCH)
+        END_IF
+        IF_INT_LESS(GSW(1713), 6)
         CALL(evt_target_set_position, LW(11), -55, 0, 50)
     ELSE
         CALL(evt_target_set_position, LW(11), -55, -309, 50)
@@ -176,7 +176,7 @@ static EVT_BEGIN(punipuni_ball00)
             GOTO(100)
         END_IF
         SET_VALUE(GSWF_MRI_13_PUNI_ORB_PLACED, 1)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG2_21_06_WATER_SWITCH)
+        IF_INT_LESS(GSW(1713), 6)
             CALL(evt_item_set_position, LW(10), -55, 30, 0)
         ELSE
             CALL(evt_item_set_position, LW(10), -55, -279, 0)
@@ -363,39 +363,39 @@ static EVT_BEGIN(yuka_check)
                 IF_INT_EQUAL(LW(1), 0)
                     IF_INT_NOT_EQUAL(LW(2), PUNI_MODE_WIND)
                         CALL(evt_puni_get_position, LW(10), LW(0), LW(1), LW(2))
-                        IF_INT_LESS(GSW_STORY_PROGRESS, STG2_21_06_WATER_SWITCH)
-                            IF_INT_GREATER_OR_EQUAL(LW(1), -20)
-                                IF_INT_LESS_OR_EQUAL(LW(1), 20)
-                                    CALL(evt_sub_area_check, 0, -50, 60, 50, LW(0), LW(2), LW(15))
-                                    IF_INT_EQUAL(LW(15), 1)
-                                        ADD(LW(11), 1)
-                                    END_IF
-                                END_IF
-                            END_IF
-                        ELSE
-                            IF_INT_GREATER_OR_EQUAL(LW(1), -329)
-                                IF_INT_LESS_OR_EQUAL(LW(1), -289)
-                                    CALL(evt_sub_area_check, 0, -50, 60, 50, LW(0), LW(2), LW(15))
-                                    IF_INT_EQUAL(LW(15), 1)
-                                        ADD(LW(11), 1)
-                                    END_IF
-                                END_IF
-                            END_IF
+                        IF_INT_LESS(GSW(1713), 6)
+                        IF_INT_GREATER_OR_EQUAL(LW(1), -20)
+                        IF_INT_LESS_OR_EQUAL(LW(1), 20)
+                        CALL(evt_sub_area_check, 0, -50, 60, 50, LW(0), LW(2), LW(15))
+                        IF_INT_EQUAL(LW(15), 1)
+                        ADD(LW(11), 1)
                         END_IF
-                    END_IF
-                END_IF
-            END_IF
-            ADD(LW(10), 1)
-            IF_INT_EQUAL(LW(10), 103)
-                BREAK_LOOP
-            END_IF
-        END_LOOP
-        SET_VALUE(GW(0), 101)
-        SUBTRACT(GW(0), LW(11))
-        IF_INT_GREATER_OR_EQUAL(GW(0), 101)
-            SET_VALUE(GW(0), 101)
-        END_IF
-        IF_INT_LESS_OR_EQUAL(GW(0), 0)
+                        END_IF
+                        END_IF
+                        ELSE
+                        IF_INT_GREATER_OR_EQUAL(LW(1), -329)
+                        IF_INT_LESS_OR_EQUAL(LW(1), -289)
+                        CALL(evt_sub_area_check, 0, -50, 60, 50, LW(0), LW(2), LW(15))
+                        IF_INT_EQUAL(LW(15), 1)
+                        ADD(LW(11), 1)
+                        END_IF
+                        END_IF
+                        END_IF
+                        END_IF
+                        END_IF
+                        END_IF
+                        END_IF
+                        ADD(LW(10), 1)
+                        IF_INT_EQUAL(LW(10), 103)
+                        BREAK_LOOP
+                        END_IF
+                        END_LOOP
+                        SET_VALUE(GW(0), 101)
+                        SUBTRACT(GW(0), LW(11))
+                        IF_INT_GREATER_OR_EQUAL(GW(0), 101)
+                        SET_VALUE(GW(0), 101)
+                        END_IF
+                        IF_INT_LESS_OR_EQUAL(GW(0), 1)
             SET_VALUE(GW(0), 0)
         END_IF
         WAIT_FRAMES(1)
@@ -538,7 +538,7 @@ EVT_BEGIN(yuka_event)
     SPAWN_EVENT(yuka_check)
     CALL(evt_target_flag_onoff, 0, 0, 1)
     CALL(evt_target_set_position, 0, -55, -309, 50)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_21_06_WATER_SWITCH)
+    SET_VALUE(GSW(1713), 6)
     CALL(evt_puni_set_hamari, -180, -310, 60, 2, -2, -306, -312)
 #if VERSION >= VERSION_JP
     CALL(evt_puni_winddisable_onoff, 0)
@@ -596,13 +596,13 @@ EVT_BEGIN(mri_13_init_evt)
     SPAWN_EVENT(mri_countdown)
     SET_VALUE(LW(0), PTR(ueki_access_data))
     CALL_CHILD(evt_sub_kusa_access_entry)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_23_TIME_BOMB_ACTIVATED, STG2_23_01_X_NAUT_BATTLE)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI9"))
-        CASE_DEFAULT
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI1"))
+    SWITCH(GSW(1713))
+    CASE_BETWEEN(8, 9)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI9"))
+    CASE_DEFAULT
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI1"))
     END_SWITCH
     CALL(evt_map_playanim, STRING("mizu_01"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_map_playanim, STRING("mizu_02"), MAP_ANIM_PLAY_LOOP, 0)
@@ -612,16 +612,16 @@ EVT_BEGIN(mri_13_init_evt)
     CALL(evt_mobj_save_blk, STRING("mobj_save"), -150, -249, 0, PTR(mri_puni_save), 0)
     CALL(evt_mobj_recovery_blk, STRING("mobj_recover"), 8, -200, -249, 0, 0, 0)
     SET_VALUE(GW(0), 101)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG2_21_06_WATER_SWITCH)
-        CALL(evt_hitobj_onoff, STRING("A_f2_rak"), 1, 0)
-        SPAWN_EVENT_GET_ID(PTR(yuka_slot), GW(1))
-        SPAWN_EVENT_GET_ID(PTR(yuka_check), GW(2))
-        SPAWN_EVENT(yuka_event)
-        CALL(evt_puni_set_hamari, -250, 0, 60, 2, -2, -306, -312)
+    IF_INT_LESS(GSW(1713), 6)
+    CALL(evt_hitobj_onoff, STRING("A_f2_rak"), 1, 0)
+    SPAWN_EVENT_GET_ID(PTR(yuka_slot), GW(1))
+    SPAWN_EVENT_GET_ID(PTR(yuka_check), GW(2))
+    SPAWN_EVENT(yuka_event)
+    CALL(evt_puni_set_hamari, -250, 0, 60, 2, -2, -306, -312)
     ELSE
-        SPAWN_EVENT(yuka_init)
-        SPAWN_EVENT(yuka_check)
-        CALL(evt_puni_set_hamari, -180, -310, 60, 2, -2, -306, -312)
+    SPAWN_EVENT(yuka_init)
+    SPAWN_EVENT(yuka_check)
+    CALL(evt_puni_set_hamari, -180, -310, 60, 2, -2, -306, -312)
     END_IF
     SET_VALUE(LW(0), STRING("S_sui_l"))
     SET_RAW_VALUE(LW(1), GW(0))
@@ -631,7 +631,7 @@ EVT_BEGIN(mri_13_init_evt)
     SET_VALUE(LW(11), 0)
     SPAWN_EVENT(punipuni_ball00_init)
     CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_dai"), 0, PTR(punipuni_ball00), 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG2_22_LORD_CRUMP_APPEARS)
+    IF_INT_LESS(GSW(1713), 7)
         SET_VALUE(LW(0), STRING("e_bero"))
         CALL_CHILD(bero_case_switch_off)
         CALL(evt_bero_overwrite, STRING("e_bero"), PTR(bero_dai3_kanbu))

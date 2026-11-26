@@ -62,6 +62,9 @@
 #include "data_tables.h"
 #include "mario/mario_pouch.h"
 #include "driver/seqdrv.h"
+#include "ap/ap.h"
+#include "ap/mod.h"
+#include "tik_ap.h"
 
 typedef struct UranaiWork {
     s32 lwData[16];
@@ -148,24 +151,24 @@ static EvtWord starmaniac_get_event[5];
 #if VERSION == VERSION_DEMO_JP
 static EvtWord starmaniac_talk[192];
 #else
-static EvtWord starmaniac_talk[VERSION_PICK(227, 238)];
+static EvtWord starmaniac_talk[249];
 #endif
 
 static EvtWord johoyaketi_talk[VERSION_PICK(186, 209)];
 static EvtWord kuribo5_init[2];
-static EvtWord kuribo5_talk[76];
+static EvtWord kuribo5_talk[4];
 static EvtWord chusan4_init[13];
 static EvtWord chusan4_regl[25];
-static EvtWord chusan4_talk[76];
+static EvtWord chusan4_talk[4];
 static EvtWord borodo3_init[2];
 static EvtWord borodo3_regl[4];
-static EvtWord borodo3_talk[76];
+static EvtWord borodo3_talk[4];
 static EvtWord borodo4_init[2];
-static EvtWord borodo4_talk[76];
+static EvtWord borodo4_talk[4];
 static EvtWord pinkbom_init[2];
 static EvtWord pinkbom_talk[76];
 static EvtWord master_2_init[8];
-static EvtWord master_2_talk[76];
+static EvtWord master_2_talk[4];
 static NpcSetupInfo npcEnt[11];
 static EvtWord evt_door_01_00[18];
 static EvtWord evt_wall_01_00[62];
@@ -507,7 +510,7 @@ static USER_FUNC(evt_uranaisi_msg_set) {
  */
 EVT_BEGIN(uranaisi_next_evt)
 #if VERSION >= VERSION_JP
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG9_02_RETURN_TO_ROGUEPORT)
+    IF_INT_LESS(GSW(1708), 21)
 #endif
         CALL(uranaisi_data_alloc, 0, STRING("un_next"))
         CALL(uranaisi_next_check, LW(0))
@@ -1361,7 +1364,7 @@ EVT_END()
  */
 EVT_BEGIN(starmaniac_init)
     CALL_CHILD(npc_init_evt)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG0_17_BADGE_TUTORIAL)
+    IF_INT_LESS(GSW(1700), 0)
         CALL(evt_npc_set_position, STRING("me"), 400, -20, 175)
     END_IF
     RETURN
@@ -1374,12 +1377,106 @@ static EVT_BEGIN(starmaniac_get_event)
     RETURN
 EVT_END()
 
+/** AP: the Star Maniac gives the seed's items (ap_tik_getManiacItem) for star pieces (the subrel's, dazzle > 1). */
+static EVT_BEGIN(ap_starmaniac_item_get)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(3))
+    CALL(ap_tik_getManiacItem, LW(2), LW(4))
+    CALL(evt_item_entry, STRING("maniac_item"), LW(4), LW(0), LW(1), LW(3), 16, -1, 0)
+    CALL(evt_item_get_item, STRING("maniac_item"))
+    WAIT_MS(800)
+    CALL(evt_item_delete, STRING("maniac_item"))
+    SET_VALUE(GSW(1726), LW(2))
+    RETURN
+EVT_END()
+
+static EVT_BEGIN(ap_starmaniac_talk)
+    IF_INT_GREATER_OR_EQUAL(GSW(1726), 15)
+        CALL(evt_msg_print, 0, STRING("starmaniac_evt_02"), 0, STRING("me")) // Out of items
+        RETURN
+    END_IF
+    CALL(tik_snd_off)
+    IF_INT_EQUAL(GSWF(1325), 0)
+        CALL(evt_msg_print, 0, STRING("starmaniac_evt_00"), 0, STRING("me")) // Character intro line
+        SET_VALUE(GSWF(1325), 1)
+    ELSE
+        CALL(evt_msg_print, 0, STRING("starmaniac_evt_01"), 0, STRING("me")) // Regular purchase line
+    END_IF
+    CALL(evt_msg_select, 0, STRING("starmaniac_03")) // YesNo text
+    IF_INT_EQUAL(LW(0), 1)
+        CALL(evt_msg_print_add, 0, STRING("starmaniac_05")) // Decline line
+        CALL(tik_snd_on)
+        RETURN
+    END_IF
+    CALL(evt_pouch_get_starpiece, LW(0))
+    IF_INT_LESS_OR_EQUAL(LW(0), 0)
+        CALL(evt_msg_print_add, 0, STRING("starmaniac_06")) // No star pieces line
+        CALL(tik_snd_on)
+        RETURN
+    END_IF
+    CALL(evt_msg_continue)
+    SET_VALUE(LW(2), GSW(1726))
+    CALL(evt_win_coin_on, 2, LW(12))
+    SET_VALUE(LW(3), STRING("starmaniac_evt_07")) // Price declaration line
+LABEL(0)
+    ADD(LW(2), 1)
+    CALL(ap_tik_getManiacPrice, LW(2), LW(4))
+    CALL(evt_msg_fmt_int, 0, LW(14), LW(3), LW(4)) // Fill in price
+    CALL(evt_msg_print, 1, LW(14), 0, STRING("me"))
+    CALL(evt_msg_select, 0, STRING("starmaniac_evt_08")) //YesNo line
+    IF_INT_EQUAL(LW(0), 1)
+        CALL(evt_win_coin_off, LW(12))
+        CALL(evt_msg_print_add, 0, STRING("starmaniac_evt_09")) // Decline line
+        CALL(tik_snd_on)
+        RETURN
+    END_IF
+    CALL(evt_pouch_get_starpiece, LW(0))
+    IF_INT_LESS(LW(0), LW(4))
+        CALL(evt_win_coin_off, LW(12))
+        CALL(evt_msg_fmt_int, 0, LW(14), STRING("starmaniac_evt_13"), LW(4)) // Fill in price
+        CALL(evt_msg_print_add, 1, LW(14)) // Not enough star pieces line
+        CALL(tik_snd_on)
+        RETURN
+    END_IF
+    MULTIPLY(LW(4), -1)
+    CALL(evt_pouch_add_starpiece, LW(4))
+    CALL(evt_win_coin_wait, LW(12))
+    WAIT_MS(500)
+    CALL(evt_msg_print_add, 0, STRING("starmaniac_evt_10")) // Here you go line
+    CALL_CHILD(ap_starmaniac_item_get)
+    IF_INT_GREATER_OR_EQUAL(GSW(1726), 15)
+        CALL(evt_win_coin_off, LW(12))
+        CALL(evt_msg_print, 0, STRING("starmaniac_evt_14"), 0, STRING("me")) // Out of items
+        CALL(tik_snd_on)
+        RETURN
+    END_IF
+    ADD(LW(2), 1)
+    CALL(ap_tik_getManiacPrice, LW(2), LW(4))
+    CALL(evt_pouch_get_starpiece, LW(0))
+    IF_INT_LESS(LW(0), LW(4))
+        CALL(evt_win_coin_off, LW(12))
+        CALL(evt_msg_fmt_int, 0, LW(14), STRING("starmaniac_evt_12"), LW(4)) // Fill in price
+        CALL(evt_msg_print, 1, LW(14), 0, STRING("me")) // Not enough star pieces line
+        CALL(tik_snd_on)
+        RETURN
+    END_IF
+    SUBTRACT(LW(2), 1)
+    SET_VALUE(LW(3), STRING("starmaniac_evt_11")) // Purchase again line
+    GOTO(0)
+    RETURN
+EVT_END()
+
 /**
  * Talk script for Dazzle: only says starmaniac_02 when he has no badges left; otherwise greets Mario (the first talk
  * sets GSWF_TIK_00_DAZZLE_FIRST_TALK_DONE) and trades badges for Star Pieces, refusing when Mario has none.
  * JP and later stop the room sound during the talk (tik_snd_off / tik_snd_on).
  */
 static EVT_BEGIN(starmaniac_talk)
+    // AP: with the dazzle setting above 1 the Star Maniac sells the seed's items instead (was a hook over the script)
+    CALL(ap_evt_get_setting, AP_SETTING_DAZZLE, LW(13))
+    IF_INT_GREATER(LW(13), 1)
+        CALL_CHILD(ap_starmaniac_talk)
+        RETURN
+    END_IF
     // If Dazzle has no badges left to trade, he apologises and the talk ends.
     CALL(evt_badgeShop_starmaniac_get_kind_cnt, LW(0))
     IF_INT_LESS_OR_EQUAL(LW(0), 0)
@@ -1594,31 +1691,202 @@ static EVT_BEGIN(kuribo5_init)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(kuribo5_talk_evt)
+    IF_INT_LESS(GSW(1711), 8)
+        CALL(evt_msg_print, 0, STRING("tik_001_01"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1713), 11)
+        CALL(evt_msg_print, 0, STRING("tik_001_02"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1703), 20)
+        CALL(evt_msg_print, 0, STRING("tik_001_03"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1715), 10)
+        CALL(evt_msg_print, 0, STRING("tik_001_04"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1717), 18)
+        CALL(evt_msg_print, 0, STRING("tik_001_05"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1706), 43)
+        CALL(evt_msg_print, 0, STRING("tik_001_06"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1707), 16)
+        CALL(evt_msg_print, 0, STRING("tik_001_07"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1708), 17)
+        CALL(evt_msg_print, 0, STRING("tik_001_08"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("tik_001_09"), 0, STRING("me"))
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(chusan4_talk_evt)
+    IF_INT_LESS(GSW(1711), 8)
+        CALL(evt_msg_print, 0, STRING("tik_002_01"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1713), 11)
+        CALL(evt_msg_print, 0, STRING("tik_002_02"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1703), 20)
+        CALL(evt_msg_print, 0, STRING("tik_002_03"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1715), 10)
+        CALL(evt_msg_print, 0, STRING("tik_002_04"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1717), 18)
+        CALL(evt_msg_print, 0, STRING("tik_002_05"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1706), 43)
+        CALL(evt_msg_print, 0, STRING("tik_002_06"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1707), 16)
+        CALL(evt_msg_print, 0, STRING("tik_002_07"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1708), 17)
+        CALL(evt_msg_print, 0, STRING("tik_002_08"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("tik_002_09"), 0, STRING("me"))
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(borodo3_talk_evt)
+    IF_INT_LESS(GSW(1711), 8)
+        CALL(evt_msg_print, 0, STRING("tik_003_01"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1713), 11)
+        CALL(evt_msg_print, 0, STRING("tik_003_02"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1703), 20)
+        CALL(evt_msg_print, 0, STRING("tik_003_03"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1715), 10)
+        CALL(evt_msg_print, 0, STRING("tik_003_04"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1717), 18)
+        CALL(evt_msg_print, 0, STRING("tik_003_05"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1706), 43)
+        CALL(evt_msg_print, 0, STRING("tik_003_06"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1707), 16)
+        CALL(evt_msg_print, 0, STRING("tik_003_07"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1708), 17)
+        CALL(evt_msg_print, 0, STRING("tik_003_08"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("tik_003_09"), 0, STRING("me"))
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(borodo4_talk_evt)
+    IF_INT_LESS(GSW(1711), 8)
+        CALL(evt_msg_print, 0, STRING("tik_004_01"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1713), 11)
+        CALL(evt_msg_print, 0, STRING("tik_004_02"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1703), 20)
+        CALL(evt_msg_print, 0, STRING("tik_004_03"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1715), 10)
+        CALL(evt_msg_print, 0, STRING("tik_004_04"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1717), 18)
+        CALL(evt_msg_print, 0, STRING("tik_004_05"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1706), 43)
+        CALL(evt_msg_print, 0, STRING("tik_004_06"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1707), 16)
+        CALL(evt_msg_print, 0, STRING("tik_004_07"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1708), 17)
+        CALL(evt_msg_print, 0, STRING("tik_004_08"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("tik_004_09"), 0, STRING("me"))
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(master_2_talk_evt)
+    IF_INT_LESS(GSW(1711), 8)
+        CALL(evt_msg_print, 0, STRING("tik_005_10"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1713), 11)
+        CALL(evt_msg_print, 0, STRING("tik_005_11"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1703), 20)
+        CALL(evt_msg_print, 0, STRING("tik_005_12"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1715), 10)
+        CALL(evt_msg_print, 0, STRING("tik_005_13"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1717), 18)
+        CALL(evt_msg_print, 0, STRING("tik_005_14"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1706), 43)
+        CALL(evt_msg_print, 0, STRING("tik_005_15"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1707), 16)
+        CALL(evt_msg_print, 0, STRING("tik_005_16"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1708), 17)
+        CALL(evt_msg_print, 0, STRING("tik_005_17"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("tik_005_18"), 0, STRING("me"))
+    RETURN
+EVT_END()
+
 /**
  * Talk script for the Goomba resident (kuribo5).
  * Gives a different line (tik_001_01 to tik_001_09) for each story step.
  */
 static EVT_BEGIN(kuribo5_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG1_17_FATHER_SON_REUNITED)
-            CALL(evt_msg_print, 0, STRING("tik_001_01"), 0, STRING("me"))
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("tik_001_02"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("tik_001_03"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("tik_001_04"), 0, STRING("me"))
-        CASE_LESS(STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_msg_print, 0, STRING("tik_001_05"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("tik_001_06"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("tik_001_07"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
-            CALL(evt_msg_print, 0, STRING("tik_001_08"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("tik_001_09"), 0, STRING("me"))
-    END_SWITCH
+    CALL_CHILD(kuribo5_talk_evt)
     RETURN
 EVT_END()
 
@@ -1645,26 +1913,7 @@ EVT_END()
 
 /** Talk script for chusan4. Says a different line (tik_002_01 to tik_002_09) for each story step. */
 static EVT_BEGIN(chusan4_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG1_17_FATHER_SON_REUNITED)
-            CALL(evt_msg_print, 0, STRING("tik_002_01"), 0, STRING("me"))
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("tik_002_02"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("tik_002_03"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("tik_002_04"), 0, STRING("me"))
-        CASE_LESS(STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_msg_print, 0, STRING("tik_002_05"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("tik_002_06"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("tik_002_07"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
-            CALL(evt_msg_print, 0, STRING("tik_002_08"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("tik_002_09"), 0, STRING("me"))
-    END_SWITCH
+    CALL_CHILD(chusan4_talk_evt)
     RETURN
 EVT_END()
 
@@ -1681,26 +1930,7 @@ EVT_END()
 
 /** Talk script for borodo3. Says a different line (tik_003_01 to tik_003_09) for each story step. */
 static EVT_BEGIN(borodo3_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG1_17_FATHER_SON_REUNITED)
-            CALL(evt_msg_print, 0, STRING("tik_003_01"), 0, STRING("me"))
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("tik_003_02"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("tik_003_03"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("tik_003_04"), 0, STRING("me"))
-        CASE_LESS(STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_msg_print, 0, STRING("tik_003_05"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("tik_003_06"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("tik_003_07"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
-            CALL(evt_msg_print, 0, STRING("tik_003_08"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("tik_003_09"), 0, STRING("me"))
-    END_SWITCH
+    CALL_CHILD(borodo3_talk_evt)
     RETURN
 EVT_END()
 
@@ -1711,26 +1941,7 @@ EVT_END()
 
 /** Talk script for borodo4. Says a different line (tik_004_01 to tik_004_09) for each story step. */
 static EVT_BEGIN(borodo4_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG1_17_FATHER_SON_REUNITED)
-            CALL(evt_msg_print, 0, STRING("tik_004_01"), 0, STRING("me"))
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("tik_004_02"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("tik_004_03"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("tik_004_04"), 0, STRING("me"))
-        CASE_LESS(STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_msg_print, 0, STRING("tik_004_05"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("tik_004_06"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("tik_004_07"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
-            CALL(evt_msg_print, 0, STRING("tik_004_08"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("tik_004_09"), 0, STRING("me"))
-    END_SWITCH
+    CALL_CHILD(borodo4_talk_evt)
     RETURN
 EVT_END()
 
@@ -1775,26 +1986,7 @@ EVT_END()
  * Says a different line (tik_005_10 to tik_005_18) for each story step, up to the Shadow Queen chapter.
  */
 static EVT_BEGIN(master_2_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG1_17_FATHER_SON_REUNITED)
-            CALL(evt_msg_print, 0, STRING("tik_005_10"), 0, STRING("me"))
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("tik_005_11"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("tik_005_12"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("tik_005_13"), 0, STRING("me"))
-        CASE_LESS(STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_msg_print, 0, STRING("tik_005_14"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("tik_005_15"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("tik_005_16"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
-            CALL(evt_msg_print, 0, STRING("tik_005_17"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("tik_005_18"), 0, STRING("me"))
-    END_SWITCH
+    CALL_CHILD(master_2_talk_evt)
     RETURN
 EVT_END()
 
@@ -2510,8 +2702,8 @@ EVT_END()
  */
 EVT_BEGIN(evt_open_04_open)
 #if VERSION >= VERSION_JP
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG7_26_THE_HIDEOUT_EXPLODES)
+    SWITCH(GSW(1700))
+    CASE_LESS(0)
             CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("ie_4_1"), MAP_OBJ_FLAG_HIDDEN)
             CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("ie_4_2"), MAP_OBJ_FLAG_HIDDEN)
             IF_INT_EQUAL(GW(10), 0)
@@ -2593,26 +2785,26 @@ static EVT_BEGIN(evt_door_04_close)
     CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_UNSILENT, 0)
     CALL(evt_snd_envon, PSND_CONTINUE | PSND_UNSILENT, 0)
     CALL(evt_snd_env_lpf, 0, 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG7_26_THE_HIDEOUT_EXPLODES)
-        IF_INT_EQUAL(GSWF_TIK_00_DOOR_04_TALK_DONE, 0)
-            CALL(evt_door_end_wait)
-            CALL(evt_mario_key_onoff, 0)
-            CALL(evt_party_stop, 0)
-            CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-            SUBTRACT(LW(0), 40)
-            CALL(evt_party_move_pos2, 0, LW(0), LW(2), FLOAT(120.0f))
-            BEGIN_INLINE_EVENT
-                CALL(evt_mario_set_dir, 270, 200, 0)
-            END_INLINE_EVENT
-            CALL(evt_party_set_dir, 0, 90, 200)
-            CALL(evt_msg_print_party, STRING("tik_00_tensou_1"))
-            SET_VALUE(GSWF_TIK_00_DOOR_04_TALK_DONE, 1)
-            CALL(evt_party_run, 0)
-            CALL(evt_mario_key_onoff, 1)
-            RETURN
-        END_IF
+    IF_INT_LESS(GSW(1707), 20)
+    IF_INT_EQUAL(GSWF_TIK_00_DOOR_04_TALK_DONE, 0)
+    CALL(evt_door_end_wait)
+    CALL(evt_mario_key_onoff, 0)
+    CALL(evt_party_stop, 0)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    SUBTRACT(LW(0), 40)
+    CALL(evt_party_move_pos2, 0, LW(0), LW(2), FLOAT(120.0f))
+    BEGIN_INLINE_EVENT
+    CALL(evt_mario_set_dir, 270, 200, 0)
+    END_INLINE_EVENT
+    CALL(evt_party_set_dir, 0, 90, 200)
+    CALL(evt_msg_print_party, STRING("tik_00_tensou_1"))
+    SET_VALUE(GSWF_TIK_00_DOOR_04_TALK_DONE, 1)
+    CALL(evt_party_run, 0)
+    CALL(evt_mario_key_onoff, 1)
+    RETURN
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG7_26_THE_HIDEOUT_EXPLODES)
+    END_IF
+    IF_INT_EQUAL(GSW(1707), 20)
         CALL(evt_door_end_wait)
         CALL(evt_mario_key_onoff, 0)
 #if VERSION <= VERSION_DEMO_JP
@@ -2656,7 +2848,7 @@ static DoorParam door_data_04 = {
  * the normal door opening runs only after that flag is set (evt_door_stg7_close sets it, from the inside trigger).
  */
 static EVT_BEGIN(evt_door_stg7_open)
-    IF_INT_EQUAL(GSWF_TIK_00_STG7_DOOR_OPENED, 0)
+    IF_INT_LESS(GSW(1707), 10)
         CALL(evt_mario_key_onoff, 0)
         CALL(evt_msg_toge, MSG_TOGE_NONE, 0, 0, 0)
         CALL(evt_msg_print, 0, STRING("tik_000"), 0, 0)
@@ -2797,8 +2989,9 @@ EVT_BEGIN(tensou_init_event)
 #if VERSION <= VERSION_DEMO_JP
     IF_INT_LESS(GSW_STORY_PROGRESS, STG7_26_THE_HIDEOUT_EXPLODES)
 #else
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG7_26_THE_HIDEOUT_EXPLODES)
+    // AP: the mod's own progress byte; neither case can match, so the animations always play
+    SWITCH(GSW(1700))
+        CASE_LESS(0)
 #endif
             CALL(evt_map_playanim, STRING("anm_PC"), MAP_ANIM_PLAY_LOOP, 0)
             CALL(evt_map_playanim, STRING("anm_Terop"), MAP_ANIM_PLAY_LOOP, 0)
@@ -2806,7 +2999,7 @@ EVT_BEGIN(tensou_init_event)
 #if VERSION <= VERSION_DEMO_JP
             END_IF
 #else
-        CASE_LESS(STG9_02_RETURN_TO_ROGUEPORT)
+        CASE_LESS(0) // AP (vanilla: STG9_02_RETURN_TO_ROGUEPORT)
         CASE_DEFAULT
             CALL(evt_map_playanim, STRING("anm_PC"), MAP_ANIM_PLAY_LOOP, 0)
             CALL(evt_map_playanim, STRING("anm_Terop"), MAP_ANIM_PLAY_LOOP, 0)
@@ -2830,8 +3023,10 @@ EVT_BEGIN(tensou_init_event)
     SET_VALUE(LW(0), PTR(&door_data_04))
     SPAWN_EVENT(evt_door_open_quick)
     CALL_CHILD(tensou_return)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG7_26_THE_HIDEOUT_EXPLODES)
+    // AP: the mod's chapter-7 progress byte (vanilla: GSW_STORY_PROGRESS < STG7_26_THE_HIDEOUT_EXPLODES). The
+    // subrel wrote the 20 one word early, into the CASE's header (see ap/port/tik.accept)
+    SWITCH(GSW(1707))
+        CASE_LESS(20)
             IF_INT_EQUAL(GSWF_TIK_00_TELEPORT_ARRIVAL_TALK_DONE, 0)
                 WAIT_MS(1500)
                 CALL(evt_msg_print_party, STRING("tik_00_tensou_0"))
@@ -3038,15 +3233,15 @@ EVT_BEGIN(tensou_sw_event)
 #if VERSION >= VERSION_JP
     CALL(evt_snd_sfxon, STRING("SFX_STG7_SWITCH_WARP1"), 0)
 #endif
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG7_26_THE_HIDEOUT_EXPLODES)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("sui__1"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("sui__2"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("wa_pu"), MAP_OBJ_FLAG_HIDDEN)
-        SPAWN_EVENT(tensou_anim_event)
-        CALL(evt_run_case_evt, CASE_STAND_ON, 1, STRING("tensou"), 0, PTR(tensou_event), 0)
-        CALL(evt_exit_case_evt)
+    IF_INT_LESS(GSW(1707), 99)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("sui__1"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("sui__2"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("wa_pu"), MAP_OBJ_FLAG_HIDDEN)
+    SPAWN_EVENT(tensou_anim_event)
+    CALL(evt_run_case_evt, CASE_STAND_ON, 1, STRING("tensou"), 0, PTR(tensou_event), 0)
+    CALL(evt_exit_case_evt)
     ELSE
-        IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG9_00_EPILOGUE)
+    IF_INT_GREATER_OR_EQUAL(GSW(1708), 19)
             CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("sui__1"), MAP_OBJ_FLAG_HIDDEN)
             CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("sui__2"), MAP_OBJ_FLAG_HIDDEN)
             CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("wa_pu"), MAP_OBJ_FLAG_HIDDEN)
@@ -3117,7 +3312,7 @@ static EVT_BEGIN(kurihakase_event)
     CALL(evt_npc_move_position, STRING("クリハカセ"), 160, 64, 0, FLOAT(120.0f), 0)
     CALL(evt_npc_set_position, STRING("クリハカセ"), 0, -1000, 0)
     CALL(evt_party_run, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG7_50_A_WAITING_PROF_FRANKLY)
+    SET_VALUE(GSW(1707), 21)
     CALL(evt_snd_bgmon_f, PSND_FADEIN | PSND_FADEOUT, STRING("BGM_STG0_TIK1"), 2000)
     RETURN
 EVT_END()
@@ -3274,14 +3469,14 @@ EVT_END()
  * which ends with the change to moo_04.
  */
 EVT_BEGIN(tik_00_init_evt)
-    IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG8_END_AFTER_THE_BATTLE)
-        IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG7_26_THE_HIDEOUT_EXPLODES)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG0_TIK1"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG0_TIK2"))
-        ELSE
-            CALL(evt_snd_bgmoff, PSND_FADEOUT)
-            CALL(evt_snd_envoff, PSND_FADEOUT)
-        END_IF
+    IF_INT_NOT_EQUAL(GSW(1708), 18)
+    IF_INT_NOT_EQUAL(GSW(1707), 20)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG0_TIK1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG0_TIK2"))
+    ELSE
+    CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    CALL(evt_snd_envoff, PSND_FADEOUT)
+    END_IF
     END_IF
     CALL(evt_snd_set_rev_mode, 2)
     SET_VALUE(LW(0), PTR(bero_entry_data))
@@ -3321,7 +3516,7 @@ EVT_BEGIN(tik_00_init_evt)
     CALL(evt_item_entry, STRING("item_00"), ITEM_STAR_PIECE, 460, -40, 215, ITEM_TYPE_STILL, GSWF_STARPIECE_18, 0)
     CALL(evt_item_entry, STRING("item_01"), ITEM_STAR_PIECE, 530, 20, -220, ITEM_TYPE_STILL, GSWF_STARPIECE_19, 0)
     CALL(evt_item_entry, STRING("item_02"), ITEM_STAR_PIECE, -530, 20, -220, ITEM_TYPE_STILL, GSWF_STARPIECE_20, 0)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_END_AFTER_THE_BATTLE)
+    IF_INT_EQUAL(GSW(1708), 18)
         CALL(evt_mario_kill_party, 0)
         CALL_CHILD(epilogue_npc_entry)
         SPAWN_EVENT(epilogue_evt)

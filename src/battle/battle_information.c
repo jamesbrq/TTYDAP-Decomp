@@ -8,6 +8,7 @@
 #include "system.h"
 #include "manager/evtmgr_cmd.h"
 #include "battle/battle_unit.h"
+#include "ap/ap.h"
 
 /** Stores the battle mode in the info passed from the field to the battle. */
 void BattleInformationSetMode(FieldBattleInfo* info, u32 mode) {
@@ -140,7 +141,7 @@ void BattleInformationSetDropMaterial(FieldBattleInfo* info) {
         held *= n * 2 + 2;
         random *= n * 2 + 2;
 #else
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) <= STG0_16_FRANKLYS_HOUSE) {
+    if (evtGetValue(NULL, GSW(AP_GSW(0))) <= 0) { // AP: GSW(1700) (was story progress <= STG0_16)
         random = 0;
         held = 0;
         none = 100;

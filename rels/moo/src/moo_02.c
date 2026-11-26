@@ -160,7 +160,7 @@ static BeroEntry bero_entry_data[] = {
  */
 static EVT_BEGIN(dokan_evt)
 #if VERSION >= VERSION_US
-    SET_VALUE(GSW_STORY_PROGRESS, STG7_07_A_PIPE_APPEARS)
+    SET_VALUE(GSW(1707), 7)
 #else
     CALL(evt_mario_key_onoff, 0)
 #endif
@@ -209,7 +209,7 @@ static EVT_BEGIN(dokan_evt)
 #if VERSION >= VERSION_US
     CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("S_iwa_04"), MAP_OBJ_FLAG_HIDDEN)
 #else
-    SET_VALUE(GSW_STORY_PROGRESS, STG7_07_A_PIPE_APPEARS)
+    SET_VALUE(GSW(1707), 7) // AP: the mod's chapter-7 byte (as US)
 #endif
     CALL(evt_hitobj_onoff, STRING("A_iwa_04"), 1, 0)
 #if VERSION < VERSION_US
@@ -310,7 +310,7 @@ EVT_BEGIN(moo_02_init_evt)
     CALL(evt_map_playanim, STRING("light"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_item_entry, STRING("item00"), ITEM_STAR_PIECE, -55, 0, -135, ITEM_TYPE_STILL, GSWF_STARPIECE_97, 0)
     CALL(evt_paper_entry, STRING("OFF_d_bom_ver2"))
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG7_07_A_PIPE_APPEARS)
+    IF_INT_LESS(GSW(1707), 7)
         CALL(evt_run_case_evt, CASE_BOBBERY, 1, STRING("A_iwa_04"), 0, PTR(dokan_evt), 0)
     ELSE
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_iwa_04"), MAP_OBJ_FLAG_HIDDEN)

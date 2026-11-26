@@ -38,7 +38,7 @@ EvtWord muj_03_init_evt[112];
  * sets GSWF_MUJ_03_FLEEING_SAILORS_SEEN and returns 1 in LW(0) (0 otherwise).
  */
 static EVT_BEGIN(muj_03_event_01)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG5_13_BOBBERY_THE_BRIDGE)
+    IF_INT_GREATER_OR_EQUAL(GSW(1719), 1)
         IF_INT_EQUAL(GSWF_MUJ_03_FLEEING_SAILORS_SEEN, 0)
             SPAWN_EVENT(nigeru_suifu01)
 
@@ -225,7 +225,7 @@ EVT_BEGIN(muj_03_init_evt)
     CALL(evt_bero_get_info)
     CALL_CHILD(evt_bero_info_run)
     CALL(evt_mobj_badgeblk, STRING("mobj01"), -50, 9, 0, ITEM_COIN, 0, GSWF_MUJ_03_COIN_BLOCK, 0)
-    CALL(evt_mobj_brick, STRING("mobj02"), -50, 94, 0, ITEM_NULL, MOBJ_BRICK_HIDDEN_TEN_COIN, 0, GSWF_MUJ_03_HIDDEN_TEN_COIN_BLOCK)
+    CALL(evt_mobj_brick, STRING("mobj02"), -50, 94, 0, ITEM_NULL, 1, 0, GSWF_MUJ_03_HIDDEN_TEN_COIN_BLOCK)
 #if VERSION >= VERSION_US
     CALL(evt_mobj_brick, STRING("bblk00"), -470, 155, -50, ITEM_NULL, MOBJ_BRICK_PLAIN, 0, LSWF_MUJ_03_BRICK_BBLK00)
 #else

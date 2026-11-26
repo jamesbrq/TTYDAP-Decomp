@@ -77,7 +77,7 @@ static EvtWord kamek_init_evt[9];
 static EvtWord hkoopa_init_evt[9];
 static NpcSetupInfo npcEnt[13];
 static EvtWord shan_init[46];
-EvtWord kpa_01_init_evt[];
+EvtWord kpa_01_init_evt[87];
 
 #if VERSION == VERSION_EU
 
@@ -340,7 +340,7 @@ EVT_BEGIN(kpa_01_touzyo_evt)
     WAIT_MS(500)
     WAIT_MS(100)
     CALL(evt_msg_print, 0, STRING("kpa_stg1_001"), 0, STRING("トゲノコＡ"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_19_01_BOWSER_BOWSER_CASTLE)
+    SET_VALUE(GSW(1711), 12)
 #if VERSION >= VERSION_JP
     CALL(evt_bero_set_mario_bottomless_respawn_pos_to_current_mario_pos)
 #endif
@@ -1295,11 +1295,11 @@ EVT_BEGIN(kpa_01_init_evt)
     CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_zou_2"), 0, PTR(douzou_2_touch_evt), 0)
     CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_zou_3"), 0, PTR(douzou_3_touch_evt), 0)
     CALL_CHILD(shan_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG1_19_PEACH_TEC)
-            SPAWN_EVENT(kpa_01_touzyo_evt)
-            SPAWN_EVENT(kpa_01_pos_check)
-        CASE_EQUAL(STG1_19_01_BOWSER_BOWSER_CASTLE)
+    SWITCH(GSW(1711))
+    CASE_EQUAL(11)
+    SPAWN_EVENT(kpa_01_touzyo_evt)
+    SPAWN_EVENT(kpa_01_pos_check)
+    CASE_EQUAL(12)
             CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(7))
             CALL(evt_bero_get_entername, LW(0))
             IF_STR_EQUAL(LW(0), STRING("player"))

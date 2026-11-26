@@ -2,6 +2,7 @@
 // Registers the init events of tou_00..tou_20 (the arena tou_03 lives in the tou2 REL).
 
 #include "version.h"
+#include "tou_ap.h"
 #include "evt/evt_story.h"
 #include "mario/mariost.h"
 #include "battle/battle_unit.h"
@@ -68,10 +69,10 @@ typedef void (*voidfunctionptr)(void);
 extern voidfunctionptr _ctors[];
 extern voidfunctionptr _dtors[];
 static void rankingInit(void);
-static RankWork* rank_wp;
+RankWork* rank_wp; // AP: global, the area's C++ uses it (rels/tou/ap)
 static void rankingExit(void);
 static DispWork* dwp;
-static void rankingControll(void);
+void rankingControll(void); // AP: global, the area's C++ calls it
 
 // Count the visible fighters preceding the player entry.
 // A macro, not an inline function: as an inline returning the rank, the loop index's start becomes a copy of the
@@ -146,7 +147,7 @@ extern EvtWord evt_close[];
 EvtWord evt_close[188];
 #endif
 
-static EvtWord evt_open[VERSION_PICK(165, 173)];
+static EvtWord evt_open[173];
 EvtWord evt_tou_locker_init[109];
 EvtWord evt_tou_monitor_on[18];
 EvtWord evt_tou_monitor_off[18];
@@ -229,7 +230,7 @@ EvtWord evt_tou_ranking_msg[62];
 #if VERSION == VERSION_DEMO_JP
 EvtWord evt_tou_match_after_default[1472];
 #else
-EvtWord evt_tou_match_after_default[VERSION_PICK(1474, 1621)];
+EvtWord evt_tou_match_after_default[1622];
 #endif
 
 /**
@@ -243,8 +244,15 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
-    relSetEvtAddr("tou_00", tou_00_init_evt);
+    ap_tou_prolog(); // AP: the postgame arena reset (rels/tou/ap)
+    ap_tou_ranking_reset = (void (*)(void))evt_rankingReset; // AP: for the mod while tou is loaded
+#if defined(AP_TOU3)
+    // AP: the Glitz Pit is three RELs (ap/rel_splits.json: the REL buffer is sized by the largest area REL):
+    // tou3.rel has tou_01 and the key-item lecture only it uses (seq_mapchange getAreaName). The ranking
+    // goes through the saved flags (rankingInit/rankingExit), as for vanilla tou2
     relSetEvtAddr("tou_01", tou_01_init_evt);
+#else
+    relSetEvtAddr("tou_00", tou_00_init_evt);
     relSetEvtAddr("tou_02", tou_02_init_evt);
     relSetEvtAddr("tou_04", tou_04_init_evt);
     relSetEvtAddr("tou_05", tou_05_init_evt);
@@ -257,6 +265,7 @@ void _prolog(void) {
     relSetEvtAddr("tou_12", tou_12_init_evt);
     relSetEvtAddr("tou_13", tou_13_init_evt);
     relSetEvtAddr("tou_20", tou_20_init_evt);
+#endif
     rankingInit();
 }
 
@@ -268,6 +277,7 @@ void _epilog(void) {
     for (dtor = _dtors; *dtor != NULL; dtor++) {
         (*dtor)();
     }
+    ap_tou_ranking_reset = NULL; // AP
 }
 
 /** Unresolved-import stub for the REL linker; does nothing. */
@@ -395,7 +405,7 @@ static void rankingInit(void) {
     RankEntry* entry;
 
     memset(rank_wp, 0, sizeof(RankWork));
-    rank_wp->count = evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT ? 23 : 21;
+    rank_wp->count = evtGetValue(NULL, GSW(1703)) < 28 ? 23 : 21; // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS < STG3_34_RETURN_TO_ROGUEPORT)
     rank_wp->entries = _mapAlloc(rank_wp->count * sizeof(RankEntry));
     memset(rank_wp->entries, 0, rank_wp->count * sizeof(RankEntry));
     entry = rank_wp->entries;
@@ -417,7 +427,7 @@ static void rankingInit(void) {
         }
     }
     swSet(GSWF_ID(GSWF_GLITZ_PIT_RANKING_SAVED));
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT) {
+    if (evtGetValue(NULL, GSW(1703)) < 28) { // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS < STG3_34_RETURN_TO_ROGUEPORT)
         rank_wp->entries[21].flags |= RANK_FLAG_HIDDEN;
         rank_wp->entries[22].flags |= RANK_FLAG_HIDDEN;
         if (evtGetValue(NULL, GSWF_GLITZ_PIT_KP_KOOPAS_RETIRED)) {
@@ -486,7 +496,7 @@ USER_FUNC(evt_rankingReset) {
     s32 i;
 
     rankingExit();
-    pouchRemoveItem(ITEM_CHAMPS_BELT);
+    // AP: the Champ's Belt stays in the pouch (vanilla: pouchRemoveItem(ITEM_CHAMPS_BELT))
     for (i = 0; i < 20; i++) {
         swClear(i + GSWF_TOU_FIGHTER_BELOW_BASE);
     }
@@ -529,7 +539,7 @@ static void insert(s32* list, s32 num, s32 from, s32 to) {
  * (the end of the "win" group, or the start of the "lose" group).
  * Mario's marker (id 20) sits between the two groups and his rank goes to GSW_GLITZ_PIT_RANK.
  */
-static void rankingControll(void) {
+void rankingControll(void) {
     s32 win[32];
     s32 lose[32];
     s32 nwin = 0;
@@ -732,7 +742,7 @@ USER_FUNC(evt_tou_get_fighter_info) {
     s32 id = evtGetValue(event, args[0]);
     FighterData* dt;
 
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT) {
+    if (evtGetValue(NULL, GSW(1703)) < 28) { // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS < STG3_34_RETURN_TO_ROGUEPORT)
         dt = fighterDt;
     } else {
         dt = fighterDt_re;
@@ -748,7 +758,7 @@ USER_FUNC(evt_tou_get_fighter_name2) {
     s32 id = evtGetValue(event, args[0]);
     FighterData* dt;
 
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT) {
+    if (evtGetValue(NULL, GSW(1703)) < 28) { // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS < STG3_34_RETURN_TO_ROGUEPORT)
         dt = fighterDt;
     } else {
         dt = fighterDt_re;
@@ -790,7 +800,7 @@ USER_FUNC(evt_tou_get_fighter_battle_msg) {
     s32 id = evtGetValue(event, args[0]);
     FighterData* dt;
 
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT) {
+    if (evtGetValue(NULL, GSW(1703)) < 28) { // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS < STG3_34_RETURN_TO_ROGUEPORT)
         dt = fighterDt;
     } else {
         dt = fighterDt_re;
@@ -815,7 +825,7 @@ USER_FUNC(evt_tou_get_rule_info) {
     s32 i;
     s32 rank;
 
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT) {
+    if (evtGetValue(NULL, GSW(1703)) < 28) { // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS < STG3_34_RETURN_TO_ROGUEPORT)
 #if VERSION <= VERSION_DEMO_JP
         for (i = 0; i < rank_wp->count; i++) {
             if (rank_wp->entries[i].flags & RANK_FLAG_PLAYER) {
@@ -869,7 +879,7 @@ USER_FUNC(evt_tou_get_rule_msg2) {
     s32 i;
     s32 rank;
 
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT) {
+    if (evtGetValue(NULL, GSW(1703)) < 28) { // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS < STG3_34_RETURN_TO_ROGUEPORT)
 #if VERSION <= VERSION_DEMO_JP
         for (i = 0; i < rank_wp->count; i++) {
             if (rank_wp->entries[i].flags & RANK_FLAG_PLAYER) {
@@ -982,7 +992,7 @@ static void printRanking(void) {
 }
 
 /** Pointer to the live ranking (rank_work) that the ranking helpers in this file work on. */
-static RankWork* rank_wp = &rank_work;
+RankWork* rank_wp = &rank_work; // AP: global (see the declaration)
 
 /** Pointer to the ranking board's display state (disp_work). */
 static DispWork* dwp = &disp_work;
@@ -1023,7 +1033,7 @@ static void disp_proc(CameraId cameraId, void* param) {
     f32 sh;
     f32 nw;
 
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT) {
+    if (evtGetValue(NULL, GSW(1703)) < 28) { // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS < STG3_34_RETURN_TO_ROGUEPORT)
         dt = fighterDt;
     } else {
         dt = fighterDt_re;
@@ -1282,7 +1292,7 @@ EVT_END()
  * and registers evt_close for pushing at or standing on it.
  */
 static EVT_BEGIN(evt_open)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_05_MATCH)
+    IF_INT_LESS(GSW(1703), 6)
         CALL(evt_sub_get_mapname, LW(5))
         IF_STR_EQUAL(LW(5), STRING("tou_10"))
             IF_INT_EQUAL(GSWF_GLITZ_PIT_MATCH_RESERVED, 0)
@@ -1464,7 +1474,7 @@ static void gans_tex(CameraId cameraId, void* param) {
     GXSetProjection(projMtx, GX_PERSPECTIVE);
     C_MTXLookAt(lookAt, &(Vec){0.0f, 20.0f, 130.0f}, &(Vec){0.0f, 1.0f, 0.0f}, &(Vec){0.0f, 20.0f, 0.0f});
     saved = *camGetPtr(cameraId);
-    npc = npcNameToPtr(evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT ? "ガンス" : "キノシコワ");
+    npc = npcNameToPtr(evtGetValue(NULL, GSW(1703)) < 28 ? "ガンス" : "キノシコワ"); // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS < STG3_34_RETURN_TO_ROGUEPORT)
     PSMTXCopy(lookAt, camGetCurPtr()->view);
     animPosePeraOff(npc->poseId);
     PSMTXIdentity(ident);
@@ -1490,7 +1500,7 @@ static void gans_tex(CameraId cameraId, void* param) {
  * set or down to 0, and queues gans_tex to draw it.
  */
 static USER_FUNC(make_monitor) {
-    NpcEntry* npc = npcNameToPtr_NoAssert(evtGetValue(NULL, GSW_STORY_PROGRESS) < STG3_34_RETURN_TO_ROGUEPORT ? "ガンス" : "キノシコワ");
+    NpcEntry* npc = npcNameToPtr_NoAssert(evtGetValue(NULL, GSW(1703)) < 28 ? "ガンス" : "キノシコワ"); // AP: the mod's chapter-3 byte GSW(1703) (vanilla: GSW_STORY_PROGRESS < STG3_34_RETURN_TO_ROGUEPORT)
     GansWork* wp;
 
     if (isFirstCall) {
@@ -1831,26 +1841,26 @@ static EVT_BEGIN(talk_gardman)
             CALL(evt_msg_print, 0, STRING("stg3_tou_304_01"), 0, STRING("ガードマン"))
         END_IF
     END_IF
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG3_12_THE_MINI_YOSHI_EGG)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG3_20_MAJORS_10TH_PLACE)
-            CALL(chk, LW(0))
-            IF_INT_EQUAL(LW(0), 0)
-                CALL_CHILD(evt_tamago_byebye)
-            END_IF
-        END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 11)
+    IF_INT_LESS(GSW(1703), 12)
+    CALL(chk, LW(0))
+    IF_INT_EQUAL(LW(0), 0)
+    CALL_CHILD(evt_tamago_byebye)
+    END_IF
+    END_IF
     END_IF
     SET_VALUE(LF(0), 0)
     SET_VALUE(LF(1), 0)
     SET_VALUE(LF(2), 0)
     CALL(evt_sub_get_mapname, LW(0))
     IF_STR_EQUAL(LW(0), STRING("tou_10"))
-        SET_VALUE(LF(0), 1)
+    SET_VALUE(LF(0), 1)
     END_IF
     IF_STR_EQUAL(LW(0), STRING("tou_08"))
-        SET_VALUE(LF(1), 1)
+    SET_VALUE(LF(1), 1)
     END_IF
     IF_STR_EQUAL(LW(0), STRING("tou_07"))
-        SET_VALUE(LF(2), 1)
+    SET_VALUE(LF(2), 1)
     END_IF
     CALL(evt_npc_flag_onoff, 1, STRING("ガードマン"), NPC_FLAG_NO_HIT)
     WAIT_FRAMES(1)
@@ -1859,35 +1869,35 @@ static EVT_BEGIN(talk_gardman)
     SPAWN_EVENT(bero_open_door_play_se)
     CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 0, 180, 500)
     LOOP(0)
-        CALL(evt_sub_intpl_msec_get_value)
-        MULTIPLY_FLOAT(LW(0), FLOAT(0.44433594f))
-        IF_INT_EQUAL(LF(0), 1)
-            CALL(evt_mapobj_rotate, 1, STRING("door_1"), 0, LW(0), 0)
-        END_IF
-        IF_INT_EQUAL(LF(1), 1)
-            CALL(evt_mapobj_rotate, 1, STRING("door_1"), 0, LW(0), 0)
-        END_IF
-        IF_INT_EQUAL(LF(2), 1)
-            CALL(evt_mapobj_rotate, 1, STRING("door_1"), 0, LW(0), 0)
-        END_IF
-        WAIT_FRAMES(1)
-        IF_INT_EQUAL(LW(1), 0)
-            BREAK_LOOP
-        END_IF
+    CALL(evt_sub_intpl_msec_get_value)
+    MULTIPLY_FLOAT(LW(0), FLOAT(0.44433594f))
+    IF_INT_EQUAL(LF(0), 1)
+    CALL(evt_mapobj_rotate, 1, STRING("door_1"), 0, LW(0), 0)
+    END_IF
+    IF_INT_EQUAL(LF(1), 1)
+    CALL(evt_mapobj_rotate, 1, STRING("door_1"), 0, LW(0), 0)
+    END_IF
+    IF_INT_EQUAL(LF(2), 1)
+    CALL(evt_mapobj_rotate, 1, STRING("door_1"), 0, LW(0), 0)
+    END_IF
+    WAIT_FRAMES(1)
+    IF_INT_EQUAL(LW(1), 0)
+    BREAK_LOOP
+    END_IF
     END_LOOP
     BEGIN_INLINE_EVENT
-        CALL(evt_npc_move_position, STRING("ガードマン"), 0, -200, 0, FLOAT(80.0f), 1)
-        CALL(evt_npc_set_position, STRING("ガードマン"), 0, -1000, 0)
+    CALL(evt_npc_move_position, STRING("ガードマン"), 0, -200, 0, FLOAT(80.0f), 1)
+    CALL(evt_npc_set_position, STRING("ガードマン"), 0, -1000, 0)
     END_INLINE_EVENT
     WAIT_MS(800)
     BEGIN_INLINE_EVENT
-        CALL(evt_mario_mov_pos2, 0, -200, 60)
+    CALL(evt_mario_mov_pos2, 0, -200, 60)
     END_INLINE_EVENT
     WAIT_MS(500)
     IF_INT_EQUAL(LF(1), 1)
-        SET_VALUE(GSWF_TOU_08_GUARD_ESCORT_UNUSED, 1)
+    SET_VALUE(GSWF_TOU_08_GUARD_ESCORT_UNUSED, 1)
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
+    IF_INT_LESS(GSW(1703), 28)
         IF_INT_EQUAL(GSWF_GLITZ_PIT_TITLE_MATCH_BOOKED, 1)
             CALL(evt_bero_mapchange, STRING("tou_04"), 0)
             RETURN
@@ -2070,6 +2080,31 @@ EVT_BEGIN(evt_gardman_spawn)
 EVT_END()
 #endif
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(title_trap_evt)
+    SET_VALUE(GSW(502), LW(13))
+    SET_VALUE(GSW(503), LW(14))
+    SET_VALUE(GSW(504), LW(15))
+    IF_INT_EQUAL(GSW(501), 0)
+        IF_INT_EQUAL(GSWF(2399), 0)
+            IF_INT_LESS(GSW(1703), 13)
+                SET_VALUE(GSWF(2383), 1)
+            END_IF
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(tamago_hello2_guard_evt)
+    CALL(evt_npc_check, STRING("\x82\xBD\x82\xDC\x82\xB2"), LW(10))
+    IF_INT_EQUAL(LW(10), 0)
+        CALL(evt_npc_entry, STRING("\x82\xBD\x82\xDC\x82\xB2"), STRING("c_babyyoshi"))
+    END_IF
+    CALL_CHILD(&evt_tamago_hello2)
+    RETURN
+EVT_END()
+
 /**
  * Shared part of the match registration console, run once Mario has chosen to register:
  * works out which map (tou_10, tou_08 or tou_07) is running, moves Mario and his partner to the monitor,
@@ -2130,6 +2165,139 @@ EVT_BEGIN(evt_tou_match_make_default_sub)
         SET_VALUE(GSW_GLITZ_PIT_OPPONENT, LW(0))
         CALL(evt_tou_get_fighter_info, LW(0), LW(1), LW(2))
         CALL(evt_tou_get_fighter_rank, LW(0), LW(3))
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+        IF_INT_LESS(GSW(1703), 28)
+        IF_INT_EQUAL(LW(3), 10)
+        IF_INT_EQUAL(GSWF_TOU_ARMORED_HARRIERS_OPENING_SEEN, 0)
+#if VERSION >= VERSION_DEMO_EU
+        IF_INT_EQUAL(LF(3), 0)
+        CALL(evt_msg_print_insert, 0, STRING("stg3_tou_107_00_01"), 0, STRING("ガンス"), LW(3), LW(1))
+        ELSE
+            CALL(evt_msg_print_insert, 0, STRING("stg3_tou_107_00_01"), 0, STRING("ガンス"), LW(1), LW(3))
+        END_IF
+    ELSE
+        IF_INT_EQUAL(LF(3), 0)
+            CALL(evt_msg_print_insert, 0, STRING("stg3_tou_107_00"), 0, STRING("ガンス"), LW(3), LW(1))
+        ELSE
+            CALL(evt_msg_print_insert, 0, STRING("stg3_tou_107_00"), 0, STRING("ガンス"), LW(1), LW(3))
+    END_IF
+    END_IF
+    ELSE
+    IF_INT_EQUAL(LF(3), 0)
+    CALL(evt_msg_print_insert, 0, STRING("stg3_tou_107_00"), 0, STRING("ガンス"), LW(3), LW(1))
+    ELSE
+        CALL(evt_msg_print_insert, 0, STRING("stg3_tou_107_00"), 0, STRING("ガンス"), LW(1), LW(3))
+    END_IF
+END_IF
+ELSE
+IF_INT_EQUAL(LF(3), 0)
+CALL(evt_msg_print_insert, 0, STRING("stg3_tou_re_361"), 0, STRING("キノシコワ"), LW(3), LW(1))
+ELSE
+    CALL(evt_msg_print_insert, 0, STRING("stg3_tou_re_361"), 0, STRING("キノシコワ"), LW(1), LW(3))
+END_IF
+#else
+        CALL(evt_msg_print_insert, 0, STRING("stg3_tou_107_00_01"), 0, STRING("ガンス"), LW(3), LW(1))
+        ELSE
+        CALL(evt_msg_print_insert, 0, STRING("stg3_tou_107_00"), 0, STRING("ガンス"), LW(3), LW(1))
+    END_IF
+    ELSE
+    CALL(evt_msg_print_insert, 0, STRING("stg3_tou_107_00"), 0, STRING("ガンス"), LW(3), LW(1))
+END_IF
+ELSE
+CALL(evt_msg_print_insert, 0, STRING("stg3_tou_re_361"), 0, STRING("キノシコワ"), LW(3), LW(1))
+#endif
+        END_IF
+        END_IF
+        IF_INT_EQUAL(LF(1), 1)
+        CALL(evt_mapobj_get_position, STRING("gamenn"), LW(0), LW(1), LW(2))
+        CALL(evt_msg_toge, MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+        CALL(evt_tou_get_next_match, LW(0))
+        SET_VALUE(GSW_GLITZ_PIT_OPPONENT, LW(0))
+        CALL(evt_tou_get_fighter_info, LW(0), LW(1), LW(2))
+        CALL(evt_tou_get_fighter_rank, LW(0), LW(3))
+        IF_INT_LESS(GSW(1703), 28)
+        IF_INT_EQUAL(LW(3), 0)
+        CALL(evt_msg_print_insert, 0, STRING("stg3_tou_107_00_01"), 0, STRING("ガンス"), LW(1))
+        ELSE
+#if VERSION >= VERSION_DEMO_EU
+        IF_INT_EQUAL(LF(3), 0)
+            CALL(evt_msg_print_insert, 0, STRING("stg3_tou_107_00"), 0, STRING("ガンス"), LW(3), LW(1))
+        ELSE
+            CALL(evt_msg_print_insert, 0, STRING("stg3_tou_107_00"), 0, STRING("ガンス"), LW(1), LW(3))
+        END_IF
+#else
+        CALL(evt_msg_print_insert, 0, STRING("stg3_tou_107_00"), 0, STRING("ガンス"), LW(3), LW(1))
+#endif
+        END_IF
+        ELSE
+        IF_INT_EQUAL(LW(3), 0)
+        CALL(evt_msg_print_insert, 0, STRING("stg3_tou_re_361_01"), 0, STRING("キノシコワ"), LW(1))
+        ELSE
+#if VERSION >= VERSION_DEMO_EU
+        IF_INT_EQUAL(LF(3), 0)
+            CALL(evt_msg_print_insert, 0, STRING("stg3_tou_re_361"), 0, STRING("キノシコワ"), LW(3), LW(1))
+        ELSE
+            CALL(evt_msg_print_insert, 0, STRING("stg3_tou_re_361"), 0, STRING("キノシコワ"), LW(1), LW(3))
+        END_IF
+#else
+        CALL(evt_msg_print_insert, 0, STRING("stg3_tou_re_361"), 0, STRING("キノシコワ"), LW(3), LW(1))
+#endif
+        END_IF
+        END_IF
+        IF_INT_EQUAL(GSW_GLITZ_PIT_OPPONENT, 0)
+        IF_INT_EQUAL(GSWF_TOU_RAWK_HAWK_OPENING_SEEN, 99)
+        SET_VALUE(GSWF_GLITZ_PIT_TITLE_MATCH_BOOKED, 1)
+        END_IF
+        END_IF
+        END_IF
+        IF_INT_EQUAL(LF(2), 1)
+        CALL(evt_mapobj_get_position, STRING("gamenn"), LW(0), LW(1), LW(2))
+        CALL(evt_msg_toge, MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+        CALL(evt_tou_get_next_match, LW(0))
+        SET_VALUE(GSW_GLITZ_PIT_OPPONENT, LW(0))
+        CALL(evt_tou_get_fighter_info, LW(0), LW(1), LW(2))
+        CALL(evt_tou_get_fighter_rank, LW(0), LW(3))
+#if VERSION >= VERSION_DEMO_EU
+        IF_INT_LESS(GSW(1703), 28)
+            IF_INT_EQUAL(LF(3), 0)
+                CALL(evt_msg_print_insert, 0, STRING("stg3_tou_107_00"), 0, STRING("ガンス"), LW(3), LW(1))
+            ELSE
+                CALL(evt_msg_print_insert, 0, STRING("stg3_tou_107_00"), 0, STRING("ガンス"), LW(1), LW(3))
+            END_IF
+        ELSE
+            IF_INT_EQUAL(LF(3), 0)
+                CALL(evt_msg_print_insert, 0, STRING("stg3_tou_re_361"), 0, STRING("キノシコワ"), LW(3), LW(1))
+            ELSE
+                CALL(evt_msg_print_insert, 0, STRING("stg3_tou_re_361"), 0, STRING("キノシコワ"), LW(1), LW(3))
+            END_IF
+        END_IF
+#else
+        IF_INT_LESS(GSW(1703), 28)
+        CALL(evt_msg_print_insert, 0, STRING("stg3_tou_107_00"), 0, STRING("ガンス"), LW(3), LW(1))
+        ELSE
+        CALL(evt_msg_print_insert, 0, STRING("stg3_tou_re_361"), 0, STRING("キノシコワ"), LW(3), LW(1))
+        END_IF
+#endif
+        END_IF
+        CALL(evt_tou_get_rule_info, GSW_GLITZ_PIT_OPPONENT, LW(10), LW(13), LW(14), LW(15))
+        CALL_CHILD(title_trap_evt)
+        CALL(evt_msg_print_add, 0, LW(10))
+        CALL_CHILD(evt_tou_monitor_off)
+        WAIT_MS(500)
+        SET_VALUE(LW(0), 0)
+        CALL_CHILD(bero_case_switch_off)
+        CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
+        CALL(evt_tou_get_ranking, LW(0))
+        IF_INT_EQUAL(LW(0), 99)
+        IF_INT_EQUAL(GSWF_TOU_POISON_CAKE_DELIVERED, 0)
+        SET_VALUE(GSWF_TOU_POISON_CAKE_DELIVERED, 1)
+        CALL_CHILD(evt_doku_cake)
+        END_IF
+        END_IF
+        SPAWN_EVENT(evt_gardman)
+        SET_VALUE(GSWF_GLITZ_PIT_MATCH_RESERVED, 1)
+        IF_INT_LESS(GSW(1703), 28)
+#else
         IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
             IF_INT_EQUAL(LW(3), 10)
                 IF_INT_EQUAL(GSWF_TOU_ARMORED_HARRIERS_OPENING_SEEN, 0)
@@ -2281,6 +2449,7 @@ EVT_BEGIN(evt_tou_match_make_default_sub)
     SPAWN_EVENT(evt_gardman)
     SET_VALUE(GSWF_GLITZ_PIT_MATCH_RESERVED, 1)
     IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
+#endif
         IF_INT_EQUAL(GSW_GLITZ_PIT_OPPONENT, 18)
             IF_INT_EQUAL(GSWF_TOU_KING_K_PREMATCH_TALK_SEEN, 0)
                 SET_VALUE(GSWF_TOU_KING_K_PREMATCH_TALK_SEEN, 1)
@@ -2340,6 +2509,32 @@ EVT_BEGIN(evt_tou_match_make_default)
         CASE_EQUAL(0)
             SET_VALUE(LF(10), 0)
             SET_VALUE(LF(11), 0)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+            SWITCH(GSW(1703))
+            CASE_BETWEEN(0, 0)
+            SET_VALUE(LF(10), 1)
+            IF_INT_EQUAL(LF(0), 1)
+            CALL(evt_tou_get_ranking, LW(0))
+            IF_INT_LESS(LW(0), 11)
+            SET_VALUE(LF(10), 0)
+            SET_VALUE(LF(11), 1)
+            END_IF
+            END_IF
+            CASE_EQUAL(0)
+            IF_INT_EQUAL(LF(0), 1)
+            CALL(evt_tou_get_ranking, LW(0))
+            IF_INT_LESS(LW(0), 11)
+            SET_VALUE(LF(11), 1)
+            END_IF
+            END_IF
+            CASE_BETWEEN(0, 0)
+            SET_VALUE(LF(10), 1)
+            CASE_BETWEEN(0, 0)
+            SET_VALUE(LF(10), 1)
+            CASE_BETWEEN(16, 19)
+            SET_VALUE(LF(10), 1)
+            CASE_GREATER_OR_EQUAL(0)
+#else
             SWITCH(GSW_STORY_PROGRESS)
                 CASE_BETWEEN(STG3_20_00_MAJORS_8TH_PLACE, STG3_20_03_THE_YELLOW_BLOCK)
                     SET_VALUE(LF(10), 1)
@@ -2368,6 +2563,7 @@ EVT_BEGIN(evt_tou_match_make_default)
 #endif
                     SET_VALUE(LF(10), 1)
                 CASE_GREATER_OR_EQUAL(STG3_34_RETURN_TO_ROGUEPORT)
+#endif
                     IF_INT_EQUAL(LF(0), 1)
                         CALL(evt_tou_get_ranking, LW(0))
                         IF_INT_EQUAL(LW(0), 10)
@@ -2872,7 +3068,8 @@ static USER_FUNC(getYoshiColor) {
 /** Script helper: args[0] receives 1 if Yoshi is currently in the party, else 0. */
 static USER_FUNC(chk) {
     EvtWord* args = event->args;
-    evtSetValue(event, args[0], partyChkJoin(PARTY_YOSHI) != 0);
+    // AP: the result is not stored (the mod writes it to variable 0, i.e. nowhere; vanilla: args[0])
+    evtSetValue(event, 0, partyChkJoin(PARTY_YOSHI) != 0);
     return EVT_RETURN_DONE;
 }
 
@@ -2890,8 +3087,9 @@ USER_FUNC(tou_mario_free_wait) {
     }
     if (!marioKeyOffChk() && !marioCtrlOffChk() && (mario->currMotionId == MARIO_MOTION_STAY || mario->currMotionId == MARIO_MOTION_WALK || mario->currMotionId == MARIO_MOTION_DASH)) {
         event->userdata[0]++;
-        if (event->userdata[0] > 240) {
-            event->userdata[0] = 240;
+        // AP: done after the first safe frame (vanilla waits for 240)
+        if (event->userdata[0] > 0) {
+            event->userdata[0] = 1;
             return EVT_RETURN_DONE;
         }
     }
@@ -3731,6 +3929,556 @@ EVT_BEGIN(evt_tou_match_after_default)
     // Back in the locker room: the partner is hidden for the Yoshi egg scenes,
     // and the Shady Koopa and Cleftor are placed where needed.
     SET_VALUE(LF(0), 0)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_LESS_OR_EQUAL(GSW_GLITZ_PIT_OPPONENT, 10)
+    CALL(chk, LW(0))
+    IF_INT_EQUAL(LW(0), 0)
+    SET_VALUE(LF(0), 1)
+    CALL(evt_party_set_pos, 1, 0, -1000, 0)
+    CALL(evt_party_stop, 1)
+    CALL(evt_party_cont_onoff, 1, 0)
+    END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 11)
+    IF_INT_LESS(GSW(1703), 12)
+    IF_INT_EQUAL(LF(0), 0)
+    CALL(chk, LW(0))
+    IF_INT_EQUAL(LW(0), 0)
+    CALL_CHILD(evt_tamago_hello)
+    END_IF
+    END_IF
+    END_IF
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_POISON_CAKE_DELIVERED, 1)
+    IF_INT_EQUAL(GSWF_TOU_POISON_CAKE_RECOVERED, 0)
+    IF_INT_EQUAL(GSWF_TOU_POISON_CAKE_EATEN, 0)
+    CALL(evt_npc_flag_onoff, 0, STRING("ウラノコ"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
+    CALL(evt_npc_set_anim, STRING("ウラノコ"), STRING("NKT_K_2"))
+    ELSE
+    WAIT_MS(100)
+    END_IF
+    END_IF
+    END_IF
+    CALL(evt_tou_get_ranking, LW(0))
+    IF_INT_EQUAL(LW(0), 11)
+    IF_INT_EQUAL(GSWF_GLITZ_PIT_SIR_SWOOP_JOINED, 0)
+    CALL(evt_npc_check, STRING("ガンガン"), LW(0))
+    IF_INT_EQUAL(LW(0), 1)
+    CALL(evt_npc_set_position, STRING("ガンガン"), 95, 0, 50)
+    END_IF
+    END_IF
+    END_IF
+    SET_VALUE(LF(0), 0)
+    SET_VALUE(LF(1), 0)
+    SET_VALUE(LF(2), 0)
+    CALL(evt_sub_get_mapname, LW(0))
+    IF_STR_EQUAL(LW(0), STRING("tou_10"))
+    SET_VALUE(LF(0), 1)
+    END_IF
+    IF_STR_EQUAL(LW(0), STRING("tou_08"))
+    SET_VALUE(LF(1), 1)
+    END_IF
+    IF_STR_EQUAL(LW(0), STRING("tou_07"))
+    SET_VALUE(LF(2), 1)
+    END_IF
+    CALL(evt_mario_key_onoff, 0)
+    CALL(evt_party_stop, 0)
+    CALL(evt_npc_flag_onoff, 1, STRING("キノシコワ"), NPC_FLAG_NO_HIT)
+    IF_INT_EQUAL(LF(2), 1)
+    CALL(evt_mario_set_pos, 65, 0, -95)
+    CALL(evt_party_set_pos, 0, 95, 0, -105)
+    CALL(evt_npc_set_position, STRING("キノシコワ"), 30, 0, -95)
+    CALL(evt_cam3d_evt_set, 45, 91, 266, 45, 57, -11, 0, EASING_SINE_IN_OUT)
+    CALL(evt_set_dir_to_target, STRING("キノシコワ"), STRING("mario"))
+    CALL(evt_mario_set_dir, 270, 0, 0)
+    CALL(evt_party_set_dir, 0, 270, 0)
+    ELSE
+    CALL(evt_mario_set_pos, -90, 0, -95)
+    CALL(evt_party_set_pos, 0, -120, 0, -105)
+    CALL(evt_npc_set_position, STRING("キノシコワ"), -55, 0, -95)
+    CALL(evt_cam3d_evt_set, -75, 91, 266, -75, 57, -11, 0, EASING_SINE_IN_OUT)
+    CALL(evt_set_dir_to_target, STRING("キノシコワ"), STRING("mario"))
+    CALL(evt_mario_set_dir, 90, 0, 0)
+    CALL(evt_party_set_dir, 0, 90, 0)
+    END_IF
+    CALL(evt_seq_wait, SEQ_GAME)
+    CALL(octo_stop)
+    WAIT_MS(1000)
+    CALL(evt_tou_get_ranking, LW(0))
+    IF_INT_EQUAL(GSWF_GLITZ_PIT_BEAT_LAST_OPPONENT, 1)
+    CALL(fight_money, LW(0), 1, LW(10))
+    ELSE
+    CALL(fight_money, LW(0), 0, LW(10))
+    END_IF
+    SET_VALUE(LF(10), 0)
+    SET_VALUE(LF(11), 0)
+    SET_VALUE(LF(12), 0)
+    SET_VALUE(LF(13), 0)
+    IF_INT_EQUAL(LF(0), 1)
+    IF_INT_LESS(GSW_GLITZ_PIT_RANK_BEFORE_MATCH, 11)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_114_00"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("A_1"))
+    WAIT_MS(300)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    ADD(LW(0), 20)
+    ADD(LW(1), 20)
+    CALL(evt_item_entry, STRING("fmoney"), ITEM_COIN, LW(0), LW(1), LW(2), ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_mario_set_pose, STRING("M_C_3"))
+    WAIT_MS(1000)
+    CALL(evt_item_delete, STRING("fmoney"))
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+#if VERSION >= VERSION_US
+    CALL(evt_sub_get_language, LW(15))
+    SWITCH(LW(15))
+        CASE_EQUAL(0)
+            CALL(evt_msg_print_insert, 0, STRING("stg3_tou_114_01"), 0, STRING("キノシコワ"), LW(10))
+        CASE_DEFAULT
+            CALL(evt_msg_fmt_int, 0, LW(14), STRING("stg3_tou_114_01"), LW(10))
+            CALL(evt_msg_print, MSG_PRINT_DIRECT_TEXT, LW(14), 0, STRING("キノシコワ"))
+    END_SWITCH
+#else
+    CALL(evt_msg_print_insert, 0, STRING("stg3_tou_114_01"), 0, STRING("キノシコワ"), LW(10))
+#endif
+    CALL_CHILD(evt_tou_ranking_msg)
+    CALL(evt_pouch_add_coin, LW(10))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_114_02"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("M_1"))
+    WAIT_MS(600)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("S_1"))
+    SET_VALUE(LF(10), 1)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg3_tou_179_00"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("A_1"))
+    WAIT_MS(300)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    ADD(LW(0), 20)
+    ADD(LW(1), 20)
+    CALL(evt_item_entry, STRING("fmoney"), ITEM_COIN, LW(0), LW(1), LW(2), ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_mario_set_pose, STRING("M_C_3"))
+    WAIT_MS(1000)
+    CALL(evt_item_delete, STRING("fmoney"))
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+#if VERSION >= VERSION_US
+    CALL(evt_sub_get_language, LW(15))
+    SWITCH(LW(15))
+        CASE_EQUAL(0)
+            CALL(evt_msg_print_insert, 0, STRING("stg3_tou_179_01"), 0, STRING("キノシコワ"), LW(10))
+        CASE_DEFAULT
+            CALL(evt_msg_fmt_int, 0, LW(14), STRING("stg3_tou_179_01"), LW(10))
+            CALL(evt_msg_print, MSG_PRINT_DIRECT_TEXT, LW(14), 0, STRING("キノシコワ"))
+    END_SWITCH
+#else
+    CALL(evt_msg_print_insert, 0, STRING("stg3_tou_179_01"), 0, STRING("キノシコワ"), LW(10))
+#endif
+    CALL_CHILD(evt_tou_ranking_msg)
+    CALL(evt_pouch_add_coin, LW(10))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_179_02"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("M_1"))
+    WAIT_MS(600)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("S_1"))
+    END_IF
+    END_IF
+    IF_INT_EQUAL(LF(1), 1)
+    SWITCH(GSW_GLITZ_PIT_RANK_BEFORE_MATCH)
+    CASE_LESS(1)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_365_00"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("A_1"))
+    WAIT_MS(300)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    ADD(LW(0), 20)
+    ADD(LW(1), 20)
+    CALL(evt_item_entry, STRING("fmoney"), ITEM_COIN, LW(0), LW(1), LW(2), ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_mario_set_pose, STRING("M_C_3"))
+    WAIT_MS(1000)
+    CALL(evt_item_delete, STRING("fmoney"))
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+#if VERSION >= VERSION_US
+    CALL(evt_sub_get_language, LW(15))
+    SWITCH(LW(15))
+        CASE_EQUAL(0)
+            CALL(evt_msg_print_insert, 0, STRING("stg3_tou_365_01"), 0, STRING("キノシコワ"), LW(10))
+        CASE_DEFAULT
+            CALL(evt_msg_fmt_int, 0, LW(14), STRING("stg3_tou_365_01"), LW(10))
+            CALL(evt_msg_print, MSG_PRINT_DIRECT_TEXT, LW(14), 0, STRING("キノシコワ"))
+    END_SWITCH
+#else
+    CALL(evt_msg_print_insert, 0, STRING("stg3_tou_365_01"), 0, STRING("キノシコワ"), LW(10))
+#endif
+    CALL_CHILD(evt_tou_ranking_msg)
+    CALL(evt_pouch_add_coin, LW(10))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_365_02"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("M_1"))
+    WAIT_MS(600)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("S_1"))
+    SET_VALUE(LF(11), 1)
+    SET_VALUE(GSWF_TOU_REMATCH_DEMOTED_TO_MINORS, 0)
+    CASE_GREATER(10)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_365_03_00"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("A_1"))
+    WAIT_MS(300)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    ADD(LW(0), 20)
+    ADD(LW(1), 20)
+    CALL(evt_item_entry, STRING("fmoney"), ITEM_COIN, LW(0), LW(1), LW(2), ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_mario_set_pose, STRING("M_C_3"))
+    WAIT_MS(1000)
+    CALL(evt_item_delete, STRING("fmoney"))
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+#if VERSION >= VERSION_US
+    CALL(evt_sub_get_language, LW(15))
+    SWITCH(LW(15))
+        CASE_EQUAL(0)
+            CALL(evt_msg_print_insert, 0, STRING("stg3_tou_365_03_01"), 0, STRING("キノシコワ"), LW(10))
+        CASE_DEFAULT
+            CALL(evt_msg_fmt_int, 0, LW(14), STRING("stg3_tou_365_03_01"), LW(10))
+            CALL(evt_msg_print, MSG_PRINT_DIRECT_TEXT, LW(14), 0, STRING("キノシコワ"))
+    END_SWITCH
+#else
+    CALL(evt_msg_print_insert, 0, STRING("stg3_tou_365_03_01"), 0, STRING("キノシコワ"), LW(10))
+#endif
+    CALL_CHILD(evt_tou_ranking_msg)
+    CALL(evt_pouch_add_coin, LW(10))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_365_03_02"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("M_1"))
+    WAIT_MS(600)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("S_1"))
+    SET_VALUE(LF(12), 1)
+    CASE_DEFAULT
+    CALL(evt_msg_print, 0, STRING("stg3_tou_180_00"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("A_1"))
+    WAIT_MS(300)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    ADD(LW(0), 20)
+    ADD(LW(1), 20)
+    CALL(evt_item_entry, STRING("fmoney"), ITEM_COIN, LW(0), LW(1), LW(2), ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_mario_set_pose, STRING("M_C_3"))
+    WAIT_MS(1000)
+    CALL(evt_item_delete, STRING("fmoney"))
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+#if VERSION >= VERSION_US
+    CALL(evt_sub_get_language, LW(15))
+    SWITCH(LW(15))
+        CASE_EQUAL(0)
+            CALL(evt_msg_print_insert, 0, STRING("stg3_tou_180_01"), 0, STRING("キノシコワ"), LW(10))
+        CASE_DEFAULT
+            CALL(evt_msg_fmt_int, 0, LW(14), STRING("stg3_tou_180_01"), LW(10))
+            CALL(evt_msg_print, MSG_PRINT_DIRECT_TEXT, LW(14), 0, STRING("キノシコワ"))
+    END_SWITCH
+#else
+    CALL(evt_msg_print_insert, 0, STRING("stg3_tou_180_01"), 0, STRING("キノシコワ"), LW(10))
+#endif
+    CALL_CHILD(evt_tou_ranking_msg)
+    CALL(evt_pouch_add_coin, LW(10))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_180_02"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("M_1"))
+    WAIT_MS(600)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("S_1"))
+    END_SWITCH
+    END_IF
+    IF_INT_EQUAL(LF(2), 1)
+    IF_INT_GREATER(GSW_GLITZ_PIT_RANK_BEFORE_MATCH, 0)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_365_04_00"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("A_1"))
+    WAIT_MS(300)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    SUBTRACT(LW(0), 20)
+    ADD(LW(1), 20)
+    CALL(evt_item_entry, STRING("fmoney"), ITEM_COIN, LW(0), LW(1), LW(2), ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_mario_set_pose, STRING("M_C_3"))
+    WAIT_MS(1000)
+    CALL(evt_item_delete, STRING("fmoney"))
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+#if VERSION >= VERSION_US
+    CALL(evt_sub_get_language, LW(15))
+    SWITCH(LW(15))
+        CASE_EQUAL(0)
+            CALL(evt_msg_print_insert, 0, STRING("stg3_tou_365_04_01"), 0, STRING("キノシコワ"), LW(10))
+        CASE_DEFAULT
+            CALL(evt_msg_fmt_int, 0, LW(14), STRING("stg3_tou_365_04_01"), LW(10))
+            CALL(evt_msg_print, MSG_PRINT_DIRECT_TEXT, LW(14), 0, STRING("キノシコワ"))
+    END_SWITCH
+#else
+    CALL(evt_msg_print_insert, 0, STRING("stg3_tou_365_04_01"), 0, STRING("キノシコワ"), LW(10))
+#endif
+    CALL_CHILD(evt_tou_ranking_msg)
+    CALL(evt_pouch_add_coin, LW(10))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_365_04_02"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("M_1"))
+    WAIT_MS(600)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("S_1"))
+    SET_VALUE(LF(13), 1)
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg3_tou_181_00"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("A_1"))
+    WAIT_MS(300)
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    SUBTRACT(LW(0), 20)
+    ADD(LW(1), 20)
+    CALL(evt_item_entry, STRING("fmoney"), ITEM_COIN, LW(0), LW(1), LW(2), ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_mario_set_pose, STRING("M_C_3"))
+    WAIT_MS(1000)
+    CALL(evt_item_delete, STRING("fmoney"))
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+#if VERSION >= VERSION_US
+    CALL(evt_sub_get_language, LW(15))
+    SWITCH(LW(15))
+        CASE_EQUAL(0)
+            CALL(evt_msg_print_insert, 0, STRING("stg3_tou_181_01"), 0, STRING("キノシコワ"), LW(10))
+        CASE_DEFAULT
+            CALL(evt_msg_fmt_int, 0, LW(14), STRING("stg3_tou_181_01"), LW(10))
+            CALL(evt_msg_print, MSG_PRINT_DIRECT_TEXT, LW(14), 0, STRING("キノシコワ"))
+    END_SWITCH
+#else
+    CALL(evt_msg_print_insert, 0, STRING("stg3_tou_181_01"), 0, STRING("キノシコワ"), LW(10))
+#endif
+    CALL_CHILD(evt_tou_ranking_msg)
+    CALL(evt_pouch_add_coin, LW(10))
+    WAIT_MS(300)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_181_02"), 0, STRING("キノシコワ"))
+    WAIT_MS(300)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("M_1"))
+    WAIT_MS(600)
+    CALL(evt_npc_set_anim, STRING("キノシコワ"), STRING("S_1"))
+    END_IF
+    END_IF
+    CALL(evt_npc_status_onoff, 1, STRING("キノシコワ"), NPC_STATUS_FACE_MOVE_DIR)
+    CALL(evt_npc_move_position, STRING("キノシコワ"), 0, -130, 0, FLOAT(80.0f), 1)
+    SET_VALUE(LW(1), 0)
+    SPAWN_EVENT(bero_open_door_play_se)
+    CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 0, 180, 500)
+    LOOP(0)
+    CALL(evt_sub_intpl_msec_get_value)
+    MULTIPLY_FLOAT(LW(0), FLOAT(0.44433594f))
+    IF_INT_EQUAL(LF(0), 1)
+    CALL(evt_mapobj_rotate, 1, STRING("door_1"), 0, LW(0), 0)
+    END_IF
+    IF_INT_EQUAL(LF(1), 1)
+    CALL(evt_mapobj_rotate, 1, STRING("door_1"), 0, LW(0), 0)
+    END_IF
+    IF_INT_EQUAL(LF(2), 1)
+    CALL(evt_mapobj_rotate, 1, STRING("door_1"), 0, LW(0), 0)
+    END_IF
+    IF_INT_EQUAL(LW(1), 0)
+    BREAK_LOOP
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_move_position, STRING("キノシコワ"), 0, -200, 0, FLOAT(80.0f), 1)
+    CALL(evt_npc_set_position, STRING("キノシコワ"), 0, -1000, 0)
+    END_INLINE_EVENT
+    WAIT_MS(800)
+    SET_VALUE(LW(1), 0)
+    SPAWN_EVENT(bero_close_door_play_se)
+    CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 180, 0, 500)
+    LOOP(0)
+    CALL(evt_sub_intpl_msec_get_value)
+    MULTIPLY_FLOAT(LW(0), FLOAT(0.44433594f))
+    IF_INT_EQUAL(LF(0), 1)
+    CALL(evt_mapobj_rotate, 1, STRING("door_1"), 0, LW(0), 0)
+    END_IF
+    IF_INT_EQUAL(LF(1), 1)
+    CALL(evt_mapobj_rotate, 1, STRING("door_1"), 0, LW(0), 0)
+    END_IF
+    IF_INT_EQUAL(LF(2), 1)
+    CALL(evt_mapobj_rotate, 1, STRING("door_1"), 0, LW(0), 0)
+    END_IF
+    IF_INT_EQUAL(LW(1), 0)
+    BREAK_LOOP
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    IF_INT_EQUAL(GSWF_TOU_POISON_CAKE_DELIVERED, 1)
+    IF_INT_EQUAL(GSWF_TOU_POISON_CAKE_RECOVERED, 0)
+    IF_INT_EQUAL(GSWF_TOU_POISON_CAKE_EATEN, 1)
+    CALL(evt_mario_set_dir, 270, 300, 0)
+    CALL(evt_party_stop, 0)
+    WAIT_MS(300)
+    IF_INT_EQUAL(GSWF_GLITZ_PIT_BEAT_LAST_OPPONENT, 1)
+    CALL(evt_msg_print_party, STRING("stg3_tou_306"))
+    ELSE
+    CALL(evt_msg_print_party, STRING("stg3_tou_307"))
+    END_IF
+    GOTO(100)
+    CALL(evt_pouch_party_join, 2)
+    CALL(evt_pouch_party_join, 5)
+    CALL(evt_pouch_party_join, 4)
+    LABEL(100)
+    CALL(evt_party_run, 0)
+    ELSE
+    CALL(evt_npc_flag_onoff, 0, STRING("ウラノコ"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
+    CALL(evt_npc_set_anim, STRING("ウラノコ"), STRING("NKT_K_2"))
+    CALL(evt_mario_set_dir, 270, 300, 0)
+    CALL(evt_party_stop, 0)
+    WAIT_MS(300)
+    CALL(evt_msg_print_party, STRING("stg3_tou_307_01"))
+    CALL(evt_npc_get_position, STRING("ウラノコ"), LW(0), LW(1), LW(2))
+    CALL(evt_cam3d_evt_set, LW(0), 90, 283, LW(0), 45, -9, 1000, EASING_SINE_IN_OUT)
+    BEGIN_INLINE_EVENT
+    CALL(evt_mario_set_dir_npc, STRING("ウラノコ"))
+    END_INLINE_EVENT
+    BEGIN_INLINE_EVENT
+    CALL(evt_party_set_dir_npc, 0, STRING("ウラノコ"))
+    END_INLINE_EVENT
+    WAIT_MS(1000)
+    CALL(evt_msg_print, 0, STRING("stg3_tou_307_02"), 0, STRING("ウラノコ"))
+    CALL(evt_npc_change_interrupt, STRING("ウラノコ"), 6, PTR(evt_talk_doku_cake))
+    CALL(evt_cam3d_evt_set, -75, 91, 266, -75, 57, -11, 500, EASING_SINE_IN_OUT)
+    CALL(evt_mario_set_dir, 270, 300, 0)
+    CALL(evt_party_set_dir, 0, 90, 300)
+    WAIT_MS(500)
+    CALL(evt_msg_print_party, STRING("stg3_tou_307_03"))
+    CALL(evt_party_run, 0)
+    END_IF
+    SET_VALUE(GSWF_TOU_POISON_CAKE_RECOVERED, 1)
+    END_IF
+    END_IF
+    IF_INT_EQUAL(LF(10), 1)
+    CALL(evt_mario_set_dir, 270, 300, 0)
+    CALL(evt_msg_print_party, STRING("stg3_tou_114"))
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 28)
+    SET_VALUE(GSWF_TOU_REMATCH_DEMOTED_TO_MINORS, 1)
+    END_IF
+    END_IF
+    IF_INT_EQUAL(LF(11), 1)
+    CALL(evt_mario_set_dir, 270, 300, 0)
+    CALL(evt_msg_print_party, STRING("stg3_tou_365"))
+    CALL(evt_pouch_remove_item, ITEM_CHAMPS_BELT, LW(0))
+    END_IF
+    IF_INT_EQUAL(LF(12), 1)
+    CALL(evt_mario_set_dir, 270, 300, 0)
+    CALL(evt_msg_print_party, STRING("stg3_tou_365_03_03"))
+    END_IF
+    IF_INT_EQUAL(LF(13), 1)
+    CALL(evt_mario_set_dir, 270, 300, 0)
+    CALL(evt_msg_print_party, STRING("stg3_tou_365_04_03"))
+    CALL(evt_pouch_add_item, ITEM_CHAMPS_BELT, LW(0))
+    END_IF
+    SET_VALUE(LF(0), 0)
+    IF_INT_EQUAL(GSW_GLITZ_PIT_OPPONENT, 10)
+    CALL(chk, LW(0))
+    IF_INT_EQUAL(LW(0), 0)
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 11)
+    CALL_CHILD(evt_tou_chibi_yoshi)
+    ELSE
+    CALL_CHILD(evt_michel_9)
+    END_IF
+    SET_VALUE(LF(0), 1)
+    END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1703), 11)
+    IF_INT_EQUAL(LF(0), 0)
+    CALL(chk, LW(0))
+    IF_INT_EQUAL(LW(0), 0)
+    CALL_CHILD(PTR(tamago_hello2_guard_evt))
+    END_IF
+    END_IF
+    END_IF
+    CALL_CHILD(evt_cake_init)
+    CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
+    WAIT_MS(500)
+    CALL(evt_tou_get_ranking, LW(0))
+    SWITCH(LW(0))
+    CASE_EQUAL(18)
+    IF_INT_EQUAL(GSWF_TOU_RANK_18_KING_K_TALK_DONE, 0)
+    SET_VALUE(GSWF_TOU_RANK_18_KING_K_TALK_DONE, 1)
+    CALL_CHILD(evt_michel_2)
+    END_IF
+    CASE_EQUAL(17)
+    IF_INT_EQUAL(GSWF_TOU_RANK_17_KING_K_TALK_DONE, 0)
+    SET_VALUE(GSWF_TOU_RANK_17_KING_K_TALK_DONE, 1)
+    CALL_CHILD(evt_michel_3)
+    END_IF
+    CASE_EQUAL(16)
+    IF_INT_EQUAL(GSWF_TOU_RANK_16_KING_K_TALK_DONE, 0)
+    SET_VALUE(GSWF_TOU_RANK_16_KING_K_TALK_DONE, 1)
+    CALL_CHILD(evt_michel_4)
+    END_IF
+    CASE_EQUAL(15)
+    IF_INT_EQUAL(GSWF_TOU_RANK_15_KING_K_TALK_DONE, 0)
+    SET_VALUE(GSWF_TOU_RANK_15_KING_K_TALK_DONE, 1)
+    CALL_CHILD(evt_michel_5)
+    END_IF
+    CASE_EQUAL(14)
+    IF_INT_EQUAL(GSWF_TOU_RANK_14_KING_K_TALK_DONE, 0)
+    SET_VALUE(GSWF_TOU_RANK_14_KING_K_TALK_DONE, 1)
+    CALL_CHILD(evt_michel_6)
+    END_IF
+    CASE_EQUAL(13)
+    IF_INT_EQUAL(GSWF_TOU_RANK_13_KING_K_TALK_DONE, 0)
+    SET_VALUE(GSWF_TOU_RANK_13_KING_K_TALK_DONE, 1)
+    CALL_CHILD(evt_michel_7)
+    END_IF
+    CASE_EQUAL(12)
+    IF_INT_EQUAL(GSWF_GLITZ_PIT_KP_KOOPAS_RETIRED, 0)
+    SET_VALUE(GSWF_GLITZ_PIT_KP_KOOPAS_RETIRED, 1)
+    CALL(evt_npc_set_position, STRING("マイケル"), 0, -1000, 0)
+    CALL(evt_rankingReInit)
+    END_IF
+    CASE_EQUAL(11)
+    IF_INT_EQUAL(GSWF_GLITZ_PIT_SIR_SWOOP_JOINED, 0)
+    SET_VALUE(GSWF_GLITZ_PIT_SIR_SWOOP_JOINED, 1)
+    CALL_CHILD(evt_michel_8)
+    CALL(evt_rankingReInit)
+    END_IF
+    CASE_EQUAL(10)
+    CASE_EQUAL(9)
+    CASE_EQUAL(99)
+    IF_INT_EQUAL(GSWF_TOU_RANK_8_MAIL_DONE, 0)
+    SET_VALUE(GSWF_TOU_RANK_8_MAIL_DONE, 1)
+    CALL_CHILD(evt_mail_1)
+    END_IF
+    CASE_EQUAL(99)
+    IF_INT_EQUAL(GSWF_TOU_RANK_7_MAIL_DONE, 0)
+    SET_VALUE(GSWF_TOU_RANK_7_MAIL_DONE, 1)
+    CALL_CHILD(evt_mail_2)
+    END_IF
+    CASE_EQUAL(6)
+    IF_INT_EQUAL(GSWF_TOU_RANK_6_CAKE_DONE, 0)
+    SET_VALUE(GSWF_TOU_RANK_6_CAKE_DONE, 1)
+    CALL_CHILD(evt_cake)
+    END_IF
+    CASE_EQUAL(5)
+    IF_INT_EQUAL(GSWF_TOU_RANK_5_BOWSER_EVENT_DONE, 0)
+    SET_VALUE(GSWF_TOU_RANK_5_BOWSER_EVENT_DONE, 1)
+    CALL_CHILD(evt_koopa_after)
+    END_IF
+    IF_INT_EQUAL(GSWF_TOU_CAKE_ON_TABLE, 1)
+    CALL_CHILD(evt_tou_08_cake)
+    END_IF
+    CASE_EQUAL(99)
+    IF_INT_EQUAL(GSWF_TOU_RANK_4_MAIL_DONE, 0)
+    SET_VALUE(GSWF_TOU_RANK_4_MAIL_DONE, 1)
+    CALL_CHILD(evt_mail_3)
+    END_IF
+    CASE_EQUAL(99)
+    IF_INT_EQUAL(GSWF_GLITZ_PIT_DESTRUCTORS_JOINED, 0)
+    SET_VALUE(GSWF_GLITZ_PIT_DESTRUCTORS_JOINED, 1)
+    CALL_CHILD(evt_mail_4)
+    CALL(evt_rankingReInit)
+    END_IF
+    CASE_EQUAL(2)
+    CASE_EQUAL(99)
+#else
     IF_INT_EQUAL(GSW_GLITZ_PIT_OPPONENT, 10)
         CALL(chk, LW(0))
         IF_INT_EQUAL(LW(0), 0)
@@ -4306,6 +5054,7 @@ EVT_BEGIN(evt_tou_match_after_default)
             END_IF
         CASE_EQUAL(2)
         CASE_EQUAL(1)
+#endif
             IF_INT_EQUAL(GSWF_TOU_RANK_1_MAIL_DONE, 0)
                 SET_VALUE(GSWF_TOU_RANK_1_MAIL_DONE, 1)
                 CALL_CHILD(evt_mail_5)

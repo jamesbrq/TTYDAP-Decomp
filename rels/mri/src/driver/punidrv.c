@@ -13,6 +13,7 @@
 #include "win/win_main.h"
 #include "system.h"
 #include "driver/animdrv.h"
+#include "ap/mod.h"
 
 static void puniMakeTexture(CameraId camId, void* param);
 
@@ -176,6 +177,7 @@ static void puniMakeTexture(CameraId camId, void* param) {
     f32 scale = 0.34246576f;
     s32 x0, y0, x1, y1;
 
+    ap_smart_heap_Checkpoint("Puni textures begin"); // AP: heap diagnostics (the mod's PuniTextureDiagnostics)
     anim_ext_tex_size = 0;
     for (i = 0; i < wp->texNum; i++, info++, tex++) {
         n = i * 12;
@@ -206,6 +208,7 @@ static void puniMakeTexture(CameraId camId, void* param) {
         GXEnd();
         wp->dlSize[i] = GXEndDisplayList();
     }
+    ap_smart_heap_Checkpoint("Puni textures end"); // AP
 }
 
 /**

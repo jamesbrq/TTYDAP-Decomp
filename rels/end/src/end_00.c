@@ -156,7 +156,7 @@ EvtWord end_credit_npc_parade[44];
 EvtWord end_image_blend_loop[123];
 EvtWord end_image_main_evt[187];
 EvtWord end_return_title_evt[];
-EvtWord end_00_init_evt[63];
+EvtWord end_00_init_evt[62];
 EvtWord end_credit_gesso_evt[48];
 EvtWord end_credit_gonbaba_evt[89];
 EvtWord end_credit_batten2_evt[54];
@@ -1284,6 +1284,14 @@ EVT_BEGIN(end_image_main_evt)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(end_credits_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1708), 18)
+        SET_VALUE(GSW(1708), 20)
+    END_IF
+    RETURN
+EVT_END()
+
 /**
  * End of the credits: fades the screen to black, restores the font, sets the story to STG9_01_END_CREDITS,
  * offers to save the game to the memory card (the PAL versions first heal Mario and the party),
@@ -1295,7 +1303,7 @@ EVT_BEGIN(end_return_title_evt)
     WAIT_MS(1500)
     SET_VALUE(GF(10), 1)
     CALL(evt_end_font_restore)
-    SET_VALUE(GSW_STORY_PROGRESS, STG9_01_END_CREDITS)
+    CALL_CHILD(end_credits_evt)
 #if VERSION <= VERSION_DEMO_JP
     SET_VALUE(LF(10), 0)
     SET_VALUE(LW(0), 21)
@@ -1354,7 +1362,7 @@ EVT_BEGIN(end_00_init_evt)
 #endif
     END_INLINE_EVENT
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STAFF_ROLL1"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG9_01_END_CREDITS)
+    CALL_CHILD(end_credits_evt)
     RETURN
 EVT_END()
 

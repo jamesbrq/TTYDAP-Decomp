@@ -48,7 +48,7 @@ static EvtWord sanders_attack[88];
 static EvtWord mario_katsugi[24];
 static EvtWord sanders_funto[477];
 static EvtWord yashi_yure_init[5];
-static EvtWord yashi_yure[255];
+static EvtWord yashi_yure[245];
 static HitDamageReturn hitDmgRetPoints[4];
 static TreeAccess tree_tbl[3];
 static KusaAccess kusa_tbl[5];
@@ -477,7 +477,7 @@ static EVT_BEGIN(sanders_funto)
     WAIT_MS(2000)
 
     // The story advances and Mario crosses to muj_03.
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_13_BOBBERY_THE_BRIDGE)
+    SET_VALUE(GSW(1719), 1)
     CALL(evt_fade_set_mapchange_type, 0, FADE_OUT_IRIS, 500, FADE_IN_IRIS, 500)
     CALL(evt_bero_mapchange, STRING("muj_03"), STRING("e_bero"))
     RETURN
@@ -494,6 +494,26 @@ EVT_END()
  * (ITEM_COCONUT), state GW(10) counting the hits; each coconut can be picked up where it lands.
  */
 // Only the first two shakes schedule coconut pickups; later shakes still increment the counter.
+// Archipelago (from the subrel)
+static EVT_BEGIN(muj_yashi_yure_evt1)
+    IF_INT_EQUAL(GSWF(6090), 0)
+        CALL(evt_item_entry, STRING("yashi00"), LW(0), 0, -1000, 0, 16, GSWF(6090), 0)
+    ELSE
+        CALL(evt_item_entry, STRING("yashi00"), 166, 0, -1000, 0, 16, -1, 0)
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(muj_yashi_yure_evt2)
+    IF_INT_EQUAL(GSWF(6091), 0)
+        CALL(evt_item_entry, STRING("yashi01"), LW(0), 0, -1000, 0, 16, GSWF(6091), 0)
+    ELSE
+        CALL(evt_item_entry, STRING("yashi01"), 166, 0, -1000, 0, 16, -1, 0)
+    END_IF
+    RETURN
+EVT_END()
+
 static EVT_BEGIN(yashi_yure)
     ADD(GW(10), 1)
     IF_INT_EQUAL(GW(10), 1)
@@ -522,42 +542,44 @@ static EVT_BEGIN(yashi_yure)
             END_LOOP
             CALL(evt_mario_key_onoff, 0)
             CALL(evt_mapobj_trans, 1, STRING("S_yasi_mi02"), 0, -1000, 0)
-            CALL(evt_item_entry, STRING("yashi00"), ITEM_COCONUT, 0, -1000, 0, ITEM_TYPE_STILL, -1, 0)
+            SET_VALUE(LW(0), ITEM_COCONUT)
+            CALL_CHILD(muj_yashi_yure_evt1)
             CALL(evt_item_flag_on, STRING("yashi00"), ITEM_FLAG_NO_TOUCH_GET)
             CALL(evt_item_get_item, STRING("yashi00"))
             CALL(evt_mario_key_onoff, 1)
-        END_INLINE_EVENT
-        RETURN
-    END_IF
-    IF_INT_EQUAL(GW(10), 2)
-        CALL(evt_mario_key_onoff, 0)
-        CALL(evt_mapobj_get_position, STRING("S_yasi_ki"), LW(0), LW(1), LW(2))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG5_OBJ_TREE_SHAKE1"), LW(0), LW(1), LW(2), 0)
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG5_OBJ_LEAF_SHAKE1"), LW(0), LW(1), LW(2), 0)
-        WAIT_MS(100)
-        WAIT_MS(50)
-        CALL(evt_sub_intpl_init, EASING_QUADRATIC_IN, 0, -40, 15)
-        LOOP(16)
+            END_INLINE_EVENT
+            RETURN
+            END_IF
+            IF_INT_EQUAL(GW(10), 2)
+            CALL(evt_mario_key_onoff, 0)
+            CALL(evt_mapobj_get_position, STRING("S_yasi_ki"), LW(0), LW(1), LW(2))
+            CALL(evt_snd_sfxon_3d, STRING("SFX_STG5_OBJ_TREE_SHAKE1"), LW(0), LW(1), LW(2), 0)
+            CALL(evt_snd_sfxon_3d, STRING("SFX_STG5_OBJ_LEAF_SHAKE1"), LW(0), LW(1), LW(2), 0)
+            WAIT_MS(100)
+            WAIT_MS(50)
+            CALL(evt_sub_intpl_init, EASING_QUADRATIC_IN, 0, -40, 15)
+            LOOP(16)
             CALL(evt_sub_intpl_get_value)
             CALL(evt_mapobj_trans, 1, STRING("S_yasi_mi01"), 0, LW(0), 0)
             WAIT_FRAMES(1)
-        END_LOOP
-        CALL(evt_mapobj_get_position, STRING("S_yasi_mi01"), LW(0), LW(1), LW(2))
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG5_COCONUTS_FALL1"), LW(0), LW(1), LW(2), 0)
-        WAIT_MS(500)
-        CALL(evt_mario_key_onoff, 1)
-        BEGIN_INLINE_EVENT
+            END_LOOP
+            CALL(evt_mapobj_get_position, STRING("S_yasi_mi01"), LW(0), LW(1), LW(2))
+            CALL(evt_snd_sfxon_3d, STRING("SFX_STG5_COCONUTS_FALL1"), LW(0), LW(1), LW(2), 0)
+            WAIT_MS(500)
+            CALL(evt_mario_key_onoff, 1)
+            BEGIN_INLINE_EVENT
             LOOP(0)
-                CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-                CALL(evt_sub_area_check, 0, 50, -489, 20, LW(0), LW(2), LW(10))
-                IF_INT_EQUAL(LW(10), 1)
-                    BREAK_LOOP
-                END_IF
-                WAIT_FRAMES(1)
+            CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+            CALL(evt_sub_area_check, 0, 50, -489, 20, LW(0), LW(2), LW(10))
+            IF_INT_EQUAL(LW(10), 1)
+            BREAK_LOOP
+            END_IF
+            WAIT_FRAMES(1)
             END_LOOP
             CALL(evt_mario_key_onoff, 0)
             CALL(evt_mapobj_trans, 1, STRING("S_yasi_mi01"), 0, -1000, 0)
-            CALL(evt_item_entry, STRING("yashi01"), ITEM_COCONUT, 0, -1000, 0, ITEM_TYPE_STILL, -1, 0)
+            SET_VALUE(LW(0), ITEM_COCONUT)
+            CALL_CHILD(muj_yashi_yure_evt2)
             CALL(evt_item_flag_on, STRING("yashi01"), ITEM_FLAG_NO_TOUCH_GET)
             CALL(evt_item_get_item, STRING("yashi01"))
             CALL(evt_mario_key_onoff, 1)
@@ -614,8 +636,8 @@ EVT_BEGIN(muj_04_init_evt)
     SPAWN_EVENT(mario_hashi_anime)
     SPAWN_EVENT(yashi_yure_init)
     CALL(evt_run_case_evt, CASE_HAMMER, 1, STRING("A_hai_yasi"), 0, PTR(yashi_yure), 0)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG5_12_FLAVIO_PA_PATCH)
+    SWITCH(GSW(1719))
+    CASE_EQUAL(0)
             SPAWN_EVENT(sanders_funto)
     END_SWITCH
     CALL(evt_hit_damage_return_set, PTR(hitDmgRetPoints))

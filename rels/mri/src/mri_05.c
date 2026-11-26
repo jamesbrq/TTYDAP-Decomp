@@ -82,8 +82,8 @@ static USER_FUNC(mario_shabon_init) {
 
 /** Init for the fourth villager Puni: after chapter 2, once Mario has left the tree, it is moved to a new spot. */
 static EVT_BEGIN(puni_4_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG2_26_PRAISE_FROM_THE_PUNI)
+    SWITCH(GSW(1713))
+    CASE_GREATER_OR_EQUAL(17)
             IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
                 CALL(evt_npc_set_position, STRING("me"), -130, -309, 90)
             END_IF
@@ -93,8 +93,8 @@ EVT_END()
 
 /** Talk script of the fourth villager Puni: a line before the finale and a different one afterwards. */
 static EVT_BEGIN(puni_4_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
+    SWITCH(GSW(1708))
+    CASE_LESS_OR_EQUAL(18)
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_019_1"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_019_1_1"), 0, STRING("me"))
@@ -104,8 +104,8 @@ EVT_END()
 
 /** Init for the fifth villager Puni: after chapter 2, once Mario has left the tree, it is moved to a new spot. */
 static EVT_BEGIN(puni_5_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER_OR_EQUAL(STG2_26_PRAISE_FROM_THE_PUNI)
+    SWITCH(GSW(1713))
+    CASE_GREATER_OR_EQUAL(17)
             IF_INT_EQUAL(GSWF_MRI_LEFT_AFTER_BOSS_BATTLE, 1)
                 CALL(evt_npc_set_position, STRING("me"), 130, -309, 90)
             END_IF
@@ -115,8 +115,8 @@ EVT_END()
 
 /** Talk script of the fifth villager Puni: a line before the finale and a different one afterwards. */
 static EVT_BEGIN(puni_5_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG8_END_AFTER_THE_BATTLE)
+    SWITCH(GSW(1708))
+    CASE_LESS_OR_EQUAL(18)
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_020"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("stg2_mri_re_020_1"), 0, STRING("me"))
@@ -714,14 +714,14 @@ EVT_BEGIN(mri_05_init_evt)
     CALL(evt_npc_setup, PTR(npcEnt))
     SPAWN_EVENT(puni_disp_info)
     SPAWN_EVENT(mri_countdown)
-    IF_INT_GREATER(GSW_STORY_PROGRESS, STG2_25_01_PEACH_CRUMP_X_NAUTS)
-        CALL(evt_npc_check_delete, STRING("軍団ザコ"))
+    IF_INT_GREATER(GSW(1713), 12)
+    CALL(evt_npc_check_delete, STRING("軍団ザコ"))
     END_IF
     CALL(evt_npc_change_fbat_mode, FBAT_MODE_FIELD)
     SET_VALUE(LW(0), PTR(ueki_access_data))
     CALL_CHILD(evt_sub_kusa_access_entry)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_23_TIME_BOMB_ACTIVATED, STG2_23_01_X_NAUT_BATTLE)
+    SWITCH(GSW(1713))
+    CASE_BETWEEN(8, 9)
             CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
             CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI9"))
         CASE_DEFAULT

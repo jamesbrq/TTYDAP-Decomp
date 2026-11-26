@@ -14,6 +14,7 @@
 #include "muj.h"
 #include "battle/battle_stage.h"
 #include "driver/npcdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 static USER_FUNC(_wave_offset);
 extern BattleUnitKind unit_boss_cortez;
@@ -181,7 +182,7 @@ static BattleStageData muj_btlstage_data[] = {
 
 static BattleUnitSetup btlparty_muj_muj_cortez[] = {
     {
-        &unit_boss_cortez, // unitKindParams
+        AP_STUB_muj_unit_boss_cortez, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -204,7 +205,7 @@ static BattleGroupSetup btlgrp_muj_muj_cortez = {
 
 static BattleUnitSetup btlparty_muj_muj_kanbu[] = {
     {
-        &unit_boss_gundan_zako_group1, // unitKindParams
+        AP_STUB_muj_unit_boss_gundan_zako_group1, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -214,7 +215,7 @@ static BattleUnitSetup btlparty_muj_muj_kanbu[] = {
         battle_item_gundan_zako, // itemDropTable
     },
     {
-        &unit_boss_kanbu3, // unitKindParams
+        AP_STUB_muj_unit_boss_kanbu3, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -237,7 +238,7 @@ static BattleGroupSetup btlgrp_muj_muj_kanbu = {
 
 static BattleUnitSetup btlparty_muj_muj_01_01[] = {
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_muj_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -247,7 +248,7 @@ static BattleUnitSetup btlparty_muj_muj_01_01[] = {
         NULL, // itemDropTable
     },
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_muj_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -257,7 +258,7 @@ static BattleUnitSetup btlparty_muj_muj_01_01[] = {
         NULL, // itemDropTable
     },
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_muj_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -280,7 +281,7 @@ static BattleGroupSetup btlgrp_muj_muj_01_01 = {
 
 static BattleUnitSetup btlparty_muj_muj_05_01[] = {
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_muj_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -290,7 +291,7 @@ static BattleUnitSetup btlparty_muj_muj_05_01[] = {
         NULL, // itemDropTable
     },
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_muj_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -300,7 +301,7 @@ static BattleUnitSetup btlparty_muj_muj_05_01[] = {
         NULL, // itemDropTable
     },
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_muj_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -323,7 +324,7 @@ static BattleGroupSetup btlgrp_muj_muj_05_01 = {
 
 static BattleUnitSetup btlparty_muj_muj_05_02[] = {
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_muj_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -333,7 +334,7 @@ static BattleUnitSetup btlparty_muj_muj_05_02[] = {
         NULL, // itemDropTable
     },
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_muj_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -343,7 +344,7 @@ static BattleUnitSetup btlparty_muj_muj_05_02[] = {
         NULL, // itemDropTable
     },
     {
-        &unit_hermos, // unitKindParams
+        AP_STUB_muj_unit_hermos, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -366,7 +367,7 @@ static BattleGroupSetup btlgrp_muj_muj_05_02 = {
 
 static BattleUnitSetup btlparty_muj_muj_00_01[] = {
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_muj_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -376,7 +377,7 @@ static BattleUnitSetup btlparty_muj_muj_00_01[] = {
         NULL, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_muj_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -386,7 +387,7 @@ static BattleUnitSetup btlparty_muj_muj_00_01[] = {
         NULL, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_muj_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -410,7 +411,7 @@ static BattleGroupSetup btlgrp_muj_muj_00_01 = {
 
 static BattleUnitSetup btlparty_muj_muj_02_01_off_01[] = {
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_muj_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -434,7 +435,7 @@ static BattleGroupSetup btlgrp_muj_muj_02_01_off_01 = {
 
 static BattleUnitSetup btlparty_muj_muj_02_01_off_02[] = {
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_muj_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -444,7 +445,7 @@ static BattleUnitSetup btlparty_muj_muj_02_01_off_02[] = {
         battle_item_green_chorobon, // itemDropTable
     },
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_muj_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -468,7 +469,7 @@ static BattleGroupSetup btlgrp_muj_muj_02_01_off_02 = {
 
 static BattleUnitSetup btlparty_muj_muj_02_01_off_03[] = {
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_muj_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -478,7 +479,7 @@ static BattleUnitSetup btlparty_muj_muj_02_01_off_03[] = {
         battle_item_green_chorobon, // itemDropTable
     },
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_muj_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -488,7 +489,7 @@ static BattleUnitSetup btlparty_muj_muj_02_01_off_03[] = {
         battle_item_green_chorobon, // itemDropTable
     },
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_muj_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -512,7 +513,7 @@ static BattleGroupSetup btlgrp_muj_muj_02_01_off_03 = {
 
 static BattleUnitSetup btlparty_muj_muj_02_01_off_04[] = {
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_muj_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -522,7 +523,7 @@ static BattleUnitSetup btlparty_muj_muj_02_01_off_04[] = {
         battle_item_green_chorobon, // itemDropTable
     },
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_muj_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -532,7 +533,7 @@ static BattleUnitSetup btlparty_muj_muj_02_01_off_04[] = {
         battle_item_green_chorobon, // itemDropTable
     },
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_muj_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -542,7 +543,7 @@ static BattleUnitSetup btlparty_muj_muj_02_01_off_04[] = {
         battle_item_green_chorobon, // itemDropTable
     },
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_muj_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -566,7 +567,7 @@ static BattleGroupSetup btlgrp_muj_muj_02_01_off_04 = {
 
 static BattleUnitSetup btlparty_muj_muj_02_04_off_01[] = {
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_muj_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -590,7 +591,7 @@ static BattleGroupSetup btlgrp_muj_muj_02_04_off_01 = {
 
 static BattleUnitSetup btlparty_muj_muj_02_04_off_02[] = {
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_muj_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -600,7 +601,7 @@ static BattleUnitSetup btlparty_muj_muj_02_04_off_02[] = {
         battle_item_flower_chorobon, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_muj_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -624,7 +625,7 @@ static BattleGroupSetup btlgrp_muj_muj_02_04_off_02 = {
 
 static BattleUnitSetup btlparty_muj_muj_02_04_off_03[] = {
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_muj_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -634,7 +635,7 @@ static BattleUnitSetup btlparty_muj_muj_02_04_off_03[] = {
         battle_item_flower_chorobon, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_muj_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -644,7 +645,7 @@ static BattleUnitSetup btlparty_muj_muj_02_04_off_03[] = {
         battle_item_flower_chorobon, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_muj_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -668,7 +669,7 @@ static BattleGroupSetup btlgrp_muj_muj_02_04_off_03 = {
 
 static BattleUnitSetup btlparty_muj_muj_02_07_off_01[] = {
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_muj_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -678,7 +679,7 @@ static BattleUnitSetup btlparty_muj_muj_02_07_off_01[] = {
         battle_item_green_chorobon, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_muj_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -702,7 +703,7 @@ static BattleGroupSetup btlgrp_muj_muj_02_07_off_01 = {
 
 static BattleUnitSetup btlparty_muj_muj_02_07_off_02[] = {
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_muj_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -712,7 +713,7 @@ static BattleUnitSetup btlparty_muj_muj_02_07_off_02[] = {
         battle_item_green_chorobon, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_muj_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -722,7 +723,7 @@ static BattleUnitSetup btlparty_muj_muj_02_07_off_02[] = {
         battle_item_flower_chorobon, // itemDropTable
     },
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_muj_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -746,7 +747,7 @@ static BattleGroupSetup btlgrp_muj_muj_02_07_off_02 = {
 
 static BattleUnitSetup btlparty_muj_muj_02_07_off_03[] = {
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_muj_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -756,7 +757,7 @@ static BattleUnitSetup btlparty_muj_muj_02_07_off_03[] = {
         battle_item_green_chorobon, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_muj_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -766,7 +767,7 @@ static BattleUnitSetup btlparty_muj_muj_02_07_off_03[] = {
         battle_item_flower_chorobon, // itemDropTable
     },
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_muj_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -776,7 +777,7 @@ static BattleUnitSetup btlparty_muj_muj_02_07_off_03[] = {
         battle_item_green_chorobon, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_muj_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -800,7 +801,7 @@ static BattleGroupSetup btlgrp_muj_muj_02_07_off_03 = {
 
 static BattleUnitSetup btlparty_muj_muj_03_01_off_01[] = {
     {
-        &unit_poison_pakkun, // unitKindParams
+        AP_STUB_muj_unit_poison_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -810,7 +811,7 @@ static BattleUnitSetup btlparty_muj_muj_03_01_off_01[] = {
         battle_item_poison_pakkun, // itemDropTable
     },
     {
-        &unit_poison_pakkun, // unitKindParams
+        AP_STUB_muj_unit_poison_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -834,7 +835,7 @@ static BattleGroupSetup btlgrp_muj_muj_03_01_off_01 = {
 
 static BattleUnitSetup btlparty_muj_muj_03_01_off_02[] = {
     {
-        &unit_poison_pakkun, // unitKindParams
+        AP_STUB_muj_unit_poison_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -844,7 +845,7 @@ static BattleUnitSetup btlparty_muj_muj_03_01_off_02[] = {
         battle_item_poison_pakkun, // itemDropTable
     },
     {
-        &unit_poison_pakkun, // unitKindParams
+        AP_STUB_muj_unit_poison_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -854,7 +855,7 @@ static BattleUnitSetup btlparty_muj_muj_03_01_off_02[] = {
         battle_item_poison_pakkun, // itemDropTable
     },
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_muj_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -878,7 +879,7 @@ static BattleGroupSetup btlgrp_muj_muj_03_01_off_02 = {
 
 static BattleUnitSetup btlparty_muj_muj_03_01_off_03[] = {
     {
-        &unit_poison_pakkun, // unitKindParams
+        AP_STUB_muj_unit_poison_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -888,7 +889,7 @@ static BattleUnitSetup btlparty_muj_muj_03_01_off_03[] = {
         battle_item_poison_pakkun, // itemDropTable
     },
     {
-        &unit_poison_pakkun, // unitKindParams
+        AP_STUB_muj_unit_poison_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -898,7 +899,7 @@ static BattleUnitSetup btlparty_muj_muj_03_01_off_03[] = {
         battle_item_poison_pakkun, // itemDropTable
     },
     {
-        &unit_poison_pakkun, // unitKindParams
+        AP_STUB_muj_unit_poison_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -922,7 +923,7 @@ static BattleGroupSetup btlgrp_muj_muj_03_01_off_03 = {
 
 static BattleUnitSetup btlparty_muj_muj_03_02_off_01[] = {
     {
-        &unit_poison_pakkun, // unitKindParams
+        AP_STUB_muj_unit_poison_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -932,7 +933,7 @@ static BattleUnitSetup btlparty_muj_muj_03_02_off_01[] = {
         battle_item_poison_pakkun, // itemDropTable
     },
     {
-        &unit_poison_pakkun, // unitKindParams
+        AP_STUB_muj_unit_poison_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -956,7 +957,7 @@ static BattleGroupSetup btlgrp_muj_muj_03_02_off_01 = {
 
 static BattleUnitSetup btlparty_muj_muj_03_02_off_02[] = {
     {
-        &unit_poison_pakkun, // unitKindParams
+        AP_STUB_muj_unit_poison_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -966,7 +967,7 @@ static BattleUnitSetup btlparty_muj_muj_03_02_off_02[] = {
         battle_item_poison_pakkun, // itemDropTable
     },
     {
-        &unit_poison_pakkun, // unitKindParams
+        AP_STUB_muj_unit_poison_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -976,7 +977,7 @@ static BattleUnitSetup btlparty_muj_muj_03_02_off_02[] = {
         battle_item_poison_pakkun, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_muj_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1000,7 +1001,7 @@ static BattleGroupSetup btlgrp_muj_muj_03_02_off_02 = {
 
 static BattleUnitSetup btlparty_muj_muj_03_02_off_03[] = {
     {
-        &unit_poison_pakkun, // unitKindParams
+        AP_STUB_muj_unit_poison_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1010,7 +1011,7 @@ static BattleUnitSetup btlparty_muj_muj_03_02_off_03[] = {
         battle_item_poison_pakkun, // itemDropTable
     },
     {
-        &unit_poison_pakkun, // unitKindParams
+        AP_STUB_muj_unit_poison_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1020,7 +1021,7 @@ static BattleUnitSetup btlparty_muj_muj_03_02_off_03[] = {
         battle_item_poison_pakkun, // itemDropTable
     },
     {
-        &unit_poison_pakkun, // unitKindParams
+        AP_STUB_muj_unit_poison_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1044,7 +1045,7 @@ static BattleGroupSetup btlgrp_muj_muj_03_02_off_03 = {
 
 static BattleUnitSetup btlparty_muj_muj_03_04_off_01[] = {
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_muj_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1054,7 +1055,7 @@ static BattleUnitSetup btlparty_muj_muj_03_04_off_01[] = {
         battle_item_flower_chorobon, // itemDropTable
     },
     {
-        &unit_poison_pakkun, // unitKindParams
+        AP_STUB_muj_unit_poison_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1078,7 +1079,7 @@ static BattleGroupSetup btlgrp_muj_muj_03_04_off_01 = {
 
 static BattleUnitSetup btlparty_muj_muj_03_04_off_02[] = {
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_muj_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1088,7 +1089,7 @@ static BattleUnitSetup btlparty_muj_muj_03_04_off_02[] = {
         battle_item_flower_chorobon, // itemDropTable
     },
     {
-        &unit_poison_pakkun, // unitKindParams
+        AP_STUB_muj_unit_poison_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1098,7 +1099,7 @@ static BattleUnitSetup btlparty_muj_muj_03_04_off_02[] = {
         battle_item_poison_pakkun, // itemDropTable
     },
     {
-        &unit_green_chorobon, // unitKindParams
+        AP_STUB_muj_unit_green_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1122,7 +1123,7 @@ static BattleGroupSetup btlgrp_muj_muj_03_04_off_02 = {
 
 static BattleUnitSetup btlparty_muj_muj_03_04_off_03[] = {
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_muj_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1132,7 +1133,7 @@ static BattleUnitSetup btlparty_muj_muj_03_04_off_03[] = {
         battle_item_flower_chorobon, // itemDropTable
     },
     {
-        &unit_poison_pakkun, // unitKindParams
+        AP_STUB_muj_unit_poison_pakkun, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1142,7 +1143,7 @@ static BattleUnitSetup btlparty_muj_muj_03_04_off_03[] = {
         battle_item_poison_pakkun, // itemDropTable
     },
     {
-        &unit_flower_chorobon, // unitKindParams
+        AP_STUB_muj_unit_flower_chorobon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1498,3 +1499,45 @@ static USER_FUNC(_wave_offset) {
     evtSetValue(event, varY, stepY);
     return EVT_RETURN_DONE;
 }
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "muj_ap.h"
+
+static BattleGroupSetup* const ap_groups[] = {
+    &btlgrp_muj_muj_01_01,
+    &btlgrp_muj_muj_05_01,
+    &btlgrp_muj_muj_05_02,
+    &btlgrp_muj_muj_02_01_off_01,
+    &btlgrp_muj_muj_02_01_off_02,
+    &btlgrp_muj_muj_02_01_off_03,
+    &btlgrp_muj_muj_02_01_off_04,
+    &btlgrp_muj_muj_02_04_off_01,
+    &btlgrp_muj_muj_02_04_off_02,
+    &btlgrp_muj_muj_02_04_off_03,
+    &btlgrp_muj_muj_02_07_off_01,
+    &btlgrp_muj_muj_02_07_off_02,
+    &btlgrp_muj_muj_02_07_off_03,
+    &btlgrp_muj_muj_03_01_off_01,
+    &btlgrp_muj_muj_03_01_off_02,
+    &btlgrp_muj_muj_03_01_off_03,
+    &btlgrp_muj_muj_03_02_off_01,
+    &btlgrp_muj_muj_03_02_off_02,
+    &btlgrp_muj_muj_03_02_off_03,
+    &btlgrp_muj_muj_03_04_off_01,
+    &btlgrp_muj_muj_03_04_off_02,
+    &btlgrp_muj_muj_03_04_off_03,
+};
+
+static BattleGroupSetup* const ap_boss_groups[] = {
+    &btlgrp_muj_muj_kanbu,
+    &btlgrp_muj_muj_cortez,
+};
+
+static NpcBattleSelect* const ap_boss_setups[] = {
+    btlgrpsel_muj_btlno_muj_kanbu_off,
+    btlgrpsel_muj_btlno_muj_cortez_off,
+};
+
+const ApAreaGroups ap_muj_area_groups = {ap_groups, 406, 427, ap_boss_groups, ap_boss_setups, 16, 17};
+/* AP: end of battle groups */

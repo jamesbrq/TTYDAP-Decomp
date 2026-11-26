@@ -5,6 +5,7 @@
 
 #include "data/mapdata.h"
 #include "hei.h"
+#include "hei_ap.h"
 
 typedef void (*voidfunctionptr)(void);
 extern voidfunctionptr _ctors[];
@@ -25,6 +26,7 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
+    ap_apply_area_groups(&ap_hei_area_groups); // AP: the randomizers' battle groups
     relSetEvtAddr("hei_00", hei_00_init_evt);
     relSetEvtAddr("hei_01", hei_01_init_evt);
     relSetEvtAddr("hei_02", hei_02_init_evt);

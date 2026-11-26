@@ -1,0 +1,2 @@
+# hom: differences from the subrel's run-time result that were reviewed by hand (ap/tools/verify_area.py).
+evt_train_door: the subrel wrote the threshold 8 into word 3 (SET's header) instead of word 2, which made a DO_CONTINUE outside any loop at run time; ported as intended: IF_INT_NOT_EQUAL(GSW(1720), 8)

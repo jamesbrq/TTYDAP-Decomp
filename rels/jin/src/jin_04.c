@@ -34,6 +34,8 @@
 #include "evt/evt_npc.h"
 #include "manager/evtmgr_cmd.h"
 #include "driver/seqdrv.h"
+#include "ap/mod.h"
+#include "jin_ap.h"
 #include <dolphin/pad.h>
 
 static USER_FUNC(getYoshiColor);
@@ -49,17 +51,17 @@ static EvtWord irekawatta_mario_init[67];
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord irekawatta_mario[];
 #else
-EvtWord irekawatta_mario[495];
+EvtWord irekawatta_mario[496];
 #endif
 
 static EvtWord yoshi_color[65];
-static EvtWord ranperu_lastbattle[378];
+static EvtWord ranperu_lastbattle[387];
 static EvtWord hontonosugata_mario_init[125];
 
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord hontonosugata_mario[];
 #else
-EvtWord hontonosugata_mario[948];
+EvtWord hontonosugata_mario[949];
 #endif
 
 static EvtWord ranperu_init[20];
@@ -141,19 +143,19 @@ static EVT_BEGIN(ranperu_toujou)
     CALL(evt_npc_set_autotalkpose, STRING("ランペル"), STRING("S_2"), STRING("T_2"))
     CALL(evt_msg_toge, MSG_TOGE_NONE, 0, 0, 0)
     CALL(evt_msg_print, 0, STRING("stg4_jin_00"), 0, 0)
-    CALL(evt_cam3d_evt_set, 108, 766, 141, 105, 726, -98, 800, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneCamera), 108, 766, 141, 105, 726, -98, 800, EASING_SINE_IN_OUT)
     WAIT_MS(800)
     CALL(evt_snd_bgmoff, PSND_PAUSE)
     CALL(evt_snd_bgmon, PSND_SLOT(1), STRING("BGM_FF_ENV_RPL_APPEAR1"))
     CALL(evt_party_stop, 0)
     WAIT_MS(300)
-    CALL(evt_msg_print, 0, STRING("stg4_jin_01"), 0, STRING("ランペル"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg4_jin_01"), 0, STRING("ランペル"))
     CALL(evt_cam3d_evt_set, -75, 770, 344, -75, 713, 50, 0, EASING_SINE_IN_OUT)
     WAIT_MS(300)
     CALL(evt_msg_print_party, STRING("stg4_jin_02"))
-    CALL(evt_cam3d_evt_set, 108, 766, 141, 105, 726, -98, 0, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneCamera), 108, 766, 141, 105, 726, -98, 0, EASING_SINE_IN_OUT)
     WAIT_MS(200)
-    CALL(evt_msg_print, 0, STRING("stg4_jin_03"), 0, STRING("ランペル"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg4_jin_03"), 0, STRING("ランペル"))
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     SET_VALUE(LW(3), 92)
     SET_VALUE(LW(4), 670)
@@ -162,61 +164,53 @@ static EVT_BEGIN(ranperu_toujou)
     SUBTRACT(LW(4), LW(1))
     SUBTRACT(LW(5), LW(2))
     ADD(LW(4), 40)
-    CALL(evt_cam3d_evt_set_rel, -30, 60, 300, LW(3), LW(4), LW(5), 600, EASING_SINE_IN_OUT)
-
-    // He jumps down and walks up to Mario.
+    CALL(PTR(ap_SceneRelativeCamera), -30, 60, 300, LW(3), LW(4), LW(5), 600, EASING_SINE_IN_OUT)
     CALL(evt_npc_set_anim, STRING("ランペル"), STRING("S_1"))
     CALL(evt_npc_set_autotalkpose, STRING("ランペル"), STRING("S_1"), STRING("T_1"))
     CALL(evt_npc_jump_position_nohit, STRING("ランペル"), 85, 670, -65, 350, FLOAT(30.0f))
     WAIT_MS(250)
     BEGIN_INLINE_EVENT
-        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
-        SET_VALUE(LW(6), 0)
-        LOOP(0)
-            CALL(evt_npc_get_position, STRING("ランペル"), LW(3), LW(4), LW(5))
-            IF_INT_GREATER_OR_EQUAL(LW(5), 45)
-                SET_VALUE(LW(6), 1)
-            END_IF
-            SUBTRACT(LW(3), LW(0))
-            SUBTRACT(LW(4), LW(1))
-            SUBTRACT(LW(5), LW(2))
-            ADD(LW(4), 40)
-            CALL(evt_cam3d_evt_set_rel, -30, 60, 300, LW(3), LW(4), LW(5), 100, EASING_LINEAR)
-            WAIT_MS(100)
-            IF_INT_NOT_EQUAL(LW(6), 0)
-                BREAK_LOOP
-            END_IF
-        END_LOOP
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    SET_VALUE(LW(6), 0)
+    LOOP(0)
+    CALL(evt_npc_get_position, STRING("ランペル"), LW(3), LW(4), LW(5))
+    IF_INT_GREATER_OR_EQUAL(LW(5), 45)
+    SET_VALUE(LW(6), 1)
+    END_IF
+    SUBTRACT(LW(3), LW(0))
+    SUBTRACT(LW(4), LW(1))
+    SUBTRACT(LW(5), LW(2))
+    ADD(LW(4), 40)
+    CALL(PTR(ap_SceneRelativeCamera), -30, 60, 300, LW(3), LW(4), LW(5), 100, EASING_LINEAR)
+    WAIT_MS(100)
+    IF_INT_NOT_EQUAL(LW(6), 0)
+    BREAK_LOOP
+    END_IF
+    END_LOOP
     END_INLINE_EVENT
     CALL(evt_npc_move_position, STRING("ランペル"), 67, 50, 1400, 0, 0)
-
-    // More banter until Doopliss challenges Mario.
-    CALL(evt_msg_print, 0, STRING("stg4_jin_04"), 0, STRING("ランペル"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg4_jin_04"), 0, STRING("ランペル"))
     CALL(evt_cam3d_evt_set, -85, 750, 294, -85, 710, 47, 0, EASING_SINE_IN_OUT)
     WAIT_MS(300)
     CALL(evt_msg_print_party, STRING("stg4_jin_05"))
-    CALL(evt_cam3d_evt_set, 55, 750, 294, 55, 710, 47, 1500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneCamera), 55, 750, 294, 55, 710, 47, 1500, EASING_SINE_IN_OUT)
     WAIT_MS(1500)
-    CALL(evt_msg_print, 0, STRING("stg4_jin_06"), 0, STRING("ランペル"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg4_jin_06"), 0, STRING("ランペル"))
     CALL(evt_cam3d_evt_set, -85, 750, 294, -85, 710, 47, 0, EASING_SINE_IN_OUT)
     WAIT_MS(200)
     CALL(evt_mario_set_pose, STRING("M_I_Y"))
     WAIT_MS(1000)
-    CALL(evt_cam3d_evt_set, 55, 750, 294, 55, 710, 47, 0, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneCamera), 55, 750, 294, 55, 710, 47, 0, EASING_SINE_IN_OUT)
     WAIT_MS(300)
-    CALL(evt_msg_print, 0, STRING("stg4_jin_07"), 0, STRING("ランペル"))
-    CALL(evt_cam3d_evt_set, 10, 900, 732, 10, 774, 15, 1500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg4_jin_07"), 0, STRING("ランペル"))
+    CALL(PTR(ap_SceneCamera), 10, 900, 732, 10, 774, 15, 1500, EASING_SINE_IN_OUT)
     WAIT_MS(1500)
-
-    // The first battle against Doopliss starts.
     CALL(evt_npc_set_battle_info, STRING("ランペル"), 5)
     CALL(evt_npc_battle_start, STRING("ランペル"))
     CALL(evt_npc_wait_battle_end)
-
-    // Afterwards the swap scene runs and the story advances to "Doopliss battle".
     CALL_CHILD(irekawatta_mario_init)
     CALL(evt_snd_bgmoff, PSND_FADEOUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_10_DOOPLISS_BATTLE)
+    SET_VALUE(GSW(1715), 2)
     SET_VALUE(LW(0), 0)
     SPAWN_EVENT(irekawatta_mario)
     CALL(evt_exit_case_evt)
@@ -399,6 +393,24 @@ EVT_BEGIN(irekawatta_mario)
     CALL(evt_party_jump_pos, 0, -92, 600, 105, 400, 0, -1000)
     CALL(evt_party_run, 0)
     CALL(evt_mario_kill_party, 0)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    GOTO(102)
+    CALL(evt_pouch_party_left, 2)
+    CALL(evt_pouch_party_left, 5)
+    CALL(evt_pouch_party_left, 4)
+    LABEL(102)
+    LOOP(0)
+    CALL(evt_key_get_buttontrg, 0, LW(0))
+    IF_BITS_SET(LW(0), PAD_BUTTON_A)
+    BREAK_LOOP
+    END_IF
+    WAIT_FRAMES(1)
+    END_LOOP
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG4_JIN1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG4_JIN1"))
+    CALL(evt_cam3d_evt_off, 1000, EASING_SINE_IN_OUT)
+    SET_VALUE(GSW(1715), 4)
+#else
     CALL(evt_pouch_party_left, 1)
     CALL(evt_pouch_party_left, 2)
     CALL(evt_pouch_party_left, 5)
@@ -418,6 +430,7 @@ EVT_BEGIN(irekawatta_mario)
 #endif
     CALL(evt_cam3d_evt_off, 1000, EASING_SINE_IN_OUT)
     SET_VALUE(GSW_STORY_PROGRESS, STG4_10_02_TRADING_PLACES)
+#endif
     SET_VALUE(GSWF_JIN_TRADING_PLACES_ACTIVE, 1)
     CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_POSE_LOCK)
     CALL(evt_mario_key_onoff, 1)
@@ -491,42 +504,44 @@ static EVT_BEGIN(ranperu_lastbattle)
     CALL(evt_msg_toge, MSG_TOGE_NONE, 0, 0, 0)
 
     // The fake Mario taunts them and each partner answers in turn as the camera moves along the row.
-    CALL(evt_msg_print, 0, STRING("stg4_jin_11"), 0, STRING("にせマリオ"))
-    CALL(evt_cam3d_evt_set, 0, 780, 389, 0, 711, -6, 800, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg4_jin_11"), 0, STRING("にせマリオ"))
+    CALL(PTR(ap_SceneCamera), 0, 780, 389, 0, 711, -6, 800, EASING_SINE_IN_OUT)
     WAIT_MS(800)
     CALL(evt_snd_bgmoff, PSND_PAUSE)
     CALL(evt_snd_bgmon, PSND_SLOT(1), STRING("BGM_FF_ENV_RPL_APPEAR1"))
-    CALL(evt_msg_print, 0, STRING("stg4_jin_12"), 0, STRING("にせマリオ"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg4_jin_12"), 0, STRING("にせマリオ"))
     CALL(evt_npc_set_ry, STRING("にせマリオ"), 90)
     CALL(evt_msg_continue)
-    CALL(evt_cam3d_evt_set, 100, 780, 389, 100, 711, -6, 600, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneCamera), 100, 780, 389, 100, 711, -6, 600, EASING_SINE_IN_OUT)
     WAIT_MS(600)
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     SUBTRACT(LW(0), 40)
     CALL(evt_party_set_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_party_set_dir, 0, 90, -1)
-    CALL(evt_msg_print, 0, STRING("stg4_jin_13"), 0, STRING("クリスチーヌ"))
-    CALL(evt_cam3d_evt_set, 114, 735, 240, 114, 692, -6, 400, EASING_SINE_IN_OUT)
-    WAIT_MS(400)
-    CALL(evt_msg_print, 0, STRING("stg4_jin_14"), 0, STRING("クリスチーヌ"))
-    CALL(evt_cam3d_evt_set, 133, 735, 240, 133, 692, -6, 400, EASING_SINE_IN_OUT)
-    WAIT_MS(400)
-    CALL(evt_msg_print, 0, STRING("stg4_jin_15"), 0, STRING("ノコタロウ"))
-    CALL(evt_cam3d_evt_set, 156, 744, 240, 156, 701, -6, 400, EASING_SINE_IN_OUT)
-    WAIT_MS(400)
-    CALL(evt_msg_print, 0, STRING("stg4_jin_16"), 0, STRING("クラウダ"))
-    CALL(evt_cam3d_evt_set, 170, 723, 240, 170, 680, -6, 400, EASING_SINE_IN_OUT)
-    WAIT_MS(400)
-    CALL(evt_msg_print, 0, STRING("stg4_jin_17"), 0, STRING("ヨッシー"))
-    CALL(evt_cam3d_evt_set, 71, 735, 215, 71, 692, -6, 800, EASING_SINE_IN_OUT)
+    // AP: a randomized boss replacing Doopliss skips the copied partners' lines and camera pans
+    CALL(ap_jin_BossReplaced, LW(13))
+    IF_INT_EQUAL(LW(13), 0)
+        CALL(PTR(ap_SceneDialogue), 0, STRING("stg4_jin_13"), 0, STRING("クリスチーヌ"))
+        CALL(PTR(ap_SceneCamera), 114, 735, 240, 114, 692, -6, 400, EASING_SINE_IN_OUT)
+        WAIT_MS(400)
+        CALL(PTR(ap_SceneDialogue), 0, STRING("stg4_jin_14"), 0, STRING("クリスチーヌ"))
+        CALL(PTR(ap_SceneCamera), 133, 735, 240, 133, 692, -6, 400, EASING_SINE_IN_OUT)
+        WAIT_MS(400)
+        CALL(PTR(ap_SceneDialogue), 0, STRING("stg4_jin_15"), 0, STRING("ノコタロウ"))
+        CALL(PTR(ap_SceneCamera), 156, 744, 240, 156, 701, -6, 400, EASING_SINE_IN_OUT)
+        WAIT_MS(400)
+        CALL(PTR(ap_SceneDialogue), 0, STRING("stg4_jin_16"), 0, STRING("クラウダ"))
+        CALL(PTR(ap_SceneCamera), 170, 723, 240, 170, 680, -6, 400, EASING_SINE_IN_OUT)
+        WAIT_MS(400)
+        CALL(PTR(ap_SceneDialogue), 0, STRING("stg4_jin_17"), 0, STRING("ヨッシー"))
+    END_IF
+    CALL(PTR(ap_SceneCamera), 71, 735, 215, 71, 692, -6, 800, EASING_SINE_IN_OUT)
     WAIT_MS(800)
     CALL(evt_npc_set_anim, STRING("にせマリオ"), STRING("EM_U_1"))
     WAIT_MS(600)
     CALL(evt_npc_set_ry, STRING("にせマリオ"), 270)
     WAIT_MS(600)
-
-    // The fake Mario speaks again; Vivian questions Mario and leaves his side.
-    CALL(evt_msg_print, 0, STRING("stg4_jin_18"), 0, STRING("にせマリオ"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg4_jin_18"), 0, STRING("にせマリオ"))
     CALL(evt_jin_vivian_pose_set, 1, STRING("PTR_S_4"))
     CALL(evt_jin_vivian_pose_set, 7, STRING("PTR_T_5"))
     CALL(evt_cam3d_evt_set, -95, 740, 288, -95, 712, 90, 800, EASING_SINE_IN_OUT)
@@ -534,27 +549,24 @@ static EVT_BEGIN(ranperu_lastbattle)
     CALL(evt_mario_set_dir, 270, 200, 0)
     CALL(evt_party_stop, 0)
     WAIT_MS(300)
-    CALL(evt_msg_print_party, STRING("stg4_jin_19"))
-    CALL(evt_msg_select, 0, STRING("stg4_jin_19_select"))
-    CALL(evt_msg_print_add, 0, STRING("stg4_jin_20"))
-    CALL(evt_msg_continue)
-    CALL(evt_cam3d_evt_set, 71, 735, 215, 71, 692, -6, 0, EASING_SINE_IN_OUT)
+    IF_INT_EQUAL(LW(13), 0) // AP: a randomized boss skips Vivian's reply
+        CALL(evt_msg_print_party, STRING("stg4_jin_19"))
+        CALL(evt_msg_select, 0, STRING("stg4_jin_19_select"))
+        CALL(evt_msg_print_add, 0, STRING("stg4_jin_20"))
+        CALL(evt_msg_continue)
+    END_IF
+    CALL(PTR(ap_SceneCamera), 71, 735, 215, 71, 692, -6, 0, EASING_SINE_IN_OUT)
     WAIT_FRAMES(1)
-    CALL(vivian_away)
-    CALL(evt_msg_print, 0, STRING("stg4_jin_21"), 0, STRING("にせマリオ"))
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg4_jin_21"), 0, STRING("にせマリオ"))
     CALL(evt_mario_set_dir, 90, 0, 0)
-    CALL(evt_cam3d_evt_set, 10, 900, 732, 10, 774, 15, 1500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SceneCamera), 10, 900, 732, 10, 774, 15, 1500, EASING_SINE_IN_OUT)
     WAIT_MS(1000)
-
-    // The second battle against the fake Mario starts.
     CALL(evt_snd_bgmoff, PSND_FADEOUT)
     CALL(evt_npc_set_battle_info, STRING("にせマリオ"), 6)
     CALL(evt_npc_battle_start, STRING("にせマリオ"))
     CALL(evt_npc_wait_battle_end)
-
-    // Afterwards the stage is set again and the story advances to "Doopliss battle 2".
     CALL_CHILD(hontonosugata_mario_init)
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_15_DOOPLISS_BATTLE_2)
+    SET_VALUE(GSW(1715), 6)
     SPAWN_EVENT(hontonosugata_mario)
     CALL(evt_exit_case_evt)
     RETURN
@@ -846,13 +858,14 @@ EVT_BEGIN(hontonosugata_mario)
     CALL(evt_jin_vivian_pose_set, 1, STRING("PTR_S_1"))
 
     // The partners rejoin the party, the story advances and the Ruby Star scene plays.
-    CALL(evt_pouch_party_join, 1)
+    GOTO(100)
     CALL(evt_pouch_party_join, 2)
     CALL(evt_pouch_party_join, 5)
     CALL(evt_pouch_party_join, 4)
     CALL(evt_pouch_party_join, 6)
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_15_02_BACK_TO_NORMAL)
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_15_03_THE_RUBY_STAR)
+    LABEL(100)
+    SET_VALUE(GSW(1715), 7)
+    SET_VALUE(GSW(1715), 8)
     SET_VALUE(LW(0), 4)
     SET_VALUE(LW(1), STRING("rubystar"))
 #if VERSION <= VERSION_DEMO_JP
@@ -869,8 +882,8 @@ EVT_END()
  * afterwards parked off screen.
  */
 static EVT_BEGIN(ranperu_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
+    SWITCH(GSW(1715))
+    CASE_LESS(2)
             CALL(evt_npc_set_position, STRING("me"), 110, 695, -85)
         CASE_DEFAULT
             CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
@@ -883,8 +896,8 @@ EVT_END()
  * otherwise parked off screen.
  */
 static EVT_BEGIN(nisemario_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG4_10_DOOPLISS_BATTLE)
+    SWITCH(GSW(1715))
+    CASE_EQUAL(2)
             CALL(evt_npc_set_position, STRING("me"), -8, 670, 81)
             BREAK_SWITCH
         CASE_DEFAULT
@@ -966,9 +979,9 @@ static NpcSetupInfo npcEnt[] = {
 // The ascent waits for the partner jump; the descent temporarily disables the spring hit object.
 EVT_BEGIN(jin_04_jumpstand)
     IF_INT_EQUAL(LW(0), 0)
-        SWITCH(GSW_STORY_PROGRESS)
-            CASE_OR_EQUAL(STG4_09_05_LOCK)
-            CASE_OR_EQUAL(STG4_14_NAME_GUESSING)
+        SWITCH(GSW(1715))
+        CASE_OR_EQUAL(1)
+        CASE_OR_EQUAL(3)
                 CALL(evt_cam3d_evt_set, -55, 790, 438, -55, 727, 79, 600, EASING_SINE_IN_OUT)
                 CALL(evt_mario_key_onoff, 0)
             CASE_END
@@ -1052,8 +1065,8 @@ EVT_END()
  */
 EVT_BEGIN(jin_04_init_evt)
 #if VERSION >= VERSION_JP
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG4_10_DOOPLISS_BATTLE)
+    SWITCH(GSW(1715)) // AP: the mod's chapter-4 progress byte (vanilla: GSW_STORY_PROGRESS)
+        CASE_EQUAL(2)
             CALL(evt_snd_bgmoff, PSND_FADEOUT)
             CALL(evt_snd_envoff, PSND_FADEOUT)
         CASE_DEFAULT
@@ -1081,17 +1094,17 @@ EVT_BEGIN(jin_04_init_evt)
     CALL(evt_npc_setup, PTR(npcEnt))
     CALL(evt_mobj_recovery_blk, STRING("mobj_recover"), 10, -100, 60, 150, 0, 0)
     CALL(evt_mobj_jumpstand_red, 0, STRING("mobj_jump"), -75, 450, 100, PTR(jin_04_jumpstand), 0)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG4_10_DOOPLISS_BATTLE)
+    SWITCH(GSW(1715)) // AP: the mod's chapter-4 progress byte (vanilla: GSW_STORY_PROGRESS)
+        CASE_LESS(2)
             CALL(evt_run_case_evt, CASE_STAND_ON, 1, STRING("a_yuka"), 0, PTR(ranperu_toujou), 0)
-        CASE_EQUAL(STG4_14_NAME_GUESSING)
+        CASE_EQUAL(5)
             CALL_CHILD(yoshi_color)
             CALL(evt_run_case_evt, CASE_STAND_ON, 1, STRING("a_yuka"), 0, PTR(ranperu_lastbattle), 0)
-        CASE_EQUAL(STG4_10_DOOPLISS_BATTLE)
+        CASE_EQUAL(2)
             CALL_CHILD(yoshi_color)
             SET_VALUE(LW(0), 1)
             SPAWN_EVENT(irekawatta_mario)
-        CASE_EQUAL(STG4_15_DOOPLISS_BATTLE_2)
+        CASE_EQUAL(6)
             CALL(evt_mario_key_onoff, 0)
             BEGIN_INLINE_EVENT
                 CALL(evt_seq_wait, SEQ_GAME)

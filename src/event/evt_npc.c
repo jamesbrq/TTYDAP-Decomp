@@ -56,7 +56,7 @@ USER_FUNC(evt_npc_entry) {
 }
 
 /** const char* lookupName, s32 slaveId, const char* animName, s32 retIndex, void* deadEvent */
-USER_FUNC(evt_npc_slave_entry) {
+USER_FUNC(ap_vanilla_evt_npc_slave_entry) {
     EvtWord* args = event->args;
     const char* name;
     NpcEntry* npc;
@@ -87,6 +87,17 @@ USER_FUNC(evt_npc_slave_entry) {
     npcSetSlave(npc, slave, id);
     evtSetValue(event, index, (EvtWord)&slave->description);
     return EVT_RETURN_DONE;
+}
+
+/** AP: the mod's hook on evt_npc_slave_entry (ap/dol_hooks.txt; set by the mod, NULL before). */
+s32 (*ap_hook_evt_npc_slave_entry)(EventEntry* event, BOOL isFirstCall) = NULL;
+
+/** AP: the mod's hook when it is set (SlaveHook), else the game's evt_npc_slave_entry (ap_vanilla_evt_npc_slave_entry). */
+s32 evt_npc_slave_entry(EventEntry* event, BOOL isFirstCall) {
+    if (ap_hook_evt_npc_slave_entry != NULL) {
+        return ap_hook_evt_npc_slave_entry(event, isFirstCall);
+    }
+    return ap_vanilla_evt_npc_slave_entry(event, isFirstCall);
 }
 
 // FAKE: stand-in for evt_npc_set_position_xls (0xb4), which the JP demo map lists UNUSED after
@@ -133,7 +144,7 @@ USER_FUNC(evt_npc_get_ReactionOfLivingBody) {
 }
 
 /** NpcSetupInfo* setuplist */
-USER_FUNC(evt_npc_setup) {
+USER_FUNC(ap_vanilla_evt_npc_setup) {
     NpcSetupInfo *setuplist, *setup;
     EventEntry* newEvt;
     NpcTribeInfo* tribe;
@@ -214,6 +225,17 @@ USER_FUNC(evt_npc_setup) {
         }
         return EVT_RETURN_DONE;
     }
+}
+
+/** AP: the mod's hook on evt_npc_setup (ap/dol_hooks.txt; set by the mod, NULL before). */
+s32 (*ap_hook_evt_npc_setup)(EventEntry* event, BOOL isFirstCall) = NULL;
+
+/** AP: the mod's hook when it is set (SetupHook), else the game's evt_npc_setup (ap_vanilla_evt_npc_setup). */
+s32 evt_npc_setup(EventEntry* event, BOOL isFirstCall) {
+    if (ap_hook_evt_npc_setup != NULL) {
+        return ap_hook_evt_npc_setup(event, isFirstCall);
+    }
+    return ap_vanilla_evt_npc_setup(event, isFirstCall);
 }
 
 /** const char* lookupName, f32 x, f32 y, f32 z */
@@ -1291,7 +1313,7 @@ USER_FUNC(evt_npc_get_dir) {
 }
 
 /** const char* lookupName, const char* animName */
-USER_FUNC(evt_npc_set_anim) {
+USER_FUNC(ap_vanilla_evt_npc_set_anim) {
     EvtWord* args = event->args;
     const char* name;
     const char* anim;
@@ -1305,6 +1327,17 @@ USER_FUNC(evt_npc_set_anim) {
     }
     animPoseSetAnim(npc->poseId, anim, TRUE);
     return EVT_RETURN_DONE;
+}
+
+/** AP: the mod's hook on evt_npc_set_anim (ap/dol_hooks.txt; set by the mod, NULL before). */
+s32 (*ap_hook_evt_npc_set_anim)(EventEntry* event, BOOL isFirstCall) = NULL;
+
+/** AP: the mod's hook when it is set (AnimHook), else the game's evt_npc_set_anim (ap_vanilla_evt_npc_set_anim). */
+s32 evt_npc_set_anim(EventEntry* event, BOOL isFirstCall) {
+    if (ap_hook_evt_npc_set_anim != NULL) {
+        return ap_hook_evt_npc_set_anim(event, isFirstCall);
+    }
+    return ap_vanilla_evt_npc_set_anim(event, isFirstCall);
 }
 
 #define NPC_SET_TRIBE_ANIM(funcName, field)              \
@@ -2357,7 +2390,7 @@ USER_FUNC(evt_npc_set_balloontype) {
  * Changes NPC args[0] to the tribe (NPC type) named in args[1]:
  * takes its size, stand, talk and initial animations and its footstep, jump and landing sounds.
  */
-USER_FUNC(evt_npc_set_tribe) {
+USER_FUNC(ap_vanilla_evt_npc_set_tribe) {
     EvtWord* args = event->args;
     const char* npcName = (const char*)evtGetValue(event, *args++);
     const char* tribeName = (const char*)evtGetValue(event, *args++);
@@ -2385,6 +2418,17 @@ USER_FUNC(evt_npc_set_tribe) {
     npc->footstepToggle = TRUE;
     npc->footstepAccum = 0.0f;
     return EVT_RETURN_YIELD;
+}
+
+/** AP: the mod's hook on evt_npc_set_tribe (ap/dol_hooks.txt; set by the mod, NULL before). */
+s32 (*ap_hook_evt_npc_set_tribe)(EventEntry* event, BOOL isFirstCall) = NULL;
+
+/** AP: the mod's hook when it is set (TribeHook), else the game's evt_npc_set_tribe (ap_vanilla_evt_npc_set_tribe). */
+s32 evt_npc_set_tribe(EventEntry* event, BOOL isFirstCall) {
+    if (ap_hook_evt_npc_set_tribe != NULL) {
+        return ap_hook_evt_npc_set_tribe(event, isFirstCall);
+    }
+    return ap_vanilla_evt_npc_set_tribe(event, isFirstCall);
 }
 
 /**

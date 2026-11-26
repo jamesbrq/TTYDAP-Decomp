@@ -368,8 +368,9 @@ static EVT_BEGIN(init_event)
     CALL(btlevtcmd_SetPartsWork, UNIT_ID_SELF, 3, MARIO_PARTS_WORK_FIRE_BALL, 0)
     CALL(_mario_super_emblem_anim_set, UNIT_ID_SELF)
     CALL(btlevtcmd_SetEventEntry, UNIT_ID_SELF, PTR(battle_entry_event))
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG4_10_02_TRADING_PLACES)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG4_15_02_BACK_TO_NORMAL)
+    // AP: Doopliss's byte, GSW(1715) (was GSW_STORY_PROGRESS, STG4_10_02 to STG4_15_02)
+    IF_INT_GREATER_OR_EQUAL(GSW(1715), 3)
+        IF_INT_LESS(GSW(1715), 7)
             CALL(_mario_makkuro_set)
         END_IF
     END_IF
@@ -472,12 +473,14 @@ static USER_FUNC(_mario_super_emblem_anim_set) {
     id = BattleTransID(event, id);
     BattleGetUnitPtr(wp, id);
     type = 0;
+#ifndef AP_MOD // AP: battle Mario keeps b_mario; the mod recolours it to the emblem
     if (pouchEquipCheckBadge(ITEM_L_EMBLEM)) {
         type = 1;
     }
     if (pouchEquipCheckBadge(ITEM_W_EMBLEM)) {
         type += 2;
     }
+#endif
     switch (type) {
         case 1:
             animName = "b_mario_l";

@@ -57,6 +57,7 @@
 #include "manager/winmgr.h"
 #include <stdio.h>
 #include <dolphin/os.h>
+#include "ap/mod.h"
 
 static USER_FUNC(mail_evt_gor_04_keyoff_check);
 static USER_FUNC(irai_mail_check);
@@ -85,7 +86,7 @@ typedef struct SplineWork {
 static const GXColor coin_black = {0x00, 0x00, 0x00, 0xFF};
 
 static USER_FUNC(bgm_start_wait);
-static USER_FUNC(stone_bg);
+USER_FUNC(stone_bg); // AP: global: the mod's starstone_item_z calls it
 static void coingetDisp(WinMgrEntry* entry);
 
 #if VERSION <= VERSION_DEMO_JP
@@ -401,8 +402,10 @@ EVT_END()
  */
 EVT_BEGIN(evt_sub_starstone)
     // Mario stops and the star goes into his pouch; the Doopliss scene (-1) adds nothing.
-    CALL(evt_mario_key_onoff, 0)
-    CALL(evt_party_stop, 0)
+    // AP: the mod's handler gives the AP item instead and continues at LABEL(90), past the star switch
+    // (TTYDAP starstone_item_handler)
+    CALL_CHILD(ap_starstone_item_handler)
+    GOTO(LW(2))
     SWITCH(LW(0))
         CASE_EQUAL(1)
             CALL(evt_pouch_get_starstone, 1)
@@ -429,6 +432,7 @@ EVT_BEGIN(evt_sub_starstone)
     END_SWITCH
 
     // Remember which star this is for the rest of the scene.
+    LABEL(90) // AP: where the mod's star handler continues
     IF_INT_EQUAL(LW(0), 1)
         SET_VALUE(LF(1), 1)
     END_IF
@@ -497,18 +501,18 @@ EVT_BEGIN(evt_sub_starstone)
     IF_INT_EQUAL(LF(8), 1)
         CALL(evt_cam3d_evt_set_npc_rel, STRING("にせマリオ"), 0, 50, 397, 0, 70, 25, 2000, EASING_SINE_IN_OUT)
     ELSE
-        CALL(evt_cam3d_evt_set_rel, 0, 50, 397, 0, 70, 25, 2000, EASING_SINE_IN_OUT)
+        CALL_CHILD(ap_starstone_cam_z) // AP: the camera on whichever side Mario faces
     END_IF
     CALL(evt_snd_sfxon_3d, STRING("SFX_SE2_EVT_STARSTONE_GET1"), LW(5), LW(3), LW(6), 0)
     SET_VALUE(LW(7), LW(1))
     SET_FLOAT_VALUE(LW(8), FLOAT(35.0f))
-    SET_FLOAT_VALUE(LW(9), LW(3))
+    CALL_CHILD(ap_starstone_interpolate_angle) // AP: LW(9) = LW(3), and LW(12): the turn from Mario's facing
 #if VERSION >= VERSION_US
-    CALL(evt_sub_intpl_msec_init, EASING_QUADRATIC_OUT, 0, 3600, 2833)
+    CALL(evt_sub_intpl_msec_init, EASING_QUADRATIC_OUT, 0, LW(12), 2833) // AP: LW(12) (was 3600)
     LOOP(0)
         CALL(evt_sub_intpl_msec_get_value)
 #else
-    CALL(evt_sub_intpl_init, EASING_QUADRATIC_OUT, 0, 3600, 170)
+    CALL(evt_sub_intpl_init, EASING_QUADRATIC_OUT, 0, LW(12), 170) // AP: LW(12) (was 3600)
     LOOP(171)
         CALL(evt_sub_intpl_get_value)
 #endif
@@ -563,9 +567,9 @@ EVT_BEGIN(evt_sub_starstone)
     CALL(evt_item_get_position, LW(7), LW(0), LW(1), LW(2))
     ADD(LW(1), 16)
     CALL(evt_eff64, STRING("sub_hikari"), STRING("radiation_n64"), 12, LW(0), LW(1), LW(2), FLOAT(1.0f), 0, 0, 0, 0, 0, 0, 0)
-    ADD(LW(2), -10)
+    CALL_CHILD(ap_starstone_eff_z) // AP: 10 in front of the side Mario faces (was ADD(LW(2), -10))
     CALL(evt_eff, STRING("sub_bg"), STRING("itemget"), 0, LW(0), LW(1), LW(2), 0, 0, 0, 0, 0, 0, 0, 0)
-    CALL(stone_bg, LW(7))
+    CALL_CHILD(ap_starstone_item_z) // AP: stone_bg, and the star's icon drawn in front
     IF_INT_EQUAL(LF(1), 1)
         CALL(evt_msg_print, 0, STRING("stg1_gon_33_18"), 0, 0)
     END_IF
@@ -599,9 +603,12 @@ EVT_BEGIN(evt_sub_starstone)
         END_IF
         WAIT_FRAMES(1)
     END_LOOP
-    CALL(evt_snd_bgmoff, PSND_FADEOUT | PSND_SLOT(1))
-    CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_FADEIN, 0)
-    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_STAGE_CLEAR1"))
+    // AP: the mod's ending (TTYDAP starstone_end_evt); with GSWF(6119) set it ends the scene here
+    CALL_CHILD(ap_starstone_end_evt)
+    IF_INT_EQUAL(GSWF(6119), 1)
+        SET_VALUE(GSWF(6119), 0)
+        RETURN
+    END_IF
 #if VERSION >= VERSION_JP
     CALL(evt_snd_envoff, PSND_FADEOUT)
 #endif
@@ -705,17 +712,19 @@ EVT_BEGIN(evt_sub_starstone)
     IF_INT_EQUAL(LF(8), 1)
         SET_VALUE(LW(0), 22)
     END_IF
-    SET_VALUE(LF(10), 0)
-#if VERSION >= VERSION_US
-    CALL_CHILD(evt_memcard_save_wrapper)
-#else
-    CALL_CHILD(evt_memcard_save)
-#endif
+    // AP: the mod's save and intermission skip (TTYDAP main_evt_sub_starstone_evt): on to LABEL(91) when it
+    // returns LW(1) 0, else done
+    CALL_CHILD(ap_main_evt_sub_starstone_evt)
+    IF_INT_EQUAL(LW(1), 0)
+        GOTO(91)
+    END_IF
+    RETURN
 
     // Move on: Peach's interlude (aji_10) after chapters 1-3, then usu_00, muj_12, pik_03 and pik_01 after
     // chapters 4-7. The Doopliss scene instead fades back in where it is.
     CALL(evt_mario_init_camid)
     CALL(evt_party_init_camid, 0)
+    LABEL(91) // AP
     CALL(evt_party_init_camid, 1)
     IF_INT_EQUAL(LF(1), 1)
         CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 2000)
@@ -861,7 +870,7 @@ static EVT_BEGIN(mail_evt_nok_01)
         SET_VALUE(LW(12), LW(2))
         CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
         CALL(evt_sub_check_intersect, LW(0), LW(2), LW(10), LW(12), 190, -2000, 190, 2000, LW(5))
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG1_02_TALKING_WITH_KROOP)
+        IF_INT_EQUAL(GSW(1701), 4) /* AP: was GSW_STORY_PROGRESS, STG1_02_TALKING_WITH_KROOP */
             IF_INT_EQUAL(LW(5), 1)
                 BREAK_LOOP
             END_IF
@@ -890,7 +899,7 @@ static EVT_BEGIN(mail_evt_gor_03)
         CALL(evt_sub_check_intersect, LW(0), LW(2), LW(10), LW(12), -100, -2000, -100, 2000, LW(5))
         IF_INT_EQUAL(LW(5), 1)
             SET_VALUE(LF(0), 0)
-            IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_47_AFTER_GETTING_THE_TICKET)
+            IF_INT_EQUAL(GSW(1709), 3) /* AP: was GSW_STORY_PROGRESS, STG2_47_AFTER_GETTING_THE_TICKET */
                 IF_INT_EQUAL(GSWF_MAIL_KOOPLEY_SENT, 0)
                     SET_VALUE(GSWF_MAIL_KOOPLEY_SENT, 1)
                     CALL(evt_pouch_receive_mail, 17)
@@ -927,7 +936,7 @@ static EVT_BEGIN(mail_evt_gor_02)
         CALL(evt_sub_check_intersect, LW(0), LW(2), LW(10), LW(12), -280, -50, -230, 220, LW(5))
         IF_INT_EQUAL(LW(5), 1)
             SET_VALUE(LF(0), 0)
-            IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_51_FRANKLYS_HOUSE_STG_3)
+            IF_INT_EQUAL(GSW(1703), 31) /* AP: was GSW_STORY_PROGRESS, STG3_51_FRANKLYS_HOUSE_STG_3 */
                 IF_INT_EQUAL(GSWF_MAIL_KOOPIE_KOO_SENT, 0)
                     SET_VALUE(GSWF_MAIL_KOOPIE_KOO_SENT, 1)
                     CALL(evt_pouch_receive_mail, 18)
@@ -961,7 +970,7 @@ static EVT_BEGIN(mail_evt_gor_01)
         SET_VALUE(LW(12), LW(2))
         CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
         CALL(evt_sub_check_intersect, LW(0), LW(2), LW(10), LW(12), 350, -2000, 350, 2000, LW(5))
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_37_TO_THE_PORT)
+        IF_INT_EQUAL(GSW(1705), 6) /* AP: was GSW_STORY_PROGRESS, STG4_37_TO_THE_PORT */
             IF_INT_EQUAL(LW(5), 1)
                 BREAK_LOOP
             END_IF
@@ -993,7 +1002,7 @@ static EVT_BEGIN(mail_evt_gor_04)
         END_IF
         IF_INT_EQUAL(LW(5), 1)
             SET_VALUE(LF(0), 0)
-            IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_66_BELDAM_FINDS_OUT)
+            IF_INT_EQUAL(GSW(1709), 11) /* AP: was GSW_STORY_PROGRESS, STG5_66_BELDAM_FINDS_OUT */
                 IF_INT_EQUAL(GSWF_MAIL_BOO_SENT, 0)
                     SET_VALUE(GSWF_MAIL_BOO_SENT, 1)
                     CALL(evt_pouch_receive_mail, 20)
@@ -1035,7 +1044,7 @@ static EVT_BEGIN(mail_evt_rsh_03_a)
 #else
         CALL(evt_sub_check_intersect, LW(0), LW(2), LW(10), LW(12), 400, -2000, 400, 2000, LW(5))
 #endif
-        IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG6_45_DAY_3_STARTS)
+        IF_INT_GREATER_OR_EQUAL(GSW(1706), 32) /* AP: was GSW_STORY_PROGRESS, STG6_45_DAY_3_STARTS */
             IF_INT_EQUAL(LW(5), 1)
                 BREAK_LOOP
             END_IF
@@ -1063,7 +1072,7 @@ static EVT_BEGIN(mail_evt_hom_00)
         SET_VALUE(LW(12), LW(2))
         CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
         CALL(evt_sub_check_intersect, LW(0), LW(2), LW(10), LW(12), -600, -2000, -600, 2000, LW(5))
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_42_DRAWBRIDGE_DOWN)
+        IF_INT_EQUAL(GSW(1720), 8) /* AP: was GSW_STORY_PROGRESS, STG6_42_DRAWBRIDGE_DOWN */
             IF_INT_EQUAL(LW(5), 1)
                 BREAK_LOOP
             END_IF
@@ -1091,7 +1100,7 @@ static EVT_BEGIN(mail_evt_gor_02_2)
         SET_VALUE(LW(12), LW(2))
         CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
         CALL(evt_sub_check_intersect, LW(0), LW(2), LW(10), LW(12), -1000, -4226, 1000, 7374, LW(5))
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_71_FRANKLYS_HOUSE_STG_6)
+        IF_INT_EQUAL(GSW(1706), 52) /* AP: was GSW_STORY_PROGRESS, STG6_71_FRANKLYS_HOUSE_STG_6 */
             IF_INT_EQUAL(LW(5), 1)
 #if VERSION >= VERSION_DEMO_EU
                 CALL(evt_mario_get_motion, LW(5))
@@ -1126,7 +1135,7 @@ static EVT_BEGIN(mail_evt_bom_01)
         SET_VALUE(LW(12), LW(2))
         CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
         CALL(evt_sub_check_intersect, LW(0), LW(2), LW(10), LW(12), -230, -2000, -230, 2000, LW(5))
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG7_02_MAYOR_BOB)
+        IF_INT_EQUAL(GSW(1707), 3) /* AP: was GSW_STORY_PROGRESS, STG7_02_MAYOR_BOB */
             IF_INT_EQUAL(GSWF_PIK_GOLDBOB_PERMISSION_GIVEN, 1)
                 IF_INT_EQUAL(LW(5), 1)
                     BREAK_LOOP
@@ -1157,7 +1166,7 @@ static EVT_BEGIN(mail_evt_tik_00)
         CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
         CALL(evt_sub_check_intersect, LW(0), LW(2), LW(10), LW(12), 470, -2000, 470, 2000, LW(5))
         CALL(evt_sub_check_intersect, LW(0), LW(2), LW(10), LW(12), -500, -2000, -500, 2000, LW(6))
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG7_50_A_WAITING_PROF_FRANKLY)
+        IF_INT_EQUAL(GSW(1707), 21) /* AP: was GSW_STORY_PROGRESS, STG7_50_A_WAITING_PROF_FRANKLY */
             IF_INT_EQUAL(LW(5), 1)
                 BREAK_LOOP
             END_IF
@@ -1189,7 +1198,7 @@ static EVT_BEGIN(mail_evt_win_01)
         SET_VALUE(LW(12), LW(2))
         CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
         CALL(evt_sub_check_intersect, LW(0), LW(2), LW(10), LW(12), 390, -2000, 390, 2000, LW(5))
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_09_FLURRIE_JOINS)
+        IF_INT_EQUAL(GSW(1702), 14) /* AP: was GSW_STORY_PROGRESS, STG2_09_FLURRIE_JOINS */
             IF_INT_EQUAL(LW(5), 1)
                 BREAK_LOOP
             END_IF
@@ -1217,7 +1226,7 @@ static EVT_BEGIN(mail_evt_tou_01)
         SET_VALUE(LW(12), LW(2))
         CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
         CALL(evt_sub_check_intersect, LW(0), LW(2), LW(10), LW(12), -50, -2000, -50, 2000, LW(5))
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_12_THE_MINI_YOSHI_EGG)
+        IF_INT_EQUAL(GSW(1703), 11) /* AP: was GSW_STORY_PROGRESS, STG3_12_THE_MINI_YOSHI_EGG */
             IF_INT_EQUAL(LW(5), 1)
                 BREAK_LOOP
             END_IF
@@ -1251,7 +1260,7 @@ static EVT_BEGIN(mail_evt_usu_01)
 #else
         CALL(evt_sub_check_intersect, LW(0), LW(2), LW(10), LW(12), 110, -2000, 110, 2000, LW(5))
 #endif
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_04_01_PAPER_MAGE_TUBE_MOD)
+        IF_INT_EQUAL(GSWF(6043), 1) /* AP: was GSW_STORY_PROGRESS, STG4_04_01_PAPER_MAGE_TUBE_MOD */
             IF_INT_EQUAL(LW(5), 1)
                 BREAK_LOOP
             END_IF
@@ -1279,7 +1288,7 @@ static EVT_BEGIN(mail_evt_gor_01_2)
         CALL(evt_sub_check_intersect, LW(0), LW(2), LW(10), LW(12), -2000, 200, 2000, 200, LW(5))
         IF_INT_EQUAL(LW(5), 1)
             SET_VALUE(LF(0), 0)
-            IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_59_01_A_MAIL_FROM_PEACH)
+            IF_INT_EQUAL(GSW(1717), 29) /* AP: was GSW_STORY_PROGRESS, STG5_59_01_A_MAIL_FROM_PEACH */
                 IF_INT_EQUAL(GSWF_MAIL_RDM_ISSUE_4_SENT, 0)
                     SET_VALUE(GSWF_MAIL_RDM_ISSUE_4_SENT, 1)
                     CALL(evt_pouch_receive_mail, 30)
@@ -1315,7 +1324,7 @@ static EVT_BEGIN(mail_evt_rsh_03_a_2)
         SET_VALUE(LW(12), LW(2))
         CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
         CALL(evt_sub_check_intersect, LW(0), LW(2), LW(10), LW(12), 400, -2000, 400, 2000, LW(5))
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_21_DAY_2)
+        IF_INT_EQUAL(GSW(1706), 23) /* AP: was GSW_STORY_PROGRESS, STG6_21_DAY_2 */
             IF_INT_EQUAL(LW(5), 1)
                 BREAK_LOOP
             END_IF
@@ -1343,7 +1352,7 @@ static EVT_BEGIN(mail_evt_pik_00)
         SET_VALUE(LW(12), LW(2))
         CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
         CALL(evt_sub_check_intersect, LW(0), LW(2), LW(10), LW(12), -60, -2000, -60, 2000, LW(5))
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG7_02_MAYOR_BOB)
+        IF_INT_EQUAL(GSW(1707), 3) /* AP: was GSW_STORY_PROGRESS, STG7_02_MAYOR_BOB */
             IF_INT_EQUAL(GSWF_PIK_GOLDBOB_PERMISSION_GIVEN, 1)
                 IF_INT_EQUAL(LW(5), 1)
                     BREAK_LOOP
@@ -2243,8 +2252,10 @@ static USER_FUNC(stone_ry) {
     char* name = (char*)evtGetValue(event, args[0]);
     s32 ang = evtGetValue(event, args[1]);
     EffectEntry* item = itemNameToPtr(name)->effect;
-    ((EffStarStoneWork*)item->userdata)->flags &= ~STAR_STONE_FLAG_SHINE_SFX;
-    ((EffStarStoneWork*)item->userdata)->rot.y = ang % 360;
+    if (item != NULL && item->userdata != NULL) { // AP: the mod's star items have no star effect
+        ((EffStarStoneWork*)item->userdata)->flags &= ~STAR_STONE_FLAG_SHINE_SFX;
+        ((EffStarStoneWork*)item->userdata)->rot.y = ang % 360;
+    }
     return EVT_RETURN_DONE;
 }
 
@@ -2252,7 +2263,7 @@ static USER_FUNC(stone_ry) {
  * Puts the star stone, its glow and Mario (or the Doopliss Mario NPC before STG4_15) on camera 5,
  * so they draw in front of the stage-clear background in evt_sub_starstone.
  */
-static USER_FUNC(stone_bg) {
+USER_FUNC(stone_bg) {
     char* name;
     CameraEntry* cam;
     EffectEntry* eff;
@@ -2263,7 +2274,9 @@ static USER_FUNC(stone_bg) {
     eff = effNameToPtr("sub_bg");
     ((ItemGetWork*)eff->userdata)->camera = CAMERA_3D_EFFECTA;
     item = itemNameToPtr(name);
-    ((EffStarStoneWork*)item->effect->userdata)->cam = CAMERA_3D_EFFECTA;
+    if (item->effect != NULL && item->effect->userdata != NULL) { // AP: as stone_ry
+        ((EffStarStoneWork*)item->effect->userdata)->cam = CAMERA_3D_EFFECTA;
+    }
 
     // The name is Shift-JIS "にせマリオ", the NPC evt_sub_starstone uses when LW(0) is -1
     if (npcNameToPtr_NoAssert("にせマリオ") != NULL && evtGetValue(event, GSW_STORY_PROGRESS) < STG4_15_DOOPLISS_BATTLE_2) {

@@ -50,6 +50,8 @@
 #include "moamoa.h"
 #include "map/sharin.h"
 #include "map/sharin.h"
+#include "rsh_ap.h"
+#include "ap/mod.h"
 #include <dolphin/pad.h>
 
 static MoamoaWork* wp;
@@ -284,10 +286,10 @@ EvtWord evt_resha_init[13];
 
 static BeroEntry bero_data_a[2];
 static EvtWord evt_moamoa_init[187];
-static EvtWord evt_great_moamoa[737];
+static EvtWord evt_great_moamoa[772];
 static const char* pose_name[8];
 static EvtWord moamoa_debug[230];
-static EvtWord rsh_06_init_evt[84];
+static EvtWord rsh_06_init_evt[6];
 EvtWord rsh_06_a_init_evt[32];
 
 #if VERSION <= VERSION_DEMO_JP
@@ -1786,7 +1788,7 @@ EVT_BEGIN(hom_10_evt_resha_start)
     IF_STR_EQUAL(LW(0), STRING("hom_00"))
 
         // The engine sounds start and the wheel speeds ramp up to the left (outbound).
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG6_54_WELCOME_BACK)
+        IF_INT_LESS(GSW(1706), 43)
             CALL(evt_snd_sfxon, STRING("SFX_STG6_TRAIN_MOVE1_2"), 0)
         ELSE
             CALL(evt_snd_sfxon, STRING("SFX_STG6_TRAIN_MOVE1_2_2"), 0)
@@ -2334,10 +2336,10 @@ static EVT_BEGIN(evt_moamoa_init)
     CALL(evt_npc_flag_onoff, 1, STRING("papa"), NPC_FLAG_HIDE)
     CALL(evt_npc_flag_onoff, 1, STRING("mama"), NPC_FLAG_HIDE)
     CALL(evt_npc_flag_onoff, 1, STRING("konari"), NPC_FLAG_HIDE)
-    CALL(evt_snd_sfxon, STRING("SFX_STG6_MOAMOA_VOICE2"), GW(2))
-    CALL(evt_npc_entry, STRING("base"), STRING("c_g_moamoa")) // the giant Smorg body (the boss NPC)
+    CALL(PTR(ap_rsh_SmorgTransformSound), STRING("SFX_STG6_MOAMOA_VOICE2"), GW(2))
+    CALL(evt_npc_entry, STRING("base"), STRING("c_g_moamoa"))
     CALL(evt_npc_set_position, STRING("base"), 0, -1000, 0)
-    CALL(evt_ext_entry, 700, PTR(ext_moamoa_data), PTR(ext_moamoa_init), PTR(ext_moamoa_main), PTR(ext_moamoa_dispent))
+    CALL(evt_ext_entry, 700, PTR(ext_moamoa_data), PTR(ext_moamoa_init), PTR(ext_moamoa_main), PTR(ap_rsh_SmorgSwarmDisplay))
     CALL(evt_moamoa_flag_onoff, 1, MOAMOA_WORK_FLAG_ACTIVE)
     BEGIN_INLINE_EVENT
         LABEL(0)
@@ -2364,6 +2366,16 @@ static s32 npc_anim_wait(EventEntry* event, BOOL isFirstCall) {
     return EVT_RETURN_BLOCK;
 }
 
+/** AP: this file's evt_moamoa_fusion, for the area's C++ (rsh_05.c has its own static copy). */
+USER_FUNC(ap_rsh_06_evt_moamoa_fusion) {
+    return evt_moamoa_fusion(event, isFirstCall);
+}
+
+/** AP: this file's ext_moamoa_dispent, for the area's C++. */
+void ap_rsh_06_ext_moamoa_dispent(void) {
+    ext_moamoa_dispent();
+}
+
 /**
  * Cutscene and boss fight with the giant Smorg (moamoa) on the roof of the train:
  * the swarm gathers and merges (evt_moamoa_fusion) into a giant body with the passengers' faces (kinds),
@@ -2380,6 +2392,7 @@ static EVT_BEGIN(evt_great_moamoa)
 
     // The swarm gathers and merges into the giant Smorg.
     CALL(evt_msg_print, 0, STRING("stg6_rsh_244"), 0, 0)
+    CALL(ap_rsh_SmorgReplaced, LW(13)) // AP: 1 if a replacement boss: the swarm's sounds and transformation are skipped
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("group339"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("group340"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("group341"), MAP_OBJ_FLAG_HIDDEN)
@@ -2387,8 +2400,10 @@ static EVT_BEGIN(evt_great_moamoa)
     CALL(evt_npc_set_position, STRING("base"), 10, 190, 0)
     CALL(evt_npc_pera_onoff, STRING("base"), 0)
     CALL(evt_npc_set_anim, STRING("base"), STRING("Z_1"))
-    CALL(evt_snd_sfxoff, GW(2))
-    CALL(evt_snd_sfxon, STRING("SFX_STG6_MOA_TOGETHER_MOVE1"), GW(2))
+    IF_INT_EQUAL(LW(13), 0) // AP: kept only for Smorg himself
+        CALL(evt_snd_sfxoff, GW(2))
+        CALL(evt_snd_sfxon, STRING("SFX_STG6_MOA_TOGETHER_MOVE1"), GW(2))
+    END_IF
     BEGIN_INLINE_EVENT
         WAIT_MS(1000)
         CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
@@ -2401,23 +2416,28 @@ static EVT_BEGIN(evt_great_moamoa)
         WAIT_MS(300)
         CALL(evt_cam3d_evt_set, 10, 349, 516, 10, 253, -25, 3000, EASING_SINE_IN_OUT)
     END_INLINE_EVENT
-    BEGIN_INLINE_EVENT
-        LOOP(15)
-            CALL(evt_snd_sfxon, STRING("SFX_STG6_MOA_TOGETHER_MOVE2"), 0)
-            WAIT_MS(500)
-        END_LOOP
-    END_INLINE_EVENT
-    CALL(evt_moamoa_fusion)
-    CALL(evt_snd_sfxoff, GW(2))
-    CALL(evt_snd_sfxon, STRING("SFX_STG6_MOAMOA_VOICE2"), GW(2))
-    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("group166"), MAP_OBJ_FLAG_HIDDEN)
-    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("group339"), MAP_OBJ_FLAG_HIDDEN)
-    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("group340"), MAP_OBJ_FLAG_HIDDEN)
-    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("group341"), MAP_OBJ_FLAG_HIDDEN)
-    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("senro"), MAP_OBJ_FLAG_HIDDEN)
-    WAIT_MS(2000)
+    IF_INT_EQUAL(LW(13), 0) // AP: kept only for Smorg himself
+        BEGIN_INLINE_EVENT
+            LOOP(15)
+                CALL(evt_snd_sfxon, STRING("SFX_STG6_MOA_TOGETHER_MOVE2"), 0)
+                WAIT_MS(500)
+            END_LOOP
+        END_INLINE_EVENT
+    END_IF
+    CALL(PTR(ap_rsh_SmorgFusion))
+    IF_INT_EQUAL(LW(13), 0) // AP: kept only for Smorg himself
+        CALL(evt_snd_sfxoff, GW(2))
+        CALL(evt_snd_sfxon, STRING("SFX_STG6_MOAMOA_VOICE2"), GW(2))
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("group166"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("group339"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("group340"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("group341"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("senro"), MAP_OBJ_FLAG_HIDDEN)
+        WAIT_MS(2000)
+    END_IF
     CALL(evt_moamoa_kind_onoff, 1, 0)
-    BEGIN_INLINE_EVENT
+    IF_INT_EQUAL(LW(13), 0) // AP: kept only for Smorg himself
+        BEGIN_INLINE_EVENT
         CALL(evt_npc_get_position, STRING("base"), LW(0), LW(1), LW(2))
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG6_MOAMOA_G_LEG1"), LW(0), LW(1), LW(2), 0)
         WAIT_MS(800)
@@ -2426,30 +2446,35 @@ static EVT_BEGIN(evt_great_moamoa)
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG6_MOAMOA_G_LEG1"), LW(0), LW(1), LW(2), 0)
         WAIT_MS(800)
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG6_MOAMOA_G_LEG1"), LW(0), LW(1), LW(2), 0)
-    END_INLINE_EVENT
-    CALL(evt_npc_set_anim, STRING("base"), STRING("H_1"))
-    CALL(npc_anim_wait)
-    CALL(evt_cam3d_evt_set, 10, 335, 369, 10, 265, -25, 1000, EASING_SINE_IN_OUT)
+        END_INLINE_EVENT
+        CALL(evt_npc_set_anim, STRING("base"), STRING("H_1"))
+        CALL(npc_anim_wait)
+        CALL(PTR(ap_SmorgCamera), 10, 335, 369, 10, 265, -25, 1000, EASING_SINE_IN_OUT)
+    END_IF
     CALL(evt_moamoa_kind_onoff, 1, 1)
-    BEGIN_INLINE_EVENT
+    IF_INT_EQUAL(LW(13), 0) // AP: kept only for Smorg himself
+        BEGIN_INLINE_EVENT
         CALL(evt_npc_get_position, STRING("base"), LW(0), LW(1), LW(2))
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG6_MOAMOA_G_LEG2"), LW(0), LW(1), LW(2), 0)
-    END_INLINE_EVENT
-    CALL(evt_npc_set_anim, STRING("base"), STRING("U_1"))
-    WAIT_MS(2000)
-    BEGIN_INLINE_EVENT
+        END_INLINE_EVENT
+        CALL(evt_npc_set_anim, STRING("base"), STRING("U_1"))
+        WAIT_MS(2000)
+        BEGIN_INLINE_EVENT
         WAIT_MS(1700)
         CALL(evt_npc_get_position, STRING("base"), LW(0), LW(1), LW(2))
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG6_MOAMOA_G_LEG3"), LW(0), LW(1), LW(2), 0)
-    END_INLINE_EVENT
-    BEGIN_INLINE_EVENT
+        END_INLINE_EVENT
+        BEGIN_INLINE_EVENT
         WAIT_MS(1000)
-        CALL(evt_cam3d_evt_set, 10, 300, 450, 10, 300, -25, 1000, EASING_SINE_IN_OUT)
-    END_INLINE_EVENT
-    CALL(evt_npc_set_anim, STRING("base"), STRING("H_2"))
-    CALL(npc_anim_wait)
+        CALL(PTR(ap_SmorgCamera), 10, 300, 450, 10, 300, -25, 1000, EASING_SINE_IN_OUT)
+        END_INLINE_EVENT
+        CALL(evt_npc_set_anim, STRING("base"), STRING("H_2"))
+        CALL(npc_anim_wait)
+    END_IF
     CALL(evt_npc_set_anim, STRING("base"), STRING("S_2"))
-    WAIT_MS(1000)
+    IF_INT_EQUAL(LW(13), 0) // AP: kept only for Smorg himself
+        WAIT_MS(1000)
+    END_IF
     CALL(evt_mario_set_pos, -160, 215, 0)
     CALL(evt_party_set_pos, 0, -200, 215, -10)
     CALL(evt_mario_set_dir, 90, 0, 0)
@@ -2460,40 +2485,40 @@ static EVT_BEGIN(evt_great_moamoa)
     WAIT_MS(500)
     CALL(evt_party_stop, 0)
     WAIT_MS(300)
-
-    // The partner reacts.
     CALL(evt_msg_print_party, STRING("stg6_rsh_245"))
     WAIT_MS(300)
     CALL(evt_party_run, 0)
-    CALL(evt_cam3d_evt_set, 10, 498, 467, 10, 410, -25, 0, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SmorgCamera), 10, 498, 467, 10, 410, -25, 0, EASING_SINE_IN_OUT)
     WAIT_FRAMES(1)
-    CALL(evt_msg_print, 0, STRING("stg6_rsh_246_02"), 0, 0)
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg6_rsh_246_02"), 0, 0)
     WAIT_MS(300)
-    CALL(evt_msg_print, 0, STRING("stg6_rsh_246_03"), 0, 0)
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg6_rsh_246_03"), 0, 0)
     WAIT_MS(300)
-    CALL(evt_cam3d_evt_set, 1000, 20, 841, -50, 200, -66, 0, EASING_SINE_IN_OUT)
-    WAIT_FRAMES(1)
-    CALL(evt_cam3d_evt_set, -440, 230, 180, 5, 300, -36, 4000, EASING_SINE_IN_OUT)
-    WAIT_MS(4000)
-    WAIT_MS(500)
-    CALL(evt_npc_get_position, STRING("base"), LW(0), LW(1), LW(2))
-    CALL(evt_snd_sfxon_3d, STRING("SFX_STG6_MOAMOA_G_LEG4"), LW(0), LW(1), LW(2), 0)
-    CALL(evt_npc_set_anim, STRING("base"), STRING("P_1"))
-    CALL(npc_anim_wait)
-    CALL(evt_npc_set_anim, STRING("base"), STRING("S_3"))
-    WAIT_MS(500)
-    CALL(evt_msg_print, 0, STRING("stg6_rsh_246_01"), 0, 0)
+    IF_INT_EQUAL(LW(13), 0) // AP: kept only for Smorg himself
+        CALL(PTR(ap_SmorgCamera), 1000, 20, 841, -50, 200, -66, 0, EASING_SINE_IN_OUT)
+        WAIT_FRAMES(1)
+        CALL(PTR(ap_SmorgCamera), -440, 230, 180, 5, 300, -36, 4000, EASING_SINE_IN_OUT)
+        WAIT_MS(4000)
+        WAIT_MS(500)
+        CALL(evt_npc_get_position, STRING("base"), LW(0), LW(1), LW(2))
+        CALL(evt_snd_sfxon_3d, STRING("SFX_STG6_MOAMOA_G_LEG4"), LW(0), LW(1), LW(2), 0)
+        CALL(evt_npc_set_anim, STRING("base"), STRING("P_1"))
+        CALL(npc_anim_wait)
+        CALL(evt_npc_set_anim, STRING("base"), STRING("S_3"))
+        WAIT_MS(500)
+    END_IF
+    CALL(PTR(ap_SceneDialogue), 0, STRING("stg6_rsh_246_01"), 0, 0)
     WAIT_MS(300)
-    CALL(evt_cam3d_evt_set, -100, 488, 1370, -100, 245, -8, 4000, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_SmorgCamera), -100, 488, 1370, -100, 245, -8, 4000, EASING_SINE_IN_OUT)
     WAIT_MS(2000)
-    CALL(evt_snd_sfxoff, GW(2))
+    IF_INT_EQUAL(LW(13), 0) // AP: kept only for Smorg himself
+        CALL(evt_snd_sfxoff, GW(2))
+    END_IF
     CALL(evt_npc_set_battle_info, STRING("base"), 1)
-
-    // The battle with the giant Smorg starts.
     CALL(evt_npc_battle_start, STRING("base"))
     CALL(evt_npc_wait_battle_end)
     CALL(evt_cam3d_evt_set, -50, 355, 534, -50, 260, -8, 0, EASING_SINE_IN_OUT)
-    CALL(evt_npc_set_anim, STRING("base"), STRING("Z_1"))
+    CALL(PTR(ap_rsh_SmorgDefeated), STRING("base"), STRING("Z_1"))
     CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_POSE_LOCK)
     CALL(evt_mario_set_pose, STRING("M_S_1"))
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
@@ -2532,8 +2557,6 @@ static EVT_BEGIN(evt_great_moamoa)
     CALL(evt_npc_set_anim, STRING("konari"), STRING("Z_1"))
     CALL(evt_npc_set_anim, STRING("powan"), STRING("Z_1"))
     CALL(evt_moamoa_kind_onoff, 0, 0)
-
-    // After the fight the Smorg falls apart.
     CALL(evt_msg_print, 0, STRING("stg6_rsh_247"), 0, STRING("base"))
     WAIT_MS(500)
     CALL(evt_npc_get_position, STRING("base"), LW(0), LW(1), LW(2))
@@ -2543,21 +2566,19 @@ static EVT_BEGIN(evt_great_moamoa)
     CALL(evt_cam3d_evt_set, -150, 485, 1469, -150, 225, -8, 4000, EASING_SINE_IN_OUT)
     WAIT_MS(4000)
     BEGIN_INLINE_EVENT
-        LOOP(0)
-            CALL(evt_npc_reverse_ry, STRING("powan"))
-            WAIT_MS(1500)
-        END_LOOP
+    LOOP(0)
+    CALL(evt_npc_reverse_ry, STRING("powan"))
+    WAIT_MS(1500)
+    END_LOOP
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT
-        LOOP(0)
-            CALL(evt_npc_reverse_ry, STRING("konari"))
-            WAIT_MS(1000)
-        END_LOOP
+    LOOP(0)
+    CALL(evt_npc_reverse_ry, STRING("konari"))
+    WAIT_MS(1000)
+    END_LOOP
     END_INLINE_EVENT
     WAIT_MS(2000)
-
-    // The story advances and the map changes to rsh_01_a.
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_48_SMORG_MIASMA)
+    SET_VALUE(GSW(1706), 36)
     CALL(evt_bero_mapchange, STRING("rsh_01_a"), STRING("w_bero"))
     RETURN
 EVT_END()
@@ -2633,37 +2654,53 @@ static EVT_BEGIN(moamoa_debug)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(rsh_06_init_evt_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1720), 1)
+        IF_INT_LESS(GSW(1720), 9)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_HOM1"))
+            CALL(evt_snd_envoff, 512)
+            CALL(evt_snd_bgmoff, 26624)
+            RETURN
+        END_IF
+    END_IF
+    SWITCH(GSW(1706))
+        CASE_BETWEEN(4, 6)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_HOM1"))
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(24, 29)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_POWAN1"))
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(31, 32)
+            CALL(evt_snd_bgmoff, 512)
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(33, 35)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_EVT_DANGER4"))
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+        CASE_BETWEEN(38, 48)
+            CALL(evt_snd_bgmon, 512, STRING("BGM_STG6_PIK1"))
+            CALL(evt_snd_envoff, 512)
+            CALL(evt_snd_bgmoff, 26624)
+        CASE_END
+        CASE_DEFAULT
+            CALL(evt_snd_bgmoff, 512)
+            CALL(evt_snd_envon, 272, STRING("ENV_STG6_RSH1_3"))
+        CASE_END
+    END_SWITCH
+    RETURN
+EVT_END()
+
 /**
  * Shared map init for rsh_06 on the first trip:
  * starts the train-exterior scene and the music and ambience for the story stage.
  */
 static EVT_BEGIN(rsh_06_init_evt)
     CALL_CHILD(evt_resha_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_02_A_CASE_OF_LOST_STEW, STG6_04_GRILLING_HEFF_T)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_POWAN1"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_3"))
-        CASE_BETWEEN(STG6_22_DOCUMENT, STG6_26_ZIP_TOAD_CAUGHT)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_POWAN1"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_3"))
-        CASE_BETWEEN(STG6_27_RIVERSIDE_STATION, STG6_42_DRAWBRIDGE_DOWN)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG6_HOM1"))
-            CALL(evt_snd_envoff, PSND_FADEOUT)
-            CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
-        CASE_BETWEEN(STG6_44_END_OF_DAY_2, STG6_45_DAY_3_STARTS)
-            CALL(evt_snd_bgmoff, PSND_FADEOUT)
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_3"))
-        CASE_BETWEEN(STG6_46_ENGINEER, STG6_47_ESCAPING_THE_SMORGS)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH1_3"))
-        CASE_BETWEEN(STG6_49_POSHLEY_HEIGHTS, STG6_55_04_BOWSER_RAWK_HAWK)
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG6_PIK1"))
-            CALL(evt_snd_envoff, PSND_FADEOUT)
-            CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(6))
-        CASE_DEFAULT
-            CALL(evt_snd_bgmoff, PSND_FADEOUT)
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_RSH2"))
-    END_SWITCH
+    CALL_CHILD(rsh_06_init_evt_evt)
     RETURN
 EVT_END()
 
@@ -2682,7 +2719,7 @@ EVT_BEGIN(rsh_06_a_init_evt)
         SPAWN_EVENT(moamoa_debug)
         RETURN
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_48_SMORG_MIASMA)
+    IF_INT_LESS(GSW(1706), 36)
         CALL_CHILD(evt_moamoa_init)
     END_IF
     RETURN

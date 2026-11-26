@@ -105,7 +105,7 @@ void dispSort(void) {
  * alpha compare and depth state its render mode asks for.
  * Colour updates are always on; alpha updates are off for cameras 4, 5 and 7.
  */
-void dispDraw(CameraId camId) {
+void ap_vanilla_dispDraw(CameraId camId) {
     s32 i;
 
     for (i = 0; i < entry_n; i++) {
@@ -162,9 +162,39 @@ void dispDraw(CameraId camId) {
                     break;
             }
             currentWorkPtr = entry;
+#ifdef AP_MOD
+            { // AP PROF: ticks per callback function (main.c ap_prof[64..127])
+                extern u32 ap_prof[128];
+                OSTick ap_t0 = OSGetTick();
+                u32 ap_dt;
+                int ap_k;
+                entry->callback(camId, entry->param);
+                ap_dt = OSGetTick() - ap_t0;
+                for (ap_k = 64; ap_k < 128; ap_k += 2) {
+                    if (ap_prof[ap_k] == (u32)entry->callback || ap_prof[ap_k] == 0) {
+                        ap_prof[ap_k] = (u32)entry->callback;
+                        ap_prof[ap_k + 1] += ap_dt;
+                        break;
+                    }
+                }
+            }
+#else
             entry->callback(camId, entry->param);
+#endif
         }
     }
+}
+
+/** AP: the mod's hook on dispDraw (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_dispDraw)(CameraId camId) = NULL;
+
+/** AP: the mod's hook when it is set (dispDrawHook), else the game's dispDraw (ap_vanilla_dispDraw). */
+void dispDraw(CameraId camId) {
+    if (ap_hook_dispDraw != NULL) {
+        ap_hook_dispDraw(camId);
+        return;
+    }
+    ap_vanilla_dispDraw(camId);
 }
 
 /**

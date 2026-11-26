@@ -8,6 +8,7 @@
 #include <string.h>
 #include "version.h"
 #include "eff/eff_number.h"
+#include "ap/mod.h"
 
 /**
  * Draws `number` as digit textures with the colour pair chosen by `type`, transformed by mtx and faded by `alpha`;
@@ -105,10 +106,10 @@ void effNumberGX(Mtx mtx, s32 type, s32 number, u8 alpha, s32 extra) {
             GXSetTevSwapMode(GX_TEVSTAGE2, GX_TEV_SWAP0, GX_TEV_SWAP0);
         }
         for (i = 0; i < len; i++) {
-            PSMTXTrans(posMtx, 32.0f * (f32)(half - i) - (f32)(pass * 2), (f32)(pass * 2), 0.0f);
+            ap_numberDigitTransHook(posMtx, 32.0f * (f32)(half - i) - (f32)(pass * 2), (f32)(pass * 2), 0.0f); // AP: mirror mode (the digit's translation)
             PSMTXConcat(mtx, posMtx, posMtx);
             PSMTXConcat(cam->view, posMtx, posMtx);
-            GXLoadPosMtxImm(posMtx, GX_PNMTX0);
+            ap_mirrorEffLoadPosMtx(posMtx, GX_PNMTX0); // AP: mirror mode
             GXSetCurrentMtx(GX_PNMTX0);
             if (buf[len - 1 - i] == '-') {
                 PSMTXScale(scaleMtx, 1.0f / 11.0f, 1.0f, 1.0f);

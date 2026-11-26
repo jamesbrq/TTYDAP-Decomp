@@ -911,8 +911,8 @@ static EVT_BEGIN(evt_kaidan_pera)
     ELSE
         WAIT_MS(300)
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_12_PAPER_STAIRS)
-        SET_VALUE(GSW_STORY_PROGRESS, STG1_12_PAPER_STAIRS)
+    IF_INT_LESS(GSW(1711), 6)
+    SET_VALUE(GSW(1711), 6)
     END_IF
     BEGIN_INLINE_EVENT
         CALL(evt_map_get_fog, LW(4), LW(5), LW(6), LW(7), LW(8), LW(9))
@@ -1039,7 +1039,7 @@ static EVT_BEGIN(evt_hashi_pera0)
     SET_VALUE(GF(10), 1)
     SET_VALUE(LW(0), 0)
     CALL_CHILD(evt_hashi_pera)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_14_PAPER_BRIDGE_RIGHT)
+    SET_VALUE(GSWF(6003), 1)
     SET_VALUE(GF(10), 0)
     RETURN
 EVT_END()
@@ -1052,7 +1052,7 @@ static EVT_BEGIN(evt_hashi_pera1)
     SET_VALUE(GF(10), 1)
     SET_VALUE(LW(0), 1)
     CALL_CHILD(evt_hashi_pera)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_14_01_PAPER_BRIDGE_LEFT)
+    SET_VALUE(GSWF(6004), 1)
     SET_VALUE(GF(10), 0)
     RETURN
 EVT_END()
@@ -1063,12 +1063,12 @@ EVT_END()
  * turns its hit area off and places the blue switch that unfolds it.
  */
 static EVT_BEGIN(evt_hashi)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_14_PAPER_BRIDGE_RIGHT)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("tuuro_02"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_hitobj_onoff, STRING("a_tuuro_02"), 0, 0)
-        CALL(evt_mobj_switch_blue, 0, STRING("mobj_hashi0"), 400, 900, -100, PTR(evt_hashi_pera0), GSWF_GON_04_BRIDGE_SWITCH_RIGHT_PRESSED)
+    IF_INT_LESS(GSWF(6003), 1)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("tuuro_02"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_tuuro_02"), 0, 0)
+    CALL(evt_mobj_switch_blue, 0, STRING("mobj_hashi0"), 400, 900, -100, PTR(evt_hashi_pera0), GSWF_GON_04_BRIDGE_SWITCH_RIGHT_PRESSED)
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_14_01_PAPER_BRIDGE_LEFT)
+    IF_INT_LESS(GSWF(6004), 1)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("tuuro_01"), MAP_OBJ_FLAG_HIDDEN)
         CALL(evt_hitobj_onoff, STRING("a_tuuro_01"), 0, 0)
         CALL(evt_mobj_switch_blue, 0, STRING("mobj_hashi1"), -80, 900, -100, PTR(evt_hashi_pera1), GSWF_GON_04_BRIDGE_SWITCH_LEFT_PRESSED)
@@ -1078,7 +1078,7 @@ EVT_END()
 
 /** Items offered in the item menu at the castle lock: only the Castle Key (0x0D). */
 static s32 key_tbl[] = {
-    ITEM_CASTLE_KEY_0x0D, -1,
+    ITEM_CASTLE_KEY_0x0C, -1, // AP: vanilla ITEM_CASTLE_KEY_0x0D (the mod uses one castle key item)
 };
 
 /**
@@ -1086,7 +1086,7 @@ static s32 key_tbl[] = {
  * opens the item select window with key_tbl; cancelling it cancels the lock execution so the door stays locked.
  */
 static EVT_BEGIN(evt_chk)
-    CALL(evt_pouch_check_item, ITEM_CASTLE_KEY_0x0D, LW(0))
+    CALL(evt_pouch_check_item, 12, LW(0))
     IF_INT_GREATER(LW(0), 0)
 #if VERSION <= VERSION_DEMO_JP
         CALL(evt_win_item_select, PTR(key_tbl), LW(0))
@@ -1107,13 +1107,13 @@ EVT_END()
 static EVT_BEGIN(evt_unlock)
     SET_VALUE(LW(0), STRING("e_bero_1"))
     CALL_CHILD(bero_case_switch_on)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_12_02_LOCK)
+    SET_VALUE(GSWF(6005), 1)
     RETURN
 EVT_END()
 
 /** Runs when Mario picks up the Castle Key in this room: sets the story to STG1_12_01_KEY. */
 static EVT_BEGIN(key_get)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_12_01_KEY)
+    SET_VALUE(GSWF(6006), 1)
     RETURN
 EVT_END()
 
@@ -1180,6 +1180,23 @@ EVT_BEGIN(gon_04_init_evt)
     CALL_CHILD(evt_gon_04flowblock_updown2_init)
     CALL(evt_mobj_switch_float_blk, STRING("mobj_fltsw01"), 550, 75, 137, STRING("mobj_fltbl01"), 1, PTR(evt_gon_04flowblock_updown1), LSWF_GON_04_FLOAT_BLOCK_1_MOVED)
     CALL(evt_mobj_switch_float_blk, STRING("mobj_fltsw02"), 450, 75, 60, STRING("mobj_fltbl02"), 2, PTR(evt_gon_04flowblock_updown2), LSWF_GON_04_FLOAT_BLOCK_2_MOVED)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_LESS(GSWF(6006), 1)
+    CALL(evt_item_entry, STRING("key00"), ITEM_CASTLE_KEY_0x0D, -150, 150, -125, ITEM_TYPE_STILL, -1, PTR(key_get))
+    END_IF
+    CALL(evt_item_entry, STRING("item00"), ITEM_STAR_PIECE, 150, 400, -125, ITEM_TYPE_STILL, GSWF_STARPIECE_37, 0)
+#if VERSION >= VERSION_US
+    CALL(evt_item_entry, STRING("item01"), ITEM_STAR_PIECE, 420, 910, -175, ITEM_TYPE_STILL, GSWF_STARPIECE_38, 0)
+#else
+    CALL(evt_item_entry, STRING("item01"), ITEM_STAR_PIECE, 400, 900, -175, ITEM_TYPE_STILL, GSWF_STARPIECE_38, 0)
+#endif
+    CALL(evt_mobj_lv_blk, STRING("mobj_blk00"), 395, 200, -125, 0, GSWF_GON_04_LV1_BIG_BLOCK_BROKEN, STRING("MOBJ_Lv1BigBlock"))
+    CALL(evt_mobj_lv_blk, STRING("mobj_blk01"), 445, 150, -125, 0, GSWF_GON_04_LV2_BIG_BLOCK_1_BROKEN, STRING("MOBJ_Lv3BigBlock"))
+    CALL(evt_mobj_lv_blk, STRING("mobj_blk02"), FLOAT(545.0f), 150, -125, 0, GSWF_GON_04_LV2_BIG_BLOCK_2_BROKEN, STRING("MOBJ_Lv3BigBlock"))
+    SPAWN_EVENT(evt_hashi)
+    IF_INT_LESS(GSWF(6005), 1)
+    CALL(evt_mobj_lock, STRING("mobj_lock00"), 12, 595, 160, -50, 270, PTR(evt_chk), PTR(evt_unlock), GSWF_GON_04_DOOR_UNLOCKED)
+#else
     IF_INT_LESS(GSW_STORY_PROGRESS, STG1_12_01_KEY)
         CALL(evt_item_entry, STRING("key00"), ITEM_CASTLE_KEY_0x0D, -150, 150, -125, ITEM_TYPE_STILL, -1, PTR(key_get))
     END_IF
@@ -1195,6 +1212,7 @@ EVT_BEGIN(gon_04_init_evt)
     SPAWN_EVENT(evt_hashi)
     IF_INT_LESS(GSW_STORY_PROGRESS, STG1_12_02_LOCK)
         CALL(evt_mobj_lock, STRING("mobj_lock00"), ITEM_CASTLE_KEY_0x0D, 595, 160, -50, 270, PTR(evt_chk), PTR(evt_unlock), GSWF_GON_04_DOOR_UNLOCKED)
+#endif
         SET_VALUE(LW(0), STRING("e_bero_1"))
         CALL_CHILD(bero_case_switch_off)
     END_IF

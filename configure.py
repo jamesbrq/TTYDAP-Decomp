@@ -135,6 +135,26 @@ parser.add_argument(
     help="how to handle warnings",
 )
 parser.add_argument(
+    "--ap-mod",
+    metavar="OBJ",
+    dest="ap_mod",
+    type=Path,
+    help="link the Archipelago mod into main.dol: ap_mod.o from TTYDAP rel/build_dol_obj.py (implies --non-matching)",
+)
+parser.add_argument(
+    "--ap-mod-lst",
+    metavar="LST",
+    dest="ap_mod_lst",
+    type=Path,
+    help="the mod's ttyd.us.lst, for addresses of names the decomp keeps static (default: next to ap_mod.o)",
+)
+parser.add_argument(
+    "--ap-strip",
+    dest="ap_strip",
+    action="store_true",
+    help="with --ap-mod: dead-strip main.dol to what the RELs, the mod and the apworld use (ap/dol_roots.txt)",
+)
+parser.add_argument(
     "--no-progress",
     dest="progress",
     action="store_false",
@@ -159,6 +179,13 @@ config.ninja_path = args.ninja
 config.progress = args.progress
 if not is_windows():
     config.wrapper = args.wrapper
+if args.ap_mod is not None:
+    # The AP build changes main.dol, so it can't match
+    config.non_matching = True
+    config.ap_mod_obj = args.ap_mod
+    config.ap_mod_lst = args.ap_mod_lst or (args.ap_mod.parent / "include" / "ttyd.us.lst")
+    if args.ap_strip:
+        config.ap_strip_roots = Path("ap/dol_roots.txt")
 # Don't build asm unless we're --non-matching
 if not config.non_matching:
     config.asm_dir = None
@@ -2316,6 +2343,17 @@ for lib in config.libs:
             obj.options["extra_cflags"] = [*obj.options["extra_cflags"], "-prefix msl_main.mch"]
         elif obj.name in MATH_PCH_DEMO:
             obj.options["extra_cflags"] = [*obj.options["extra_cflags"], "-prefix msl_math.mch"]
+
+if config.ap_mod_obj is not None:
+    # Every C source of an AP build sees AP_MOD: the AP versions of DOL code (mariost.c's ap_boot, memory.c's
+    # heaps, the emblem model choices, animdrv's heap, ...) and of the area scripts (the subrel port's
+    # `#if defined(AP_MOD)` blocks) for every game version
+    for lib in config.libs:
+        for obj in lib.get("objects", []):
+            obj.options["extra_cflags"] = [*obj.options["extra_cflags"], "-DAP_MOD"]
+            if obj.name == "TRK_MINNOW_DOLPHIN.a/__exception.s":
+                # the mod's block in the TRK vector table: its static values (protocol, apEnabled, ...)
+                obj.options["extra_asflags"] = [*obj.options["extra_asflags"], "--defsym AP_MOD=1"]
 
 if config.version in LATER_VERSIONS:
     # The MatchingFor lists above name the first two versions; these link every unit of theirs from C too.

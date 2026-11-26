@@ -52,6 +52,13 @@
 #include "koopa_motion.h"
 #include "eff/eff_mobj_broken.h"
 #include "eff/eff_batfukidashi.h"
+#include "ap/ap.h"
+
+// AP: the item a flip panel or power-up block gives (TTYDAP: the panel's in otherwise unused bytes
+// 0x1C0 of the mobj, the block's in its extra event slot 0x1D8; the tracker reads them there)
+#define AP_PANEL_ITEM(mobj) (*(s32*)((u8*)(mobj) + 0x1C0))
+#define AP_POWERUP_ITEM(mobj) ((mobj)->extraEvent)
+#include "ap/mod.h"
 
 static USER_FUNC(fire_func);
 static USER_FUNC(kpa_powerup);
@@ -2688,7 +2695,7 @@ static EVT_BEGIN(mobj_save_blk_sysevt)
         CALL(evt_msg_print, 0, STRING("save_first_hit"), 0, 0)
         SET_VALUE(LF(10), 1)
     END_IF
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG0_07_GOOMBELLA_JOINS)
+    IF_INT_GREATER_OR_EQUAL(GSW(1700), 7) // AP: was GSW_STORY_PROGRESS, STG0_07_GOOMBELLA_JOINS
         SET_VALUE(GSWF_MAIN_SAVED_SINCE_GOOMBELLA_JOINED, 1)
     END_IF
     SET_VALUE(LW(0), 0)
@@ -3137,7 +3144,8 @@ static s32 mobj_powerupblk(MapObjectEntry* mobj) {
 #endif
             psndSFXOn_3D(SFX_NAME_WORD(PSND_SFX_MOBJ_BLOCK_POWER_SHINE1 | PSND_SFX_BYPASS_MUTE), &mobj->position);
             animPoseSetAnim(mobj->poseId, "A_1", 1);
-            itemEntry(mobj->position.x, mobj->position.y, mobj->position.z, "pwrblk1", ITEM_SHINE_SPRITE, ITEM_TYPE_POP, -1, NULL);
+            itemEntry(mobj->position.x, mobj->position.y, mobj->position.z, "pwrblk1", AP_POWERUP_ITEM(mobj), ITEM_TYPE_POP, -1, NULL);
+            ap_powerupBlkStarstoneRotation("pwrblk1", AP_POWERUP_ITEM(mobj)); // AP: a Crystal Star turns
             mobj->state++;
             break;
         case 1:
@@ -3154,7 +3162,7 @@ static s32 mobj_powerupblk(MapObjectEntry* mobj) {
                 mobj->typeData[1]--;
                 break;
             }
-            itemForceGet(itemEntry(mobj->position.x, 40.0f + mobj->position.y, mobj->position.z, "pwrblk2", ITEM_SHINE_SPRITE, ITEM_TYPE_STILL_NO_TOUCH, -1, NULL));
+            itemForceGet(itemEntry(mobj->position.x, 40.0f + mobj->position.y, mobj->position.z, "pwrblk2", AP_POWERUP_ITEM(mobj), ITEM_TYPE_STILL_NO_TOUCH, -1, NULL));
             evtSetValue(NULL, mobj->flagVar, 1);
             marioKeyOn();
 #if VERSION >= VERSION_JP
@@ -3191,7 +3199,8 @@ USER_FUNC(evt_mobj_powerupblk) {
     x = evtGetFloat(event, args[1]);
     y = evtGetFloat(event, args[2]);
     z = evtGetFloat(event, args[3]);
-    val = evtGetValue(event, args[4]);
+    // AP: args[4] is the block's item (0: a Shine Sprite) instead of its script
+    val = 0;
     flagVar = args[5];
     rot = evtGetFloat(event, args[6]);
     anim = "MOBJ_PowerUpBlock";
@@ -3203,6 +3212,7 @@ USER_FUNC(evt_mobj_powerupblk) {
     mobjSetPosition(name, x, y, z);
     mobj->mainFunc = mobj_powerupblk;
     mobj->event = val;
+    AP_POWERUP_ITEM(mobj) = args[4] != 0 ? args[4] : ITEM_SHINE_SPRITE;
     mobj->flags |= MOBJ_FLAG_UPDATE_MTX;
     mobj->flags |= (MOBJ_FLAG_HIT_HAMMER | MOBJ_FLAG_HIT_HEAD | MOBJ_FLAG_HIT_PARTY);
     mobj->flagVar = flagVar;
@@ -3378,7 +3388,7 @@ USER_FUNC(evt_mobj_brick) {
     y = evtGetFloat(event, args[2]);
     z = evtGetFloat(event, args[3]);
     item = evtGetValue(event, args[4]);
-    kind = args[5];
+    kind = ap_getBlockVisibility(args[5]); // AP: hidden blocks shown with the block visibility setting
     val = evtGetValue(event, args[6]);
     flagVar = args[7];
     inBattle = gp->inBattle != 0;
@@ -3677,7 +3687,7 @@ BOOL mobj_kf_ride_check(f32 x, f32 z, f32 px, f32 pz, f32 r) {
  * or anything on it gives the half flip that carries Mario, partners, NPCs and items with it.
  * US and later skip a partner that is in use (PARTY_FLAG_IS_BEING_USED).
  */
-static s32 mobj_kururing_floor(MapObjectEntry* mobj) {
+s32 ap_vanilla_mobj_kururing_floor(MapObjectEntry* mobj) {
     PartyEntry* party;
     MarioWork* mario = marioGetPtr();
     s32 mode;
@@ -3725,12 +3735,9 @@ static s32 mobj_kururing_floor(MapObjectEntry* mobj) {
                     mode = 1;
                 }
             }
-            if (itemHitCheck(mobj->position.x, mobj->position.y, mobj->position.z, 42.420002f)) {
-                mode = 1;
-            }
-            if (npcNearDistCheck(mobj->position.x, mobj->position.y, mobj->position.z, 42.420002f)) {
-                mode = 1;
-            }
+            // AP: an item or NPC on the panel doesn't stop it flipping
+            itemHitCheck(mobj->position.x, mobj->position.y, mobj->position.z, 42.420002f);
+            npcNearDistCheck(mobj->position.x, mobj->position.y, mobj->position.z, 42.420002f);
             if (mode == 0) {
                 mobj->flags &= ~MOBJ_FLAG_HIT;
                 break;
@@ -3745,7 +3752,7 @@ static s32 mobj_kururing_floor(MapObjectEntry* mobj) {
                 mobj->state = 1;
                 item = itemNameToPtr(mobj->name);
                 if (item == NULL || !(item->flags & ITEM_FLAG_ACTIVE)) {
-                    if (itemEntry(mobj->position.x, 30.0f + mobj->position.y, mobj->position.z, mobj->name, ITEM_STAR_PIECE, ITEM_TYPE_SCATTER_NO_PICKUP, mobj->flagVar, NULL)) {
+                    if (itemEntry(mobj->position.x, 30.0f + mobj->position.y, mobj->position.z, mobj->name, AP_PANEL_ITEM(mobj), ITEM_TYPE_SCATTER_NO_PICKUP, mobj->flagVar, NULL)) {
                         item = itemNameToPtr(mobj->name);
                         itemFlagOn(item, ITEM_FLAG_CUSTOM_BOUND);
                         item->bounceFactor = 0.6f;
@@ -3838,12 +3845,24 @@ static s32 mobj_kururing_floor(MapObjectEntry* mobj) {
     return 0;
 }
 
+/** AP: the mod's hook on mobj_kururing_floor (ap/dol_hooks.txt; set by the mod, NULL before). */
+s32 (*ap_hook_mobj_kururing_floor)(MapObjectEntry* mobj) = NULL;
+
+/** AP: the mod's hook when it is set (mobjKururingFloorHook), else the game's mobj_kururing_floor (ap_vanilla_mobj_kururing_floor). */
+static s32 mobj_kururing_floor(MapObjectEntry* mobj) {
+    if (ap_hook_mobj_kururing_floor != NULL) {
+        return ap_hook_mobj_kururing_floor(mobj);
+    }
+    return ap_vanilla_mobj_kururing_floor(mobj);
+}
+
 /**
  * Places a flipping floor panel.
  * args: name, x, y, z, map group under it (flagged 0x400000), unused,
  * flag variable of the Star Piece underneath.
  */
 USER_FUNC(evt_mobj_kururing_floor) {
+    s32 item;
     const char* grp;
     s32 flagVar;
     EvtWord* args = event->args;
@@ -3856,7 +3875,7 @@ USER_FUNC(evt_mobj_kururing_floor) {
     y = evtGetFloat(event, args[2]);
     z = evtGetFloat(event, args[3]);
     grp = (const char*)evtGetValue(event, args[4]);
-    evtGetValue(event, args[5]);
+    item = evtGetValue(event, args[5]); // AP: the panel's item (was read and ignored)
     flagVar = args[6];
     anim = "MOBJ_KururinFloor";
     if (animGroupBaseAsync(anim, gp->inBattle != 0, NULL) == 0) {
@@ -3866,6 +3885,7 @@ USER_FUNC(evt_mobj_kururing_floor) {
     mobj = mobjNameToPtr(name);
     mobj->position = (Vec){x, 0.1f + y, z};
     mobj->mainFunc = mobj_kururing_floor;
+    AP_PANEL_ITEM(mobj) = item;
     mobj->flagVar = flagVar;
     mobj->state = 0;
     mobj->flags |= (MOBJ_FLAG_HIT_HAMMER | MOBJ_FLAG_HIT_SPIN_JUMP);

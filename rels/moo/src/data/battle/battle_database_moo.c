@@ -11,6 +11,7 @@
 #include "moo.h"
 #include "battle/battle_stage.h"
 #include "driver/npcdrv.h"
+#include "ap/unit_stubs.h" // AP: the groups point at the mod's unit stubs; the units are in unit packs
 
 static USER_FUNC(_space_rotate);
 extern BattleUnitKind unit_barriern_z;
@@ -111,7 +112,7 @@ static BattleStageData moo_btlstage_data[] = {
 
 static BattleUnitSetup btlparty_moo_moo_00_01_off_1[] = {
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_moo_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -121,7 +122,7 @@ static BattleUnitSetup btlparty_moo_moo_00_01_off_1[] = {
         battle_item_default_param_list, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_moo_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -131,7 +132,7 @@ static BattleUnitSetup btlparty_moo_moo_00_01_off_1[] = {
         NULL, // itemDropTable
     },
     {
-        &unit_kuriboo, // unitKindParams
+        AP_STUB_moo_unit_kuriboo, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -155,7 +156,7 @@ static BattleGroupSetup btlgrp_moo_moo_00_01_off_1 = {
 
 static BattleUnitSetup btlparty_moo_moo_01_01_off_1[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -165,7 +166,7 @@ static BattleUnitSetup btlparty_moo_moo_01_01_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -189,7 +190,7 @@ static BattleGroupSetup btlgrp_moo_moo_01_01_off_1 = {
 
 static BattleUnitSetup btlparty_moo_moo_01_02_off_1[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -199,7 +200,7 @@ static BattleUnitSetup btlparty_moo_moo_01_02_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -223,7 +224,7 @@ static BattleGroupSetup btlgrp_moo_moo_01_02_off_1 = {
 
 static BattleUnitSetup btlparty_moo_moo_01_02_off_2[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -233,7 +234,7 @@ static BattleUnitSetup btlparty_moo_moo_01_02_off_2[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -243,7 +244,7 @@ static BattleUnitSetup btlparty_moo_moo_01_02_off_2[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -267,7 +268,7 @@ static BattleGroupSetup btlgrp_moo_moo_01_02_off_2 = {
 
 static BattleUnitSetup btlparty_moo_moo_01_03_off_1[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -277,7 +278,7 @@ static BattleUnitSetup btlparty_moo_moo_01_03_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -287,7 +288,7 @@ static BattleUnitSetup btlparty_moo_moo_01_03_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -311,7 +312,7 @@ static BattleGroupSetup btlgrp_moo_moo_01_03_off_1 = {
 
 static BattleUnitSetup btlparty_moo_moo_01_04_off_1[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -321,7 +322,7 @@ static BattleUnitSetup btlparty_moo_moo_01_04_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -345,7 +346,7 @@ static BattleGroupSetup btlgrp_moo_moo_01_04_off_1 = {
 
 static BattleUnitSetup btlparty_moo_moo_01_04_off_2[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -355,7 +356,7 @@ static BattleUnitSetup btlparty_moo_moo_01_04_off_2[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -365,7 +366,7 @@ static BattleUnitSetup btlparty_moo_moo_01_04_off_2[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -389,7 +390,7 @@ static BattleGroupSetup btlgrp_moo_moo_01_04_off_2 = {
 
 static BattleUnitSetup btlparty_moo_moo_01_04_off_3[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -399,7 +400,7 @@ static BattleUnitSetup btlparty_moo_moo_01_04_off_3[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -409,7 +410,7 @@ static BattleUnitSetup btlparty_moo_moo_01_04_off_3[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -419,7 +420,7 @@ static BattleUnitSetup btlparty_moo_moo_01_04_off_3[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -443,7 +444,7 @@ static BattleGroupSetup btlgrp_moo_moo_01_04_off_3 = {
 
 static BattleUnitSetup btlparty_moo_moo_01_05_off_1[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -453,7 +454,7 @@ static BattleUnitSetup btlparty_moo_moo_01_05_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -463,7 +464,7 @@ static BattleUnitSetup btlparty_moo_moo_01_05_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -473,7 +474,7 @@ static BattleUnitSetup btlparty_moo_moo_01_05_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -497,7 +498,7 @@ static BattleGroupSetup btlgrp_moo_moo_01_05_off_1 = {
 
 static BattleUnitSetup btlparty_moo_moo_02_01_off_1[] = {
     {
-        &unit_barriern_z, // unitKindParams
+        AP_STUB_moo_unit_barriern_z, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -511,7 +512,7 @@ static BattleUnitSetup btlparty_moo_moo_02_01_off_1[] = {
         battle_item_barriern_z, // itemDropTable
     },
     {
-        &unit_barriern_z, // unitKindParams
+        AP_STUB_moo_unit_barriern_z, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -539,7 +540,7 @@ static BattleGroupSetup btlgrp_moo_moo_02_01_off_1 = {
 
 static BattleUnitSetup btlparty_moo_moo_02_02_off_1[] = {
     {
-        &unit_barriern_z, // unitKindParams
+        AP_STUB_moo_unit_barriern_z, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -549,7 +550,7 @@ static BattleUnitSetup btlparty_moo_moo_02_02_off_1[] = {
         battle_item_barriern_z, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -573,7 +574,7 @@ static BattleGroupSetup btlgrp_moo_moo_02_02_off_1 = {
 
 static BattleUnitSetup btlparty_moo_moo_02_03_off_1[] = {
     {
-        &unit_barriern_z, // unitKindParams
+        AP_STUB_moo_unit_barriern_z, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -587,7 +588,7 @@ static BattleUnitSetup btlparty_moo_moo_02_03_off_1[] = {
         battle_item_barriern_z, // itemDropTable
     },
     {
-        &unit_barriern_z, // unitKindParams
+        AP_STUB_moo_unit_barriern_z, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -615,7 +616,7 @@ static BattleGroupSetup btlgrp_moo_moo_02_03_off_1 = {
 
 static BattleUnitSetup btlparty_moo_moo_02_04_off_1[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -625,7 +626,7 @@ static BattleUnitSetup btlparty_moo_moo_02_04_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_barriern_z, // unitKindParams
+        AP_STUB_moo_unit_barriern_z, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -635,7 +636,7 @@ static BattleUnitSetup btlparty_moo_moo_02_04_off_1[] = {
         battle_item_barriern_z, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -659,7 +660,7 @@ static BattleGroupSetup btlgrp_moo_moo_02_04_off_1 = {
 
 static BattleUnitSetup btlparty_moo_moo_02_05_off_1[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -669,7 +670,7 @@ static BattleUnitSetup btlparty_moo_moo_02_05_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_barriern_z, // unitKindParams
+        AP_STUB_moo_unit_barriern_z, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -693,7 +694,7 @@ static BattleGroupSetup btlgrp_moo_moo_02_05_off_1 = {
 
 static BattleUnitSetup btlparty_moo_moo_05_01_off_1[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -703,7 +704,7 @@ static BattleUnitSetup btlparty_moo_moo_05_01_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -727,7 +728,7 @@ static BattleGroupSetup btlgrp_moo_moo_05_01_off_1 = {
 
 static BattleUnitSetup btlparty_moo_moo_05_01_off_2[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -737,7 +738,7 @@ static BattleUnitSetup btlparty_moo_moo_05_01_off_2[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -747,7 +748,7 @@ static BattleUnitSetup btlparty_moo_moo_05_01_off_2[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -771,7 +772,7 @@ static BattleGroupSetup btlgrp_moo_moo_05_01_off_2 = {
 
 static BattleUnitSetup btlparty_moo_moo_05_01_off_3[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -781,7 +782,7 @@ static BattleUnitSetup btlparty_moo_moo_05_01_off_3[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -791,7 +792,7 @@ static BattleUnitSetup btlparty_moo_moo_05_01_off_3[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -801,7 +802,7 @@ static BattleUnitSetup btlparty_moo_moo_05_01_off_3[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -825,7 +826,7 @@ static BattleGroupSetup btlgrp_moo_moo_05_01_off_3 = {
 
 static BattleUnitSetup btlparty_moo_moo_05_02_off_1[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -835,7 +836,7 @@ static BattleUnitSetup btlparty_moo_moo_05_02_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -859,7 +860,7 @@ static BattleGroupSetup btlgrp_moo_moo_05_02_off_1 = {
 
 static BattleUnitSetup btlparty_moo_moo_05_03_off_1[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -869,7 +870,7 @@ static BattleUnitSetup btlparty_moo_moo_05_03_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -893,7 +894,7 @@ static BattleGroupSetup btlgrp_moo_moo_05_03_off_1 = {
 
 static BattleUnitSetup btlparty_moo_moo_05_03_off_2[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -903,7 +904,7 @@ static BattleUnitSetup btlparty_moo_moo_05_03_off_2[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -913,7 +914,7 @@ static BattleUnitSetup btlparty_moo_moo_05_03_off_2[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -937,7 +938,7 @@ static BattleGroupSetup btlgrp_moo_moo_05_03_off_2 = {
 
 static BattleUnitSetup btlparty_moo_moo_05_04_off_1[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -947,7 +948,7 @@ static BattleUnitSetup btlparty_moo_moo_05_04_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -957,7 +958,7 @@ static BattleUnitSetup btlparty_moo_moo_05_04_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -981,7 +982,7 @@ static BattleGroupSetup btlgrp_moo_moo_05_04_off_1 = {
 
 static BattleUnitSetup btlparty_moo_moo_05_05_off_1[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -991,7 +992,7 @@ static BattleUnitSetup btlparty_moo_moo_05_05_off_1[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1015,7 +1016,7 @@ static BattleGroupSetup btlgrp_moo_moo_05_05_off_1 = {
 
 static BattleUnitSetup btlparty_moo_moo_05_05_off_2[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1025,7 +1026,7 @@ static BattleUnitSetup btlparty_moo_moo_05_05_off_2[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1035,7 +1036,7 @@ static BattleUnitSetup btlparty_moo_moo_05_05_off_2[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1059,7 +1060,7 @@ static BattleGroupSetup btlgrp_moo_moo_05_05_off_2 = {
 
 static BattleUnitSetup btlparty_moo_moo_05_05_off_3[] = {
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1069,7 +1070,7 @@ static BattleUnitSetup btlparty_moo_moo_05_05_off_3[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         BATTLE_PHASE_ENEMY, // attackPhase
@@ -1079,7 +1080,7 @@ static BattleUnitSetup btlparty_moo_moo_05_05_off_3[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1089,7 +1090,7 @@ static BattleUnitSetup btlparty_moo_moo_05_05_off_3[] = {
         battle_item_sinemon, // itemDropTable
     },
     {
-        &unit_sinemon, // unitKindParams
+        AP_STUB_moo_unit_sinemon, // unitKindParams
         ALLIANCE_ENEMY, // alliance
         {0}, // pad_05
         0x4000004, // attackPhase
@@ -1427,3 +1428,36 @@ static USER_FUNC(_space_rotate) {
     evtSetValue(event, outVar, step);
     return EVT_RETURN_DONE;
 }
+
+/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
+#include "ap/mod.h"
+#include "moo_ap.h"
+
+static BattleGroupSetup* const ap_groups[] = {
+    &btlgrp_moo_moo_01_01_off_1,
+    &btlgrp_moo_moo_01_02_off_1,
+    &btlgrp_moo_moo_01_02_off_2,
+    &btlgrp_moo_moo_01_03_off_1,
+    &btlgrp_moo_moo_01_04_off_1,
+    &btlgrp_moo_moo_01_04_off_2,
+    &btlgrp_moo_moo_01_04_off_3,
+    &btlgrp_moo_moo_01_05_off_1,
+    &btlgrp_moo_moo_02_01_off_1,
+    &btlgrp_moo_moo_02_02_off_1,
+    &btlgrp_moo_moo_02_03_off_1,
+    &btlgrp_moo_moo_02_04_off_1,
+    &btlgrp_moo_moo_02_05_off_1,
+    &btlgrp_moo_moo_05_01_off_1,
+    &btlgrp_moo_moo_05_01_off_2,
+    &btlgrp_moo_moo_05_01_off_3,
+    &btlgrp_moo_moo_05_02_off_1,
+    &btlgrp_moo_moo_05_03_off_1,
+    &btlgrp_moo_moo_05_03_off_2,
+    &btlgrp_moo_moo_05_04_off_1,
+    &btlgrp_moo_moo_05_05_off_1,
+    &btlgrp_moo_moo_05_05_off_2,
+    &btlgrp_moo_moo_05_05_off_3,
+};
+
+const ApAreaGroups ap_moo_area_groups = {ap_groups, 367, 389, NULL, NULL, 0, -1};
+/* AP: end of battle groups */

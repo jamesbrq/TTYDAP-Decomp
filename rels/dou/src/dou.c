@@ -10,6 +10,7 @@
 #include "mario/mario.h"
 #include "system.h"
 #include "dou.h"
+#include "dou_ap.h"
 
 static USER_FUNC(dou_mario_pos_osreport_func);
 
@@ -93,6 +94,7 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
+    ap_apply_area_groups(&ap_dou_area_groups); // AP: the randomizers' battle groups
     relSetEvtAddr("dou_00", dou_00_init_evt);
     relSetEvtAddr("dou_01", dou_01_init_evt);
     relSetEvtAddr("dou_02", dou_02_init_evt);

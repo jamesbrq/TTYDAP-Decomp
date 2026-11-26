@@ -199,7 +199,7 @@ static BeroEntry bero_entry_data[] = {
  */
 static EVT_BEGIN(bero_peach_evt)
     CALL(evt_mario_key_onoff, 0)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_44_PEACH_TECS_REQUEST_2)
+    IF_INT_EQUAL(GSW(1717), 19)
         SET_VALUE(LSWF_AJI_06_PEACH_MSG_OPEN, 1)
         CALL(evt_msg_print, 0, STRING("peach_aji_226"), 0, 0)
         SET_VALUE(LSWF_AJI_06_PEACH_MSG_OPEN, 0)
@@ -1333,7 +1333,7 @@ static EVT_BEGIN(peach_evt_kusuri_nomu)
         CALL(evt_msg_print, 0, STRING("peach_aji_241"), 0, STRING("mario"))
         CALL(evt_msg_print, 0, STRING("peach_aji_242"), 0, 0)
         CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-        SET_VALUE(GSW_STORY_PROGRESS, STG5_45_PEACH_POTION_PUZZLE)
+        SET_VALUE(GSW(1717), 20)
     END_IF
     DELETE_EVENT(GW(2))
     SET_VALUE(LSWF_AJI_06_DRINK_PENDING, 0)
@@ -2260,6 +2260,71 @@ EVT_END()
  */
 EVT_BEGIN(aji_06_init_evt)
     // Peach's visits get her own music; later visits use the fortress music and ambience.
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_LESS(GSW(1707), 1)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_PEACH1"))
+    CALL(evt_snd_envoff, PSND_FADEOUT)
+    ELSE
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG7_DUN2"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG7_AJI2"))
+    END_IF
+    CALL(evt_snd_set_rev_mode, 1)
+    SET_VALUE(LW(0), PTR(bero_entry_data))
+    CALL(evt_bero_get_info)
+    CALL_CHILD(evt_bero_info_run)
+    CALL(evt_bero_get_entername, LW(0))
+    IF_STR_EQUAL(LW(0), STRING("tenjo"))
+    CALL(evt_cam_letter_box_disable, 1)
+    CALL(evt_mario_key_onoff, 0)
+    CALL(evt_mario_cont_onoff, 0)
+    CALL(evt_party_cont_onoff, 0, 0)
+    CALL(evt_party_cont_onoff, 1, 0)
+    CALL(evt_mario_set_pos, 175, 165, -110)
+    CALL(evt_party_set_pos, 0, 185, 165, -100)
+    CALL(evt_party_set_pos, 1, 195, 165, -90)
+    BEGIN_INLINE_EVENT
+    CALL(evt_seq_wait, SEQ_GAME)
+    CALL(evt_mario_cont_onoff, 1)
+    CALL(evt_party_cont_onoff, 0, 1)
+    CALL(evt_party_cont_onoff, 1, 1)
+    CALL(evt_mario_wait_landon)
+#if VERSION >= VERSION_DEMO_EU
+    LOOP(30)
+        CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+        CALL(evt_party_get_pos, 0, LW(3), LW(4), LW(5))
+        ADD(LW(1), 20)
+        IF_INT_LESS(LW(1), LW(4))
+            SUBTRACT(LW(4), 10)
+            CALL(evt_party_set_pos, 0, LW(3), LW(4), LW(5))
+        ELSE
+            BREAK_LOOP
+        END_IF
+        WAIT_FRAMES(1)
+    END_LOOP
+#endif
+    CALL(evt_mario_key_onoff, 1)
+    CALL(evt_cam_letter_box_disable, 0)
+    END_INLINE_EVENT
+    END_IF
+    SPAWN_EVENT(evt_emergency)
+    SPAWN_EVENT(kikai_init)
+    IF_INT_GREATER_OR_EQUAL(GSW(1707), 16)
+    CALL(evt_npc_check_delete, STRING("軍団ザコ魔法使い"))
+    END_IF
+    IF_INT_EQUAL(GSW(1717), 19)
+    CALL(evt_mario_set_mode, 1)
+    CALL(evt_mario_kill_party, 0)
+    CALL(evt_npc_check_delete, STRING("軍団ザコ魔法使い"))
+    SPAWN_EVENT(peach_evt_stg5)
+    END_IF
+    IF_INT_EQUAL(GSW(1717), 20)
+    CALL(evt_mario_set_mode, 1)
+    CALL(evt_mario_kill_party, 0)
+    CALL(peach_evt_toumei_onoff, 1)
+    CALL(evt_npc_check_delete, STRING("軍団ザコ魔法使い"))
+    END_IF
+    IF_INT_EQUAL(GSW(1717), 21)
+#else
     IF_INT_LESS(GSW_STORY_PROGRESS, STG7_00_START)
         CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_PEACH1"))
         CALL(evt_snd_envoff, PSND_FADEOUT)
@@ -2337,6 +2402,7 @@ EVT_BEGIN(aji_06_init_evt)
 
     // Disk search: Peach is still invisible and the next scene starts.
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_46_PEACH_DISK_SEARCH)
+#endif
         CALL(evt_mario_set_mode, 1)
         CALL(evt_mario_kill_party, 0)
         CALL(peach_evt_toumei_onoff, 1)

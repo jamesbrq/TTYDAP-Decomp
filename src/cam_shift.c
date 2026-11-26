@@ -43,7 +43,7 @@ void camShiftInit(void) {
  * Mario moves sets the target to the camera road's shift rate that way, and the lead eases toward it at a limited speed
  * while the stick is held. CAMERA_FLAG_ROAD_SHIFT_OFF brings it back to 0.
  */
-void camShiftMain(CameraEntry* camera, MarioWork* mario, f32* out) {
+void ap_vanilla_camShiftMain(CameraEntry* camera, MarioWork* mario, f32* out) {
     f32 shiftRate;
     f32 stick;
     f32 speed;
@@ -148,6 +148,18 @@ void camShiftMain(CameraEntry* camera, MarioWork* mario, f32* out) {
         wp->rate = 0.0f;
     }
     *out = wp->current;
+}
+
+/** AP: the mod's hook on camShiftMain (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_camShiftMain)(CameraEntry* camera, MarioWork* mario, f32* out) = NULL;
+
+/** AP: the mod's hook when it is set (camShiftMainHook), else the game's camShiftMain (ap_vanilla_camShiftMain). */
+void camShiftMain(CameraEntry* camera, MarioWork* mario, f32* out) {
+    if (ap_hook_camShiftMain != NULL) {
+        ap_hook_camShiftMain(camera, mario, out);
+        return;
+    }
+    ap_vanilla_camShiftMain(camera, mario, out);
 }
 
 /** Records this frame's clock so the next camShiftMain can scale by the time elapsed. */

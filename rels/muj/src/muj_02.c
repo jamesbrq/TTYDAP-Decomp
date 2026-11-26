@@ -74,7 +74,7 @@ static TreeAccess tree_tbl[7];
 static KusaAccess kusa_tbl[7];
 
 #if VERSION >= VERSION_US
-EvtWord muj_02_init_evt[115];
+EvtWord muj_02_init_evt[112];
 #else
 EvtWord muj_02_init_evt[104];
 #endif
@@ -479,8 +479,8 @@ EVT_END()
  */
 static EVT_BEGIN(mony_init)
     CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_63_KEELHAUL_ANYTIME, STG5_64_LOST_WEDDING_RING)
+    SWITCH(GSW(1709))
+    CASE_BETWEEN(5, 6)
             CALL(evt_npc_set_position, STRING("me"), 500, 0, -40)
     END_SWITCH
     RETURN
@@ -536,21 +536,21 @@ EVT_END()
  * then starts the lost wedding ring request (lost_wedding_ring).
  */
 static EVT_BEGIN(mony_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG5_63_KEELHAUL_ANYTIME)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_169"), 0, STRING("me"))
-            SET_VALUE(LW(10), 0)
-            CALL_CHILD(lost_wedding_ring)
-            SET_VALUE(GSW_STORY_PROGRESS, STG5_64_LOST_WEDDING_RING)
-        CASE_EQUAL(STG5_64_LOST_WEDDING_RING)
-            CALL_CHILD(wedding_ring_consign)
-            IF_INT_EQUAL(LW(0), 0)
-                CALL(evt_msg_print, 0, STRING("stg5_muj_192"), 0, STRING("me"))
-            ELSE
-                CALL(evt_msg_print, 0, STRING("stg5_muj_194"), 0, STRING("me"))
-                SET_VALUE(LW(10), 0)
-                CALL_CHILD(find_wedding_ring)
-                SET_VALUE(GSW_STORY_PROGRESS, STG5_64_01_WEDDING_RING_DELIVERY)
+    SWITCH(GSW(1709))
+    CASE_EQUAL(5)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_169"), 0, STRING("me"))
+    SET_VALUE(LW(10), 0)
+    CALL_CHILD(lost_wedding_ring)
+    SET_VALUE(GSW(1709), 6)
+    CASE_EQUAL(6)
+    CALL_CHILD(wedding_ring_consign)
+    IF_INT_EQUAL(LW(0), 0)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_192"), 0, STRING("me"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg5_muj_194"), 0, STRING("me"))
+    SET_VALUE(LW(10), 0)
+    CALL_CHILD(find_wedding_ring)
+    SET_VALUE(GSW(1709), 9)
             END_IF
     END_SWITCH
     RETURN
@@ -562,8 +562,8 @@ EVT_END()
  */
 static EVT_BEGIN(peton_init)
     CALL(evt_npc_status_onoff, 1, STRING("me"), NPC_STATUS_FACE_MOVE_DIR)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG5_63_KEELHAUL_ANYTIME, STG5_64_LOST_WEDDING_RING)
+    SWITCH(GSW(1709))
+    CASE_BETWEEN(5, 6)
             CALL(evt_npc_set_position, STRING("me"), 400, 0, -40)
     END_SWITCH
     RETURN
@@ -583,21 +583,21 @@ EVT_END()
  * then starts the lost wedding ring request (lost_wedding_ring).
  */
 static EVT_BEGIN(peton_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG5_63_KEELHAUL_ANYTIME)
-            CALL(evt_msg_print, 0, STRING("stg5_muj_170"), 0, STRING("me"))
-            SET_VALUE(LW(10), 1)
-            CALL_CHILD(lost_wedding_ring)
-            SET_VALUE(GSW_STORY_PROGRESS, STG5_64_LOST_WEDDING_RING)
-        CASE_EQUAL(STG5_64_LOST_WEDDING_RING)
-            CALL_CHILD(wedding_ring_consign)
-            IF_INT_EQUAL(LW(0), 0)
-                CALL(evt_msg_print, 0, STRING("stg5_muj_193"), 0, STRING("me"))
-            ELSE
-                CALL(evt_msg_print, 0, STRING("stg5_muj_195"), 0, STRING("me"))
-                SET_VALUE(LW(10), 1)
-                CALL_CHILD(find_wedding_ring)
-                SET_VALUE(GSW_STORY_PROGRESS, STG5_64_01_WEDDING_RING_DELIVERY)
+    SWITCH(GSW(1709))
+    CASE_EQUAL(5)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_170"), 0, STRING("me"))
+    SET_VALUE(LW(10), 1)
+    CALL_CHILD(lost_wedding_ring)
+    SET_VALUE(GSW(1709), 6)
+    CASE_EQUAL(6)
+    CALL_CHILD(wedding_ring_consign)
+    IF_INT_EQUAL(LW(0), 0)
+    CALL(evt_msg_print, 0, STRING("stg5_muj_193"), 0, STRING("me"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg5_muj_195"), 0, STRING("me"))
+    SET_VALUE(LW(10), 1)
+    CALL_CHILD(find_wedding_ring)
+    SET_VALUE(GSW(1709), 9)
             END_IF
     END_SWITCH
     RETURN
@@ -733,7 +733,7 @@ static KusaAccess kusa_tbl[] = {
 EVT_BEGIN(muj_02_init_evt)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG5_MUJ1"))
     CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG5_MUJ4"))
-    SET_VALUE(GSWF_MUJ_02_KEEL_MANGO_TREE, 0)
+    // AP: the mod keeps the Keel Mango tree flag (vanilla clears GSWF_MUJ_02_KEEL_MANGO_TREE here)
     CALL_CHILD(evt_switch_init)
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
@@ -743,7 +743,7 @@ EVT_BEGIN(muj_02_init_evt)
 #if VERSION >= VERSION_US
     CALL(evt_npc_check_delete, STRING("チョロボン２"))
 #endif
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG5_59_ROGUEPORT_DOCK)
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 26) // AP: the mod's chapter-5 progress byte (vanilla: GSW_STORY_PROGRESS >= STG5_59_ROGUEPORT_DOCK)
         CALL(evt_npc_check_delete, STRING("チョロボン１"))
 #if VERSION < VERSION_US
         CALL(evt_npc_check_delete, STRING("チョロボン２"))
@@ -757,7 +757,7 @@ EVT_BEGIN(muj_02_init_evt)
     CALL(evt_mobj_badgeblk, STRING("mobj_badge_gat"), -200, 60, -90, ITEM_HEAD_RATTLE, 0, GSWF_MUJ_02_HEAD_RATTLE_BADGE_BLOCK, 1)
     CALL(evt_mobj_badgeblk, STRING("mobj_hatena"), -135, 0, 135, ITEM_COURAGE_SHELL, 0, GSWF_MUJ_02_COURAGE_SHELL_BLOCK, 0)
 #if VERSION >= VERSION_US
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG5_43_X_NAUTS_RETREAT)
+    IF_INT_GREATER_OR_EQUAL(GSW(1717), 0) // AP: always (vanilla: GSW_STORY_PROGRESS >= STG5_43_X_NAUTS_RETREAT)
         SET_VALUE(LW(0), PTR(tree_tbl_treeb_evt))
     ELSE
         SET_VALUE(LW(0), PTR(tree_tbl))

@@ -40,6 +40,8 @@
 #include "evt/evt_pouch.h"
 #include "icon_ids.h"
 #include "evt/evt_save_flags.h"
+#include "ap/ap.h"
+#include "ap/mod.h"
 
 //.sbss
 static ShopWork* _wp;
@@ -64,7 +66,7 @@ static USER_FUNC(get_value);
 static WinMgrDesc window_desc[3];
 static ShopPoint shopPointList[11];
 static WinMgrDesc list_desc[3];
-static EvtWord buy_evt[VERSION_PICK(326, 366)];
+static EvtWord buy_evt[VERSION_PICK(329, 369)]; // AP: 329/369 (was 326/366)
 EvtWord shopper_talk_evt[];
 static EvtWord first_shopping_evt[86];
 
@@ -185,7 +187,8 @@ static void help_disp(WinMgrEntry* entry) {
     ShopItem* item = &wp->items[wp->cur];
 
     if (!winMgrAction(wp->win[1])) {
-        entry->msg = msgSearch(itemDataTable[item->id].description);
+        // AP: an AP item's description is the seed's text for that shelf (TTYDAP shopItemDescription)
+        entry->msg = msgSearch(ap_shopItemDescription(itemDataTable[item->id].description));
         winMgrHelpDraw(entry);
     }
 }
@@ -519,23 +522,10 @@ USER_FUNC(evt_shop_setup) {
         iconSetPos(buf, pos.x, pos.y + 6.0f, pos.z);
         iconFlagOn(buf, ICON_FLAG_NO_MAP_BLEND);
         wp->itemFlags[i] = 0;
-        if (wp->items[i].id == ITEM_CONTACT_LENS && pouchCheckItem(ITEM_CONTACT_LENS)) {
-            wp->itemFlags[i] |= SHOP_ITEM_FLAG_SOLD_OUT;
-        }
-        if (wp->items[i].id == ITEM_SUPER_LUIGI1 && pouchCheckItem(ITEM_SUPER_LUIGI1)) {
-            wp->itemFlags[i] |= SHOP_ITEM_FLAG_SOLD_OUT;
-        }
-        if (wp->items[i].id == ITEM_SUPER_LUIGI2 && pouchCheckItem(ITEM_SUPER_LUIGI2)) {
-            wp->itemFlags[i] |= SHOP_ITEM_FLAG_SOLD_OUT;
-        }
-        if (wp->items[i].id == ITEM_SUPER_LUIGI3 && pouchCheckItem(ITEM_SUPER_LUIGI3)) {
-            wp->itemFlags[i] |= SHOP_ITEM_FLAG_SOLD_OUT;
-        }
-        if (wp->items[i].id == ITEM_SUPER_LUIGI4 && pouchCheckItem(ITEM_SUPER_LUIGI4)) {
-            wp->itemFlags[i] |= SHOP_ITEM_FLAG_SOLD_OUT;
-        }
-        if (wp->items[i].id == ITEM_SUPER_LUIGI5 && pouchCheckItem(ITEM_SUPER_LUIGI5)) {
-            wp->itemFlags[i] |= SHOP_ITEM_FLAG_SOLD_OUT;
+        // AP: the shop's purchase limits decide what is sold out (TTYDAP AP/main.cpp checkShopFlag), not
+        // whether Mario has the Contact Lens or the Super Luigi books
+        if (wp->items[i].id != 0) {
+            ap_checkShopFlag(wp->items[i].id, i);
         }
     }
 
@@ -879,7 +869,7 @@ USER_FUNC(evt_shop_main_func) {
         trg = 0;
     }
     if (!strncmp(gp->currentMapName, "rsh_03", strlen("rsh_03")) &&
-        evtGetValue(event, GSW_STORY_PROGRESS) >= STG6_45_DAY_3_STARTS && evtGetValue(event, GSW_STORY_PROGRESS) < STG6_48_SMORG_MIASMA &&
+        evtGetValue(event, GSW(AP_GSW(6))) >= 32 && evtGetValue(event, GSW(AP_GSW(6))) < 36 && /* AP: GSW(1706) */
         !evtGetValue(event, GSWF_RSH_03_SHOP_CLERK_REVIVED)) {
         return EVT_RETURN_BLOCK;
     }
@@ -1061,7 +1051,7 @@ static EVT_BEGIN(buy_evt)
         CALL(point_disp_onoff, 0)
         RETURN
     END_IF
-    CALL(evt_pouch_add_item, LW(12), LW(0))
+    CALL(ap_giveShopItem, LW(12), LW(0)) // AP: the shop's item or AP item (was evt_pouch_add_item)
     IF_INT_EQUAL(LW(0), -1)
         CALL(get_msg, LW(10), 2, LW(14))
         CALL(evt_msg_print_add, 0, LW(14))
@@ -1154,6 +1144,9 @@ static EVT_BEGIN(buy_evt)
 
     // Finally the shop's own after-purchase script runs, if it has one.
     LABEL(123)
+    // AP: the mod's purchase limits, then the item's buy script (TTYDAP main_buy_evt_evt)
+    CALL_CHILD(ap_main_buy_evt_evt)
+    RETURN
     CALL(get_buy_evt, LW(1))
     IF_INT_NOT_EQUAL(LW(1), 0)
         SET_VALUE(LW(0), LW(12))

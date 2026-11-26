@@ -5,6 +5,7 @@
 
 #include "data/mapdata.h"
 #include "pik.h"
+#include "pik_ap.h"
 
 typedef void (*voidfunctionptr)(void);
 extern voidfunctionptr _ctors[];
@@ -25,6 +26,7 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
+    ap_apply_area_groups(&ap_pik_area_groups); // AP: the randomizers' battle groups
     relSetEvtAddr("pik_00", pik_00_init_evt);
     relSetEvtAddr("pik_01", pik_01_init_evt);
     relSetEvtAddr("pik_02", pik_02_init_evt);

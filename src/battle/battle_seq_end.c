@@ -56,6 +56,7 @@
 #include "battle/battle_actrecord.h"
 #include "battle/battle_camera.h"
 #include "battle/battle_seq.h"
+#include "ap/mod.h"
 
 static EvtWord _rank_up_event[11];
 static EvtWord _confetti_control_event[42];
@@ -369,7 +370,7 @@ void btlseqEnd(BattleWork* wp) {
         case SEQ_END_POINTS_INIT:
             BattleFogForceStop();
             work->levelUp = 0;
-            work->exp = BattleGetStockExp(wp);
+            work->exp = ap_applyExpMultiplier(BattleGetStockExp(wp)); // AP: the seed's EXP multiplier
             if (wp->majinaiState == MAJINAI_EXP_UP) {
                 work->exp = work->exp * 2;
             }
@@ -825,7 +826,7 @@ void btlseqEnd(BattleWork* wp) {
  * Starts every unit's battle-end event (unit data entry 0x3F) bound to that unit;
  * run on a win once all events have finished, on a loss, and when the battle is fled or aborted.
  */
-static void _ExecAllUnitBattleEndEvent(void) {
+void ap_vanilla__ExecAllUnitBattleEndEvent(void) {
     BattleUnit* unit;
     BattleWork* wp = _battleWorkPointer;
     s32 i;
@@ -843,6 +844,18 @@ static void _ExecAllUnitBattleEndEvent(void) {
             }
         }
     }
+}
+
+/** AP: the mod's hook on _ExecAllUnitBattleEndEvent (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook__ExecAllUnitBattleEndEvent)(void) = NULL;
+
+/** AP: the mod's hook when it is set (ExecAllUnitBattleEndEvent_Hook), else the game's _ExecAllUnitBattleEndEvent (ap_vanilla__ExecAllUnitBattleEndEvent). */
+static void _ExecAllUnitBattleEndEvent(void) {
+    if (ap_hook__ExecAllUnitBattleEndEvent != NULL) {
+        ap_hook__ExecAllUnitBattleEndEvent();
+        return;
+    }
+    ap_vanilla__ExecAllUnitBattleEndEvent();
 }
 
 /** Clears the result display flags when the end-of-battle work is allocated. */
@@ -2010,6 +2023,7 @@ static s32 _keta_get(s32 n) {
 #endif
 
 // Macro, not inline: as a static inline (matrices passed in) the object changes.
+// AP: the board draws go through the mod's mirror mode hooks (ap_mirrorLvupTexPlane2, ap_mirrorLvupTexPlane)
 #define LVOBJ_PLANE(o, n, tbl)                                                         \
     if ((o)->blinkOn) {                                                                \
         PSMTXIdentity(m);                                                              \
@@ -2023,8 +2037,8 @@ static s32 _keta_get(s32 n) {
         PSMTXConcat(rotX, m, m);                                                       \
         PSMTXConcat(rotY, m, m);                                                       \
         PSMTXConcat(trans, m, m);                                                      \
-        btlDispTexPlane2(m, LVOBJ_TEX2 + n, (o)->color, 0);                            \
-        btlDispTexPlane((o)->pos.x - 16.0f, 20.0f + (o)->pos.y, 2.0f + (o)->pos.z,     \
+        ap_mirrorLvupTexPlane2(m, LVOBJ_TEX2 + n, (o)->color, 0);                            \
+        ap_mirrorLvupTexPlane((o)->pos.x - 16.0f, 20.0f + (o)->pos.y, 2.0f + (o)->pos.z,     \
                         (o)->scale.x, (o)->scale.y, LVOBJ_TEX(n, tbl), (o)->color, 0); \
     }
 
@@ -2081,7 +2095,7 @@ static void _lvup_select_object_disp(CameraId camId, void* param) {
                     PSMTXScale(ms, 0.8f, 0.8f, 1.0f);
                     PSMTXTrans(m1, pos.x, pos.y, pos.z);
                     PSMTXConcat(m1, ms, m1);
-                    iconNumberDispGx3D(m1, obj->value, 0, obj->color);
+                    ap_mirrorLvupIconNumber(m1, obj->value, 0, obj->color); // AP: mirror mode
 
                     pos2 = obj->pos;
                     pos2.x = 1.2f * (_keta_get(obj->nextValue) * 8 + 6) + pos2.x;
@@ -2090,7 +2104,7 @@ static void _lvup_select_object_disp(CameraId camId, void* param) {
                     PSMTXTrans(m2, pos2.x, pos2.y, pos2.z);
                     PSMTXScale(ms, 1.2f, 1.2f, 1.0f);
                     PSMTXConcat(m2, ms, m2);
-                    iconNumberDispGx3D(m2, obj->nextValue, 0, obj->color);
+                    ap_mirrorLvupIconNumber(m2, obj->nextValue, 0, obj->color); // AP: mirror mode
 
                     pos3 = obj->pos;
                     pos3.y = pos3.y - 96.0f * obj->scale.y;
@@ -2098,7 +2112,7 @@ static void _lvup_select_object_disp(CameraId camId, void* param) {
                     PSMTXTrans(m3, pos3.x, pos3.y, pos3.z);
                     PSMTXScale(ms, -0.6f, 0.6f, 1.0f);
                     PSMTXConcat(m3, ms, m3);
-                    iconDispGxCol(m3, 0, ICON_ARROW, obj->color);
+                    ap_mirrorLvupIconCol(m3, 0, ICON_ARROW, obj->color); // AP: mirror mode
                 }
             } else if (obj->paramDisp == 2 || obj->paramDisp == 5) {
                 pos2 = obj->pos;
@@ -2106,7 +2120,7 @@ static void _lvup_select_object_disp(CameraId camId, void* param) {
                 pos2.y = pos2.y - (96.0f * obj->scale.y + 2.0f);
                 pos2.z += 5.0f;
                 PSMTXTrans(m2, pos2.x, pos2.y, pos2.z);
-                iconNumberDispGx3D(m2, obj->nextValue, 0, obj->color);
+                ap_mirrorLvupIconNumber(m2, obj->nextValue, 0, obj->color); // AP: mirror mode
             }
         }
     }

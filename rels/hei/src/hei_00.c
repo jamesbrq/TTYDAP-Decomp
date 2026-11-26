@@ -111,7 +111,7 @@ static EvtWord hei_00_koopa_evt[269];
 
 static EvtWord epilogue_npc_entry[30];
 static EvtWord epilogue_evt[90];
-EvtWord hei_00_init_evt[297];
+EvtWord hei_00_init_evt[243];
 
 /**
  * Script helper: switches on the projected-texture material flag for Mario's three paper poses
@@ -446,7 +446,7 @@ static EVT_BEGIN(first_evt)
     CALL(evt_msg_print, 0, STRING("stg1_hei_00"), 0, STRING("party"))
     CALL(evt_mario_set_dir, 90, 300, 0)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_00_PETAL_MEADOWS)
+    SET_VALUE(GSW(1701), 1)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_party_run, 0)
     RETURN
@@ -468,12 +468,10 @@ static EVT_BEGIN(gonbaba_evt)
         GOTO(1)
     END_IF
     CALL(evt_mario_get_party, LW(0))
-    IF_INT_NOT_EQUAL(LW(0), PARTY_GOOMBELLA)
-        CALL(evt_mario_goodbye_party, 0)
-        CALL(evt_mario_hello_party, 0, PARTY_GOOMBELLA)
+    IF_INT_EQUAL(LW(0), 0)
+    CALL(evt_mario_goodbye_party, 0)
+    CALL(evt_mario_hello_party, 0, PARTY_GOOMBELLA)
     END_IF
-
-    // Mario freezes and Hooktail's roar echoes from off-screen; Mario and his partner react.
     CALL(evt_mario_key_onoff, 0)
     WAIT_FRAMES(1)
     CALL(evt_snd_bgmoff, PSND_PAUSE)
@@ -489,21 +487,19 @@ static EVT_BEGIN(gonbaba_evt)
     WAIT_MS(500)
     CALL(evt_mario_set_dir, 270, 300, 0)
     BEGIN_INLINE_EVENT
-        WAIT_MS(500)
-        CALL(evt_mario_set_pose, STRING("M_N_5B"))
-        WAIT_MS(800)
-        CALL(evt_mario_set_pose, STRING("M_I_N"))
+    WAIT_MS(500)
+    CALL(evt_mario_set_pose, STRING("M_N_5B"))
+    WAIT_MS(800)
+    CALL(evt_mario_set_pose, STRING("M_I_N"))
     END_INLINE_EVENT
     WAIT_MS(1000)
-
-    // Hooktail's shadow passes over the field.
     CALL_CHILD(evt_gonbaba_shadow)
     CALL(evt_mario_get_pos, 0, LW(0), LW(2), LW(2))
     CALL(evt_party_get_pos, 0, LW(3), LW(4), LW(5))
     IF_INT_LESS(LW(0), LW(3))
-        CALL(evt_party_set_dir, 0, 270, 200)
+    CALL(evt_party_set_dir, 0, 270, 200)
     ELSE
-        CALL(evt_party_set_dir, 0, 90, 200)
+    CALL(evt_party_set_dir, 0, 90, 200)
     END_IF
     CALL(evt_party_stop, 0)
     WAIT_MS(300)
@@ -514,63 +510,59 @@ static EVT_BEGIN(gonbaba_evt)
     CALL(evt_mario_set_dir_npc, STRING("（・ｘ・）"))
     WAIT_MS(1000)
     CALL(evt_mario_cont_onoff, 0)
-
-    // Hooktail's sprite flies in from the back, grows and swoops away.
     CALL(evt_npc_set_position, STRING("（・ｘ・）"), 0, 210, -500)
     CALL(evt_npc_set_anim, STRING("（・ｘ・）"), STRING("GNB_F_1"))
     CALL(evt_npc_pera_onoff, STRING("（・ｘ・）"), 0)
     CALL(evt_npc_set_ry, STRING("（・ｘ・）"), 135)
     BEGIN_INLINE_EVENT
-        WAIT_MS(1000)
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_GNB_ROAR1"), -117, 300, -433, 0)
-        WAIT_MS(3000)
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_GNB_ROAR1"), 0, 290, -500, 0)
-        WAIT_MS(3000)
-        CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_GNB_ROAR1"), 80, 280, -600, 0)
+    WAIT_MS(1000)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_GNB_ROAR1"), -117, 300, -433, 0)
+    WAIT_MS(3000)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_GNB_ROAR1"), 0, 290, -500, 0)
+    WAIT_MS(3000)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG1_GNB_ROAR1"), 80, 280, -600, 0)
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT
-        CONVERT_MS_TO_FRAME(LW(0), 10000)
-        CALL(evt_sub_intpl_init, EASING_LINEAR, 75, 18, LW(0))
-        LOOP(601)
-            CALL(evt_sub_intpl_get_value)
-            DIVIDE_FLOAT(LW(0), FLOAT(100.0f))
-            CALL(evt_npc_set_scale, STRING("（・ｘ・）"), LW(0), LW(0), LW(0))
-            WAIT_FRAMES(1)
-        END_LOOP
+    CONVERT_MS_TO_FRAME(LW(0), 10000)
+    CALL(evt_sub_intpl_init, EASING_LINEAR, 75, 18, LW(0))
+    LOOP(601)
+    CALL(evt_sub_intpl_get_value)
+    DIVIDE_FLOAT(LW(0), FLOAT(100.0f))
+    CALL(evt_npc_set_scale, STRING("（・ｘ・）"), LW(0), LW(0), LW(0))
+    WAIT_FRAMES(1)
+    END_LOOP
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT
-        CONVERT_MS_TO_FRAME(LW(0), 4166)
-        CALL(evt_sub_intpl_init, EASING_SINE_IN_OUT, 210, 114, LW(0))
-        LOOP(251)
-            CALL(evt_sub_intpl_get_value)
-            CALL(evt_npc_get_position, STRING("（・ｘ・）"), LW(2), LW(3), LW(4))
-            CALL(evt_npc_set_position, STRING("（・ｘ・）"), LW(2), LW(0), LW(4))
-            WAIT_FRAMES(1)
-        END_LOOP
+    CONVERT_MS_TO_FRAME(LW(0), 4166)
+    CALL(evt_sub_intpl_init, EASING_SINE_IN_OUT, 210, 114, LW(0))
+    LOOP(251)
+    CALL(evt_sub_intpl_get_value)
+    CALL(evt_npc_get_position, STRING("（・ｘ・）"), LW(2), LW(3), LW(4))
+    CALL(evt_npc_set_position, STRING("（・ｘ・）"), LW(2), LW(0), LW(4))
+    WAIT_FRAMES(1)
+    END_LOOP
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT
-        CONVERT_MS_TO_FRAME(LW(0), 10000)
-        CALL(evt_sub_intpl_init, EASING_SINE_IN_OUT, 0, 290, 600)
-        LOOP(601)
-            CALL(evt_sub_intpl_get_value)
-            CALL(evt_npc_get_position, STRING("（・ｘ・）"), LW(2), LW(3), LW(4))
-            CALL(evt_npc_set_position, STRING("（・ｘ・）"), LW(0), LW(3), LW(4))
-            WAIT_FRAMES(1)
-        END_LOOP
+    CONVERT_MS_TO_FRAME(LW(0), 10000)
+    CALL(evt_sub_intpl_init, EASING_SINE_IN_OUT, 0, 290, 600)
+    LOOP(601)
+    CALL(evt_sub_intpl_get_value)
+    CALL(evt_npc_get_position, STRING("（・ｘ・）"), LW(2), LW(3), LW(4))
+    CALL(evt_npc_set_position, STRING("（・ｘ・）"), LW(0), LW(3), LW(4))
+    WAIT_FRAMES(1)
+    END_LOOP
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT
-        CONVERT_MS_TO_FRAME(LW(0), 10000)
-        CALL(evt_sub_intpl_init, EASING_LINEAR, -287, -480, 600)
-        LOOP(601)
-            CALL(evt_sub_intpl_get_value)
-            CALL(evt_npc_get_position, STRING("（・ｘ・）"), LW(2), LW(3), LW(4))
-            CALL(evt_npc_set_position, STRING("（・ｘ・）"), LW(2), LW(3), LW(0))
-            WAIT_FRAMES(1)
-        END_LOOP
+    CONVERT_MS_TO_FRAME(LW(0), 10000)
+    CALL(evt_sub_intpl_init, EASING_LINEAR, -287, -480, 600)
+    LOOP(601)
+    CALL(evt_sub_intpl_get_value)
+    CALL(evt_npc_get_position, STRING("（・ｘ・）"), LW(2), LW(3), LW(4))
+    CALL(evt_npc_set_position, STRING("（・ｘ・）"), LW(2), LW(3), LW(0))
+    WAIT_FRAMES(1)
+    END_LOOP
     END_INLINE_EVENT
     WAIT_MS(1000)
-
-    // The camera returns to Mario and his partner comments on what they saw.
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_cam3d_evt_set_xyz, 270, LW(1), LW(2), 0, 7000, EASING_SINE_IN_OUT)
     WAIT_MS(9500)
@@ -589,10 +581,10 @@ static EVT_BEGIN(gonbaba_evt)
     CALL(evt_msg_print, 0, STRING("stg1_hei_02"), 0, STRING("party"))
     CALL(evt_cam_shift_reset)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_00_PETAL_MEADOWS)
+    SET_VALUE(GSW(1701), 1)
     CALL(evt_snd_bgmoff, PSND_FADEOUT | PSND_SLOT(1))
     CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_FADEIN, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_00_01_THE_SHADOW_OF_HOOKTAIL)
+    SET_VALUE(GSW(1701), 2)
     CALL(evt_mario_cont_onoff, 1)
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
@@ -605,7 +597,7 @@ EVT_END()
  * so the pipe exit does not end before the cutscene; returns 0 in LW(0).
  */
 static EVT_BEGIN(first_evt_dokan)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG1_00_PETAL_MEADOWS)
+    IF_INT_GREATER_OR_EQUAL(GSW(1701), 1)
         SET_VALUE(LW(0), 0)
         RETURN
     END_IF
@@ -1059,7 +1051,7 @@ static EVT_BEGIN(dokan_evt)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 0, STRING("h_dokan"), MAP_OBJ_FLAG_HIDDEN)
     SET_VALUE(LW(0), STRING("dokan"))
     CALL_CHILD(bero_case_switch_on)
-    SET_VALUE(GSW_STORY_PROGRESS, STG1_08_OPENING_THE_PATH)
+    SET_VALUE(GSW(1711), 1)
     CALL(evt_snd_bgmon_f, PSND_FADEIN | PSND_FADEOUT, STRING("BGM_STG1_HEI1"), 2000)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
@@ -1301,7 +1293,7 @@ static EVT_BEGIN(hei_00_koopa_evt)
     CALL(evt_npc_set_autotalkpose, STRING("mario"), STRING("KPA_S_1"), STRING("KPA_T_1"))
     CALL(evt_msg_print, 0, STRING("kpa_stg2_002"), 0, STRING("mario"))
     CALL(evt_msg_print, 0, STRING("kpa_stg2_003"), 0, STRING("ババ"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_25_03_BOWSER_MEADOWS)
+    SET_VALUE(GSW(1713), 13)
     BEGIN_INLINE_EVENT
         CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
         CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_KOOPA_LAUGH2_2"), LW(0), LW(1), LW(2), 0)
@@ -1373,6 +1365,29 @@ static EVT_BEGIN(epilogue_evt)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(stones_evt)
+    IF_INT_EQUAL(GSWF(1776), 0)
+        CALL(evt_pouch_check_item, 62, LW(0))
+        IF_INT_GREATER_OR_EQUAL(LW(0), 1)
+            CALL(evt_run_case_evt, 9, 1, STRING("a_isi_4"), 0, PTR(sun_stone_set_event), 0)
+        END_IF
+    ELSE
+        CALL_CHILD(&setting_sun_stone)
+    END_IF
+    CALL(evt_mapobj_flag_onoff, 1, 1, STRING("tukinoisi"), 1)
+    
+    IF_INT_EQUAL(GSWF(1777), 0)
+        CALL(evt_pouch_check_item, 61, LW(0))
+        IF_INT_GREATER_OR_EQUAL(LW(0), 1)
+            CALL(evt_run_case_evt, 9, 1, STRING("a_isi_3"), 0, PTR(moon_stone_set_event), 0)
+        END_IF
+    ELSE
+        CALL_CHILD(&setting_moon_stone)
+    END_IF
+    RETURN
+EVT_END()
+
 /**
  * Petal Meadows (hei_00) map init: registers the exits (hei_13, Hooktail Castle gon_00, the pipe),
  * starts the opening, the Hooktail flyover, the Bowser interlude or the epilogue by story progress,
@@ -1381,99 +1396,70 @@ EVT_END()
  */
 EVT_BEGIN(hei_00_init_evt)
     // The Bowser interlude (Peach shall we dance) starts a Koopa scene.
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_25_02_PEACH_SHALL_WE_DANCE)
-        CALL(evt_mario_set_mode, 2)
-        SPAWN_EVENT(hei_00_koopa_evt)
+    IF_INT_EQUAL(GSW(1713), 13)
+    CALL(evt_mario_set_mode, 2)
+    SPAWN_EVENT(hei_00_koopa_evt)
     END_IF
-
-    // Register the exits and the NPCs of the room.
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
     CALL_CHILD(evt_bero_info_run)
     SET_VALUE(LW(0), STRING("dokan"))
     CALL_CHILD(bero_case_switch_off)
     CALL(evt_npc_setup, PTR(npcEnt))
-
-    // Story-dependent cutscenes: the opening and the Hooktail flyover.
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_00_PETAL_MEADOWS)
-        SPAWN_EVENT(first_evt)
+    IF_INT_LESS(GSW(1701), 1)
+    SPAWN_EVENT(first_evt)
     END_IF
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_00_01_THE_SHADOW_OF_HOOKTAIL)
-        SPAWN_EVENT(gonbaba_evt)
+    IF_INT_LESS(GSW(1701), 2)
+    SPAWN_EVENT(gonbaba_evt)
     END_IF
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG1_08_OPENING_THE_PATH)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("isi_0"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_hitobj_onoff, STRING("a_isi_0"), 0, 0)
-        CALL(evt_mapobj_trans, 0, STRING("h_dokan"), 0, 0, 0)
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 0, STRING("h_dokan"), MAP_OBJ_FLAG_HIDDEN)
-        SET_VALUE(LW(0), STRING("dokan"))
-        CALL_CHILD(bero_case_switch_on)
-        SET_VALUE(GSWF_HEI_SUN_STONE_TAKEN, 1)
-        SET_VALUE(GSWF_HEI_MOON_STONE_TAKEN, 1)
-        SET_VALUE(GSWF_HEI_SUN_STONE_PLACED, 1)
-        SET_VALUE(GSWF_HEI_MOON_STONE_PLACED, 1)
+    IF_INT_GREATER_OR_EQUAL(GSW(1711), 1)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("isi_0"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_isi_0"), 0, 0)
+    CALL(evt_mapobj_trans, 0, STRING("h_dokan"), 0, 0, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 0, STRING("h_dokan"), MAP_OBJ_FLAG_HIDDEN)
+    SET_VALUE(LW(0), STRING("dokan"))
+    CALL_CHILD(bero_case_switch_on)
     ELSE
-        CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("h_dokan"), MAP_OBJ_FLAG_HIDDEN)
-        CALL(evt_mapobj_trans, 0, STRING("h_dokan"), 0, -20, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("h_dokan"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_trans, 0, STRING("h_dokan"), 0, -20, 0)
     END_IF
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("s_moji"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_hitobj_onoff, STRING("a_moji"), 1, 0)
-
-    // Before that: the timer switch that opens the path, and the tablet once both stones are in place.
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG1_08_OPENING_THE_PATH)
-        CALL(evt_mapobj_get_position, STRING("isi_3"), LW(0), LW(1), LW(2))
-        CALL(evt_mapobj_get_position, STRING("isi_4"), LW(10), LW(11), LW(12))
-        CALL(evt_mobj_timerswitch, 0, STRING("sw_1"), LW(0), 25, LW(2), STRING("sw_2"), LW(10), 25, LW(12), 120, PTR(dokan_evt), GSWF_HEI_00_TIMER_SWITCHES_PRESSED)
-        IF_INT_EQUAL(GSWF_HEI_SUN_STONE_PLACED, 1)
-            IF_INT_EQUAL(GSWF_HEI_MOON_STONE_PLACED, 1)
-                CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("s_moji"), MAP_OBJ_FLAG_HIDDEN)
-                CALL(evt_hitobj_onoff, STRING("a_moji"), 1, 1)
-                CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_moji"), 0, PTR(moji_msg), 0)
-            END_IF
-        END_IF
+    IF_INT_LESS(GSW(1711), 1)
+    CALL(evt_mapobj_get_position, STRING("isi_3"), LW(0), LW(1), LW(2))
+    CALL(evt_mapobj_get_position, STRING("isi_4"), LW(10), LW(11), LW(12))
+    CALL(evt_mobj_timerswitch, 0, STRING("sw_1"), LW(0), 25, LW(2), STRING("sw_2"), LW(10), 25, LW(12), 120, PTR(dokan_evt), GSWF_HEI_00_TIMER_SWITCHES_PRESSED)
+    IF_INT_EQUAL(GSWF_HEI_SUN_STONE_PLACED, 1)
+    IF_INT_EQUAL(GSWF_HEI_MOON_STONE_PLACED, 1)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("s_moji"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("a_moji"), 1, 1)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_moji"), 0, PTR(moji_msg), 0)
     END_IF
-
-    // Restore the Sun Stone and Moon Stone sockets according to which stones Mario has taken and placed.
+    END_IF
+    END_IF
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("taiyounoisi"), MAP_OBJ_FLAG_HIDDEN)
-    IF_INT_EQUAL(GSWF_HEI_SUN_STONE_TAKEN, 1)
-        IF_INT_EQUAL(GSWF_HEI_SUN_STONE_PLACED, 0)
-            CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_isi_4"), 0, PTR(sun_stone_set_event), 0)
-        ELSE
-            CALL_CHILD(setting_sun_stone)
-        END_IF
-    END_IF
-    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("tukinoisi"), MAP_OBJ_FLAG_HIDDEN)
-    IF_INT_EQUAL(GSWF_HEI_MOON_STONE_TAKEN, 1)
-        IF_INT_EQUAL(GSWF_HEI_MOON_STONE_PLACED, 0)
-            CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_isi_3"), 0, PTR(moon_stone_set_event), 0)
-        ELSE
-            CALL_CHILD(setting_moon_stone)
-        END_IF
-    END_IF
-
-    // Trees, wheat animation, Mushroom block, save block and the Hooktail shadow NPC.
+    CALL_CHILD(stones_evt)
     SET_VALUE(LW(0), PTR(ki_data))
     CALL_CHILD(evt_sub_tree_access_entry)
     CALL(evt_map_playanim, STRING("anm_mugi_1"), MAP_ANIM_PLAY_LOOP, 0)
     CALL(evt_mobj_badgeblk, STRING("mobj_hatenablk"), 450, 60, 0, ITEM_MUSHROOM, 0, GSWF_HEI_00_MUSHROOM_BLOCK, 0)
     CALL(evt_mobj_save_blk, STRING("mobj_save"), -455, 135, -75, 0, 0)
     CALL(evt_npc_pera_onoff, STRING("ゴンババ影"), 0)
-    IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG2_25_02_PEACH_SHALL_WE_DANCE)
-        IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG8_END_AFTER_THE_BATTLE)
-            // Field music and ambience, except during the Bowser interlude and the epilogue.
-            CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG1_HEI1"))
-            CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG1_HEI1"))
-        END_IF
+    IF_INT_NOT_EQUAL(GSW(1713), 13)
+    IF_INT_NOT_EQUAL(GSW(1708), 18)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG1_HEI1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG1_HEI1"))
+    END_IF
     END_IF
     CALL(evt_sub_get_system_flag, LW(0))
     IF_BITS_SET(LW(0), GW_FLAG_E3)
-        SET_VALUE(LW(0), STRING("dokan_2"))
-        CALL_CHILD(bero_case_switch_off)
-        CALL(evt_bero_overwrite, STRING("dokan_2"), PTR(e3_bero))
-        SET_VALUE(LW(0), STRING("dokan_2"))
-        CALL_CHILD(bero_case_switch_on)
+    SET_VALUE(LW(0), STRING("dokan_2"))
+    CALL_CHILD(bero_case_switch_off)
+    CALL(evt_bero_overwrite, STRING("dokan_2"), PTR(e3_bero))
+    SET_VALUE(LW(0), STRING("dokan_2"))
+    CALL_CHILD(bero_case_switch_on)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_END_AFTER_THE_BATTLE)
+    IF_INT_EQUAL(GSW(1708), 18)
         CALL(evt_mario_kill_party, 0)
         CALL_CHILD(epilogue_npc_entry)
         SPAWN_EVENT(epilogue_evt)

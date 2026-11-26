@@ -80,7 +80,7 @@ EvtWord evt_garnet[562];
 
 static EvtWord evt_sw[89];
 static EvtWord evt_kaiga[14];
-static EvtWord evt_daiza[27];
+static EvtWord evt_daiza[10];
 
 #if VERSION == VERSION_DEMO_JP
 static EvtWord pik_02_koopa_evt[1245];
@@ -91,7 +91,7 @@ static EvtWord pik_02_koopa_evt[1256];
 static EvtWord nise_starstone_init[18];
 
 #if VERSION >= VERSION_US
-EvtWord pik_02_init_evt[172];
+EvtWord pik_02_init_evt[168];
 #elif VERSION == VERSION_DEMO_JP
 EvtWord pik_02_init_evt[181];
 #else
@@ -145,7 +145,7 @@ static EVT_BEGIN(evt_return_sub)
     CALL(evt_cam3d_evt_set, -130, 64, -629, -130, 50, -929, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
     CALL(evt_msg_print, 0, STRING("stg6_pik_21"), 0, STRING("ポワン探偵"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_54_WELCOME_BACK)
+    SET_VALUE(GSW(1706), 43)
     CALL(evt_fade_set_mapchange_type, 1, FADE_STORY_MARIO_A1, 0, FADE_STORY_MARIO_A3, 0)
     SET_VALUE(LW(0), STRING("s_bero"))
     CALL_CHILD(bero_case_switch_off)
@@ -172,7 +172,7 @@ EVT_END()
  * spawns evt_return_sub, and then always switches the back room off (haikei_off).
  */
 static EVT_BEGIN(evt_return)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_53_THE_REAL_GARNET_STAR)
+    IF_INT_EQUAL(GSW(1706), 42)
         SPAWN_EVENT(evt_return_sub)
     END_IF
     CALL_CHILD(haikei_off)
@@ -325,12 +325,12 @@ static BeroEntry s_bero_peach[] = {
  * at STG6_53 (the real Garnet Star) he stands at (-100, 10, -930) by the altar.
  */
 static EVT_BEGIN(init_powan)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_51_3_SURPRISE_GUESTS, STG6_52_THE_HIDDEN_PIPE)
-            CALL(evt_npc_set_position, STRING("me"), -120, 0, 490)
-        CASE_EQUAL(STG6_53_THE_REAL_GARNET_STAR)
-            CALL(evt_npc_set_position, STRING("me"), -100, 10, -930)
-        CASE_GREATER(STG6_53_THE_REAL_GARNET_STAR)
+    SWITCH(GSW(1706))
+    CASE_BETWEEN(40, 41)
+    CALL(evt_npc_set_position, STRING("me"), -120, 0, 490)
+    CASE_EQUAL(42)
+    CALL(evt_npc_set_position, STRING("me"), -100, 10, -930)
+    CASE_GREATER(42)
             CALL(evt_npc_set_position, STRING("me"), -120, 0, 490)
     END_SWITCH
     RETURN
@@ -342,10 +342,10 @@ EVT_END()
  * stg7_pik_clear_09_1 until the end of chapter 8 and stg7_pik_clear_09_1_1 afterwards.
  */
 static EVT_BEGIN(talk_powan)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_53_THE_REAL_GARNET_STAR)
-            CALL(evt_msg_print, 0, STRING("stg6_pik_19"), 0, STRING("me"))
-        CASE_LESS_OR_EQUAL(STG6_54_WELCOME_BACK)
+    SWITCH(GSW(1706))
+    CASE_LESS(42)
+    CALL(evt_msg_print, 0, STRING("stg6_pik_19"), 0, STRING("me"))
+    CASE_LESS_OR_EQUAL(43)
             IF_INT_EQUAL(LSWF_PIK_02_PENNINGTON_TALK_TOGGLE, 0)
                 SET_VALUE(LSWF_PIK_02_PENNINGTON_TALK_TOGGLE, 1)
                 CALL(evt_msg_print, 0, STRING("stg6_pik_22"), 0, STRING("me"))
@@ -366,8 +366,8 @@ EVT_END()
  * -950) facing east.
  */
 static EVT_BEGIN(init_majo)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_51_3_SURPRISE_GUESTS)
+    SWITCH(GSW(1706))
+    CASE_LESS(40)
             CALL(evt_npc_set_position, STRING("me"), -35, 10, -950)
             CALL(evt_npc_set_ry, STRING("me"), 90)
     END_SWITCH
@@ -376,8 +376,8 @@ EVT_END()
 
 /** Init for Marilyn (マリリン): until the surprise-guests scene she stands by the altar at (30, 10, -950) facing west. */
 static EVT_BEGIN(init_mari)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_51_3_SURPRISE_GUESTS)
+    SWITCH(GSW(1706))
+    CASE_LESS(40)
             CALL(evt_npc_set_position, STRING("me"), 30, 10, -950)
             CALL(evt_npc_set_ry, STRING("me"), 270)
     END_SWITCH
@@ -386,8 +386,8 @@ EVT_END()
 
 /** Init for Doopliss (ランペル): until the surprise-guests scene he stands at (20, 10, -910) facing west. */
 static EVT_BEGIN(init_ramp)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG6_51_3_SURPRISE_GUESTS)
+    SWITCH(GSW(1706))
+    CASE_LESS(40)
             CALL(evt_npc_set_position, STRING("me"), 20, 10, -910)
             CALL(evt_npc_set_ry, STRING("me"), 270)
     END_SWITCH
@@ -812,7 +812,7 @@ EVT_BEGIN(evt_garnet)
 #if VERSION <= VERSION_DEMO_JP
     SET_VALUE(GSW_STORY_PROGRESS, STG6_51_3_SURPRISE_GUESTS)
 #else
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_51_3_SURPRISE_GUESTS)
+    SET_VALUE(GSW(1706), 40)
     CALL(evt_bero_set_mario_bottomless_respawn_pos_to_current_mario_pos)
 #endif
     CALL(evt_mario_key_onoff, 1)
@@ -842,7 +842,7 @@ static EVT_BEGIN(evt_sw)
         GOTO(1)
     END_IF
     CALL(evt_snd_sfxoff, LW(9))
-    SET_VALUE(GSW_STORY_PROGRESS, STG6_52_THE_HIDDEN_PIPE)
+    SET_VALUE(GSW(1706), 41)
     SET_VALUE(LW(0), 1)
     CALL_CHILD(bero_case_switch_on)
     CALL(evt_snd_bgmoff, PSND_PAUSE)
@@ -862,6 +862,31 @@ static EVT_BEGIN(evt_kaiga)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(evt_daiza_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 51)
+        IF_INT_LESS_OR_EQUAL(GSW(1707), 17)
+            CALL(evt_msg_print, 0, STRING("stg7_pik_clear_09_2"), 0, 0)
+            RETURN
+        END_IF
+    END_IF
+    CALL(evt_msg_print, 0, STRING("stg6_pik_25"), 0, 0)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(pik_02_init_evt_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1707), 17)
+        IF_INT_LESS_OR_EQUAL(GSW(1707), 18)
+            RETURN
+        END_IF
+    END_IF
+    IF_INT_LESS(GSW(1706), 40)
+        SPAWN_EVENT(&evt_garnet)
+    END_IF
+    RETURN
+EVT_END()
+
 /**
  * Examine script of the altar (case event on dai_a): locks the controls and, from STG6_70 to
  * STG7_25_00 (while the fake Crystal Star sits there), says it shines with a suspicious light
@@ -869,12 +894,7 @@ EVT_END()
  */
 static EVT_BEGIN(evt_daiza)
     CALL(evt_mario_key_onoff, 0)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG6_70_THOUSAND_YEAR_DOOR, STG7_25_00_BOWSER_POSHLEY_HEIGHTS)
-            CALL(evt_msg_print, 0, STRING("stg7_pik_clear_09_2"), 0, 0)
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("stg6_pik_25"), 0, 0)
-    END_SWITCH
+    CALL_CHILD(evt_daiza_evt)
     CALL(evt_mario_key_onoff, 1)
     RETURN
 EVT_END()
@@ -1209,7 +1229,7 @@ static EVT_BEGIN(pik_02_koopa_evt)
     CALL(evt_msg_print, 0, STRING("kpa_stg7_036"), 0, STRING("ポワン探偵"))
 
     // The story advances and saving is offered.
-    SET_VALUE(GSW_STORY_PROGRESS, STG7_25_00_1_BOWSER_POSHLEY_SANCTUM)
+    SET_VALUE(GSW(1707), 21)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 1000)
     CALL(evt_fade_entry, FADE_OUT_SPOT_3D, 300, 0, 0, 0)
     CALL(evt_fade_end_wait)
@@ -1236,8 +1256,8 @@ EVT_END()
  * but Bowser has not yet taken the star (STG6_70 up to STG7_25_00).
  */
 static EVT_BEGIN(nise_starstone_init)
-    IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG6_70_THOUSAND_YEAR_DOOR)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG7_25_00_BOWSER_POSHLEY_HEIGHTS)
+    IF_INT_GREATER_OR_EQUAL(GSW(1706), 51)
+    IF_INT_LESS(GSW(1707), 17)
             CALL(starstone_entry, STRING("nisemono"), 5, 0, 57, -955, 1)
         END_IF
     END_IF
@@ -1252,6 +1272,53 @@ EVT_END()
  * and the Bowser interlude.
  */
 EVT_BEGIN(pik_02_init_evt)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_LESS(GSW(1706), 40)
+    SET_VALUE(LW(0), PTR(bero_data))
+    CALL(evt_bero_get_info)
+    CALL_CHILD(bero_case_entry)
+    CALL_CHILD(haikei_off)
+    ELSE
+    SET_VALUE(LW(0), PTR(bero_data))
+    CALL(evt_bero_get_info)
+    CALL_CHILD(evt_bero_info_run)
+    END_IF
+    IF_INT_NOT_EQUAL(GSW(1707), 17)
+    CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG6_PIK2"))
+    CALL(evt_snd_set_rev_mode, 2)
+    END_IF
+    CALL(evt_npc_setup, PTR(npc_data))
+    CALL(evt_hit_bind_mapobj, STRING("a_ka_ten"), STRING("ka_ten"))
+    IF_INT_LESS(GSW(1706), 41)
+    CALL(evt_mobj_switch_blue, 0, STRING("sw"), -300, 330, -975, PTR(evt_sw), 0)
+    SET_VALUE(LW(0), 1)
+    CALL_CHILD(bero_case_switch_off)
+    ELSE
+    CALL(evt_mapobj_trans, 1, STRING("ka_ten"), 0, 150, 0)
+    CALL(evt_hit_bind_update, STRING("a_ka_ten"))
+    END_IF
+    CALL(evt_bero_get_entername, LW(0))
+    IF_STR_EQUAL(LW(0), STRING("s_bero"))
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_kaiga"), 0, PTR(evt_kaiga), GW(10))
+    END_IF
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("dai_a"), 0, PTR(evt_daiza), 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("door_1"), MAP_OBJ_FLAG_CLIP)
+    CALL_CHILD(pik_02_init_evt_evt)
+    IF_INT_EQUAL(GSW(1706), 42)
+    BEGIN_INLINE_EVENT
+    CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
+    CALL(evt_fade_set_mapchange_type, 1, FADE_STORY_MARIO_A1, 0, FADE_STORY_MARIO_A3, 0)
+    SET_VALUE(LW(0), STRING("s_bero"))
+    CALL_CHILD(bero_case_switch_off)
+    CALL(evt_bero_overwrite, STRING("s_bero"), PTR(s_bero_peach))
+    SET_VALUE(LW(0), STRING("s_bero"))
+    CALL_CHILD(bero_case_switch_on)
+    END_INLINE_EVENT
+    END_IF
+    CALL_CHILD(nise_starstone_init)
+    IF_INT_EQUAL(GSW(1707), 17)
+#else
     IF_INT_LESS(GSW_STORY_PROGRESS, STG6_51_3_SURPRISE_GUESTS)
         SET_VALUE(LW(0), PTR(bero_data))
         CALL(evt_bero_get_info)
@@ -1312,6 +1379,7 @@ EVT_BEGIN(pik_02_init_evt)
     END_IF
     CALL_CHILD(nise_starstone_init)
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG7_25_00_BOWSER_POSHLEY_HEIGHTS)
+#endif
         CALL(evt_mario_set_mode, 2)
         CALL(evt_mario_kill_party, 0)
         SPAWN_EVENT(pik_02_koopa_evt)

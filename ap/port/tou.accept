@@ -1,0 +1,6 @@
+# tou: differences from the subrel's run-time result that were reviewed by hand (ap/tools/verify_area.py).
+talk_kinoshikowa: troubles -> the subrel hooked word 3 (check_shorts instead of evt_pouch_check_item) and made word 59's IF compare GSW(1773) with 3; the script checks the setting (LW(13)) for both
+tou_06_init_evt: troubles -> the subrel pointed word 469 at its iri_13_init_evt; the script checks the setting and runs ap_iri_13_init
+npcEnt: the subrel set Grubba's talkEvent (word 5) to its tou_05_talk_gans_evt; now ap_talk_gans in the table
+evt_1st_leagu: cutsceneSkip -> the subrel set word 54 (LW(10) 37 instead of 7) and word 231 (map tou_08 instead of tou_05); the script checks the setting
+chk: the subrel's instruction patch (args[0] -> 0: the result goes to variable 0, i.e. nowhere); the C writes evtSetValue(event, 0, ...), same effect, other registers

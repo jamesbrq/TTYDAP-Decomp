@@ -67,6 +67,8 @@
 #include "mario/mario_pouch.h"
 #include <dolphin/pad.h>
 #include <demo/DEMOPad.h>
+#include "ap/mod.h"
+#include "gor_ap.h"
 
 typedef struct ExchangeRyokin {
     s32 ryokin;
@@ -179,11 +181,11 @@ extern EvtWord maffiaboss_train_ticket[];
 EvtWord maffiaboss_train_ticket[824];
 #endif
 
-static EvtWord maffiaboss_talk_common[106];
+static EvtWord maffiaboss_talk_common[75];
 static EvtWord maffiaboss_talk[10];
 static EvtWord maffiaboss_desk_talk[VERSION_PICK(46, 54)];
 static EvtWord maffiaboss_casino_init[17];
-static EvtWord maffiaboss_casino_talk[45];
+static EvtWord maffiaboss_casino_talk[8];
 static EvtWord maffiaboss_nekomu00[14];
 static EvtWord maffiaboss_nekomu01[14];
 static EvtWord maffiaboss_nekomu02[14];
@@ -192,7 +194,7 @@ static EvtWord maffia1_init[23];
 #if VERSION == VERSION_DEMO_JP
 static EvtWord maffia1_talk[116];
 #else
-static EvtWord maffia1_talk[128];
+static EvtWord maffia1_talk[80];
 #endif
 
 static EvtWord maffia2_init[23];
@@ -200,11 +202,11 @@ static EvtWord maffia2_init[23];
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord maffia2_talk[];
 #else
-EvtWord maffia2_talk[128];
+EvtWord maffia2_talk[80];
 #endif
 
 static EvtWord maffia3_init[8];
-static EvtWord maffia3_talk[68];
+static EvtWord maffia3_talk[8];
 static EvtWord mony_init[54];
 static EvtWord mony_talk[53];
 static EvtWord peton_init[69];
@@ -464,7 +466,7 @@ EvtWord monte_evt_door_entry[73];
 #if VERSION == VERSION_DEMO_JP
 EvtWord gor_03_init_evt[451];
 #else
-EvtWord gor_03_init_evt[VERSION_PICK(462, 681)];
+EvtWord gor_03_init_evt[609];
 #endif
 
 /**
@@ -1077,7 +1079,7 @@ static EVT_BEGIN(maffiaboss_ticket_check)
     CALL(evt_msg_print, 0, STRING("mac_2_119"), 0, STRING("マフィアボス"))
 
     // Story progress: the Blimp Ticket has been given.
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_46_BLIMP_TICKET)
+    SET_VALUE(GSW(1709), 3)
     CALL(evt_mario_key_onoff, 1)
     SET_VALUE(GF(14), 0)
     RETURN
@@ -1089,21 +1091,21 @@ EVT_END()
  * or out of sight afterwards) and, after the reunion scene at STG2_45_DAUGHTER_LOCATED, runs the ticket check.
  */
 static EVT_BEGIN(maffiaboss_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_EQUAL(STG2_45_DAUGHTER_LOCATED)
-            CALL(evt_npc_set_position, STRING("me"), -198, 155, -80)
-            IF_INT_EQUAL(GSWF_GOR_DON_PIANTA_TICKET_SCENE_DONE, 1)
-                SET_VALUE(GF(15), 0)
-                SPAWN_EVENT(maffiaboss_ticket_check)
-            END_IF
-        CASE_BETWEEN(STG5_58_FAIR_WINDS, STG5_64_03_F_F_ARRIVE)
-            CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_NO_SHADOW | NPC_FLAG_NO_TALK_TURN | NPC_FLAG_NO_WALL_COLLISION)
-            CALL(evt_npc_set_position, STRING("me"), -200, 170, -152)
-            CALL(evt_npc_set_rotate_offset, STRING("me"), 0, 20, 0)
-            CALL(evt_npc_set_rotate, STRING("me"), 90, 0, 0)
-            CALL(evt_npc_set_autotalkpose, STRING("me"), STRING("S_2"), STRING("T_2"))
-            CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
-        CASE_GREATER(STG5_64_03_F_F_ARRIVE)
+    SWITCH(GSW(1709))
+    CASE_EQUAL(2)
+    CALL(evt_npc_set_position, STRING("me"), -198, 155, -80)
+    IF_INT_EQUAL(GSWF_GOR_DON_PIANTA_TICKET_SCENE_DONE, 1)
+    SET_VALUE(GF(15), 0)
+    SPAWN_EVENT(maffiaboss_ticket_check)
+    END_IF
+    CASE_BETWEEN(3, 9)
+    CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_NO_SHADOW | NPC_FLAG_NO_TALK_TURN | NPC_FLAG_NO_WALL_COLLISION)
+    CALL(evt_npc_set_position, STRING("me"), -200, 170, -152)
+    CALL(evt_npc_set_rotate_offset, STRING("me"), 0, 20, 0)
+    CALL(evt_npc_set_rotate, STRING("me"), 90, 0, 0)
+    CALL(evt_npc_set_autotalkpose, STRING("me"), STRING("S_2"), STRING("T_2"))
+    CALL(evt_npc_change_interrupt, STRING("me"), 6, 0)
+    CASE_GREATER(9)
             CALL(evt_npc_set_position, STRING("me"), 0, -1000, 0)
         CASE_DEFAULT
             CALL(evt_npc_set_position, STRING("me"), -198, 155, -80)
@@ -1264,7 +1266,7 @@ EVT_BEGIN(maffiaboss_maffiaboss)
     SET_VALUE(GSW_STORY_PROGRESS, STG2_44_FINDING_DON_PIANTA)
     SET_VALUE(LSWF_GOR_03_TALK_SCENE_ACTIVE, 0)
 #else
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_44_FINDING_DON_PIANTA)
+    SET_VALUE(GSW(1709), 1)
     SET_VALUE(LSWF_GOR_03_TALK_SCENE_ACTIVE, 0)
     CALL(evt_party_run, 0)
 #endif
@@ -1532,7 +1534,7 @@ static EVT_BEGIN(maffiaboss_teshita_irai)
     WAIT_MS(500)
     CALL(evt_msg_print, 0, STRING("mac_5_031"), 0, STRING("マフィア１"))
     CALL(evt_msg_print, 0, STRING("mac_5_032"), 0, STRING("マフィア２"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_62_AN_ILL_DON_PIANTA)
+    SET_VALUE(GSW(1709), 5)
     RETURN
 EVT_END()
 
@@ -1780,7 +1782,7 @@ EVT_BEGIN(maffiaboss_train_ticket)
     CALL(evt_npc_flag_onoff, 0, STRING("マフィア１"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_WALL_COLLISION)
     CALL(evt_npc_flag_onoff, 0, STRING("マフィア２"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_WALL_COLLISION)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_65_TRAIN_TICKET)
+    SET_VALUE(GSW(1709), 10)
     BEGIN_INLINE_EVENT
         CALL(evt_del_case_evt, 0, GW(12))
         CALL(evt_del_case_evt, 0, GW(13))
@@ -1803,36 +1805,34 @@ EVT_END()
  */
 static EVT_BEGIN(maffiaboss_talk_common)
     SET_VALUE(LSWF_GOR_03_TALK_SCENE_ACTIVE, 1)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG2_40_THOUSAND_YEAR_DOOR)
-            CALL(evt_msg_print, 0, STRING("mac_2_044_01"), 0, STRING("マフィアボス"))
-        CASE_EQUAL(STG2_41_FRANKLYS_HOUSE_STG_2)
-        CASE_EQUAL(STG2_44_FINDING_DON_PIANTA)
-            CALL(evt_msg_print, 0, STRING("mac_2_069"), 0, STRING("マフィアボス"))
-        CASE_EQUAL(STG2_45_DAUGHTER_LOCATED)
-            SET_VALUE(GF(15), 1)
-            SET_VALUE(GF(14), 1)
-            WAIT_WHILE(GF(14))
-        CASE_BETWEEN(STG2_46_BLIMP_TICKET, STG2_END_TO_GLITZVILLE)
-            CALL(evt_msg_print, 0, STRING("mac_2_120"), 0, STRING("マフィアボス"))
-        CASE_EQUAL(STG2_47_AFTER_GETTING_THE_TICKET)
-            CALL(evt_msg_print, 0, STRING("mac_2_120"), 0, STRING("マフィアボス"))
-        CASE_BETWEEN(STG5_58_FAIR_WINDS, STG5_60_RETURN_TO_KEELHAUL)
-            CALL(evt_msg_print, 0, STRING("mac_5_011"), 0, STRING("マフィアボス"))
-        CASE_EQUAL(STG5_61_FRANKLYS_HOUSE_STG_5)
-            CALL_CHILD(maffiaboss_teshita_irai)
-        CASE_EQUAL(STG5_62_AN_ILL_DON_PIANTA)
-            CALL(evt_msg_print, 0, STRING("mac_5_037"), 0, STRING("マフィアボス"))
-        CASE_BETWEEN(STG5_63_KEELHAUL_ANYTIME, STG5_64_LOST_WEDDING_RING)
-            CALL(evt_msg_print, 0, STRING("mac_5_037"), 0, STRING("マフィアボス"))
-        CASE_EQUAL(STG5_64_03_F_F_ARRIVE)
-            CALL_CHILD(maffiaboss_train_ticket)
-        CASE_LESS(STG2_41_FRANKLYS_HOUSE_STG_2)
-            CALL(evt_msg_print, 0, STRING("gor_03_01_01"), 0, STRING("マフィアボス"))
-        CASE_LESS(STG5_00_LOGBOOK)
-            CALL(evt_msg_print, 0, STRING("gor_03_01_03"), 0, STRING("マフィアボス"))
+    SWITCH(GSW(1709))
+    CASE_EQUAL(1)
+    CALL(evt_msg_print, 0, STRING("mac_2_069"), 0, STRING("me"))
+    CASE_END
+    CASE_EQUAL(2)
+    SET_VALUE(GF(15), 1)
+    SET_VALUE(GF(14), 1)
+    WAIT_WHILE(GF(14))
+    CASE_EQUAL(3)
+    IF_INT_EQUAL(GSWF(6000), 0)
+    CALL(evt_msg_print, 0, STRING("mac_2_120"), 0, STRING("me"))
+    ELSE
+    CALL_CHILD(maffiaboss_teshita_irai)
+    END_IF
+    CASE_END
+    CASE_EQUAL(4)
+    CALL(evt_msg_print, 0, STRING("mac_5_037"), 0, STRING("me"))
+    CASE_END
+    CASE_BETWEEN(5, 8)
+    CALL(evt_msg_print, 0, STRING("mac_5_037"), 0, STRING("me"))
+    CASE_END
+    CASE_EQUAL(9)
+    CALL_CHILD(maffiaboss_train_ticket)
+    CASE_END
+    CASE_DEFAULT
+    CALL(evt_msg_print, 0, STRING("gor_03_01_01"), 0, STRING("me"))
+    CASE_END
     END_SWITCH
-    SET_VALUE(LSWF_GOR_03_TALK_SCENE_ACTIVE, 0)
     RETURN
 EVT_END()
 
@@ -1882,8 +1882,8 @@ EVT_END()
  * after STG5_64_03_F_F_ARRIVE he stands at (-270, 0, -450).
  */
 static EVT_BEGIN(maffiaboss_casino_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_GREATER(STG5_64_03_F_F_ARRIVE)
+    SWITCH(GSW(1709))
+    CASE_GREATER(9)
             CALL(evt_npc_set_position, STRING("me"), -270, 0, -450)
             CALL(evt_npc_set_ry, STRING("me"), 180)
     END_SWITCH
@@ -1895,18 +1895,7 @@ EVT_END()
  * the last one from STG9_00_EPILOGUE on.
  */
 static EVT_BEGIN(maffiaboss_casino_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG5_61_FRANKLYS_HOUSE_STG_5)
-            CALL(evt_msg_print, 0, STRING("gor_03_01_04"), 0, STRING("me"))
-        CASE_LESS(STG7_00_START)
-            CALL(evt_msg_print, 0, STRING("gor_03_01_05"), 0, STRING("me"))
-        CASE_LESS(STG8_00_START)
-            CALL(evt_msg_print, 0, STRING("gor_03_01_06"), 0, STRING("me"))
-        CASE_LESS(STG9_00_EPILOGUE)
-            CALL(evt_msg_print, 0, STRING("gor_03_01_07"), 0, STRING("me"))
-        CASE_GREATER_OR_EQUAL(STG9_00_EPILOGUE)
-            CALL(evt_msg_print, 0, STRING("gor_03_01_08"), 0, STRING("me"))
-    END_SWITCH
+    CALL(evt_msg_print, 0, STRING("gor_03_01_05"), 0, STRING("me"))
     RETURN
 EVT_END()
 
@@ -1956,6 +1945,40 @@ EVT_END()
  * gor_03_02_01 is never printed.
  */
 static EVT_BEGIN(maffia1_talk)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SWITCH(GSW(1709))
+    CASE_EQUAL(0)
+    CALL(evt_msg_print, 0, STRING("mac_2_044_02"), 0, STRING("me"))
+    CASE_END
+    CASE_BETWEEN(1, 2)
+    IF_INT_EQUAL(GSWF(1236), 0)
+    CALL(evt_msg_print, 0, STRING("mac_2_070"), 0, STRING("me"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("mac_2_116_buka1"), 0, STRING("me"))
+    END_IF
+    CASE_END
+    CASE_EQUAL(3)
+    IF_INT_EQUAL(GSWF(6000), 0)
+    CALL(evt_msg_print, 0, STRING("mac_2_121"), 0, STRING("me"))
+    ELSE
+    CALL_CHILD(maffiaboss_nekomu00)
+    END_IF
+    CASE_END
+    CASE_EQUAL(4)
+    CALL_CHILD(maffiaboss_nekomu01)
+    CASE_END
+    CASE_BETWEEN(5, 8)
+    CALL_CHILD(maffiaboss_nekomu02)
+    CASE_END
+    CASE_EQUAL(9)
+    CALL(evt_msg_print, 0, STRING("mac_5_042"), 0, STRING("me"))
+    CASE_END
+    CASE_GREATER_OR_EQUAL(10)
+    CALL(evt_msg_print, 0, STRING("gor_03_02_05"), 0, STRING("me"))
+    CASE_END
+    END_SWITCH
+    RETURN
+#else
     SWITCH(GSW_STORY_PROGRESS)
         CASE_LESS_OR_EQUAL(STG2_40_THOUSAND_YEAR_DOOR)
             CALL(evt_msg_print, 0, STRING("mac_2_044_02"), 0, STRING("me"))
@@ -2002,6 +2025,7 @@ static EVT_BEGIN(maffia1_talk)
             CALL(evt_msg_print, 0, STRING("gor_03_02_08"), 0, STRING("me"))
     END_SWITCH
     RETURN
+#endif
 EVT_END()
 
 /** Init event of the second henchman (マフィア２): places him at (-135, 155, -210). */
@@ -2020,6 +2044,40 @@ EVT_END()
 
 /** Talk event of the second henchman: the same structure as the first one's, with his own messages. */
 EVT_BEGIN(maffia2_talk)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SWITCH(GSW(1709))
+    CASE_EQUAL(0)
+    CALL(evt_msg_print, 0, STRING("mac_2_044_03"), 0, STRING("me"))
+    CASE_END
+    CASE_BETWEEN(1, 2)
+    IF_INT_EQUAL(GSWF(1236), 0)
+    CALL(evt_msg_print, 0, STRING("mac_2_071"), 0, STRING("me"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("mac_2_116_buka2"), 0, STRING("me"))
+    END_IF
+    CASE_END
+    CASE_EQUAL(3)
+    IF_INT_EQUAL(GSWF(6000), 0)
+    CALL(evt_msg_print, 0, STRING("mac_2_122"), 0, STRING("me"))
+    ELSE
+    CALL_CHILD(maffiaboss_nekomu00)
+    END_IF
+    CASE_END
+    CASE_EQUAL(4)
+    CALL_CHILD(maffiaboss_nekomu01)
+    CASE_END
+    CASE_BETWEEN(5, 8)
+    CALL_CHILD(maffiaboss_nekomu02)
+    CASE_END
+    CASE_EQUAL(9)
+    CALL(evt_msg_print, 0, STRING("mac_5_043"), 0, STRING("me"))
+    CASE_END
+    CASE_GREATER_OR_EQUAL(10)
+    CALL(evt_msg_print, 0, STRING("gor_03_03_05"), 0, STRING("me"))
+    CASE_END
+    END_SWITCH
+    RETURN
+#else
     SWITCH(GSW_STORY_PROGRESS)
         CASE_LESS_OR_EQUAL(STG2_40_THOUSAND_YEAR_DOOR)
             CALL(evt_msg_print, 0, STRING("mac_2_044_03"), 0, STRING("me"))
@@ -2062,6 +2120,7 @@ EVT_BEGIN(maffia2_talk)
             CALL(evt_msg_print, 0, STRING("gor_03_03_08"), 0, STRING("me"))
     END_SWITCH
     RETURN
+#endif
 EVT_END()
 
 /** Init event of the third henchman (maffia3): places him at (-140, 0, 10) downstairs. */
@@ -2072,24 +2131,7 @@ EVT_END()
 
 /** Talk event of the third henchman: a line for each chapter (gor_03_008 to 015). */
 static EVT_BEGIN(maffia3_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_03_008"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_03_009"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("gor_03_010"), 0, STRING("me"))
-        CASE_LESS(STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_msg_print, 0, STRING("gor_03_011"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("gor_03_012"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("gor_03_013"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
-            CALL(evt_msg_print, 0, STRING("gor_03_014"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("gor_03_015"), 0, STRING("me"))
-    END_SWITCH
+    CALL(evt_msg_print, 0, STRING("gor_03_008"), 0, STRING("me"))
     RETURN
 EVT_END()
 
@@ -2099,14 +2141,14 @@ EVT_END()
  * (-240, 155, -95) from the train ticket until the train leaves, and (-130, 155, -115) after that.
  */
 static EVT_BEGIN(mony_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG2_40_THOUSAND_YEAR_DOOR)
-            CALL(evt_npc_set_position, STRING("me"), -265, 155, -225)
-            CALL(evt_npc_set_ry, STRING("me"), 180)
-        CASE_EQUAL(STG5_64_03_F_F_ARRIVE)
-            CALL(evt_npc_set_position, STRING("me"), -145, 155, -95)
-            CALL(evt_npc_set_ry, STRING("me"), 0)
-        CASE_BETWEEN(STG5_65_TRAIN_TICKET, STG5_END_THE_TRAIN_LEAVES)
+    SWITCH(GSW(1709))
+    CASE_LESS_OR_EQUAL(-1)
+    CALL(evt_npc_set_position, STRING("me"), -265, 155, -225)
+    CALL(evt_npc_set_ry, STRING("me"), 180)
+    CASE_EQUAL(9)
+    CALL(evt_npc_set_position, STRING("me"), -145, 155, -95)
+    CALL(evt_npc_set_ry, STRING("me"), 0)
+    CASE_BETWEEN(10, 99)
             CALL(evt_npc_set_position, STRING("me"), -240, 155, -95)
             CALL(evt_npc_set_ry, STRING("me"), 0)
         CASE_GREATER(STG5_END_THE_TRAIN_LEAVES)
@@ -2121,12 +2163,12 @@ EVT_END()
  * then gor_03_04_01 to 04 for chapters 5 to the epilogue and afterwards).
  */
 static EVT_BEGIN(mony_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG2_40_THOUSAND_YEAR_DOOR)
-            CALL(evt_msg_print, 0, STRING("mac_2_044_05"), 0, STRING("me"))
-        CASE_EQUAL(STG5_64_03_F_F_ARRIVE)
-            CALL(evt_msg_print, 0, STRING("mac_5_044"), 0, STRING("me"))
-        CASE_LESS(STG7_00_START)
+    SWITCH(GSW(1709))
+    CASE_LESS_OR_EQUAL(0)
+    CALL(evt_msg_print, 0, STRING("mac_2_044_05"), 0, STRING("me"))
+    CASE_EQUAL(9)
+    CALL(evt_msg_print, 0, STRING("mac_5_044"), 0, STRING("me"))
+    CASE_LESS(99)
             CALL(evt_msg_print, 0, STRING("gor_03_04_01"), 0, STRING("me"))
         CASE_LESS(STG8_00_START)
             CALL(evt_msg_print, 0, STRING("gor_03_04_02"), 0, STRING("me"))
@@ -2144,19 +2186,19 @@ EVT_END()
  * early chapters, (-198, 155, -80) after the train leaves).
  */
 static EVT_BEGIN(peton_init)
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_IMPORTANT_THING)
-        CALL(evt_npc_set_position, STRING("me"), 275, 0, 413)
-        CALL(evt_npc_set_ry, STRING("me"), 0)
-        RETURN
+    IF_INT_EQUAL(GSW(1749), 1)
+    CALL(evt_npc_set_position, STRING("me"), 275, 0, 413)
+    CALL(evt_npc_set_ry, STRING("me"), 0)
+    RETURN
     END_IF
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS_OR_EQUAL(STG2_40_THOUSAND_YEAR_DOOR)
-            CALL(evt_npc_set_position, STRING("me"), -280, 155, -185)
-            CALL(evt_npc_set_ry, STRING("me"), 0)
-        CASE_EQUAL(STG5_64_03_F_F_ARRIVE)
-            CALL(evt_npc_set_position, STRING("me"), -145, 155, -155)
-            CALL(evt_npc_set_ry, STRING("me"), 180)
-        CASE_BETWEEN(STG5_65_TRAIN_TICKET, STG5_END_THE_TRAIN_LEAVES)
+    SWITCH(GSW(1709))
+    CASE_LESS_OR_EQUAL(-1)
+    CALL(evt_npc_set_position, STRING("me"), -280, 155, -185)
+    CALL(evt_npc_set_ry, STRING("me"), 0)
+    CASE_EQUAL(9)
+    CALL(evt_npc_set_position, STRING("me"), -145, 155, -155)
+    CALL(evt_npc_set_ry, STRING("me"), 180)
+    CASE_BETWEEN(10, 99)
             CALL(evt_npc_set_position, STRING("me"), -280, 155, -80)
             CALL(evt_npc_set_ry, STRING("me"), 0)
         CASE_GREATER(STG5_END_THE_TRAIN_LEAVES)
@@ -2178,6 +2220,61 @@ static s32 iri_19_item_tbl[] = {
  * After STG5_65_TRAIN_TICKET LSWF_GOR_03_TALK_SCENE_ACTIVE is set during the talk.
  */
 EVT_BEGIN(peton_talk_common)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_GREATER(GSW(1709), 9)
+    SET_VALUE(LSWF_GOR_03_TALK_SCENE_ACTIVE, 1)
+    END_IF
+    IF_INT_EQUAL(GSW(1749), 1)
+    IF_INT_EQUAL(GSW(1779), 0)
+    CALL(evt_msg_print, 0, STRING("irai_19_00"), 0, STRING("ピートン"))
+    SET_VALUE(GSW(1779), 1)
+    ELSE
+    IF_INT_EQUAL(GSWF(6356), 0)
+    CALL(evt_msg_print, 0, STRING("irai_19_01"), 0, STRING("ピートン"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("irai_19_02"), 0, STRING("ピートン"))
+    CALL(evt_win_item_select, 0, PTR(iri_19_item_tbl), LW(0), 0)
+    IF_INT_NOT_EQUAL(LW(0), -1)
+    CALL(evt_pouch_remove_item, ITEM_WEDDING_RING, LW(0))
+    CALL(evt_msg_print, 0, STRING("irai_19_03"), 0, STRING("ピートン"))
+    CALL(evt_item_entry, STRING("mg3"), ITEM_GOLD_CARD, 0, -1000, 0, ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
+    CALL(evt_item_get_item, STRING("mg3"))
+    CALL(evt_item_get_item_end_wait, STRING("mg3"))
+    CALL(evt_msg_print, 0, STRING("irai_19_04"), 0, STRING("ピートン"))
+    CALL(evt_npc_flag_onoff, 1, STRING("ピートン"), NPC_FLAG_NO_HIT)
+    CALL(evt_npc_set_ry, STRING("ピートン"), 270)
+    WAIT_FRAMES(1)
+    CALL(evt_npc_wait_pera, STRING("ピートン"))
+    CALL(evt_msg_print, 0, STRING("irai_19_05"), 0, STRING("ピートン"))
+    CALL(evt_npc_move_position, STRING("ピートン"), 224, 478, 0, 150, 0)
+    CALL(evt_npc_move_position, STRING("ピートン"), -20, 478, 0, 150, 0)
+    CALL(evt_npc_flag_onoff, 0, STRING("ピートン"), NPC_FLAG_NO_HIT)
+    SWITCH(GSW(1709))
+    CASE_BETWEEN(10, 99)
+    CALL(evt_npc_set_position, STRING("ピートン"), -290, 155, -80)
+    CALL(evt_npc_set_ry, STRING("ピートン"), 90)
+    CASE_GREATER(STG5_END_THE_TRAIN_LEAVES)
+    CALL(evt_npc_set_position, STRING("ピートン"), -198, 155, -90)
+    CALL(evt_npc_set_ry, STRING("ピートン"), 90)
+    END_SWITCH
+    SET_VALUE(GSW_TROUBLE_ACCEPTED, TROUBLE_NONE)
+    SET_VALUE(GSW(1749), 2)
+    CALL(evt_msg_print, 0, STRING("sys_request_finish"), 0, 0)
+    CALL(evt_npc_set_tribe, STRING("ピートン"), STRING("ピートン（指輪）"))
+    END_IF
+    END_IF
+    END_IF
+    RETURN
+    END_IF
+    CALL(evt_mario_set_pose, STRING("M_I_2"))
+    WAIT_MS(500)
+    SWITCH(GSW(1709))
+    CASE_LESS_OR_EQUAL(0)
+    CALL(evt_msg_print, 0, STRING("mac_2_044_04"), 0, STRING("me"))
+    CASE_EQUAL(9)
+    CALL(evt_msg_print, 0, STRING("mac_5_045"), 0, STRING("ピートン"))
+    CASE_LESS(99)
+#else
     IF_INT_GREATER(GSW_STORY_PROGRESS, STG5_65_TRAIN_TICKET)
         SET_VALUE(LSWF_GOR_03_TALK_SCENE_ACTIVE, 1)
     END_IF
@@ -2235,6 +2332,7 @@ EVT_BEGIN(peton_talk_common)
         CASE_EQUAL(STG5_64_03_F_F_ARRIVE)
             CALL(evt_msg_print, 0, STRING("mac_5_045"), 0, STRING("ピートン"))
         CASE_LESS(STG7_00_START)
+#endif
             CALL(evt_msg_print, 0, STRING("gor_03_05_01"), 0, STRING("ピートン"))
         CASE_LESS(STG8_00_START)
             CALL(evt_msg_print, 0, STRING("gor_03_05_02"), 0, STRING("ピートン"))
@@ -2310,8 +2408,8 @@ EVT_END()
  * places him at (440, 0, -20) facing left; outside that range he keeps his default position.
  */
 static EVT_BEGIN(luigi_init)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG3_32_BOSS_BATTLE, STG4_15_04_SHADOW_SIRENS_DOOPLISS)
+    SWITCH(GSW(1710))
+    CASE_BETWEEN(3, 4)
             CALL(evt_npc_set_position, STRING("me"), 440, 0, -20)
             CALL(evt_npc_set_ry_lr, STRING("me"), 0)
     END_SWITCH
@@ -2329,8 +2427,8 @@ EVT_END()
  * called when the map sets up its NPCs.
  */
 static EVT_BEGIN(luigi_npcEnt)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG3_32_BOSS_BATTLE, STG4_15_04_SHADOW_SIRENS_DOOPLISS)
+    SWITCH(GSW(1710))
+    CASE_BETWEEN(3, 4)
             CALL(evt_npc_entry, STRING("チェリー"), STRING("c_lp_bom"))
             CALL(evt_npc_set_tribe, STRING("チェリー"), STRING("チェリー"))
             CALL(evt_npc_setup, PTR(cherryEnt))
@@ -2898,24 +2996,22 @@ EVT_BEGIN(bteresa_table_talk)
     CALL(evt_set_dir_to_target, STRING("me"), STRING("mario"))
 
     // Trouble Center request 11 (the parlor's Grand Opening request) is active: she hands over the reward.
-    IF_INT_EQUAL(GSW_TROUBLE_ACCEPTED, TROUBLE_PLAY_WITH_ME)
-        CALL(evt_msg_print, 0, STRING("irai_11_001"), 0, STRING("me"))
-        CALL(yuugijou_get_takeoutflag, LW(0))
-        IF_INT_EQUAL(LW(0), 0)
-            CALL(yuugijou_montemedal_return)
-        END_IF
-        CALL(yuugijou_montemedal_disp_onoff, 1)
-        CALL(yuugijou_add_montemedal, 0, 10)
-        CALL(yuugijou_montemedal_wait)
-        CALL(evt_msg_print, 0, STRING("irai_11_003"), 0, STRING("me"))
-        CALL(evt_mario_set_pose, STRING("M_N_B"))
-        WAIT_MS(600)
-        CALL(evt_mario_set_pose, STRING("M_S_1"))
-        CALL(evt_msg_print, 0, STRING("irai_11_004"), 0, STRING("me"))
-
-        // The request is finished and marked solved.
-        SET_VALUE(GSW_TROUBLE_ACCEPTED, TROUBLE_NONE)
-        SET_VALUE(GSWF_TROUBLE_DONE(TROUBLE_PLAY_WITH_ME), 1)
+    IF_INT_EQUAL(GSW(1741), 1)
+    CALL(evt_msg_print, 0, STRING("irai_11_001"), 0, STRING("me"))
+    CALL(yuugijou_get_takeoutflag, LW(0))
+    IF_INT_EQUAL(LW(0), 0)
+    CALL(yuugijou_montemedal_return)
+    END_IF
+    CALL(yuugijou_montemedal_disp_onoff, 1)
+    CALL(yuugijou_add_montemedal, 0, 10)
+    CALL(yuugijou_montemedal_wait)
+    CALL(evt_msg_print, 0, STRING("irai_11_003"), 0, STRING("me"))
+    CALL(evt_mario_set_pose, STRING("M_N_B"))
+    WAIT_MS(600)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    CALL(evt_msg_print, 0, STRING("irai_11_004"), 0, STRING("me"))
+    CALL(PTR(ap_irai_complete_item_get), TROUBLE_NONE)
+    SET_VALUE(GSW(1741), 2)
         CALL(evt_msg_print, 0, STRING("sys_request_finish"), 0, 0)
         CALL(evt_mario_key_onoff, 1)
         CALL(evt_party_run, 0)
@@ -4336,20 +4432,20 @@ EVT_END()
 
 /** Talk event of the stall 4 NPC: a line for each chapter (gor_03_016 to 023). */
 static EVT_BEGIN(roten_4_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_03_016"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_03_017"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("gor_03_018"), 0, STRING("me"))
-        CASE_LESS(STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_msg_print, 0, STRING("gor_03_019"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("gor_03_020"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("gor_03_021"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
+    SWITCH(GSW(1710))
+    CASE_LESS(2)
+    CALL(evt_msg_print, 0, STRING("gor_03_016"), 0, STRING("me"))
+    CASE_LESS(3)
+    CALL(evt_msg_print, 0, STRING("gor_03_017"), 0, STRING("me"))
+    CASE_LESS(4)
+    CALL(evt_msg_print, 0, STRING("gor_03_018"), 0, STRING("me"))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("gor_03_019"), 0, STRING("me"))
+    CASE_LESS(6)
+    CALL(evt_msg_print, 0, STRING("gor_03_020"), 0, STRING("me"))
+    CASE_LESS(7)
+    CALL(evt_msg_print, 0, STRING("gor_03_021"), 0, STRING("me"))
+    CASE_LESS(8)
             CALL(evt_msg_print, 0, STRING("gor_03_022"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("gor_03_023"), 0, STRING("me"))
@@ -4365,20 +4461,20 @@ EVT_END()
 
 /** Talk event of the Toad woman A: a line for each chapter (gor_03_048 to 055). */
 static EVT_BEGIN(kinopiko_a_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_03_048"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_03_049"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("gor_03_050"), 0, STRING("me"))
-        CASE_LESS(STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_msg_print, 0, STRING("gor_03_051"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("gor_03_052"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("gor_03_053"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
+    SWITCH(GSW(1710))
+    CASE_LESS(2)
+    CALL(evt_msg_print, 0, STRING("gor_03_048"), 0, STRING("me"))
+    CASE_LESS(3)
+    CALL(evt_msg_print, 0, STRING("gor_03_049"), 0, STRING("me"))
+    CASE_LESS(4)
+    CALL(evt_msg_print, 0, STRING("gor_03_050"), 0, STRING("me"))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("gor_03_051"), 0, STRING("me"))
+    CASE_LESS(6)
+    CALL(evt_msg_print, 0, STRING("gor_03_052"), 0, STRING("me"))
+    CASE_LESS(7)
+    CALL(evt_msg_print, 0, STRING("gor_03_053"), 0, STRING("me"))
+    CASE_LESS(8)
             CALL(evt_msg_print, 0, STRING("gor_03_054"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("gor_03_055"), 0, STRING("me"))
@@ -4408,6 +4504,46 @@ EVT_END()
  */
 static EVT_BEGIN(kinopiko_b_talk)
     CALL(evt_mario_get_party, LW(0))
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SWITCH(GSW(1710))
+    CASE_LESS(2)
+    IF_INT_EQUAL(LW(0), PARTY_FLURRIE)
+    CALL(evt_msg_print, 0, STRING("gor_03_072_01"), 0, STRING("me"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("gor_03_072"), 0, STRING("me"))
+    END_IF
+    CASE_LESS(3)
+    IF_INT_EQUAL(LW(0), PARTY_FLURRIE)
+    CALL(evt_msg_print, 0, STRING("gor_03_073_01"), 0, STRING("me"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("gor_03_073"), 0, STRING("me"))
+    END_IF
+    CASE_LESS(4)
+    IF_INT_EQUAL(LW(0), PARTY_FLURRIE)
+    CALL(evt_msg_print, 0, STRING("gor_03_074_01"), 0, STRING("me"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("gor_03_074"), 0, STRING("me"))
+    END_IF
+    CASE_LESS(5)
+    IF_INT_EQUAL(LW(0), PARTY_FLURRIE)
+    CALL(evt_msg_print, 0, STRING("gor_03_075_01"), 0, STRING("me"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("gor_03_075"), 0, STRING("me"))
+    END_IF
+    CASE_LESS(6)
+    IF_INT_EQUAL(LW(0), PARTY_FLURRIE)
+    CALL(evt_msg_print, 0, STRING("gor_03_076_01"), 0, STRING("me"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("gor_03_076"), 0, STRING("me"))
+    END_IF
+    CASE_LESS(7)
+    IF_INT_EQUAL(LW(0), PARTY_FLURRIE)
+    CALL(evt_msg_print, 0, STRING("gor_03_077_01"), 0, STRING("me"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("gor_03_077"), 0, STRING("me"))
+    END_IF
+    CASE_LESS(8)
+#else
     SWITCH(GSW_STORY_PROGRESS)
         CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
 #if VERSION >= VERSION_JP
@@ -4450,6 +4586,7 @@ static EVT_BEGIN(kinopiko_b_talk)
                 CALL(evt_msg_print, 0, STRING("gor_03_077"), 0, STRING("me"))
             END_IF
         CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
+#endif
             IF_INT_EQUAL(LW(0), PARTY_FLURRIE)
                 CALL(evt_msg_print, 0, STRING("gor_03_078_01"), 0, STRING("me"))
             ELSE
@@ -4473,20 +4610,20 @@ EVT_END()
 
 /** Talk event of the Toad A: a line for each chapter (gor_03_024 to 031). */
 static EVT_BEGIN(kinopio_a_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_03_024"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_03_025"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("gor_03_026"), 0, STRING("me"))
-        CASE_LESS(STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_msg_print, 0, STRING("gor_03_027"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("gor_03_028"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("gor_03_029"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
+    SWITCH(GSW(1710))
+    CASE_LESS(2)
+    CALL(evt_msg_print, 0, STRING("gor_03_024"), 0, STRING("me"))
+    CASE_LESS(3)
+    CALL(evt_msg_print, 0, STRING("gor_03_025"), 0, STRING("me"))
+    CASE_LESS(4)
+    CALL(evt_msg_print, 0, STRING("gor_03_026"), 0, STRING("me"))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("gor_03_027"), 0, STRING("me"))
+    CASE_LESS(6)
+    CALL(evt_msg_print, 0, STRING("gor_03_028"), 0, STRING("me"))
+    CASE_LESS(7)
+    CALL(evt_msg_print, 0, STRING("gor_03_029"), 0, STRING("me"))
+    CASE_LESS(8)
             CALL(evt_msg_print, 0, STRING("gor_03_030"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("gor_03_031"), 0, STRING("me"))
@@ -4502,20 +4639,20 @@ EVT_END()
 
 /** Talk event of the small Toad a: a line for each chapter. */
 static EVT_BEGIN(kokinopio_a_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_03_032"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_03_033"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("gor_03_034"), 0, STRING("me"))
-        CASE_LESS(STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_msg_print, 0, STRING("gor_03_035"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("gor_03_036"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("gor_03_037"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
+    SWITCH(GSW(1710))
+    CASE_LESS(2)
+    CALL(evt_msg_print, 0, STRING("gor_03_032"), 0, STRING("me"))
+    CASE_LESS(3)
+    CALL(evt_msg_print, 0, STRING("gor_03_033"), 0, STRING("me"))
+    CASE_LESS(4)
+    CALL(evt_msg_print, 0, STRING("gor_03_034"), 0, STRING("me"))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("gor_03_035"), 0, STRING("me"))
+    CASE_LESS(6)
+    CALL(evt_msg_print, 0, STRING("gor_03_036"), 0, STRING("me"))
+    CASE_LESS(7)
+    CALL(evt_msg_print, 0, STRING("gor_03_037"), 0, STRING("me"))
+    CASE_LESS(8)
             CALL(evt_msg_print, 0, STRING("gor_03_038"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("gor_03_039"), 0, STRING("me"))
@@ -4540,20 +4677,20 @@ EVT_END()
 
 /** Talk event of the small Toad b: a line for each chapter (gor_03_040 and following). */
 static EVT_BEGIN(kokinopio_b_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_03_040"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_03_041"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("gor_03_042"), 0, STRING("me"))
-        CASE_LESS(STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_msg_print, 0, STRING("gor_03_043"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("gor_03_044"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("gor_03_045"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
+    SWITCH(GSW(1710))
+    CASE_LESS(2)
+    CALL(evt_msg_print, 0, STRING("gor_03_040"), 0, STRING("me"))
+    CASE_LESS(3)
+    CALL(evt_msg_print, 0, STRING("gor_03_041"), 0, STRING("me"))
+    CASE_LESS(4)
+    CALL(evt_msg_print, 0, STRING("gor_03_042"), 0, STRING("me"))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("gor_03_043"), 0, STRING("me"))
+    CASE_LESS(6)
+    CALL(evt_msg_print, 0, STRING("gor_03_044"), 0, STRING("me"))
+    CASE_LESS(7)
+    CALL(evt_msg_print, 0, STRING("gor_03_045"), 0, STRING("me"))
+    CASE_LESS(8)
             CALL(evt_msg_print, 0, STRING("gor_03_046"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("gor_03_047"), 0, STRING("me"))
@@ -4569,20 +4706,20 @@ EVT_END()
 
 /** Talk event of the Koopa a: a line for each chapter (gor_03_056 to 063). */
 static EVT_BEGIN(nokonoko_a_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_03_056"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_03_057"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("gor_03_058"), 0, STRING("me"))
-        CASE_LESS(STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_msg_print, 0, STRING("gor_03_059"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("gor_03_060"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("gor_03_061"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
+    SWITCH(GSW(1710))
+    CASE_LESS(2)
+    CALL(evt_msg_print, 0, STRING("gor_03_056"), 0, STRING("me"))
+    CASE_LESS(3)
+    CALL(evt_msg_print, 0, STRING("gor_03_057"), 0, STRING("me"))
+    CASE_LESS(4)
+    CALL(evt_msg_print, 0, STRING("gor_03_058"), 0, STRING("me"))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("gor_03_059"), 0, STRING("me"))
+    CASE_LESS(6)
+    CALL(evt_msg_print, 0, STRING("gor_03_060"), 0, STRING("me"))
+    CASE_LESS(7)
+    CALL(evt_msg_print, 0, STRING("gor_03_061"), 0, STRING("me"))
+    CASE_LESS(8)
             CALL(evt_msg_print, 0, STRING("gor_03_062"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("gor_03_063"), 0, STRING("me"))
@@ -4598,20 +4735,20 @@ EVT_END()
 
 /** Talk event of the Goomba 1: a line for each chapter (gor_03_064 and following). */
 static EVT_BEGIN(kuribo_1_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_03_064"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("gor_03_065"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("gor_03_066"), 0, STRING("me"))
-        CASE_LESS(STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_msg_print, 0, STRING("gor_03_067"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("gor_03_068"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("gor_03_069"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
+    SWITCH(GSW(1710))
+    CASE_LESS(2)
+    CALL(evt_msg_print, 0, STRING("gor_03_064"), 0, STRING("me"))
+    CASE_LESS(3)
+    CALL(evt_msg_print, 0, STRING("gor_03_065"), 0, STRING("me"))
+    CASE_LESS(4)
+    CALL(evt_msg_print, 0, STRING("gor_03_066"), 0, STRING("me"))
+    CASE_LESS(5)
+    CALL(evt_msg_print, 0, STRING("gor_03_067"), 0, STRING("me"))
+    CASE_LESS(6)
+    CALL(evt_msg_print, 0, STRING("gor_03_068"), 0, STRING("me"))
+    CASE_LESS(7)
+    CALL(evt_msg_print, 0, STRING("gor_03_069"), 0, STRING("me"))
+    CASE_LESS(8)
             CALL(evt_msg_print, 0, STRING("gor_03_070"), 0, STRING("me"))
         CASE_DEFAULT
             CALL(evt_msg_print, 0, STRING("gor_03_071"), 0, STRING("me"))
@@ -4960,16 +5097,16 @@ EVT_END()
 static EVT_BEGIN(evt_door_01_0_close)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_i01_doa_m"), MAP_OBJ_FLAG_NO_MAP_BLEND | MAP_OBJ_FLAG_NO_MAP_BLEND2)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_i01_doa_o"), MAP_OBJ_FLAG_NO_MAP_BLEND | MAP_OBJ_FLAG_NO_MAP_BLEND2)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_46_BLIMP_TICKET)
-        CALL(evt_door_end_wait)
-        CALL(evt_mario_key_onoff, 0)
-        CALL(evt_party_stop, 0)
-        CALL(evt_msg_print_party, STRING("mac_2_123"))
-        SET_VALUE(GSW_STORY_PROGRESS, STG2_47_AFTER_GETTING_THE_TICKET)
-        CALL(evt_party_run, 0)
-        CALL(evt_mario_key_onoff, 1)
+    IF_INT_EQUAL(GSW(1709), 3)
+    CALL(evt_door_end_wait)
+    CALL(evt_mario_key_onoff, 0)
+    CALL(evt_party_stop, 0)
+    CALL(evt_msg_print_party, STRING("mac_2_123"))
+    SET_VALUE(GSWF(6000), 1)
+    CALL(evt_party_run, 0)
+    CALL(evt_mario_key_onoff, 1)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_65_TRAIN_TICKET)
+    IF_INT_EQUAL(GSW(1709), 10)
         SPAWN_EVENT(majorin_nusumigiki)
     END_IF
     CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_UNSILENT, 0)
@@ -5427,15 +5564,15 @@ static EVT_BEGIN(desk_talk_check)
     LOOP(0)
         CALL(evt_mario_get_name_hitobj_front, LW(10))
         SET_VALUE(LF(10), 0)
-        SWITCH(GSW_STORY_PROGRESS)
-            CASE_LESS(STG5_58_FAIR_WINDS)
-                CALL(evt_npc_get_height, STRING("マフィアボス"), LW(5))
-                CALL(evt_npc_get_position, STRING("マフィアボス"), LW(2), LW(3), LW(4))
-                SET_VALUE(LW(11), STRING("A_i02_f2_set00C"))
-                IF_STR_EQUAL(LW(10), LW(11))
-                    SET_VALUE(LF(10), 1)
-                END_IF
-            CASE_LESS(STG6_00_START)
+        SWITCH(GSW(1709))
+        CASE_LESS(3)
+        CALL(evt_npc_get_height, STRING("マフィアボス"), LW(5))
+        CALL(evt_npc_get_position, STRING("マフィアボス"), LW(2), LW(3), LW(4))
+        SET_VALUE(LW(11), STRING("A_i02_f2_set00C"))
+        IF_STR_EQUAL(LW(10), LW(11))
+        SET_VALUE(LF(10), 1)
+        END_IF
+        CASE_LESS(11)
                 CALL(evt_npc_get_height, STRING("マフィアボス"), LW(5))
                 CALL(evt_npc_get_position, STRING("マフィアボス"), LW(2), LW(3), LW(4))
                 SET_VALUE(LW(11), STRING("A_i02_bed_l"))
@@ -5496,33 +5633,33 @@ EVT_BEGIN(evt_door_02_1_open)
 #endif
     BEGIN_INLINE_EVENT
         WAIT_MS(1600)
-        IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG5_64_03_F_F_ARRIVE)
-            CALL(evt_snd_bgmoff, PSND_PAUSE)
-            CALL(evt_snd_bgmon, PSND_SLOT(1), STRING("BGM_STG0_CSN1"))
-            CALL(evt_snd_envoff, PSND_PAUSE)
+        IF_INT_NOT_EQUAL(GSW(1709), 9)
+        CALL(evt_snd_bgmoff, PSND_PAUSE)
+        CALL(evt_snd_bgmon, PSND_SLOT(1), STRING("BGM_STG0_CSN1"))
+        CALL(evt_snd_envoff, PSND_PAUSE)
         ELSE
-            CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 2000)
-            CALL(evt_snd_envoff, PSND_PAUSE)
+        CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 2000)
+        CALL(evt_snd_envoff, PSND_PAUSE)
         END_IF
-    END_INLINE_EVENT
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG5_58_FAIR_WINDS)
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ie_02_bed"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_hitobj_onoff, STRING("A_i02_bed"), 1, 0)
-        CASE_LESS(STG5_65_TRAIN_TICKET)
-            CALL(evt_npc_set_anim, STRING("マフィアボス"), STRING("S_2"))
-            IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_64_03_F_F_ARRIVE)
-                CALL(evt_mario_dispflag_onoff, 1, MARIO_DISP_FLAG_NO_REAR_POSE)
-                CALL(evt_mario_dispflag_onoff, 1, MARIO_DISP_FLAG_RIGHT_ONLY)
-                CALL(evt_door_end_wait)
-                CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_RIGHT_ONLY)
-                CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_NO_REAR_POSE)
-                CALL(evt_mario_set_dir, 90, 0, 0)
-                CALL_CHILD(maffiaboss_train_ticket_init)
-            END_IF
-            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_i02_f2_set00C"), MAP_OBJ_FLAG_HIDDEN)
-            CALL(evt_hitobj_onoff, STRING("Ai02_tke"), 1, 0)
-        CASE_LESS(STG6_00_START)
+        END_INLINE_EVENT
+        SWITCH(GSW(1709))
+        CASE_LESS(3)
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_ie_02_bed"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_hitobj_onoff, STRING("A_i02_bed"), 1, 0)
+        CASE_LESS(10)
+        CALL(evt_npc_set_anim, STRING("マフィアボス"), STRING("S_2"))
+        IF_INT_EQUAL(9, STG5_64_03_F_F_ARRIVE)
+        CALL(evt_mario_dispflag_onoff, 1, MARIO_DISP_FLAG_NO_REAR_POSE)
+        CALL(evt_mario_dispflag_onoff, 1, MARIO_DISP_FLAG_RIGHT_ONLY)
+        CALL(evt_door_end_wait)
+        CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_RIGHT_ONLY)
+        CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_NO_REAR_POSE)
+        CALL(evt_mario_set_dir, 90, 0, 0)
+        CALL_CHILD(maffiaboss_train_ticket_init)
+        END_IF
+        CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_i02_f2_set00C"), MAP_OBJ_FLAG_HIDDEN)
+        CALL(evt_hitobj_onoff, STRING("Ai02_tke"), 1, 0)
+        CASE_LESS(11)
             CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_i02_f2_set00C"), MAP_OBJ_FLAG_HIDDEN)
             CALL(evt_hitobj_onoff, STRING("Ai02_tke"), 1, 0)
         CASE_DEFAULT
@@ -5549,7 +5686,7 @@ EVT_BEGIN(evt_door_02_1_close)
         CALL(evt_snd_envon, PSND_CONTINUE | PSND_FADEIN, 0)
     END_IF
 #else
-    IF_INT_NOT_EQUAL(GSW_STORY_PROGRESS, STG5_64_03_F_F_ARRIVE)
+    IF_INT_NOT_EQUAL(GSW(1709), 9)
         IF_INT_EQUAL(GF(5), 0)
             CALL(evt_snd_bgmoff, PSND_FADEOUT | PSND_SLOT(1))
             CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_FADEIN, 0)
@@ -6316,7 +6453,7 @@ EVT_BEGIN(majorin_nusumigiki)
     // The partner urges Mario to reach Poshley Heights before Beldam does.
     CALL(evt_msg_print_party, STRING("mac_5_905"))
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_66_BELDAM_FINDS_OUT)
+    SET_VALUE(GSW(1709), 11)
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
     RETURN
@@ -6351,7 +6488,7 @@ EVT_BEGIN(yuureturn_rtn)
     WAIT_MS(500)
     CALL_CHILD(gor_03_dokan_down_evt)
     WAIT_MS(500)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG9_00_EPILOGUE)
+    IF_INT_LESS(GSW(1708), 19)
         CALL(evt_msg_print, 0, STRING("bunny_teresa_17"), 0, STRING("バニーテレサ"))
     ELSE
         CALL(evt_msg_print, 0, STRING("bunny_teresa_17_1"), 0, STRING("バニーテレサ"))
@@ -6438,7 +6575,7 @@ static EVT_BEGIN(peach_mail)
     CALL(evt_party_run, 0)
     CALL(evt_cam_shift_reset)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_35_A_MAIL_FROM_PEACH)
+    SET_VALUE(GSW(1703), 29)
     CALL(evt_pouch_receive_mail, 2)
     CALL(evt_pouch_open_mail, 2)
     RETURN
@@ -7042,6 +7179,56 @@ EVT_BEGIN(kuzi_bomb_bomb)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(kuzi_kinoko_item_evt)
+    IF_INT_EQUAL(GSWF(6100), 0)
+        CALL(evt_item_entry, STRING("kinoko"), 0x94, 0, -1000, 0, 17, -1, 0)
+        CALL(evt_item_get_item, STRING("kinoko"))
+        CALL(evt_item_get_item_end_wait, STRING("kinoko"))
+        SET_VALUE(GSWF(6100), 1)
+    ELSE
+        CALL(evt_item_entry, STRING("kinoko"), 0x94, 0, -1000, 0, 17, -1, 0)
+        CALL(evt_item_get_item, STRING("kinoko"))
+        CALL(evt_item_get_item_end_wait, STRING("kinoko"))
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(gor_03_init_evt_evt)
+    CALL(ap_gor_checkChapterClears, LW(0))
+    SWITCH(LW(0))
+        CASE_EQUAL(0)
+            CALL(evt_mapobj_flag_onoff, 1, 0, STRING("S_kou_kusas01"), 1)
+        CASE_END
+        CASE_EQUAL(1)
+            CALL(evt_mapobj_flag_onoff, 1, 0, STRING("S_kou_kusas01"), 1)
+        CASE_END
+        CASE_EQUAL(2)
+            CALL(evt_mapobj_flag_onoff, 1, 0, STRING("S_kou_kusas01"), 1)
+        CASE_END
+        CASE_EQUAL(3)
+            CALL(evt_mapobj_flag_onoff, 1, 0, STRING("S_kou_kusas02"), 1)
+        CASE_END
+        CASE_EQUAL(4)
+            CALL(evt_mapobj_flag_onoff, 1, 0, STRING("S_kou_kusas02"), 1)
+        CASE_END
+        CASE_EQUAL(5)
+            CALL(evt_mapobj_flag_onoff, 1, 0, STRING("S_kou_kusas02"), 1)
+        CASE_END
+        CASE_EQUAL(6)
+            CALL(evt_mapobj_flag_onoff, 1, 0, STRING("S_kou_kusas03"), 1)
+        CASE_END
+        CASE_EQUAL(7)
+            CALL(evt_mapobj_flag_onoff, 1, 0, STRING("S_kou_kusas03"), 1)
+        CASE_END
+        CASE_DEFAULT
+            CALL(evt_mapobj_flag_onoff, 1, 0, STRING("S_kou_kusas03"), 1)
+        CASE_END
+    END_SWITCH
+    RETURN
+EVT_END()
+
 /**
  * Reading the lottery board (from kuzi_keiziban_entry): shows today's number (kuji_bomb_023); if Mario holds a Lottery
  * Pick and the draw is done, Lucky announces his prize (jackpot to fourth, kuji_bomb_024 to 027, with kuzi_bomb_bomb
@@ -7191,9 +7378,7 @@ EVT_BEGIN(kuzi_keiziban_normal)
             CALL(evt_npc_set_autotalkpose, STRING("グルメボム兵"), STRING("S_1"), STRING("T_1"))
             CALL(evt_msg_print, 0, STRING("kuji_bomb_033"), 0, STRING("グルメボム兵"))
             CALL(evt_mario_mov_pos2, -120, 480, 60)
-            CALL(evt_item_entry, STRING("kinoko"), ITEM_MUSHROOM, 0, -1000, 0, ITEM_TYPE_STILL_NO_TOUCH, -1, 0)
-            CALL(evt_item_get_item, STRING("kinoko"))
-            CALL(evt_item_get_item_end_wait, STRING("kinoko"))
+            CALL_CHILD(kuzi_kinoko_item_evt)
             CALL(evt_npc_set_autotalkpose, STRING("グルメボム兵"), STRING("S_2"), STRING("T_2"))
             CALL(evt_msg_print, 0, STRING("kuji_bomb_035"), 0, STRING("グルメボム兵"))
         END_IF
@@ -7272,22 +7457,22 @@ static EVT_BEGIN(debug_event_mode)
         RETURN
     END_IF
     SET_VALUE(LF(0), 0)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_41_FRANKLYS_HOUSE_STG_2)
-        SET_VALUE(LF(0), 1)
+    IF_INT_EQUAL(GSW(1709), 0)
+    SET_VALUE(LF(0), 1)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_45_DAUGHTER_LOCATED)
-        SET_VALUE(LF(0), 1)
+    IF_INT_EQUAL(GSW(1709), 2)
+    SET_VALUE(LF(0), 1)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_46_BLIMP_TICKET)
-        SET_VALUE(LF(0), 1)
+    IF_INT_EQUAL(GSW(1709), 3)
+    SET_VALUE(LF(0), 1)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_61_FRANKLYS_HOUSE_STG_5)
-        SET_VALUE(LF(0), 1)
+    IF_INT_EQUAL(GSW(1709), 3)
+    SET_VALUE(LF(0), 1)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_64_03_F_F_ARRIVE)
-        SET_VALUE(LF(0), 1)
+    IF_INT_EQUAL(GSW(1709), 9)
+    SET_VALUE(LF(0), 1)
     END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_65_TRAIN_TICKET)
+    IF_INT_EQUAL(GSW(1709), 10)
         SET_VALUE(LF(0), 1)
     END_IF
     IF_INT_EQUAL(LF(0), 0)
@@ -7418,6 +7603,136 @@ EVT_BEGIN(gor_03_init_evt)
 
     // Both wear rings from STG5_64_03_F_F_ARRIVE through STG5_66_BELDAM_FINDS_OUT.
     // From STG5_END_THE_TRAIN_LEAVES, Francesca keeps hers; Frankie wears his only after TROUBLE_IMPORTANT_THING is done.
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SWITCH(GSW(1709))
+    CASE_BETWEEN(9, 11)
+    CALL(evt_npc_set_tribe, STRING("モニー"), STRING("モニー（指輪）"))
+    CALL(evt_npc_set_tribe, STRING("ピートン"), STRING("ピートン（指輪）"))
+    CASE_GREATER_OR_EQUAL(11)
+    CALL(evt_npc_set_tribe, STRING("モニー"), STRING("モニー（指輪）"))
+    IF_INT_EQUAL(GSWF_TROUBLE_DONE(TROUBLE_IMPORTANT_THING), 1)
+    CALL(evt_npc_set_tribe, STRING("ピートン"), STRING("ピートン（指輪）"))
+    END_IF
+    END_SWITCH
+    CALL(evt_map_playanim, STRING("mizu"), MAP_ANIM_PLAY_LOOP, 0)
+    SET_VALUE(LW(0), PTR(&door_data_01_0))
+    CALL_CHILD(evt_door_entry)
+    IF_INT_EQUAL(GSWF_GOR_03_BACK_DOOR_PASSWORD_DONE, 1)
+    SET_VALUE(LW(0), PTR(&door_data_01_1))
+    CALL_CHILD(evt_door_entry)
+    END_IF
+    SET_VALUE(LW(0), PTR(&door_data_02_0l))
+    CALL_CHILD(monte_evt_door_entry)
+    SET_VALUE(LW(0), PTR(&door_data_02_0r))
+    CALL_CHILD(monte_evt_door_entry)
+    SET_VALUE(LW(0), PTR(&door_data_02_1))
+    CALL_CHILD(evt_door_entry)
+    SET_VALUE(LW(0), PTR(&door_data_03))
+    CALL_CHILD(evt_door_entry)
+    SET_VALUE(LW(0), PTR(&door_data_03_roll))
+    CALL_CHILD(evt_door_03_entry)
+    SET_VALUE(LW(0), PTR(&door_data_04))
+    CALL_CHILD(evt_door_entry)
+    SET_VALUE(LW(0), PTR(&door_data_04_roll))
+    CALL_CHILD(evt_door_04_entry)
+    SPAWN_EVENT(wall_bomb_init)
+    CALL(evt_run_case_evt, CASE_BOBBERY, 1, STRING("A_ana_ana"), 0, PTR(wall_bomb), 0)
+    CALL(evt_shop_setup, PTR(obj_list), PTR(goods_list), PTR(&shopper_data), PTR(trade_list))
+    CALL(evt_item_entry, STRING("item_00"), ITEM_STAR_PIECE, 550, 0, 180, ITEM_TYPE_STILL, GSWF_STARPIECE_13, 0)
+    CALL(evt_item_entry, STRING("item_01"), ITEM_STAR_PIECE, -585, 0, 220, ITEM_TYPE_STILL, GSWF_STARPIECE_14, 0)
+    CALL(evt_item_entry, STRING("item_02"), ITEM_STAR_PIECE, 220, 10, 225, ITEM_TYPE_STILL, GSWF_STARPIECE_15, 0)
+    CALL(evt_mobj_kururing_floor, STRING("kururin1"), -200, 0, 125, STRING("S_ground_A"), 125, GSWF_STARPIECE_12)
+    CALL(evt_mobj_powerupblk, STRING("pblk1"), 250, 60, -510, 0, GSWF_SHINE_02, 90)
+    CALL(evt_mobj_powerupblk, STRING("pblk2"), -563, 0, -150, 0, GSWF_SHINE_03, 90)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_kou_kusas01"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_kou_kusas02"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_kou_kusas03"), MAP_OBJ_FLAG_HIDDEN)
+    CALL_CHILD(gor_03_init_evt_evt)
+    SPAWN_EVENT_GET_ID(PTR(desk_talk_check), GW(15))
+    CALL_CHILD(debug_event_mode)
+    CALL(evt_goryuugijo_alloc, LW(0), 0)
+    CALL(goryuugijo_set_dataadr, 0, LW(0))
+    CALL(evt_goryuugijo_alloc, LW(0), 1)
+    CALL(goryuugijo_set_dataadr, 1, LW(0))
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_srot01"), 0, PTR(slot1_set), LW(1))
+    CALL(evt_goryuugijo_set_caseid, LW(0), 0, LW(1))
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_srot02"), 0, PTR(slot2_set), LW(1))
+    CALL(evt_goryuugijo_set_caseid, LW(0), 1, LW(1))
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_gb_a"), 0, PTR(ranking_set), 0)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_mot_a"), 0, PTR(exchange_set), 0)
+    IF_INT_NOT_EQUAL(GSWF_GOR_RETURNING_FROM_MINIGAME, 0)
+    SET_VALUE(GSWF_GOR_RETURNING_FROM_MINIGAME, 0)
+    SPAWN_EVENT(yuureturn_rtn)
+    END_IF
+    IF_INT_EQUAL(GSW(1703), 99)
+    SPAWN_EVENT(peach_mail)
+    END_IF
+    SPAWN_EVENT(tenin_fuwafuwa)
+    SPAWN_EVENT(casino_fuwafuwa)
+    SPAWN_EVENT(evt_sub_mail_event)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_kuzi"), 0, PTR(kuzi_keiziban_entry), 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_ie_02"), MAP_OBJ_FLAG_CLIP)
+#if VERSION >= VERSION_US
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("J_i02_f1_kanD"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("E_i02_f1_kanD"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("D_i02_f1_kanD"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("F_i02_f1_kanD"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("Sp_i02_f1_kanD"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("I_i02_f1_kanD"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_i02_f1_hon07"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("E_i02_f1_kan"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("D_i02_f1_kan"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("F_i02_f1_kan"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("Sp_i02_f1_kan"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("I_i02_f1_kan"), MAP_OBJ_FLAG_DISABLED)
+    CALL(evt_sub_get_language, LW(0))
+    SWITCH(LW(0))
+        CASE_EQUAL(0)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("J_i02_f1_kanD"), MAP_OBJ_FLAG_DISABLED)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_i02_f1_hon07"), MAP_OBJ_FLAG_DISABLED)
+        CASE_EQUAL(1)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("E_i02_f1_kanD"), MAP_OBJ_FLAG_DISABLED)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("E_i02_f1_kan"), MAP_OBJ_FLAG_DISABLED)
+        CASE_EQUAL(2)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("D_i02_f1_kanD"), MAP_OBJ_FLAG_DISABLED)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("D_i02_f1_kan"), MAP_OBJ_FLAG_DISABLED)
+        CASE_EQUAL(3)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("F_i02_f1_kanD"), MAP_OBJ_FLAG_DISABLED)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("F_i02_f1_kan"), MAP_OBJ_FLAG_DISABLED)
+        CASE_EQUAL(4)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("Sp_i02_f1_kanD"), MAP_OBJ_FLAG_DISABLED)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("Sp_i02_f1_kan"), MAP_OBJ_FLAG_DISABLED)
+        CASE_EQUAL(5)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("I_i02_f1_kanD"), MAP_OBJ_FLAG_DISABLED)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("I_i02_f1_kan"), MAP_OBJ_FLAG_DISABLED)
+    END_SWITCH
+    CALL(evt_sub_get_language, LW(0))
+    SWITCH(LW(0))
+        CASE_EQUAL(0)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("J_sro_light01"), MAP_OBJ_FLAG_DISABLED)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("J_sro_light02"), MAP_OBJ_FLAG_DISABLED)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("E_sro_light01"), MAP_OBJ_FLAG_DISABLED)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("E_sro_light02"), MAP_OBJ_FLAG_DISABLED)
+        CASE_DEFAULT
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("J_sro_light01"), MAP_OBJ_FLAG_DISABLED)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("J_sro_light02"), MAP_OBJ_FLAG_DISABLED)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("E_sro_light01"), MAP_OBJ_FLAG_DISABLED)
+            CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("E_sro_light02"), MAP_OBJ_FLAG_DISABLED)
+    END_SWITCH
+#endif
+    IF_INT_EQUAL(GSW(1709), 0)
+    SPAWN_EVENT(maffiaboss_maffiaboss)
+    END_IF
+    IF_INT_EQUAL(GSW(1709), 2)
+    IF_INT_EQUAL(GSWF_GOR_DON_PIANTA_TICKET_SCENE_DONE, 0)
+    SPAWN_EVENT(maffiaboss_airship_ticket)
+    END_IF
+    END_IF
+    SWITCH(GSW(1709))
+    CASE_LESS(3)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 0, STRING("A_i02_f2_set00C"), 0, PTR(maffiaboss_desk_talk), 0)
+    CASE_LESS(10)
+#else
     SWITCH(GSW_STORY_PROGRESS)
         CASE_BETWEEN(STG5_64_03_F_F_ARRIVE, STG5_66_BELDAM_FINDS_OUT)
             CALL(evt_npc_set_tribe, STRING("モニー"), STRING("モニー（指輪）"))
@@ -7583,6 +7898,7 @@ EVT_BEGIN(gor_03_init_evt)
         CASE_LESS(STG5_58_FAIR_WINDS)
             CALL(evt_run_case_evt, CASE_FRONT_A, 0, STRING("A_i02_f2_set00C"), 0, PTR(maffiaboss_desk_talk), 0)
         CASE_LESS(STG5_65_TRAIN_TICKET)
+#endif
             SET_VALUE(LW(15), 1)
             CALL(evt_run_case_evt, CASE_FRONT_A, 0, STRING("A_i02_bed_l"), 0, PTR(maffiaboss_desk_talk), GW(12))
             SET_VALUE(LW(15), 0)

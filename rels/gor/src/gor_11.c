@@ -70,7 +70,7 @@ EVT_BEGIN(gor_11_init_evt)
         RETURN
     END_IF
 #endif
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_END_AFTER_THE_BATTLE)
+    IF_INT_EQUAL(GSW(1708), 18)
         CALL(evt_mario_kill_party, 0)
         SPAWN_EVENT(epilogue_evt)
     END_IF

@@ -101,7 +101,12 @@ static void zoomOff(void) {
 }
 
 /** Paper airplane animation for each of Mario's colours (marioGetColor). */
+#ifdef AP_MOD
+// AP: Mario's own plane in every colour; the mod recolours it to the emblem
+static const char* paper_plane[4] = {"p_hikohki", "p_hikohki", "p_hikohki", "p_hikohki"};
+#else
 static const char* paper_plane[4] = {"p_hikohki", "p_hikohki_g", "p_hikohki_y", "p_hikohki_v"};
+#endif
 
 /**
  * Plane heading for the partner follow code: 0 when not flying,
@@ -206,7 +211,7 @@ static inline void planeRoll1(MarioWork* mp, f32 rate, f32 max) {
  * Handles landing on the ground or against a wall, hitting a ceiling (dropping straight down),
  * dropping into water (splash, then the water damage motion) and the camera following the flight.
  */
-void mot_plane(void) {
+void ap_vanilla_mot_plane(void) {
     MarioWork* mp;
     BOOL done;
     EventEntry* evt;
@@ -538,6 +543,18 @@ void mot_plane(void) {
     mp->moveDist = mp->baseSpeed;
 }
 
+/** AP: the mod's hook on mot_plane (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_mot_plane)(void) = NULL;
+
+/** AP: the mod's hook when it is set (motPlaneHook), else the game's mot_plane (ap_vanilla_mot_plane). */
+void mot_plane(void) {
+    if (ap_hook_mot_plane != NULL) {
+        ap_hook_mot_plane();
+        return;
+    }
+    ap_vanilla_mot_plane();
+}
+
 #define PI 3.1415927f
 
 /**
@@ -814,7 +831,7 @@ static void flyMain(void) {
  * Cleanup when the plane motion ends: camera follow and shift reset, flight sound off, Mario reset to normal,
  * the motion's work freed and the partners dismounted.
  */
-void mot_plane_post(void) {
+void ap_vanilla_mot_plane_post(void) {
     MarioWork* mario = marioGetPtr();
     camFollowYOn();
     flying_se_off();
@@ -826,6 +843,18 @@ void mot_plane_post(void) {
         mario->motStruct = NULL;
     }
     allPartyRideOff2();
+}
+
+/** AP: the mod's hook on mot_plane_post (ap/dol_hooks.txt; set by the mod, NULL before). */
+void (*ap_hook_mot_plane_post)(void) = NULL;
+
+/** AP: the mod's hook when it is set (motPlanePostHook), else the game's mot_plane_post (ap_vanilla_mot_plane_post). */
+void mot_plane_post(void) {
+    if (ap_hook_mot_plane_post != NULL) {
+        ap_hook_mot_plane_post();
+        return;
+    }
+    ap_vanilla_mot_plane_post();
 }
 
 /**

@@ -42,9 +42,9 @@ static USER_FUNC(zoom);
 
 static EvtWord evt_yabure_on[56];
 static EvtWord evt_yabure_off[5];
-static EvtWord evt_nameent[109];
+static EvtWord evt_nameent[107];
 static EvtWord name_seikai[682];
-static EvtWord evt_machibuse[VERSION_PICK(666, 694)];
+static EvtWord evt_machibuse[646];
 static BeroEntry bero_entry_data[3];
 static NpcSetupInfo npcEnt[2];
 static TreeAccess tree_tbl[2];
@@ -120,6 +120,16 @@ static EVT_BEGIN(evt_yabure_off)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(evt_nameent_evt)
+    CALL(evt_cam_letter_box_onoff, 0, 0)
+    CALL(evt_pouch_check_item, 68, LW(1))
+    IF_INT_EQUAL(LW(1), 0)
+        SET_VALUE(LW(0), 2)
+    END_IF
+    RETURN
+EVT_END()
+
 /**
  * Name-entry screen for the "guess my name" test:
  * shows the OFF_d_roll scroll cutout, opens the name-entry window, waits for the player to type a name,
@@ -135,7 +145,7 @@ static EVT_BEGIN(evt_nameent)
     CALL(evt_img_onoff, STRING("img"), 1)
     WAIT_FRAMES(1)
     CALL(evt_cam_letter_box_disable, 1)
-    CALL(evt_cam_letter_box_onoff, 0, 0)
+    CALL_CHILD(evt_nameent_evt)
     CALL(evt_win_nameent_on, LW(0))
     BEGIN_INLINE_EVENT
         WAIT_MS(300)
@@ -493,6 +503,137 @@ static EVT_BEGIN(evt_machibuse)
         CALL(evt_mario_set_pose, STRING("M_N_3"))
     END_INLINE_EVENT
     CALL(evt_npc_set_position, STRING("にせマリオ"), -125, 240, -25)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_EQUAL(GSW_STORY_PROGRESS, 99)
+    CALL(evt_msg_print, 0, STRING("stg4_gra_05"), 0, STRING("にせマリオ"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg4_gra_00"), 0, STRING("にせマリオ"))
+    END_IF
+    CALL(evt_npc_set_position, STRING("にせマリオ"), 0, -1000, 0)
+    CALL(evt_cam3d_evt_set, -88, 352, 517, -88, 257, -25, 800, EASING_SINE_IN_OUT)
+    WAIT_MS(800)
+    CALL(evt_mario_set_pose, STRING("M_S_1"))
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_FF_ENV_RPL_APPEAR1"))
+    CALL(evt_snd_envoff, PSND_PAUSE)
+    CALL_CHILD(evt_yabure_on)
+    IF_INT_LESS(LW(0), -48)
+    SET_VALUE(LF(0), 1)
+    ELSE
+    SET_VALUE(LF(0), 0)
+    END_IF
+    IF_INT_EQUAL(LF(0), 1)
+    CALL(evt_mario_set_pos, -100, 0, 0)
+    ELSE
+    CALL(evt_mario_set_pos, 0, 0, 0)
+    END_IF
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    IF_INT_EQUAL(LF(0), 1)
+    ADD(LW(0), -40)
+    ELSE
+    ADD(LW(0), 40)
+    END_IF
+    CALL(evt_party_set_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    IF_INT_EQUAL(LF(0), 1)
+    ADD(LW(0), 75)
+    ELSE
+    ADD(LW(0), -75)
+    END_IF
+    WAIT_MS(200)
+    BEGIN_INLINE_EVENT
+    CALL(evt_npc_set_position, STRING("にせマリオ"), -145, 270, -25)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_STG4_LANPEL_M_FALL1"), -145, 270, -25, LW(10))
+    CALL(evt_npc_jump_position_nohit, STRING("にせマリオ"), LW(0), LW(1), LW(2), 700, FLOAT(130.0f))
+    CALL(evt_snd_sfxoff, LW(10))
+    CALL(evt_set_dir_to_target, STRING("にせマリオ"), STRING("mario"))
+    END_INLINE_EVENT
+    WAIT_MS(500)
+    CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_NM_HAPPY1"), -145, 270, -25, 0)
+    CALL_CHILD(evt_yabure_off)
+    CALL(evt_gra_vivian_pose_set, 1, STRING("PTR_S_4"))
+    CALL(evt_gra_vivian_pose_set, 2, STRING("PTR_S_4"))
+    CALL(evt_gra_vivian_pose_set, 3, STRING("PTR_S_4"))
+    CALL(evt_gra_vivian_pose_set, 7, STRING("PTR_T_5"))
+    CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
+    CALL(evt_npc_get_position, STRING("にせマリオ"), LW(3), LW(4), LW(5))
+    ADD(LW(0), LW(3))
+    DIVIDE(LW(0), 2)
+    ADD(LW(2), LW(5))
+    DIVIDE(LW(2), 2)
+    SET_VALUE(LW(3), LW(2))
+    ADD(LW(3), 542)
+    CALL(evt_cam3d_evt_set, LW(0), 137, LW(3), LW(0), 30, LW(2), 0, EASING_SINE_IN_OUT)
+    WAIT_FRAMES(1)
+    IF_INT_LESS(GSWF(6044), 1)
+    WAIT_MS(500)
+    CALL(evt_msg_print, 0, STRING("stg4_gra_01"), 0, STRING("にせマリオ"))
+    CALL(zoom, LW(0), LW(1), LW(2), LW(3), LW(4), LW(5))
+    CALL(evt_cam3d_evt_set, LW(0), LW(1), LW(2), LW(3), LW(4), LW(5), 900, EASING_SINE_IN_OUT)
+    WAIT_MS(900)
+    CALL(evt_msg_print, 0, STRING("stg4_gra_02"), 0, STRING("にせマリオ"))
+    ELSE
+    CALL(zoom, LW(0), LW(1), LW(2), LW(3), LW(4), LW(5))
+    CALL(evt_cam3d_evt_set, LW(0), LW(1), LW(2), LW(3), LW(4), LW(5), 1200, EASING_SINE_IN_OUT)
+    WAIT_MS(200)
+    END_IF
+    CALL(evt_mario_dispflag_onoff, 1, MARIO_DISP_FLAG_POSE_LOCK)
+    CALL(evt_mario_set_pose, STRING("M_I_Y"))
+    WAIT_MS(1000)
+    IF_INT_LESS(GSWF(6044), 1)
+    CALL(evt_msg_print, 0, STRING("stg4_gra_03"), 0, STRING("\x82\xC9\x82\xB9\x83\x7D\x83\x8A\x83\x49"))
+    ELSE
+    CALL(evt_msg_print, 0, STRING("stg4_gra_09"), 0, STRING("\x82\xC9\x82\xB9\x83\x7D\x83\x8A\x83\x49"))
+    END_IF
+    SWITCH(GSW_STORY_PROGRESS)
+    CASE_LESS(0)
+    SET_VALUE(LW(0), NAMEENT_DOOPLISS)
+    CALL_CHILD(evt_nameent)
+    WAIT_MS(300)
+    CASE_DEFAULT
+    SET_VALUE(LW(0), NAMEENT_DOOPLISS_P)
+    CALL_CHILD(evt_nameent)
+    WAIT_MS(300)
+#if VERSION >= VERSION_US
+    CALL(evt_sub_get_language, LW(1))
+    SWITCH(LW(1))
+        CASE_EQUAL(LANGUAGE_JP)
+            SET_VALUE(LW(2), STRING("ランペル"))
+        CASE_OR_EQUAL(LANGUAGE_US)
+        CASE_OR_EQUAL(6)
+            SET_VALUE(LW(2), STRING("Doopliss"))
+        CASE_END
+        CASE_EQUAL(LANGUAGE_IT)
+            SET_VALUE(LW(2), STRING("Rampel"))
+        CASE_DEFAULT
+            SET_VALUE(LW(2), STRING("Rumpel"))
+    END_SWITCH
+    IF_STR_EQUAL(LW(0), LW(2))
+#else
+    IF_STR_EQUAL(LW(0), STRING("ランペル"))
+#endif
+    CALL_CHILD(name_seikai)
+    SET_VALUE(GSW(1715), 5)
+    CALL(evt_pouch_remove_item, ITEM_THE_LETTER_P, LW(0))
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG4_GRA1"))
+    CALL(evt_snd_envoff, PSND_FADEOUT | PSND_SLOT(1))
+    CALL(evt_snd_envon, PSND_CONTINUE | PSND_FADEIN, 0)
+    CALL(evt_gra_vivian_pose_set, 1, STRING("PTR_S_1"))
+    CALL(evt_gra_vivian_pose_set, 2, STRING("PTR_W_1"))
+    CALL(evt_gra_vivian_pose_set, 3, STRING("PTR_R_1"))
+    CALL(evt_gra_vivian_pose_set, 7, STRING("PTR_T_1"))
+    CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_POSE_LOCK)
+    CALL(evt_mario_key_onoff, 1)
+    CALL(evt_party_run, 0)
+    RETURN
+    END_IF
+    END_SWITCH
+    CALL(evt_msg_print, 0, STRING("stg4_gra_04"), 0, STRING("にせマリオ"))
+    CALL(evt_npc_set_battle_info, STRING("にせマリオ"), 2)
+    CALL(evt_npc_battle_start, STRING("にせマリオ"))
+    CALL(evt_npc_wait_battle_end)
+    SWITCH(GSWF(6044))
+    CASE_LESS(1)
+#else
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_13_VIVIAN_JOINS)
         CALL(evt_msg_print, 0, STRING("stg4_gra_05"), 0, STRING("にせマリオ"))
     ELSE
@@ -652,6 +793,7 @@ static EVT_BEGIN(evt_machibuse)
     // or on to the next trail screen (gra_01).
     SWITCH(GSW_STORY_PROGRESS)
         CASE_LESS(STG4_11_02_WAITING_DOOPLISS)
+#endif
             SET_VALUE(GSW_STORY_PROGRESS, STG4_11_02_WAITING_DOOPLISS)
         CASE_LESS(STG4_13_VIVIAN_JOINS)
         CASE_LESS(STG4_13_02_WAITING_DOOPLISS_2)
@@ -782,12 +924,12 @@ EVT_BEGIN(gra_00_init_evt)
     SET_VALUE(LW(0), PTR(tree_tbl))
     CALL_CHILD(evt_sub_tree_access_entry)
     CALL(evt_mobj_brick, STRING("blk01"), 250, 15, 100, ITEM_NULL, MOBJ_BRICK_PLAIN, 0, LSWF_GRA_00_BRICK_BLK01)
-    CALL(evt_mobj_brick, STRING("blk02"), -265, 60, -85, ITEM_NULL, MOBJ_BRICK_TEN_COIN, 0, GSWF_GRA_00_TEN_COIN_BRICK)
+    CALL(evt_mobj_brick, STRING("blk02"), 100, 70, -85, ITEM_NULL, 1, 0, GSWF_GRA_00_TEN_COIN_BRICK)
     IF_INT_EQUAL(GSWF_GRA_00_BLACK_KEY, 0)
-        CALL(evt_item_entry, STRING("majin_key"), ITEM_BLACK_KEY_0x23, -258, 0, -85, ITEM_TYPE_STILL, -1, PTR(evt_majin_key))
+    CALL(evt_item_entry, STRING("majin_key"), ITEM_BLACK_KEY_0x23, -258, 0, -85, ITEM_TYPE_STILL, -1, PTR(evt_majin_key))
     END_IF
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG4_11_SUPERBOMBBOMB_LOST, STG4_13_04_THE_LETTER_P)
+    SWITCH(GSW(1715))
+    CASE_BETWEEN(4, 4)
             SPAWN_EVENT(evt_machibuse)
     END_SWITCH
     RETURN

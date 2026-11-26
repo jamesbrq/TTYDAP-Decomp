@@ -37,7 +37,7 @@ static NpcSetupInfo npcEnt[3];
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord aji_00_init_evt[];
 #else
-EvtWord aji_00_init_evt[91];
+EvtWord aji_00_init_evt[74];
 #endif
 
 /**
@@ -225,7 +225,7 @@ static EVT_BEGIN(first_evt)
     CALL(evt_mario_set_pose, STRING("M_S_1"))
 
     // Mark this encounter complete before restoring exploration controls.
-    SET_VALUE(GSW_STORY_PROGRESS, STG7_08_ELITE_X_NAUTS)
+    SET_VALUE(GSW(1707), 9)
     CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG7_DUN2"))
     CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG7_AJI2"))
@@ -272,6 +272,18 @@ static NpcSetupInfo npcEnt[] = {
     {0},
 };
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(aji_00_init_evt_evt)
+    IF_INT_GREATER_OR_EQUAL(GSW(1707), 20)
+        IF_INT_LESS_OR_EQUAL(GSW(1708), 18)
+            SET_VALUE(LW(0), STRING("w_bero"))
+            CALL_CHILD(bero_case_switch_off)
+            CALL(evt_run_case_evt, 9, 1, STRING("w_bero"), 0, PTR(evt_door_msg), 0)
+        END_IF
+    END_IF
+    RETURN
+EVT_END()
+
 /**
  * Init script of aji_00, the corridor between aji_19 and aji_01:
  * starts the area music (BGM_STG7_DUN1 before STG7_08_ELITE_X_NAUTS, DUN2 after), sets up the exits,
@@ -280,6 +292,30 @@ static NpcSetupInfo npcEnt[] = {
  * from STG7_25_THE_LAST_MAIL through STG8_END_AFTER_THE_BATTLE, the west door w_bero is shut with evt_door_msg.
  */
 EVT_BEGIN(aji_00_init_evt)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_LESS(GSW(1707), 9)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG7_DUN1"))
+    ELSE
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG7_DUN2"))
+    END_IF
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG7_AJI2"))
+    CALL(evt_snd_set_rev_mode, 1)
+    SET_VALUE(LW(0), PTR(bero_entry_data))
+    CALL(evt_bero_get_info)
+    CALL_CHILD(evt_bero_info_run)
+    IF_INT_LESS(GSW(1707), 9)
+    SPAWN_EVENT(first_evt)
+    END_IF
+    CALL(evt_mobj_recovery_blk, STRING("r_blk"), 20, -100, 60, -200, 0, 0)
+    CALL(evt_mobj_save_blk, STRING("s_blk"), 100, 60, -200, 0, 0)
+    SPAWN_EVENT(evt_emergency)
+    CALL(evt_npc_setup, PTR(npcEnt))
+    CALL(evt_map_playanim, STRING("hosi_01"), MAP_ANIM_PLAY_LOOP, 0)
+    CALL(evt_map_playanim, STRING("hosi_02"), MAP_ANIM_PLAY_LOOP, 0)
+    CALL(evt_map_playanim, STRING("hosi_03"), MAP_ANIM_PLAY_LOOP, 0)
+    CALL_CHILD(aji_00_init_evt_evt)
+    RETURN
+#else
     IF_INT_LESS(GSW_STORY_PROGRESS, STG7_08_ELITE_X_NAUTS)
         CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG7_DUN1"))
     ELSE
@@ -310,4 +346,5 @@ EVT_BEGIN(aji_00_init_evt)
             CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("w_bero"), 0, PTR(evt_door_msg), 0)
     END_SWITCH
     RETURN
+#endif
 EVT_END()

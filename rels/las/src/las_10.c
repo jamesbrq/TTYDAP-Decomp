@@ -60,7 +60,7 @@ static const char* kabe_list_3[8];
 static EvtWord las_10_temae_kabe[12];
 static EvtWord first_evt[182];
 static EvtWord tenkyugi_evt[311];
-static EvtWord tenkyugi_evt2[134];
+static EvtWord tenkyugi_evt2[130];
 static EvtWord kagi_rotate[69];
 static s32 kagi_tbl[9];
 
@@ -97,7 +97,7 @@ extern EvtWord daiza_evt[];
 extern EvtWord las_10_init_evt[];
 #else
 EvtWord daiza_evt[57];
-EvtWord las_10_init_evt[294];
+EvtWord las_10_init_evt[289];
 #endif
 
 /**
@@ -745,6 +745,49 @@ static EVT_BEGIN(tenkyugi_evt)
     RETURN
 EVT_END()
 
+// Archipelago (from the subrel)
+static EVT_BEGIN(tenkyugi_evt2_evt)
+    CALL(evt_msg_print_party, STRING("stg8_las_35"))
+    SET_VALUE(GSW(1708), 8)
+    SET_VALUE(GSWF(6112), 1)
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(stairs_revert)
+    IF_INT_GREATER_OR_EQUAL(GSW(1708), 8)
+        CALL(evt_mario_key_onoff, 0)
+        IF_INT_EQUAL(GSWF(6112), 1)
+            CALL(evt_msg_print, 0, STRING("raise_text"), 0, 0)
+            CALL(evt_msg_select, 0, STRING("raise_text_yn"))
+            IF_INT_EQUAL(LW(0), 0)
+                SET_VALUE(GSWF(6112), 0)
+                CALL(evt_msg_print_add, 0, STRING("raise_text2"))
+            ELSE
+                CALL(evt_msg_continue)
+            END_IF
+        ELSE
+            CALL(evt_msg_print, 0, STRING("lower_text"), 0, 0)
+            CALL(evt_msg_select, 0, STRING("lower_text_yn"))
+            IF_INT_EQUAL(LW(0), 0)
+                SET_VALUE(GSWF(6112), 1)
+                CALL(evt_msg_print_add, 0, STRING("lower_text2"))
+            ELSE
+                CALL(evt_msg_continue)
+            END_IF
+        END_IF
+        CALL(evt_mario_key_onoff, 1)
+    END_IF
+    RETURN
+EVT_END()
+
+// Archipelago (from the subrel)
+static EVT_BEGIN(las_10_init_evt_evt)
+    CALL(evt_mapobj_flag_onoff, 1, 1, STRING("hosi_off"), 1)
+    CALL(evt_run_case_evt, 9, 1, STRING("A_daiza1"), 0, PTR(stairs_revert), 0)
+    RETURN
+EVT_END()
+
 /**
  * Event script: the return from las_19: the celestial globe keeps turning,
  * the camera shakes with decreasing strength, the partner comments,
@@ -778,8 +821,7 @@ static EVT_BEGIN(tenkyugi_evt2)
     END_LOOP
     CALL(evt_snd_sfxoff, LW(10))
     WAIT_MS(500)
-    CALL(evt_msg_print_party, STRING("stg8_las_35"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG8_06_MOVING_PLANETS)
+    CALL_CHILD(tenkyugi_evt2_evt)
     BEGIN_INLINE_EVENT
         WAIT_MS(1000)
         CALL(evt_snd_bgmon_f, PSND_FADEIN | PSND_FADEOUT, STRING("BGM_STG8_LST2"), 2000)
@@ -1245,7 +1287,7 @@ static const char* daiza_name[] = {
 static EVT_BEGIN(kagi_8_on)
     // Right after the Star Key is placed (story still before STG8_05_STAR_KEY_SLOT) the eight key stands rise
     // out of the floor one after another, shaking the screen.
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG8_05_STAR_KEY_SLOT)
+    IF_INT_LESS(GSW(1708), 7)
         WAIT_MS(500)
         SET_VALUE(GF(0), 0)
         BEGIN_INLINE_EVENT
@@ -1359,7 +1401,7 @@ EVT_END()
 
 /** Event script: at map load, hides the key stands before the Star Key is placed, otherwise shows them. */
 static EVT_BEGIN(kagi_8_init)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG8_05_STAR_KEY_SLOT)
+    IF_INT_LESS(GSW(1708), 7)
         CALL_CHILD(kagi_8_off)
     ELSE
         CALL_CHILD(kagi_8_on)
@@ -1409,7 +1451,7 @@ EVT_BEGIN(daiza_evt)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("hosi_off"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("hosi_on"), MAP_OBJ_FLAG_HIDDEN)
     CALL_CHILD(kagi_8_syutugen)
-    SET_VALUE(GSW_STORY_PROGRESS, STG8_05_STAR_KEY_SLOT)
+    SET_VALUE(GSW(1708), 7)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_exit_case_evt)
     RETURN
@@ -1423,6 +1465,54 @@ EVT_END()
  */
 EVT_BEGIN(las_10_init_evt)
     // Music: the second Palace theme, depending on how Mario arrived.
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    IF_INT_EQUAL(GSW(1708), 7)
+    CALL(evt_bero_get_entername, LW(0))
+    IF_STR_EQUAL(LW(0), STRING("ret_chgmap_evt"))
+    CALL(evt_snd_bgmoff, PSND_FADEOUT)
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG8_LAS4"))
+    CALL(evt_snd_set_rev_mode, 2)
+    ELSE
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG8_LST2"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG8_LAS4"))
+    CALL(evt_snd_set_rev_mode, 2)
+    END_IF
+    ELSE
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG8_LST2"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG8_LAS4"))
+    CALL(evt_snd_set_rev_mode, 2)
+    END_IF
+    SET_VALUE(LW(0), PTR(bero_entry_data))
+    CALL(evt_bero_get_info)
+    CALL_CHILD(evt_bero_info_run)
+    SPAWN_EVENT(las_10_temae_kabe)
+    IF_INT_EQUAL(GSWF_LAS_10_FIRST_CUTSCENE_SEEN, 0)
+    SPAWN_EVENT(first_evt)
+    END_IF
+    IF_INT_LESS(GSW(1708), 7)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("hosi_on"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_daiza1"), 0, PTR(daiza_evt), 0)
+    ELSE
+    CALL_CHILD(las_10_init_evt_evt)
+    SPAWN_EVENT(kagi_8_init)
+    IF_INT_EQUAL(GSW(1708), 7)
+    CALL(evt_bero_get_entername, LW(0))
+    IF_STR_EQUAL(LW(0), STRING("tenkyugi_evt"))
+    BEGIN_INLINE_EVENT
+    CALL(evt_mario_set_pos, -84, 400, 240)
+    CALL(evt_party_set_pos, 0, -123, 400, 255)
+    CALL(evt_cam_road_reset)
+    CALL(evt_seq_wait, SEQ_GAME)
+    CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
+    SPAWN_EVENT(tenkyugi_evt)
+    END_INLINE_EVENT
+    END_IF
+    IF_STR_EQUAL(LW(0), STRING("ret_chgmap_evt"))
+    SPAWN_EVENT(tenkyugi_evt2)
+    END_IF
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1708), 8)
+#else
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG8_05_STAR_KEY_SLOT)
         CALL(evt_bero_get_entername, LW(0))
         IF_STR_EQUAL(LW(0), STRING("ret_chgmap_evt"))
@@ -1480,6 +1570,7 @@ EVT_BEGIN(las_10_init_evt)
 
     // Once the planets are moving, the globe keeps turning with its sound.
     IF_INT_GREATER_OR_EQUAL(GSW_STORY_PROGRESS, STG8_06_MOVING_PLANETS)
+#endif
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG8_CELESTIAL_MOVE2"), 0, 400, -150, LW(10))
         CALL(evt_snd_sfx_dist, LW(10), 10)
         CALL(evt_map_playanim, STRING("en"), MAP_ANIM_PLAY_LOOP, 0)

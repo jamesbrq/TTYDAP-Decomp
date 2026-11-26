@@ -55,7 +55,7 @@ void BtlUnit_HpGaugeInit(BattleUnit* unit);
  * picks the talk and stay poses, applies pouch stats for Mario and the partners
  * and starts the kind's init script. Returns NULL when no slot or memory is free.
  */
-BattleUnit* BtlUnit_Entry(BattleUnitSetup* setup) {
+BattleUnit* ap_vanilla_BtlUnit_Entry(BattleUnitSetup* setup) {
     BattleWork* wp = _battleWorkPointer;
     BattleUnit* unit;
     BattleUnitPart* part;
@@ -226,6 +226,17 @@ BattleUnit* BtlUnit_Entry(BattleUnitSetup* setup) {
         unit->initEventId = evt->eventId;
     }
     return unit;
+}
+
+/** AP: the mod's hook on BtlUnit_Entry (ap/dol_hooks.txt; set by the mod, NULL before). */
+BattleUnit* (*ap_hook_BtlUnit_Entry)(BattleUnitSetup* setup) = NULL;
+
+/** AP: the mod's hook when it is set (BtlUnit_Entry_Hook), else the game's BtlUnit_Entry (ap_vanilla_BtlUnit_Entry). */
+BattleUnit* BtlUnit_Entry(BattleUnitSetup* setup) {
+    if (ap_hook_BtlUnit_Entry != NULL) {
+        return ap_hook_BtlUnit_Entry(setup);
+    }
+    return ap_vanilla_BtlUnit_Entry(setup);
 }
 
 /**

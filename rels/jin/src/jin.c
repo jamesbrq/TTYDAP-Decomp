@@ -10,6 +10,7 @@
 #include "string.h"
 #include "data/party_data.h"
 #include "jin.h"
+#include "jin_ap.h"
 
 typedef void (*voidfunctionptr)(void);
 extern voidfunctionptr _ctors[];
@@ -42,6 +43,7 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
+    ap_apply_area_groups(&ap_jin_area_groups); // AP: the randomizers' battle groups
     relSetEvtAddr("jin_00", jin_00_init_evt);
     relSetEvtAddr("jin_01", jin_01_init_evt);
     relSetEvtAddr("jin_02", jin_02_init_evt);

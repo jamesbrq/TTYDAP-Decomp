@@ -255,7 +255,7 @@ USER_FUNC(snd_door_out) {
  * works out where Mario stands outside (from hit[1]) and inside (from hit[3]),
  * and returns the HouseWork in args[1].
  */
-static USER_FUNC(door_entry) {
+USER_FUNC(ap_vanilla_door_entry) {
     EvtWord* args = event->args;
     HouseData* d = (HouseData*)evtGetValue(event, args[0]);
     Vec pos = {0.0f, 0.0f, 0.0f};
@@ -298,6 +298,17 @@ static USER_FUNC(door_entry) {
     }
     evtSetValue(event, args[1], (EvtWord)w);
     return EVT_RETURN_DONE;
+}
+
+/** AP: the mod's hook on door_entry (ap/dol_hooks.txt; set by the mod, NULL before). */
+s32 (*ap_hook_door_entry)(EventEntry* event, BOOL isFirstCall) = NULL;
+
+/** AP: the mod's hook when it is set (doorEntryHook), else the game's door_entry (ap_vanilla_door_entry). */
+static s32 door_entry(EventEntry* event, BOOL isFirstCall) {
+    if (ap_hook_door_entry != NULL) {
+        return ap_hook_door_entry(event, isFirstCall);
+    }
+    return ap_vanilla_door_entry(event, isFirstCall);
 }
 
 #if VERSION <= VERSION_DEMO_JP
@@ -1869,7 +1880,7 @@ USER_FUNC(door_dark_flag) {
  * 6 in/out/wall events, 7 open/close events, 8 sound set, 9 flags,
  * 10/11 the standing spots measured from Mario's position.
  */
-USER_FUNC(evt_door_param) {
+USER_FUNC(ap_vanilla_evt_door_param) {
     EvtWord* args = event->args;
     DoorParam* d = (DoorParam*)evtGetValue(event, args[0]);
     s32 kind = evtGetValue(event, args[1]);
@@ -1934,6 +1945,17 @@ USER_FUNC(evt_door_param) {
             break;
     }
     return EVT_RETURN_DONE;
+}
+
+/** AP: the mod's hook on evt_door_param (ap/dol_hooks.txt; set by the mod, NULL before). */
+s32 (*ap_hook_evt_door_param)(EventEntry* event, BOOL isFirstCall) = NULL;
+
+/** AP: the mod's hook when it is set (doorParamHook), else the game's evt_door_param (ap_vanilla_evt_door_param). */
+s32 evt_door_param(EventEntry* event, BOOL isFirstCall) {
+    if (ap_hook_evt_door_param != NULL) {
+        return ap_hook_evt_door_param(event, isFirstCall);
+    }
+    return ap_vanilla_evt_door_param(event, isFirstCall);
 }
 
 /**

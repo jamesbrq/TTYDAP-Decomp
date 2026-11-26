@@ -22,6 +22,7 @@
 #include "pmario_sound.h"
 #include "data/mapdata.h"
 #include "muj.h"
+#include "muj_ap.h"
 
 static USER_FUNC(muj_ship_puka_func);
 
@@ -77,6 +78,7 @@ void _prolog(void) {
     for (ctor = _ctors; *ctor != NULL; ctor++) {
         (*ctor)();
     }
+    ap_apply_area_groups(&ap_muj_area_groups); // AP: the randomizers' battle groups
     relSetEvtAddr("muj_00", muj_00_init_evt);
     relSetEvtAddr("muj_01", muj_01_init_evt);
     relSetEvtAddr("muj_02", muj_02_init_evt);

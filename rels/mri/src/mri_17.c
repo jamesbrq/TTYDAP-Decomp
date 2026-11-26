@@ -82,7 +82,7 @@ extern EvtWord switch_event[];
 extern EvtWord mri_17_init_evt[];
 #else
 EvtWord switch_event[41];
-EvtWord mri_17_init_evt[208];
+EvtWord mri_17_init_evt[210];
 #endif
 
 /**
@@ -787,7 +787,7 @@ static EVT_BEGIN(breakyuka_main)
             BREAK_LOOP
         END_IF
     END_LOOP
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_21_04_ESCAPE)
+    SET_VALUE(GSW_STORY_PROGRESS, 0)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
     RETURN
@@ -872,6 +872,43 @@ EVT_BEGIN(mri_17_init_evt)
     SPAWN_EVENT(mri_countdown)
     SET_VALUE(LW(0), PTR(ueki_access_data))
     CALL_CHILD(evt_sub_kusa_access_entry)
+#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+    SWITCH(GSW(1713))
+    CASE_BETWEEN(8, 9)
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI9"))
+    CASE_DEFAULT
+    CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
+    CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_MRI4"))
+    END_SWITCH
+    SET_VALUE(LW(10), STRING("punipuni"))
+    SET_VALUE(LW(11), 0)
+    SPAWN_EVENT(punipuni_ball00_init)
+    CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_dai_mae"), 0, PTR(punipuni_ball00), 0)
+    SPAWN_EVENT(breakyuka_init)
+    CALL(evt_mobj_breaking_floor, STRING("mobj_bf00"), 0, 0, -35, 1, PTR(breakyuka_main), GSWF_MRI_17_BREAKING_FLOOR_BROKEN)
+    IF_INT_LESS(GSW(1713), 0)
+    CALL(evt_mobj_switch_blue, 1, STRING("switch"), 60, -309, 53, PTR(switch_event), 0)
+    END_IF
+    CALL(evt_item_entry, STRING("item_01"), ITEM_STAR_PIECE, 168, -310, -44, ITEM_TYPE_STILL, GSWF_STARPIECE_50, 0)
+    GOTO(100)
+    CASE_LESS_OR_EQUAL(STG2_20_PUNIO_PETUNI)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_hako"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_hako"), 1, 0)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_dokan1"), MAP_OBJ_FLAG_HIDDEN)
+    CALL(evt_hitobj_onoff, STRING("A_dokan1"), 1, 0)
+    CALL(evt_paper_entry, STRING("OFF_d_batan"))
+    CALL(evt_paper_entry, STRING("OFF_d_saku"))
+    SPAWN_EVENT(trap_check)
+    CASE_BETWEEN(STG2_21_BUBBLES_2, STG2_21_03_SUPER_BOOTS)
+    SPAWN_EVENT(trap_main)
+    CASE_BETWEEN(STG2_21_04_ESCAPE, STG2_21_06_WATER_SWITCH)
+    SPAWN_EVENT(trap_restore)
+    CASE_GREATER_OR_EQUAL(STG2_21_04_ESCAPE)
+    END_SWITCH
+    LABEL(100)
+    CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_hako_saku_mae"), MAP_OBJ_FLAG_CLIP)
+#else
     SWITCH(GSW_STORY_PROGRESS)
         CASE_BETWEEN(STG2_23_TIME_BOMB_ACTIVATED, STG2_23_01_X_NAUT_BATTLE)
             CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))
@@ -911,6 +948,7 @@ EVT_BEGIN(mri_17_init_evt)
 #endif
     END_SWITCH
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_hako_saku_mae"), MAP_OBJ_FLAG_CLIP)
+#endif
     RETURN
 EVT_END()
 
