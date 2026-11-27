@@ -3368,6 +3368,9 @@ void ap_vanilla__animPoseDrawMtx(AnimationPose* pose, Mtx matrix, s32 xluMode, f
     ap_light_cache_any_pos = lightGetEntryNum() <= 8;
 #endif
     dispProc(-1, data->groupCount - 1, keyframeIdx, nextKeyframeIdx, keyframeBlend);
+#ifdef AP_MOD
+    ap_tevSwapRestore(); // AP: a recoloured model leaves no stage on swap tables 1-3
+#endif
 }
 
 /** AP: the mod's hook on _animPoseDrawMtx (ap/dol_hooks.txt; set by the mod, NULL before). */
@@ -4317,6 +4320,9 @@ void animPoseDrawShape(s32 poseId, s32 shapeId) {
     ap_light_cache_any_pos = lightGetEntryNum() <= 8;
 #endif
     renderProc(shapeId, pose->keyframeIdx);
+#ifdef AP_MOD
+    ap_tevSwapRestore(); // AP: a recoloured model leaves no stage on swap tables 1-3
+#endif
 
     wp->curPose = curPose;
     wp->curAnimData = curAnimData;

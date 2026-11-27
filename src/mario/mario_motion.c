@@ -38,6 +38,9 @@
 #include "mot/mot_hip.h"
 #include "mot/mot_dokan.h"
 #include "koopa_hit.h"
+#ifdef AP_MOD
+#include "ap/ap.h"
+#endif
 #include "eff/eff_kemuri.h"
 #include "pmario_sound.h"
 #include "sfx_name_word.h"
@@ -1212,6 +1215,28 @@ s32 marioRollChgChk(void) {
     }
     return 0;
 }
+
+#ifdef AP_MOD
+/**
+ * AP: the "Tube Mode without Paper Mode" setting, from the stand and walk motions. With the Paper Curse, R turns
+ * Mario paper and mot_slit rolls him up as vanilla; without it R did nothing, so here holding R and rubbing the stick
+ * rolls him straight into the tube (marioRollChgChk: Tube Curse, room around him). Not where paper mode itself is
+ * off (MARIO_FLAG_SLIT_ABILITY_DISABLED), with control off or in background mode. TRUE when he rolled up.
+ */
+BOOL ap_marioTubeWithoutPaperChk(void) {
+    MarioWork* mario = marioGetPtr();
+    if (!AP_SETTINGS->tubeWithoutPaper || pouchCheckItem(ITEM_PAPER_CURSE)) {
+        return FALSE;
+    }
+    if (mario->flags & MARIO_FLAG_SLIT_ABILITY_DISABLED) {
+        return FALSE;
+    }
+    if (marioKeyOffChk() || marioBgmodeChk() == 1) {
+        return FALSE;
+    }
+    return marioRollChgChk() != 0;
+}
+#endif
 
 /**
  * Bounces Mario off an enemy he jumped on in the field (npcdrv first-strike hits) with the NPC jump motion;

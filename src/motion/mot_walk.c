@@ -237,6 +237,11 @@ void mot_walk(void) {
             marioChgMot(MARIO_MOTION_SLIT);
             return;
         }
+#ifdef AP_MOD
+        if (ap_marioTubeWithoutPaperChk()) { // AP: Tube Mode without Paper Mode
+            return;
+        }
+#endif
         if (!marioChkItemMotion()) {
             marioChkJump();
             marioChkTransform();
@@ -345,6 +350,11 @@ void mot_dash(void) {
         marioChgMot(MARIO_MOTION_SLIT);
         return;
     }
+#ifdef AP_MOD
+    if (ap_marioTubeWithoutPaperChk()) { // AP: Tube Mode without Paper Mode
+        return;
+    }
+#endif
     if (!marioChkItemMotion()) {
         marioChkJump();
         marioChkTransform();

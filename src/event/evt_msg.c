@@ -281,6 +281,12 @@ USER_FUNC(evt_msg_print_battle_party) {
     }
     strcpy(partyLabel, msg);
     strcat(partyLabel, battlePartyMsgStr[(s32)unit->currentKind - TYPE_PARTNER_MIN]);
+    // AP: as evt_msg_print_party, a partner without its own battle line says Goombella's (vanilla only ships the
+    // partners you could have there, e.g. the first Iron Clefts fight has no _yos line)
+    if (!ap_msgFound(partyLabel)) {
+        strcpy(partyLabel, msg);
+        strcat(partyLabel, battlePartyMsgStr[0]);
+    }
     return _evt_msg_print(event, isFirstCall, MSG_PRINT_BATTLE_UNIT, partyLabel, 0, UNIT_ID_PARTNER);
 }
 

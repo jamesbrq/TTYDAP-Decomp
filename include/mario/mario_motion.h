@@ -31,5 +31,8 @@ void marioSetJumpPara(void);
 s32 marioChkRub(void);
 void marioChgMot2(MarioMotion id);
 s32 marioRollChgChk(void);
+#ifdef AP_MOD
+BOOL ap_marioTubeWithoutPaperChk(void);
+#endif
 BOOL marioChkTalkable(void);
 void marioChgMotJump2(void);

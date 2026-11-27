@@ -3730,13 +3730,14 @@ s32 ap_vanilla_mobj_kururing_floor(MapObjectEntry* mobj) {
             if (mobj_kf_ride_check(mobj->position.x, mobj->position.z, mario->position.x, mario->position.z, 30.0f)) {
                 mode = 1;
             }
+            // AP: the partner or an NPC on the panel doesn't stop it flipping (TTYDAP's nops of those two mode = 1s;
+            // an item on it still does)
             if (party) {
-                if (mobj_kf_ride_check(mobj->position.x, mobj->position.z, party->position.x, party->position.z, 30.0f)) {
-                    mode = 1;
-                }
+                mobj_kf_ride_check(mobj->position.x, mobj->position.z, party->position.x, party->position.z, 30.0f);
             }
-            // AP: an item or NPC on the panel doesn't stop it flipping
-            itemHitCheck(mobj->position.x, mobj->position.y, mobj->position.z, 42.420002f);
+            if (itemHitCheck(mobj->position.x, mobj->position.y, mobj->position.z, 42.420002f)) {
+                mode = 1;
+            }
             npcNearDistCheck(mobj->position.x, mobj->position.y, mobj->position.z, 42.420002f);
             if (mode == 0) {
                 mobj->flags &= ~MOBJ_FLAG_HIT;

@@ -2302,6 +2302,22 @@ const ApTevRecolor* ap_tev_recolor = NULL;
 
 u32 ap_tev_texmtx0 = GX_IDENTITY;
 
+/**
+ * AP: TEV stages (from 0) a recolour has set up since the last ap_tevSwapRestore. Its stages read the texture
+ * through swap tables 1-3, and the game never sets a stage's swap mode back: code that doesn't set swap modes (the
+ * Tattle card's 12 stages, winLog monosiri_disp) then read its textures with the channels remapped (the faded
+ * Tattle portraits).
+ */
+static s32 ap_tev_swap_dirty;
+
+void ap_tevSwapRestore(void) {
+    s32 st;
+    for (st = 0; st < ap_tev_swap_dirty; st++) {
+        GXSetTevSwapMode((GXTevStageID)st, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    }
+    ap_tev_swap_dirty = 0;
+}
+
 /** AP: region masks, 8x4 I8 (one tile): AP_TEV_REGION_RIGHT's right half 255, AP_TEV_REGION_LEFT's left half. */
 static u8 ap_tev_region_mask[2][32] ATTRIBUTE_ALIGN(32) = {
     {0, 0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 255, 255,
@@ -2310,31 +2326,51 @@ static u8 ap_tev_region_mask[2][32] ATTRIBUTE_ALIGN(32) = {
      255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0},
 };
 
-/** AP: swap tables 1-3 as planned for one recolour: colour channels for a target, alpha channel for a condition. */
+/**
+ * AP: swap tables 1-3 as planned for one recolour: colour channels for a target, alpha channel for a condition.
+ * A locked table is one mapSetMaterialTev itself programs later in the same call (the projected texture's SWAP3,
+ * the depth shadows' SWAP1/2): by draw time it holds those contents, so the recolour may only share it as it is.
+ * (Planning over one, the projected texture's R,G,B,R, cost the overalls rule its B condition: blue overalls
+ * outside in Glitzville.)
+ */
 typedef struct ApTevSwapPlan {
     s8 rgb[3][3]; // rgb[i][0] -1: not asked for (any)
     s8 alpha[3];  // -1: not asked for
-    s32 used;
+    u8 taken[3];  // planned or locked
+    u8 locked[3];
 } ApTevSwapPlan;
 
-/** AP: a swap table whose colour channels are (r, g, b), or -1 if all three are taken. */
+/** AP: locks table SWAP1 + i to (r, g, b, a) (GXTevColorChan values: 3 is the texture's alpha). */
+static void ap_tevSwapLock(ApTevSwapPlan* p, s32 i, s8 r, s8 g, s8 b, s8 a) {
+    p->rgb[i][0] = r;
+    p->rgb[i][1] = g;
+    p->rgb[i][2] = b;
+    p->alpha[i] = a;
+    p->taken[i] = TRUE;
+    p->locked[i] = TRUE;
+}
+
+/** AP: a swap table whose colour channels are (r, g, b), or -1 if none is left. */
 static s32 ap_tevSwapRgb(ApTevSwapPlan* p, s8 r, s8 g, s8 b) {
     s32 i;
-    for (i = 0; i < p->used; i++) {
-        if (p->rgb[i][0] == r && p->rgb[i][1] == g && p->rgb[i][2] == b) {
+    for (i = 0; i < 3; i++) {
+        if (p->taken[i] && p->rgb[i][0] == r && p->rgb[i][1] == g && p->rgb[i][2] == b) {
             return i;
         }
     }
-    for (i = 0; i < p->used; i++) {
-        if (p->rgb[i][0] < 0) {
+    for (i = 0; i < 3; i++) {
+        if (p->taken[i] && !p->locked[i] && p->rgb[i][0] < 0) {
             break;
         }
     }
-    if (i == p->used) {
-        if (p->used >= 3) {
+    if (i == 3) {
+        for (i = 0; i < 3 && p->taken[i]; i++) {
+        }
+        if (i == 3) {
             return -1;
         }
-        p->alpha[p->used++] = -1;
+        p->taken[i] = TRUE;
+        p->alpha[i] = -1;
     }
     p->rgb[i][0] = r;
     p->rgb[i][1] = g;
@@ -2342,26 +2378,29 @@ static s32 ap_tevSwapRgb(ApTevSwapPlan* p, s8 r, s8 g, s8 b) {
     return i;
 }
 
-/** AP: a swap table whose alpha is colour channel ch (a condition's input), or -1 if all three are taken. */
+/** AP: a swap table whose alpha is colour channel ch (a condition's input), or -1 if none is left. */
 static s32 ap_tevSwapAlpha(ApTevSwapPlan* p, s8 ch) {
     s32 i;
-    for (i = 0; i < p->used; i++) {
-        if (p->alpha[i] == ch) {
+    for (i = 0; i < 3; i++) {
+        if (p->taken[i] && p->alpha[i] == ch) {
             return i;
         }
     }
-    for (i = 0; i < p->used; i++) {
-        if (p->alpha[i] < 0) {
+    for (i = 0; i < 3; i++) {
+        if (p->taken[i] && !p->locked[i] && p->alpha[i] < 0) {
             p->alpha[i] = ch;
             return i;
         }
     }
-    if (p->used >= 3) {
-        return -1;
+    for (i = 0; i < 3; i++) {
+        if (!p->taken[i]) {
+            p->taken[i] = TRUE;
+            p->rgb[i][0] = -1;
+            p->alpha[i] = ch;
+            return i;
+        }
     }
-    p->rgb[p->used][0] = -1;
-    p->alpha[p->used] = ch;
-    return p->used++;
+    return -1;
 }
 
 /** AP: one TEV stage on the texture (coord/map 0) through swap table tex. */
@@ -2403,15 +2442,14 @@ static s32 ap_tevRuleStages(const ApTevRecolorRule* r, BOOL masked) {
  * can carry both). With a region mask (texcoord maskCoord, GX_TEXCOORD_NULL for none) each rule's A0 is also
  * (2c) x the mask (map 7). Then PREV x lit colour. Returns the next free stage.
  */
-static s32 ap_tevRecolor(const ApTevRecolor* rc, GXTexCoordID maskCoord) {
-    ApTevSwapPlan plan;
+static s32 ap_tevRecolor(const ApTevRecolor* rc, GXTexCoordID maskCoord, const ApTevSwapPlan* locked) {
+    ApTevSwapPlan plan = *locked;
     s32 sel[3][3]; // per rule: target, condA, condB swap tables (0-based, tables 1-3)
     s32 rules = 0;
     s32 stages = 2; // the texture stage and the lit-colour stage
     s32 st;
     s32 i;
 
-    plan.used = 0;
     for (i = 0; i < rc->count && i < 3; i++) {
         const ApTevRecolorRule* r = &rc->rules[i];
         ApTevSwapPlan save = plan;
@@ -2432,8 +2470,11 @@ static s32 ap_tevRecolor(const ApTevRecolor* rc, GXTexCoordID maskCoord) {
         stages += ap_tevRuleStages(r, maskCoord != GX_TEXCOORD_NULL);
         rules++;
     }
-    for (i = 0; i < plan.used; i++) {
+    for (i = 0; i < 3; i++) {
         BOOL anyRgb = plan.rgb[i][0] < 0;
+        if (!plan.taken[i] || plan.locked[i]) {
+            continue; // a locked table is set by its own path later in mapSetMaterialTev
+        }
         GXSetTevSwapModeTable((GXTevSwapSel)(GX_TEV_SWAP1 + i),
                               (GXTevColorChan)(anyRgb ? 0 : plan.rgb[i][0]),
                               (GXTevColorChan)(anyRgb ? 1 : plan.rgb[i][1]),
@@ -2554,7 +2595,30 @@ void mapSetMaterialTev(int texCount, s32 drawMode, s32 flags, Mtx mtx) {
                         maskCoord = (GXTexCoordID)coord;
                         coord = (GXTexCoordID)(coord + 1);
                     }
-                    tevStage = ap_tevRecolor(ap_tev_recolor, maskCoord);
+                    {
+                        // the swap tables this call's later paths program (below), which the recolour may only share
+                        ApTevSwapPlan locked;
+                        memset(&locked, 0, sizeof(locked));
+                        if (flags & MAP_OBJ_FLAG_PROJ_TEX) {
+                            ap_tevSwapLock(&locked, 2, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_RED);
+                        }
+                        if (shadowGetDepthShadowTexObj() &&
+                            (flags & (MAP_OBJ_FLAG_DEPTH_SHADOW | MAP_OBJ_FLAG_DEPTH_SHADOW_2))) {
+                            s32 format = shadowGetDepthShadowConfig()->format;
+                            if (format == 3) {
+                                ap_tevSwapLock(&locked, 0, GX_CH_RED, GX_CH_ALPHA, GX_CH_BLUE, GX_CH_ALPHA);
+                                ap_tevSwapLock(&locked, 1, GX_CH_ALPHA, GX_CH_GREEN, GX_CH_BLUE, GX_CH_ALPHA);
+                            } else if (format == 4 && (flags & MAP_OBJ_FLAG_DEPTH_SHADOW)) {
+                                ap_tevSwapLock(&locked, 0, GX_CH_ALPHA, GX_CH_GREEN, GX_CH_BLUE, GX_CH_ALPHA);
+                            } else if (format == 5 && (flags & MAP_OBJ_FLAG_DEPTH_SHADOW)) {
+                                ap_tevSwapLock(&locked, 0, GX_CH_RED, GX_CH_ALPHA, GX_CH_BLUE, GX_CH_ALPHA);
+                            }
+                        }
+                        tevStage = ap_tevRecolor(ap_tev_recolor, maskCoord, &locked);
+                    }
+                    if (tevStage > ap_tev_swap_dirty) {
+                        ap_tev_swap_dirty = tevStage; // set back after the model draw (ap_tevSwapRestore)
+                    }
                     break;
                 }
                 GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);

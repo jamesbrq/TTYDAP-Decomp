@@ -759,7 +759,8 @@ static EVT_BEGIN(elder_talk)
     ELSE
     IF_INT_EQUAL(GSW(1777), 1)
     CALL_CHILD(elder_routing_slip_evt)
-    END_IF
+    // AP: no END_IF here (the subrel's hook GOTO'd past vanilla's item-select END_IF); one closed this IF early,
+    // so at GSW(1777) 2 and 3 the elder returned without irai_17_02 / irai_17_03
     RETURN
     ELSE
     IF_INT_EQUAL(GSW(1777), 2)

@@ -58,6 +58,8 @@
 #include "driver/mapdrv.h"
 #include "mario/mario_sbr.h"
 #include "ap/mod.h"
+#include "ap/ap.h"
+#include "seq/seq_mapchange.h"
 
 static EvtWord _evt_majinai_coin_up_effect[31];
 
@@ -2344,7 +2346,10 @@ void fbatBattleMode(void) {
 #endif
             evtStopID(data->target->regularEvtId);
             info = &data->info;
-            if (!(cur->battleInfo.battleFlags & NPC_BATTLE_NO_BUMP_ATTACK)) {
+            // AP: the "Bump Attack in the Pit" setting lets Bump / First Attack skip the Pit's battles, whose enemies
+            // carry NPC_BATTLE_NO_BUMP_ATTACK (elsewhere the flag still stands: bosses, story fights)
+            if (!(cur->battleInfo.battleFlags & NPC_BATTLE_NO_BUMP_ATTACK) ||
+                (AP_SETTINGS->pitBumpAttack && strcmp(_next_area, "jon") == 0)) {
                 if (pouchEquipCheckBadge(ITEM_BUMP_ATTACK) &&
                     ap_GetFieldBattleLevel(cur->battleInfo.groupSetup) < pouch->level) { // AP: the randomized group's level
                     skip = TRUE;
@@ -2528,7 +2533,9 @@ void fbatBattleMode(void) {
                     }
                     cur->interruptFlags |= NPC_INTERRUPT_MOVE;
                     marioSetMutekiTime(3000);
-                    mario->coinDropTimer = sysMsec2Frame(3000);
+                    if (!AP_SETTINGS->keepCoinsWhenFleeing) { // AP: the "keep coins when fleeing" setting
+                        mario->coinDropTimer = sysMsec2Frame(3000);
+                    }
                     if (cur->flags & NPC_FLAG_TALK_POSE) {
                         animPoseSetAnim(cur->poseId, cur->currentAnim, 1);
                     }

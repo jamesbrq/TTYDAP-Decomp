@@ -540,6 +540,8 @@ typedef struct ApTevRecolor {
 extern const ApTevRecolor* ap_tev_recolor;
 /** AP: the texture matrix of the current model draw's texcoord 0 (animdrv sets it), for a region mask. */
 extern u32 ap_tev_texmtx0;
+/** AP: puts the TEV stages a recolour pointed at swap tables 1-3 back on table 0 (animdrv, after a model draw). */
+void ap_tevSwapRestore(void);
 
 MapObject* mapGetMapObj(const char* name);
 MapFileJoint* mapSearchDmdJoint(MapFileJoint* joint, const char* name);

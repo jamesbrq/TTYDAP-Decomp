@@ -97,7 +97,11 @@ extern EvtWord daiza_evt[];
 extern EvtWord las_10_init_evt[];
 #else
 EvtWord daiza_evt[57];
+#if defined(AP_MOD)
+extern EvtWord las_10_init_evt[]; // AP: the AP script's own size
+#else
 EvtWord las_10_init_evt[289];
+#endif
 #endif
 
 /**
@@ -1494,6 +1498,9 @@ EVT_BEGIN(las_10_init_evt)
     CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("A_daiza1"), 0, PTR(daiza_evt), 0)
     ELSE
     CALL_CHILD(las_10_init_evt_evt)
+    // AP: the subrel's hook GOTO'd past vanilla's END_IF to SPAWN kagi_8_init, so both branches spawn it. Without
+    // this END_IF the THEN branch's ELSE searched past the script's end and ran other las code (crash on entry)
+    END_IF
     SPAWN_EVENT(kagi_8_init)
     IF_INT_EQUAL(GSW(1708), 7)
     CALL(evt_bero_get_entername, LW(0))

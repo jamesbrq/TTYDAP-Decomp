@@ -79,6 +79,12 @@ typedef struct APSettings {
     u8 marioPantsColor[3];   // 0x77 RGB of the overalls, with marioColorFlags & 2
     u8 marioColorFlags;      // 0x7A
     u8 pad_7b;               // 0x7B
+    u8 tattleKeepsTurn;      // 0x7C Goombella's tattle doesn't use her move (unit_party_christine.c)
+    u8 keepCoinsWhenFleeing; // 0x7D no coin drop after running from a field battle (npcdrv.c fbatBattleMode)
+    u8 pitBumpAttack;        // 0x7E Bump / First Attack skip Pit battles too (npcdrv.c fbatBattleMode)
+    u8 tubeWithoutPaper;     // 0x7F Tube Mode from stand / walk without the Paper Curse (mario_motion.c)
+    u8 fasterMario;          // 0x80 walk 1.5, run 3.375 (vanilla 1.0 / 2.25), every frame (mario.c marioMain)
+    u8 pad_81[3];            // 0x81
 } APSettings;
 
 #define AP_SETTINGS ((volatile APSettings*)0x80003220)

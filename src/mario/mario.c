@@ -1203,6 +1203,14 @@ void marioMain(void) {
     if (!(wp->flags & MARIO_FLAG_ACTIVE)) {
         return;
     }
+#ifdef AP_MOD
+    // AP: the "faster Mario" setting (a community Gecko code, which wrote these every frame): walk 1.5 and run 3.375
+    // (vanilla 1.0 / 2.25, set by marioSetSpec and the init functions), also over the tube's own roll speed
+    if (AP_SETTINGS->fasterMario) {
+        wp->baseWalkSpeed = 1.5f;
+        wp->baseDashSpeed = 3.375f;
+    }
+#endif
 #if VERSION >= VERSION_JP
     // BUG: marioChkUseParty reads the raw pad (gp->buttonNew), not Mario's key data, and does not check whether a
     // menu can open (keys off, marioCheckMenuDisable). With Slow Go equipped, Start or a D-pad press in a scene with

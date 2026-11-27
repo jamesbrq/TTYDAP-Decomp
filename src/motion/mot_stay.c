@@ -295,6 +295,11 @@ void mot_stay(void) {
         marioChgMot(MARIO_MOTION_SLIT);
         return;
     }
+#ifdef AP_MOD
+    if (ap_marioTubeWithoutPaperChk()) { // AP: Tube Mode without Paper Mode
+        return;
+    }
+#endif
     if (++MARIO_STAY(mario).jabaraWait >= 10) {
         MARIO_STAY(mario).jabaraWait = 10;
         if (marioChkJabara()) {

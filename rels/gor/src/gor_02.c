@@ -2543,6 +2543,9 @@ static EVT_BEGIN(evt_door_02_open_evt2)
             RETURN
         END_IF
     END_IF
+    // AP: EVT_END doesn't stop a script; without RETURN it ran on into tozokudan1_talk (Gus) on entering
+    // Frankly's house, and his battle set-up crashed on the missing "me" NPC
+    RETURN
 EVT_END()
 
 /**

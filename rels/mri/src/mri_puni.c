@@ -6837,6 +6837,14 @@ static USER_FUNC(puni_disp_info_sub) {
         }
     }
     total = swGet(GSWF_ID(GSWF_MRI_PUNIO_JOINED));
+#if defined(AP_MOD)
+    // AP: Punio waiting at his sister's cell isn't with Mario (every room leaves him out, mri_puni_position_init),
+    // so he isn't one missing either. In vanilla that lasts only until the Blue Key, which comes right after; with
+    // the keys shuffled (Red Key cell first) the counter said one Puni was missing for as long as he waited.
+    if (swGet(GSWF_ID(GSWF_MRI_PUNIO_WAITING_AT_JAIL))) {
+        total--;
+    }
+#endif
     total += swGet(GSWF_ID(GSWF_MRI_PETUNI_JOINED));
     total += swGet(GSWF_ID(GSWF_MRI_PUNIPER_JOINED));
     total += swByteGet(GSW_ID(GSW_MRI_PUNI_FOLLOWER_COUNT));

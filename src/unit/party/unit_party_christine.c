@@ -29,6 +29,7 @@
 #include "evt/evt_cmd.h"
 #include "icon_ids.h"
 #include "ap/mod.h"
+#include "ap/ap.h"
 
 // BattleUnit.work slots (btlevtcmd_Get/Set/AddUnitWork)
 #define UNIT_WORK_DICTIONARY_STATE 0 // _dictionary state (DICTIONARY_*; the event resets it to DICTIONARY_IDLE)
@@ -47,6 +48,7 @@
 
 static USER_FUNC(_dictionary);
 static USER_FUNC(_set_hustle);
+static USER_FUNC(ap_tattle_keep_turn);
 static USER_FUNC(_monosiri_flag_on);
 static USER_FUNC(btlevtcmd_get_monosiri_msg_no);
 static void __makeTechMenuFunc(BattleCommand* command, s32* count);
@@ -65,7 +67,7 @@ BattleWeapon partyWeapon_ChristineRenzokuAttack;
 BattleWeapon partyWeapon_ChristineKiss;
 static EvtWord partyChristineAttack_NormalAttack[824];
 static EvtWord christine_dictionary_event[26];
-static EvtWord partyChristineAttack_Monosiri[395]; // AP: 395 (was 397)
+static EvtWord partyChristineAttack_Monosiri[398]; // AP: 398 (was 397)
 
 #if VERSION >= VERSION_US
 static EvtWord partyChristineAttack_RenzokuAttack[1078];
@@ -863,6 +865,7 @@ static EVT_BEGIN(partyChristineAttack_Monosiri)
     CALL(evt_btl_camera_off_posoffset_manual, 0)
     // AP: these two, then tattlesanity's item for the tattle (TTYDAP main_partyChristineAttack_Monosiri_evt)
     CALL_CHILD(ap_main_partyChristineAttack_Monosiri_evt)
+    CALL(ap_tattle_keep_turn, UNIT_ID_SELF) // AP: the "tattle keeps turn" setting gives the move back
     CALL(btlevtcmd_StartWaitEvent, UNIT_ID_SELF)
     RETURN
 EVT_END()
@@ -1752,6 +1755,17 @@ static USER_FUNC(_set_hustle) {
         } else {
             BtlUnit_OnStatusFlag(unit, UNIT_STATUS_FLAG_HUSTLE);
         }
+    }
+    return EVT_RETURN_DONE;
+}
+
+/**
+ * AP: end of the Tattle move: with the "tattle keeps turn" setting, unit args[0] (Goombella) gets the move back as
+ * Rally Wink gives one (_set_hustle); otherwise nothing.
+ */
+static USER_FUNC(ap_tattle_keep_turn) {
+    if (AP_SETTINGS->tattleKeepsTurn) {
+        return _set_hustle(event, isFirstCall);
     }
     return EVT_RETURN_DONE;
 }

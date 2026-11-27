@@ -782,7 +782,8 @@ EVT_BEGIN(boss_noko_talk)
     ELSE
     IF_INT_EQUAL(GSW(1777), 2)
     CALL_CHILD(boss_noko_routing_slip_evt)
-    END_IF
+    // AP: no END_IF here (the subrel's hook GOTO'd past vanilla's item-select END_IF); one closed this IF early,
+    // so at GSW(1777) 3 the mayor returned without irai_17_02
     RETURN
     ELSE
     CALL(evt_msg_print, 0, STRING("irai_17_02"), 0, 0)
