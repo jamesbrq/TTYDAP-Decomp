@@ -16,6 +16,7 @@
 #include "dolphin/gx.h"
 #include "dolphin/mtx.h"
 #include "himo.h"
+#include "ap/tracker.h"
 
 #include <stdio.h>
 
@@ -3373,20 +3374,14 @@ void ap_vanilla__animPoseDrawMtx(AnimationPose* pose, Mtx matrix, s32 xluMode, f
 #endif
 }
 
-/** AP: the mod's hook on _animPoseDrawMtx (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook__animPoseDrawMtx)(AnimationPose* pose, Mtx matrix, s32 xluMode, f32 rotY, f32 scale) = NULL;
-
-/** AP: the mod's hook when it is set (animPoseDrawMtxHook), else the game's _animPoseDrawMtx (ap_vanilla__animPoseDrawMtx). */
+/** AP: the tracker puts a tinted flip panel's colour back (include/ap/tracker.h), then the game's _animPoseDrawMtx. */
 void _animPoseDrawMtx(AnimationPose* pose, Mtx matrix, s32 xluMode, f32 rotY, f32 scale) {
 #ifdef AP_MOD
     extern u32 ap_prof[128]; // AP PROF
     OSTick ap_t0 = OSGetTick();
 #endif
-    if (ap_hook__animPoseDrawMtx != NULL) {
-        ap_hook__animPoseDrawMtx(pose, matrix, xluMode, rotY, scale);
-    } else {
-        ap_vanilla__animPoseDrawMtx(pose, matrix, xluMode, rotY, scale);
-    }
+    ap_tracker_PoseDraw(pose);
+    ap_vanilla__animPoseDrawMtx(pose, matrix, xluMode, rotY, scale);
 #ifdef AP_MOD
     ap_prof[48] += OSGetTick() - ap_t0;
     ap_prof[49]++;

@@ -16,8 +16,6 @@ evt_npc_slave_entry                          SlaveHook
 evt_npc_set_anim                             AnimHook
 npcDelete                                    DeleteHook
 npcDeleteGroup                               DeleteGroupHook
-lst:main_mobj_kururing_floor                 mobjKururingFloorHook
-lst:_animPoseDrawMtx                         animPoseDrawMtxHook
 OSLink                                       OSLinkHook
 seq_logoMain                                 logoSkip
 seq_gameInit                                 seq_gameInitHook

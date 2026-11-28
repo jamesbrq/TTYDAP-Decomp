@@ -59,6 +59,7 @@
 #define AP_PANEL_ITEM(mobj) (*(s32*)((u8*)(mobj) + 0x1C0))
 #define AP_POWERUP_ITEM(mobj) ((mobj)->extraEvent)
 #include "ap/mod.h"
+#include "ap/tracker.h"
 
 static USER_FUNC(fire_func);
 static USER_FUNC(kpa_powerup);
@@ -3846,15 +3847,11 @@ s32 ap_vanilla_mobj_kururing_floor(MapObjectEntry* mobj) {
     return 0;
 }
 
-/** AP: the mod's hook on mobj_kururing_floor (ap/dol_hooks.txt; set by the mod, NULL before). */
-s32 (*ap_hook_mobj_kururing_floor)(MapObjectEntry* mobj) = NULL;
-
-/** AP: the mod's hook when it is set (mobjKururingFloorHook), else the game's mobj_kururing_floor (ap_vanilla_mobj_kururing_floor). */
+/** AP: the game's mobj_kururing_floor, then the tracker tints the panel by its check's status (include/ap/tracker.h). */
 static s32 mobj_kururing_floor(MapObjectEntry* mobj) {
-    if (ap_hook_mobj_kururing_floor != NULL) {
-        return ap_hook_mobj_kururing_floor(mobj);
-    }
-    return ap_vanilla_mobj_kururing_floor(mobj);
+    s32 result = ap_vanilla_mobj_kururing_floor(mobj);
+    ap_tracker_KururingFloor(mobj);
+    return result;
 }
 
 /**

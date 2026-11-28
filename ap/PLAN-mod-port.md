@@ -198,6 +198,18 @@ Learned:
 * Fixed (also in v0.14.1): Sweet Treat's HP/FP totals (`sac_genki.c`, `iconNumberDispGx3D` in world space) read
   reversed; now `ap_mirror_IconNumberDispGx3D` (local x reflected) with the 2-digit centring offset mirrored.
 
+## Phase 4: done (2026-11-28)
+
+| Mod source | Now | Notes |
+|---|---|---|
+| `tracker.cpp` | `src/ap/ap_tracker.c`, `include/ap/tracker.h` | its 2 hooks → direct calls in `evt_mobj.c` `mobj_kururing_floor` and `animdrv.c` `_animPoseDrawMtx`; the map markers read as win_log.c's `TubuDt` (`ApMapMarker`, size checked) |
+| `ClientTeleport.cpp` | `src/ap/ap_client_teleport.c`, `include/ap/client_teleport.h` | the three mailboxes (`lowmem.h`) get size and no-overlap checks; NPC fields by name (`battleInfo.groupSetup`, `NpcWork.total`) |
+
+* The archive's `tracker.h` / `ClientTeleport.h` are inline forwarders (OWR.cpp, mod.cpp call them unchanged);
+  the hook installs in `init/OWR.cpp` are gone.
+* Cooksanity's ingredient list is copied into `ap_tracker.c` (a constant table; the C++ copy in
+  `rel_patch_definitions.h` stays until OWR.cpp and the gor area code move, phases 7-8).
+
 ## 4. Checks at every phase
 
 * `ship.py` on US, EU and JP: build, patch reproduction, item-word checks.
