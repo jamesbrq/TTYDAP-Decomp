@@ -360,9 +360,15 @@ BOOL marioChkTalkable(void) {
  * mot_hip only sets them in its first frame, a frame after this, so a motion change in between made mot_hip_post
  * psndSFXOff whatever the ids held (on JP the motion work they share; the Spin Jump bug). US keeps them at -1 when
  * idle, but they're cleared on every version to be safe.
+ * Called after marioChgMot, and only once the motion is the Spin Jump: on JP the ids are in the motion work, which
+ * still belongs to the outgoing motion until its post function has run (and marioChgMot does nothing while motion
+ * changes are disabled).
  */
 static inline void ap_hipSfxReset(MarioWork* mario) {
 #ifdef AP_MOD
+    if (mario->currMotionId != MARIO_MOTION_HIP) {
+        return;
+    }
 #if VERSION >= VERSION_US
     mario->hipSfxId[0] = -1;
     mario->hipSfxId[1] = -1;
@@ -398,8 +404,8 @@ void marioBoots(void) {
         if (!(mario->buttonTrg & PAD_BUTTON_A)) {
             return;
         }
-        ap_hipSfxReset(mario);
         marioChgMot(MARIO_MOTION_HIP);
+        ap_hipSfxReset(mario);
         return;
     }
     if (!(flags & MARIO_FLAG_HAS_INPUT_JUMP)) {
@@ -413,8 +419,8 @@ void marioBoots(void) {
     if (!marioChkHipAttack()) {
         return;
     }
-    ap_hipSfxReset(mario);
     marioChgMot(MARIO_MOTION_HIP);
+    ap_hipSfxReset(mario);
 }
 
 /**
