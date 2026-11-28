@@ -17,6 +17,7 @@
 #include "dolphin/mtx.h"
 #include "himo.h"
 #include "ap/tracker.h"
+#include "ap/boss_preview.h"
 
 #include <stdio.h>
 
@@ -3525,16 +3526,9 @@ void ap_vanilla_animPoseDrawMtx(s32 poseId, Mtx matrix, s32 xluMode, f32 rotY, f
     }
 }
 
-/** AP: the mod's hook on animPoseDrawMtx (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_animPoseDrawMtx)(s32 poseId, Mtx matrix, s32 xluMode, f32 rotY, f32 scale) = NULL;
-
-/** AP: the mod's hook when it is set (DrawHook), else the game's animPoseDrawMtx (ap_vanilla_animPoseDrawMtx). */
+/** AP: a boss scene draws the randomized boss in place of the scene NPC's model (include/ap/boss_preview.h). */
 void animPoseDrawMtx(s32 poseId, Mtx matrix, s32 xluMode, f32 rotY, f32 scale) {
-    if (ap_hook_animPoseDrawMtx != NULL) {
-        ap_hook_animPoseDrawMtx(poseId, matrix, xluMode, rotY, scale);
-        return;
-    }
-    ap_vanilla_animPoseDrawMtx(poseId, matrix, xluMode, rotY, scale);
+    ap_boss_preview_Draw(poseId, matrix, xluMode, rotY, scale);
 }
 
 u32 anim_ext_tex_size;

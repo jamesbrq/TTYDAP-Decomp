@@ -34,6 +34,7 @@
 #include "driver/casedrv.h"
 #include "pmario_sound.h"
 #include "driver/itemdrv.h"
+#include "ap/boss_preview.h"
 
 #include "driver/npcdrv.h"
 #include "manager/evtmgr.h"
@@ -3953,12 +3954,12 @@ EVT_BEGIN(zonbaba_first_event)
         END_INLINE_EVENT
         SPAWN_EVENT(gonbaba_standup_shake)
         SPAWN_EVENT(gonbaba_fog_change)
-        CALL(PTR(ap_SceneCamera), -755, 24, 376, -84, 114, -22, 4500, EASING_SINE_IN_OUT)
+        CALL(PTR(ap_boss_preview_SceneCamera), -755, 24, 376, -84, 114, -22, 4500, EASING_SINE_IN_OUT)
         WAIT_MS(4000)
         LOOP(30)
-        CALL(PTR(ap_SceneCamera), -755, 24, 376, -84, 114, -22, 15, EASING_SINE_IN_OUT)
+        CALL(PTR(ap_boss_preview_SceneCamera), -755, 24, 376, -84, 114, -22, 15, EASING_SINE_IN_OUT)
         WAIT_MS(15)
-        CALL(PTR(ap_SceneCamera), -745, 23, 366, -84, 114, -22, 15, EASING_SINE_IN_OUT)
+        CALL(PTR(ap_boss_preview_SceneCamera), -745, 23, 366, -84, 114, -22, 15, EASING_SINE_IN_OUT)
         WAIT_MS(15)
         END_LOOP
         WAIT_MS(3000)

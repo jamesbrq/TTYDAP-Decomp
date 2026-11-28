@@ -29,6 +29,7 @@
 #include "driver/casedrv.h"
 #include "pmario_sound.h"
 #include "driver/itemdrv.h"
+#include "ap/boss_preview.h"
 
 #include "driver/npcdrv.h"
 #include "evt/evt_bero.h"
@@ -181,7 +182,7 @@ EVT_BEGIN(bonbaba_evt)
 
     // A voice from the dark calls to them; Mario and his partner are startled and the danger music starts.
 #if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
-    CALL(PTR(ap_SceneDialogue), 0, STRING("stg8_las_44"), 0, STRING("ボンババ"))
+    CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg8_las_44"), 0, STRING("ボンババ"))
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_FIND1_3"), LW(0), LW(1), LW(2), 0)
     CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, 0, 0, 0, 0, 0, 0, 0, 0, 0, 60)
@@ -209,8 +210,8 @@ EVT_BEGIN(bonbaba_evt)
     CALL(evt_npc_get_position, STRING("ボンババ"), LW(0), LW(1), LW(2))
     ADD(LW(0), -200)
     ADD(LW(1), 100)
-    CALL(PTR(ap_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
-    CALL(PTR(ap_SceneDialogue), 0, STRING("stg8_las_45"), 0, STRING("ボンババ"))
+    CALL(PTR(ap_boss_preview_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+    CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg8_las_45"), 0, STRING("ボンババ"))
     CALL(evt_party_stop, 0)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("S_kesu"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_cam3d_evt_set, -435, 109, 353, -435, 45, -13, 0, EASING_SINE_IN_OUT)
@@ -221,16 +222,16 @@ EVT_BEGIN(bonbaba_evt)
     CALL(evt_npc_get_position, STRING("ボンババ"), LW(0), LW(1), LW(2))
     ADD(LW(0), -200)
     ADD(LW(1), 100)
-    CALL(PTR(ap_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
-    CALL(PTR(ap_SceneDialogue), 0, STRING("stg8_las_47"), 0, STRING("ボンババ"))
+    CALL(PTR(ap_boss_preview_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+    CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg8_las_47"), 0, STRING("ボンババ"))
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_archi1"), MAP_OBJ_FLAG_HIDDEN)
     CALL(PTR(ap_las_GloomtailCamera), 77, 455, 380, -147, 293, 183, 0, EASING_SINE_IN_OUT)
     WAIT_FRAMES(1)
     CALL(evt_npc_get_position, STRING("ボンババ"), LW(0), LW(1), LW(2))
     ADD(LW(0), -200)
     ADD(LW(1), 100)
-    CALL(PTR(ap_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
-    CALL(PTR(ap_SceneDialogue), 0, STRING("stg8_las_48"), 0, STRING("ボンババ"))
+    CALL(PTR(ap_boss_preview_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+    CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg8_las_48"), 0, STRING("ボンババ"))
     CALL(PTR(ap_las_GloomtailCamera), -299, 25, 748, -328, 134, -34, 3000, EASING_SINE_IN_OUT)
     WAIT_MS(2500)
     CALL(evt_snd_bgmoff, PSND_FADEOUT)

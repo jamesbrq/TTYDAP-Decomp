@@ -22,6 +22,7 @@
 #include "mario/mario_pouch.h"
 #include "pmario_sound.h"
 #include "driver/itemdrv.h"
+#include "ap/boss_preview.h"
 
 #if VERSION <= VERSION_DEMO_JP
 #include "eff/eff_kemu_test.h"
@@ -3115,9 +3116,9 @@ EVT_BEGIN(kaizoku_vs_dai3)
     SPAWN_EVENT_GET_ID(PTR(kaizoku_move_every), LW(11))
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_hai"), MAP_OBJ_FLAG_HIDDEN)
 #if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
-    CALL(PTR(ap_ArenaCamera), -847, 334, 977, -847, 78, -475, 0, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_ArenaCamera), -847, 334, 977, -847, 78, -475, 0, EASING_SINE_IN_OUT)
     CALL(evt_seq_wait, SEQ_GAME)
-    CALL(PTR(ap_SceneDialogue), 0, STRING("stg5_muj_118"), 0, STRING("第三勢力幹部"))
+    CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg5_muj_118"), 0, STRING("第三勢力幹部"))
     DELETE_EVENT(GW(8))
     CALL(evt_cam3d_evt_set, 0, 470, -91, 0, 400, -383, 500, EASING_SINE_IN_OUT)
     WAIT_MS(600)
@@ -3157,7 +3158,7 @@ EVT_BEGIN(kaizoku_vs_dai3)
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT
     WAIT_MS(4000)
-    CALL(PTR(ap_SceneDialogue), 0, STRING("stg5_muj_120"), 0, STRING("第三勢力幹部"))
+    CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg5_muj_120"), 0, STRING("第三勢力幹部"))
     CALL(evt_msg_continue)
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT
@@ -3171,21 +3172,21 @@ EVT_BEGIN(kaizoku_vs_dai3)
     CALL_CHILD(iwapera_offscreen_end)
     WAIT_MS(4000)
     SPAWN_EVENT_GET_ID(PTR(cam_dai3_vs_kaizoku), LW(10))
-#if VERSION >= VERSION_DEMO_EU // AP: PAL's 50 Hz timings, as vanilla (ap_ArenaCamera in both)
+#if VERSION >= VERSION_DEMO_EU // AP: PAL's 50 Hz timings, as vanilla (ap_boss_preview_ArenaCamera in both)
     CALL(evt_sub_get_framerate, LW(0))
     IF_INT_EQUAL(LW(0), 60)
         WAIT_MS(9500)
         DELETE_EVENT(LW(10))
         CALL(evt_cam3d_evt_set, -205, 528, 672, -205, 108, -278, 0, EASING_SINE_IN_OUT)
         WAIT_MS(1400)
-        CALL(PTR(ap_ArenaCamera), -700, 290, 74, -374, 80, -316, 0, EASING_SINE_IN_OUT)
+        CALL(PTR(ap_boss_preview_ArenaCamera), -700, 290, 74, -374, 80, -316, 0, EASING_SINE_IN_OUT)
         WAIT_MS(200)
     ELSE
         WAIT_MS(11400)
         DELETE_EVENT(LW(10))
         CALL(evt_cam3d_evt_set, -205, 528, 672, -205, 108, -278, 0, 11)
         WAIT_MS(1680)
-        CALL(PTR(ap_ArenaCamera), -700, 290, 74, -374, 80, -316, 0, 11)
+        CALL(PTR(ap_boss_preview_ArenaCamera), -700, 290, 74, -374, 80, -316, 0, 11)
         WAIT_MS(240)
     END_IF
 #else
@@ -3193,7 +3194,7 @@ EVT_BEGIN(kaizoku_vs_dai3)
     DELETE_EVENT(LW(10))
     CALL(evt_cam3d_evt_set, -205, 528, 672, -205, 108, -278, 0, EASING_SINE_IN_OUT)
     WAIT_MS(1400)
-    CALL(PTR(ap_ArenaCamera), -700, 290, 74, -374, 80, -316, 0, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_ArenaCamera), -700, 290, 74, -374, 80, -316, 0, EASING_SINE_IN_OUT)
     WAIT_MS(200)
 #endif
     SET_VALUE(GF(0), 0)
@@ -3206,7 +3207,7 @@ EVT_BEGIN(kaizoku_vs_dai3)
     DELETE_EVENT(LW(13))
     DELETE_EVENT(LW(14))
     DELETE_EVENT(LW(15))
-    CALL(PTR(ap_SceneDialogue), 0, STRING("stg5_muj_121"), 0, STRING("第三勢力幹部"))
+    CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg5_muj_121"), 0, STRING("第三勢力幹部"))
     CALL(evt_mario_cont_onoff, 1)
     CALL(evt_party_cont_onoff, 0, 1)
     WAIT_MS(1000)

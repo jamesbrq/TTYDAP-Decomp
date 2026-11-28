@@ -14,3 +14,20 @@ ap_tou_ranking_reset
 monosiriSWArr
 # Mirror mode (src/ap/ap_mirror.c): gra_05's rock push reads the stick through it
 ap_mirror_KeyGetStickX
+# Boss previews (src/ap/ap_boss_preview.c): the boss rooms' scripts call the natives, the area C++
+# (rels/aji|las|rsh/ap) the setters
+ap_boss_preview_SceneDialogue
+ap_boss_preview_SceneCamera
+ap_boss_preview_ArenaCamera
+ap_boss_preview_SceneTextAnchor
+ap_boss_preview_SmorgCamera
+ap_boss_preview_SceneRelativeCamera
+ap_boss_preview_MagnusTransformCamera
+ap_boss_preview_Magnus2Camera
+ap_boss_preview_HasSmorgReplacement
+ap_boss_preview_SetSmorgFormed
+ap_boss_preview_SetPalaceEncounter
+ap_boss_preview_SetMagnus2Revealed
+ap_boss_preview_UsesOriginalDragonScene
+# Field enemies (src/ap/ap_field_enemy.c): the Pit's scripted spawns (rels/jon/ap/jon_ap.cpp)
+ap_field_enemy_PlaceScriptedSpawn

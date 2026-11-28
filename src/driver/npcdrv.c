@@ -60,6 +60,7 @@
 #include "ap/mod.h"
 #include "ap/ap.h"
 #include "seq/seq_mapchange.h"
+#include "ap/field_enemy.h"
 
 static EvtWord _evt_majinai_coin_up_effect[31];
 
@@ -633,16 +634,9 @@ void ap_vanilla_npcDelete(NpcEntry* entry) {
     npcGetWorkPtrInline()->count--;
 }
 
-/** AP: the mod's hook on npcDelete (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_npcDelete)(NpcEntry* entry) = NULL;
-
-/** AP: the mod's hook when it is set (DeleteHook), else the game's npcDelete (ap_vanilla_npcDelete). */
+/** AP: the field enemy randomizer forgets the NPC (include/ap/field_enemy.h). */
 void npcDelete(NpcEntry* entry) {
-    if (ap_hook_npcDelete != NULL) {
-        ap_hook_npcDelete(entry);
-        return;
-    }
-    ap_vanilla_npcDelete(entry);
+    ap_field_enemy_Delete(entry);
 }
 
 /** Deletes this NPC, everything linked after it with next, and all their slaves, last link first. */
@@ -676,16 +670,9 @@ void ap_vanilla_npcDeleteGroup(NpcEntry* entry) {
     _npcDeleteGroup(entry);
 }
 
-/** AP: the mod's hook on npcDeleteGroup (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_npcDeleteGroup)(NpcEntry* entry) = NULL;
-
-/** AP: the mod's hook when it is set (DeleteGroupHook), else the game's npcDeleteGroup (ap_vanilla_npcDeleteGroup). */
+/** AP: the field enemy randomizer forgets the group (include/ap/field_enemy.h). */
 void npcDeleteGroup(NpcEntry* entry) {
-    if (ap_hook_npcDeleteGroup != NULL) {
-        ap_hook_npcDeleteGroup(entry);
-        return;
-    }
-    ap_vanilla_npcDeleteGroup(entry);
+    ap_field_enemy_DeleteGroup(entry);
 }
 
 static void _fbatFirstAttackAnnouceDisp(CameraId camId, void* param);
@@ -3543,16 +3530,9 @@ void ap_vanilla_npcExecAllInitEvt(void) {
     }
 }
 
-/** AP: the mod's hook on npcExecAllInitEvt (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_npcExecAllInitEvt)(void) = NULL;
-
-/** AP: the mod's hook when it is set (ExecInitHook), else the game's npcExecAllInitEvt (ap_vanilla_npcExecAllInitEvt). */
+/** AP: the randomized field enemies replaced before the init events run (include/ap/field_enemy.h). */
 void npcExecAllInitEvt(void) {
-    if (ap_hook_npcExecAllInitEvt != NULL) {
-        ap_hook_npcExecAllInitEvt();
-        return;
-    }
-    ap_vanilla_npcExecAllInitEvt();
+    ap_field_enemy_ExecAllInitEvt();
 }
 
 /**
@@ -3587,15 +3567,9 @@ BOOL ap_vanilla_npcWaitAllInitEvtEnd(void) {
     return done;
 }
 
-/** AP: the mod's hook on npcWaitAllInitEvtEnd (ap/dol_hooks.txt; set by the mod, NULL before). */
-BOOL (*ap_hook_npcWaitAllInitEvtEnd)(void) = NULL;
-
-/** AP: the mod's hook when it is set (WaitInitHook), else the game's npcWaitAllInitEvtEnd (ap_vanilla_npcWaitAllInitEvtEnd). */
+/** AP: waits for the randomized field enemies' models too (include/ap/field_enemy.h). */
 BOOL npcWaitAllInitEvtEnd(void) {
-    if (ap_hook_npcWaitAllInitEvtEnd != NULL) {
-        return ap_hook_npcWaitAllInitEvtEnd();
-    }
-    return ap_vanilla_npcWaitAllInitEvtEnd();
+    return ap_field_enemy_WaitAllInitEvtEnd();
 }
 
 /** On map load, after the init events: starts every NPC's move (regular) event, replacing any running one. */

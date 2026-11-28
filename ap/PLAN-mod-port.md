@@ -210,6 +210,22 @@ Learned:
 * Cooksanity's ingredient list is copied into `ap_tracker.c` (a constant table; the C++ copy in
   `rel_patch_definitions.h` stays until OWR.cpp and the gor area code move, phases 7-8).
 
+## Phase 5: done (2026-11-28)
+
+| Mod source | Now | Notes |
+|---|---|---|
+| `FieldEnemy.cpp` (+ `FieldEnemyInit.h`) | `src/ap/ap_field_enemy.c`, `include/ap/field_enemy.h` | its 8 hooks → direct calls in `evt_npc.c` (setup, set_tribe, slave_entry, set_anim) and `npcdrv.c` (npcExecAllInitEvt, npcWaitAllInitEvtEnd, npcDelete, npcDeleteGroup); the tribe and AI tables by name (`npcTribe`, `npc_ai_type_table`) |
+| `BossPreview.cpp` | `src/ap/ap_boss_preview.c`, `include/ap/boss_preview.h` | its `animPoseDrawMtx` hook → a direct call; the 8 scene natives the boss rooms' scripts call are `ap_boss_preview_*` (17 area files renamed, off `mod_api.txt`) |
+
+* ttyd-tools names → decomp fields: `EvtEntry.threadId` = `eventId`, `wThisPtr` = `ownerNPC`, `wActiveMsgWindowId` =
+  `printWindowId`; the NPC's sound fields `moveLeft/RightSfxId` = `footstepSfxA/B`, `unkSfxId` = `footstepStride`,
+  `wbSoundDataDirty_counter` = `footstepToggle`, `wInitInSetupDataBaseSoundRelated` = `footstepAccum`; the pose's
+  evaluated group positions (0x15C/0x160) = `worldPositions` / `numWorldPositions`.
+* **Statics that start at -1 need explicit initialisers in C** (the C++ had member defaults): the preview's extra
+  poses would otherwise start at pose 0, which the first map change released.
+* Functions only the RELs use (the scene natives, the setters the area C++ calls through the archive's
+  `BossPreview.h` forwarders, `ap_field_enemy_PlaceScriptedSpawn` for jon_ap.cpp) are in `dol_force_active.txt`.
+
 ## 4. Checks at every phase
 
 * `ship.py` on US, EU and JP: build, patch reproduction, item-word checks.

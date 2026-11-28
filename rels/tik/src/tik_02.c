@@ -26,6 +26,7 @@
 #include "system.h"
 #include "driver/casedrv.h"
 #include "pmario_sound.h"
+#include "ap/boss_preview.h"
 
 #include "evt/evt_npc.h"
 #include "party.h"
@@ -639,7 +640,7 @@ static EVT_BEGIN(geso_battle)
     CALL(evt_snd_sfxon, STRING("SFX_STG0_GESO_LEG_MOVE1"), LW(8))
     CALL(evt_npc_set_anim, STRING("ゲッソー"), STRING("GSO_D_1"))
 #if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
-    CALL(PTR(ap_SceneDialogue), 0, STRING("mac_0_125"), 0, STRING("ゲッソー"))
+    CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("mac_0_125"), 0, STRING("ゲッソー"))
     WAIT_MS(500)
     CALL(evt_npc_set_anim, STRING("ゲッソー"), STRING("GSO_H_1"))
     BEGIN_INLINE_EVENT
@@ -661,7 +662,7 @@ static EVT_BEGIN(geso_battle)
     CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, STRING(""), 0, 1, 0, 0, 0, 0, 0, 0, 60)
     CALL(evt_eff_fukidashi, FUKIDASHI_AT_PARTNER, STRING(""), 0, 1, 0, 0, 0, 0, 0, 0, 60)
     WAIT_MS(1000)
-    CALL(PTR(ap_SceneCamera), -580, 110, 241, -385, 40, 24, 500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_SceneCamera), -580, 110, 241, -385, 40, 24, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
     DELETE_EVENT(LW(12))
     BEGIN_INLINE_EVENT
@@ -688,7 +689,7 @@ static EVT_BEGIN(geso_battle)
     END_INLINE_EVENT
     CALL(evt_npc_get_position, STRING("ゲッソー"), LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_STG0_GESO_LANDING1"), LW(0), LW(1), LW(2), 0)
-    CALL(PTR(ap_SceneCamera), -719, 45, 395, -385, 75, 24, 300, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_SceneCamera), -719, 45, 395, -385, 75, 24, 300, EASING_SINE_IN_OUT)
     CALL(evt_npc_jump_position_nohit, STRING("ゲッソー"), -250, 0, -60, 300, 30)
     CALL(evt_npc_set_anim, STRING("ゲッソー"), STRING("GSO_O_2"))
     BEGIN_INLINE_EVENT
@@ -697,12 +698,12 @@ static EVT_BEGIN(geso_battle)
     END_INLINE_EVENT
     CALL(evt_mario_set_pose, STRING("M_N_7"))
     LOOP(8)
-    CALL(PTR(ap_SceneCamera), -635, 52, 302, -385, 75, 24, 50, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_SceneCamera), -635, 52, 302, -385, 75, 24, 50, EASING_SINE_IN_OUT)
     WAIT_MS(50)
-    CALL(PTR(ap_SceneCamera), -719, 45, 395, -385, 75, 24, 50, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_SceneCamera), -719, 45, 395, -385, 75, 24, 50, EASING_SINE_IN_OUT)
     WAIT_MS(50)
     END_LOOP
-    CALL(PTR(ap_SceneCamera), -635, 52, 302, -385, 75, 24, 50, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_SceneCamera), -635, 52, 302, -385, 75, 24, 50, EASING_SINE_IN_OUT)
     WAIT_MS(50)
     CALL(evt_npc_flag_onoff, 1, STRING("ゲッソー"), NPC_FLAG_INSTANT_TURN)
     CALL(evt_npc_set_battle_info, STRING("ゲッソー"), 3)
@@ -714,11 +715,11 @@ static EVT_BEGIN(geso_battle)
     CALL(evt_npc_get_position, STRING("ゲッソー"), LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_STG0_GESO_SHAKE1"), LW(0), LW(1), LW(2), LW(11))
     CALL(evt_mario_set_pose, STRING("M_S_1"))
-    CALL(PTR(ap_SceneCamera), -300, 213, 647, -300, 100, 7, 0, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_SceneCamera), -300, 213, 647, -300, 100, 7, 0, EASING_SINE_IN_OUT)
     CALL(evt_npc_set_position, STRING("ゲッソー"), -250, -86, -60)
     WAIT_MS(1000)
     CALL(evt_npc_flag_onoff, 0, STRING("ゲッソー"), NPC_FLAG_INSTANT_TURN)
-    CALL(PTR(ap_SceneDialogue), 0, STRING("mac_0_126"), 0, STRING("ゲッソー"))
+    CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("mac_0_126"), 0, STRING("ゲッソー"))
     BEGIN_INLINE_EVENT
     WAIT_MS(500)
     CALL(evt_cam_shake, CAMERA_3D, FLOAT(0.0f), FLOAT(0.029296875f), 500)

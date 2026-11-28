@@ -20,6 +20,7 @@
 #include "system.h"
 #include "pmario_sound.h"
 #include "driver/itemdrv.h"
+#include "ap/boss_preview.h"
 
 #include "driver/npcdrv.h"
 #include "driver/animdrv.h"
@@ -296,12 +297,12 @@ static EVT_BEGIN(evt_boss)
     WAIT_FRAMES(1)
     END_LOOP
     END_INLINE_EVENT
-    CALL(PTR(ap_Magnus2Camera), 165, 183, 285, 281, 193, -98, 1000, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_Magnus2Camera), 165, 183, 285, 281, 193, -98, 1000, EASING_SINE_IN_OUT)
     WAIT_MS(1000)
     CALL(evt_npc_flag_onoff, 1, STRING("ロボット"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-    CALL(PTR(ap_SceneDialogue), 0, STRING("stg7_aji_41"), 0, STRING("ロボット"))
+    CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg7_aji_41"), 0, STRING("ロボット"))
     CALL(evt_npc_flag_onoff, 0, STRING("ロボット"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-    CALL(PTR(ap_Magnus2Camera), 250, 124, 545, 250, 140, -105, 300, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_Magnus2Camera), 250, 124, 545, 250, 140, -105, 300, EASING_SINE_IN_OUT)
     WAIT_MS(300)
     WAIT_MS(2000)
     BEGIN_INLINE_EVENT
@@ -315,7 +316,7 @@ static EVT_BEGIN(evt_boss)
     CALL(evt_snd_sfxon_3d, STRING("SFX_STG7_BOSS_MOVE1L"), LW(0), LW(1), LW(2), 0)
     END_INLINE_EVENT
     WAIT_MS(500)
-    CALL(PTR(ap_Magnus2Camera), -475, 12, 300, 140, 90, -123, 0, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_Magnus2Camera), -475, 12, 300, 140, 90, -123, 0, EASING_SINE_IN_OUT)
     WAIT_FRAMES(1)
     BEGIN_INLINE_EVENT
     CALL(evt_mario_mov_pos2, -100, 0, FLOAT(100.0f))
@@ -337,7 +338,7 @@ static EVT_BEGIN(evt_boss)
     CALL(evt_npc_set_anim, STRING("ロボット"), STRING("S_1"))
     WAIT_MS(500)
     WAIT_MS(2000)
-    CALL(PTR(ap_SceneCamera), -50, 475, 1104, -50, 35, -13, 1000, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_SceneCamera), -50, 475, 1104, -50, 35, -13, 1000, EASING_SINE_IN_OUT)
 #else
     CALL(evt_npc_set_anim, STRING("ロボット"), STRING("R_1"))
     CALL(evt_npc_wait_anim, STRING("ロボット"), FLOAT(1.0f))

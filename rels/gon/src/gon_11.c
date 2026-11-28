@@ -27,6 +27,7 @@
 #include "system.h"
 #include "driver/casedrv.h"
 #include "driver/itemdrv.h"
+#include "ap/boss_preview.h"
 
 #include "driver/npcdrv.h"
 #include "driver/hitdrv.h"
@@ -323,7 +324,7 @@ EVT_BEGIN(gonbaba_event)
         END_INLINE_EVENT
         SPAWN_EVENT(gonbaba_standup_shake)
         SPAWN_EVENT(gonbaba_fog_change)
-        CALL(PTR(ap_SceneCamera), -900, 31, 490, -205, 175, 20, 4500, EASING_SINE_IN_OUT)
+        CALL(PTR(ap_boss_preview_SceneCamera), -900, 31, 490, -205, 175, 20, 4500, EASING_SINE_IN_OUT)
         BEGIN_INLINE_EVENT
         IF_INT_NOT_EQUAL(LW(13), 0) // AP: a shorter wait for a non-dragon replacement
             WAIT_MS(600)
@@ -352,9 +353,9 @@ EVT_BEGIN(gonbaba_event)
         SET_VALUE(LW(0), -246)
         SET_VALUE(LW(1), 146)
         SET_VALUE(LW(2), 43)
-        CALL(PTR(ap_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
-        CALL(PTR(ap_SceneDialogue), 0, STRING("stg1_gon_19_2"), 0, STRING("ゴンババ"))
-        CALL(PTR(ap_SceneCamera), -545, -14, 417, -225, 227, 12, 0, EASING_SINE_IN_OUT)
+        CALL(PTR(ap_boss_preview_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+        CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg1_gon_19_2"), 0, STRING("ゴンババ"))
+        CALL(PTR(ap_boss_preview_SceneCamera), -545, -14, 417, -225, 227, 12, 0, EASING_SINE_IN_OUT)
         WAIT_FRAMES(1)
         CALL(PTR(ap_gon_HooktailGeometry), MAPOBJ_GROUP, 0, STRING("door10"), MAP_OBJ_FLAG_HIDDEN)
         CALL(PTR(ap_gon_HooktailGeometry), MAPOBJ_GROUP, 0, STRING("kesu"), MAP_OBJ_FLAG_HIDDEN)
@@ -366,9 +367,9 @@ EVT_BEGIN(gonbaba_event)
         SET_VALUE(LW(0), -246)
         SET_VALUE(LW(1), 146)
         SET_VALUE(LW(2), 43)
-        CALL(PTR(ap_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
-        CALL(PTR(ap_SceneDialogue), 0, STRING("stg1_gon_20"), 0, STRING("ゴンババ"))
-        CALL(PTR(ap_SceneCamera), 77, 455, 380, -147, 293, 183, 0, EASING_SINE_IN_OUT)
+        CALL(PTR(ap_boss_preview_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+        CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg1_gon_20"), 0, STRING("ゴンババ"))
+        CALL(PTR(ap_boss_preview_SceneCamera), 77, 455, 380, -147, 293, 183, 0, EASING_SINE_IN_OUT)
         IF_INT_NOT_EQUAL(LW(13), 0) // AP: a shorter wait for a non-dragon replacement
             WAIT_MS(250)
         ELSE
@@ -377,14 +378,14 @@ EVT_BEGIN(gonbaba_event)
         SET_VALUE(LW(0), -246)
         SET_VALUE(LW(1), 146)
         SET_VALUE(LW(2), 43)
-        CALL(PTR(ap_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
-        CALL(PTR(ap_SceneDialogue), 0, STRING("stg1_gon_20_2"), 0, STRING("ゴンババ"))
+        CALL(PTR(ap_boss_preview_SceneTextAnchor), MSG_TOGE_AT_POS, LW(0), LW(1), LW(2))
+        CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg1_gon_20_2"), 0, STRING("ゴンババ"))
         IF_INT_NOT_EQUAL(LW(13), 0) // AP: a shorter wait for a non-dragon replacement
             WAIT_MS(250)
         ELSE
             WAIT_MS(500)
         END_IF
-        CALL(PTR(ap_SceneCamera), -325, 30, 650, -350, 125, -33, 3000, EASING_SINE_IN_OUT)
+        CALL(PTR(ap_boss_preview_SceneCamera), -325, 30, 650, -350, 125, -33, 3000, EASING_SINE_IN_OUT)
         IF_INT_NOT_EQUAL(LW(13), 0) // AP: a shorter wait for a non-dragon replacement
             WAIT_MS(3000)
         ELSE
@@ -444,7 +445,7 @@ EVT_BEGIN(gonbaba_event)
         CALL(evt_mario_set_pose, STRING("M_N_2"))
         WAIT_MS(500)
         CALL(evt_msg_toge, MSG_TOGE_AT_POS, 220, 160, -160)
-        CALL(PTR(ap_SceneDialogue), 0, STRING("stg1_gon_33_03"), 0, 0)
+        CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg1_gon_33_03"), 0, 0)
         CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
         CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_FIND1"), LW(0), LW(1), LW(2), 0)
         CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, STRING("eff0"), 0, 0, 0, 0, 0, 0, 0, 0, 0)

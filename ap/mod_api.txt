@@ -4,14 +4,6 @@
 #
 # <C name>  <qualified mod name>  <kind: native | decl "C declaration with @ for the name">
 # Lines starting with ">" are copied into the header as they are.
-ap_SceneDialogue          mod::boss_preview::SceneDialogue          native
-ap_SceneCamera            mod::boss_preview::SceneCamera            native
-ap_ArenaCamera            mod::boss_preview::ArenaCamera            native
-ap_SceneTextAnchor        mod::boss_preview::SceneTextAnchor        native
-ap_SmorgCamera            mod::boss_preview::SmorgCamera            native
-ap_SceneRelativeCamera    mod::boss_preview::SceneRelativeCamera    native
-ap_MagnusTransformCamera  mod::boss_preview::MagnusTransformCamera  native
-ap_Magnus2Camera          mod::boss_preview::Magnus2Camera          native
 ap_evt_msg_numselect      evt_msg_numselect                         native
 
 # The mod's shared state (mod::owr::gState) for the C port (ap/PLAN-mod-port.md, include/ap/state.h)

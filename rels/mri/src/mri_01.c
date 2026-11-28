@@ -29,6 +29,7 @@
 #include "driver/itemdrv.h"
 #include "mario/mario.h"
 #include "driver/mapdrv.h"
+#include "ap/boss_preview.h"
 
 #include "driver/fadedrv.h"
 #include "mario/mariost.h"
@@ -3021,7 +3022,7 @@ static EVT_BEGIN(boss_battle)
     CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_BOMB_TIMER_SET1"), LW(0), LW(1), LW(2), 0)
     CALL(evt_npc_set_anim, STRING("第三勢力幹部"), STRING("I_7"))
     WAIT_MS(1000)
-    CALL(PTR(ap_MagnusTransformCamera), 150, 186, 549, 150, 90, 7, 500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_MagnusTransformCamera), 150, 186, 549, 150, 90, 7, 500, EASING_SINE_IN_OUT)
     CALL(evt_npc_get_position, STRING("第三勢力幹部"), LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_BOMB_SWITCH_AWAY1"), LW(0), LW(1), LW(2), 0)
     CALL(evt_npc_set_anim, STRING("第三勢力幹部"), STRING("I_8"))
@@ -3066,10 +3067,10 @@ static EVT_BEGIN(boss_battle)
     CALL_CHILD(boss_robot_pera_after)
     CALL(evt_snd_sfxoff, LW(9))
     WAIT_MS(1000)
-    CALL(PTR(ap_MagnusTransformCamera), 150, 185, 400, 150, 115, 7, 500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_MagnusTransformCamera), 150, 185, 400, 150, 115, 7, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
-    CALL(PTR(ap_SceneDialogue), 0, STRING("stg2_mri_e24_08"), 0, STRING("ボスロボット"))
-    CALL(PTR(ap_MagnusTransformCamera), 145, 186, 549, 145, 90, 7, 500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg2_mri_e24_08"), 0, STRING("ボスロボット"))
+    CALL(PTR(ap_boss_preview_MagnusTransformCamera), 145, 186, 549, 145, 90, 7, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
     CALL(evt_snd_sfxon, STRING("SFX_STG2_BOSS_LIGHT1"), 0)
     CALL(evtflash)
@@ -3100,7 +3101,7 @@ static EVT_BEGIN(boss_battle)
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT
     WAIT_MS(4400)
-    CALL(PTR(ap_MagnusTransformCamera), 145, 167, 549, 150, 71, 7, 500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_MagnusTransformCamera), 145, 167, 549, 150, 71, 7, 500, EASING_SINE_IN_OUT)
     END_INLINE_EVENT
     BEGIN_INLINE_EVENT
     WAIT_MS(4600)
@@ -3112,7 +3113,7 @@ static EVT_BEGIN(boss_battle)
     CALL(evt_npc_set_position, LW(10), 150, 0, 30)
     CALL(evt_npc_set_anim, LW(10), STRING("S_3"))
     WAIT_MS(1000)
-    CALL(PTR(ap_MagnusTransformCamera), -20, 167, 549, -20, 71, 7, 1500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_MagnusTransformCamera), -20, 167, 549, -20, 71, 7, 1500, EASING_SINE_IN_OUT)
     CALL(evt_npc_flag_onoff, 1, STRING("ボスロボット"), NPC_FLAG_AUTO_MOVE_ANIM)
     BEGIN_INLINE_EVENT_GET_ID(LW(12))
     CALL(evt_npc_move_position, LW(10), -20, 30, 1500, 0, 0)
@@ -3138,7 +3139,7 @@ static EVT_BEGIN(boss_battle)
     CALL(evt_npc_set_ry, STRING("プニ族長老"), 90)
     CALL(evt_npc_set_position, STRING("プニ族長老"), -100, 0, 30)
     CALL(evt_npc_set_position, STRING("ボスロボット"), 90, 0, 30)
-    CALL(PTR(ap_SceneCamera), 70, 156, 549, 70, 60, 7, 0, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_SceneCamera), 70, 156, 549, 70, 60, 7, 0, EASING_SINE_IN_OUT)
     SET_VALUE(LW(0), 0)
 
     // The cast is reset with controls disabled, then the victory scene begins.
@@ -3223,7 +3224,7 @@ EVT_END()
  */
 EVT_BEGIN(boss_battle_win)
 #if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
-    CALL(PTR(ap_SceneCamera), 70, 156, 549, 70, 60, 7, 0, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_SceneCamera), 70, 156, 549, 70, 60, 7, 0, EASING_SINE_IN_OUT)
     CALL(evt_snd_bgmoff, PSND_FADEOUT)
     IF_INT_EQUAL(LW(0), 1)
     CALL(evt_party_stop, 0)

@@ -7,22 +7,6 @@
 #include "evt/evt_cmd.h"
 #include "driver/npcdrv.h"
 
-#define ap_SceneDialogue _ZN3mod12boss_preview13SceneDialogueEPN4ttyd6evtmgr8EvtEntryEb
-USER_FUNC(ap_SceneDialogue);
-#define ap_SceneCamera _ZN3mod12boss_preview11SceneCameraEPN4ttyd6evtmgr8EvtEntryEb
-USER_FUNC(ap_SceneCamera);
-#define ap_ArenaCamera _ZN3mod12boss_preview11ArenaCameraEPN4ttyd6evtmgr8EvtEntryEb
-USER_FUNC(ap_ArenaCamera);
-#define ap_SceneTextAnchor _ZN3mod12boss_preview15SceneTextAnchorEPN4ttyd6evtmgr8EvtEntryEb
-USER_FUNC(ap_SceneTextAnchor);
-#define ap_SmorgCamera _ZN3mod12boss_preview11SmorgCameraEPN4ttyd6evtmgr8EvtEntryEb
-USER_FUNC(ap_SmorgCamera);
-#define ap_SceneRelativeCamera _ZN3mod12boss_preview19SceneRelativeCameraEPN4ttyd6evtmgr8EvtEntryEb
-USER_FUNC(ap_SceneRelativeCamera);
-#define ap_MagnusTransformCamera _ZN3mod12boss_preview21MagnusTransformCameraEPN4ttyd6evtmgr8EvtEntryEb
-USER_FUNC(ap_MagnusTransformCamera);
-#define ap_Magnus2Camera _ZN3mod12boss_preview13Magnus2CameraEPN4ttyd6evtmgr8EvtEntryEb
-USER_FUNC(ap_Magnus2Camera);
 #define ap_evt_msg_numselect _Z17evt_msg_numselectPN4ttyd6evtmgr8EvtEntryEb
 USER_FUNC(ap_evt_msg_numselect);
 #include "ap/state.h"

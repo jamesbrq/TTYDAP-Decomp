@@ -13,6 +13,7 @@
 #include "party/party_motion.h"
 #include "evt/evt_snd.h"
 #include "evt/evt_mobj.h"
+#include "ap/boss_preview.h"
 
 #include "memory.h"
 #include "string.h"
@@ -603,12 +604,12 @@ static EVT_BEGIN(evt_golden)
     CALL(evt_eff_fukidashi, FUKIDASHI_AT_MARIO, STRING("eff0"), 0, 0, 0, 0, 0, 0, 0, 0, 0)
     CALL(evt_eff_fukidashi, FUKIDASHI_AT_PARTNER, STRING("eff1"), 0, 0, 0, 0, 0, 0, 0, 0, 0)
     WAIT_MS(1000)
-    CALL(PTR(ap_SceneCamera), 0, 58, 227, 0, 5, -68, 500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_SceneCamera), 0, 58, 227, 0, 5, -68, 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
-    CALL(PTR(ap_SceneDialogue), 0, STRING("stg1_hei_42"), 0, STRING("ゴールドチョロボン"))
+    CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg1_hei_42"), 0, STRING("ゴールドチョロボン"))
     WAIT_MS(300)
     CALL(evt_cam3d_event_from_road, 0, -15, 0, 0, LW(0), LW(1), LW(2), LW(3), LW(4), LW(5))
-    CALL(PTR(ap_SceneCamera), LW(0), LW(1), LW(2), LW(3), LW(4), LW(5), 500, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_SceneCamera), LW(0), LW(1), LW(2), LW(3), LW(4), LW(5), 500, EASING_SINE_IN_OUT)
     WAIT_MS(500)
     CALL(evt_cam3d_evt_off, 1000, EASING_SINE_IN_OUT)
     DELETE_EVENT(LW(15))
@@ -641,7 +642,7 @@ static EVT_BEGIN(evt_golden)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG1_TORIDE1"))
     CALL(evt_npc_set_position, STRING("ゴールドチョロボン"), 0, -15, 0)
     CALL(evt_ext_entry, 500, PTR(ext_data), PTR(ext_init), PTR(ext_main), PTR(ext_dispent))
-    CALL(PTR(ap_SceneDialogue), 0, STRING("stg1_hei_44"), 0, STRING("ゴールドチョロボン"))
+    CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg1_hei_44"), 0, STRING("ゴールドチョロボン"))
     WAIT_MS(300)
     CALL(evt_chorobon_escape)
     CALL(evt_npc_set_position, STRING("ゴールドチョロボン"), 0, -1000, 0)

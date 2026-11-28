@@ -20,6 +20,7 @@
 #include "party/party_motion.h"
 #include "evt/evt_snd.h"
 #include "driver/envdrv.h"
+#include "ap/boss_preview.h"
 
 #include "manager/evtmgr.h"
 #include "driver/mapdrv.h"
@@ -2449,7 +2450,7 @@ static EVT_BEGIN(evt_great_moamoa)
         END_INLINE_EVENT
         CALL(evt_npc_set_anim, STRING("base"), STRING("H_1"))
         CALL(npc_anim_wait)
-        CALL(PTR(ap_SmorgCamera), 10, 335, 369, 10, 265, -25, 1000, EASING_SINE_IN_OUT)
+        CALL(PTR(ap_boss_preview_SmorgCamera), 10, 335, 369, 10, 265, -25, 1000, EASING_SINE_IN_OUT)
     END_IF
     CALL(evt_moamoa_kind_onoff, 1, 1)
     IF_INT_EQUAL(LW(13), 0) // AP: kept only for Smorg himself
@@ -2466,7 +2467,7 @@ static EVT_BEGIN(evt_great_moamoa)
         END_INLINE_EVENT
         BEGIN_INLINE_EVENT
         WAIT_MS(1000)
-        CALL(PTR(ap_SmorgCamera), 10, 300, 450, 10, 300, -25, 1000, EASING_SINE_IN_OUT)
+        CALL(PTR(ap_boss_preview_SmorgCamera), 10, 300, 450, 10, 300, -25, 1000, EASING_SINE_IN_OUT)
         END_INLINE_EVENT
         CALL(evt_npc_set_anim, STRING("base"), STRING("H_2"))
         CALL(npc_anim_wait)
@@ -2488,16 +2489,16 @@ static EVT_BEGIN(evt_great_moamoa)
     CALL(evt_msg_print_party, STRING("stg6_rsh_245"))
     WAIT_MS(300)
     CALL(evt_party_run, 0)
-    CALL(PTR(ap_SmorgCamera), 10, 498, 467, 10, 410, -25, 0, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_SmorgCamera), 10, 498, 467, 10, 410, -25, 0, EASING_SINE_IN_OUT)
     WAIT_FRAMES(1)
-    CALL(PTR(ap_SceneDialogue), 0, STRING("stg6_rsh_246_02"), 0, 0)
+    CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg6_rsh_246_02"), 0, 0)
     WAIT_MS(300)
-    CALL(PTR(ap_SceneDialogue), 0, STRING("stg6_rsh_246_03"), 0, 0)
+    CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg6_rsh_246_03"), 0, 0)
     WAIT_MS(300)
     IF_INT_EQUAL(LW(13), 0) // AP: kept only for Smorg himself
-        CALL(PTR(ap_SmorgCamera), 1000, 20, 841, -50, 200, -66, 0, EASING_SINE_IN_OUT)
+        CALL(PTR(ap_boss_preview_SmorgCamera), 1000, 20, 841, -50, 200, -66, 0, EASING_SINE_IN_OUT)
         WAIT_FRAMES(1)
-        CALL(PTR(ap_SmorgCamera), -440, 230, 180, 5, 300, -36, 4000, EASING_SINE_IN_OUT)
+        CALL(PTR(ap_boss_preview_SmorgCamera), -440, 230, 180, 5, 300, -36, 4000, EASING_SINE_IN_OUT)
         WAIT_MS(4000)
         WAIT_MS(500)
         CALL(evt_npc_get_position, STRING("base"), LW(0), LW(1), LW(2))
@@ -2507,9 +2508,9 @@ static EVT_BEGIN(evt_great_moamoa)
         CALL(evt_npc_set_anim, STRING("base"), STRING("S_3"))
         WAIT_MS(500)
     END_IF
-    CALL(PTR(ap_SceneDialogue), 0, STRING("stg6_rsh_246_01"), 0, 0)
+    CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg6_rsh_246_01"), 0, 0)
     WAIT_MS(300)
-    CALL(PTR(ap_SmorgCamera), -100, 488, 1370, -100, 245, -8, 4000, EASING_SINE_IN_OUT)
+    CALL(PTR(ap_boss_preview_SmorgCamera), -100, 488, 1370, -100, 245, -8, 4000, EASING_SINE_IN_OUT)
     WAIT_MS(2000)
     IF_INT_EQUAL(LW(13), 0) // AP: kept only for Smorg himself
         CALL(evt_snd_sfxoff, GW(2))

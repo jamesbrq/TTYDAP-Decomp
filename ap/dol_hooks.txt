@@ -7,15 +7,6 @@
 #
 # <target>  <the hook as the mod's patch::hookFunction call names it (last argument)>
 # target: a decomp global name, lst:<mod lst name> or apdol:<unit>__<symbol> (as AP_DOL in the mod)
-animPoseDrawMtx                              DrawHook
-evt_npc_setup                                SetupHook
-npcExecAllInitEvt                            ExecInitHook
-npcWaitAllInitEvtEnd                         WaitInitHook
-evt_npc_set_tribe                            TribeHook
-evt_npc_slave_entry                          SlaveHook
-evt_npc_set_anim                             AnimHook
-npcDelete                                    DeleteHook
-npcDeleteGroup                               DeleteGroupHook
 OSLink                                       OSLinkHook
 seq_logoMain                                 logoSkip
 seq_gameInit                                 seq_gameInitHook
