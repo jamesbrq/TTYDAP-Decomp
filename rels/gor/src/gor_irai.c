@@ -89,7 +89,7 @@ static EvtWord irai_end_event_null[2];
 static EvtWord irai_end_event01[13];
 static EvtWord irai_end_event04[8];
 
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD)
 EvtWord irai_end_event19[15];
 #endif
 
@@ -312,7 +312,7 @@ static EVT_BEGIN(irai_end_event04)
     RETURN
 EVT_END()
 
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: on JP too (delete the ring when the request is cancelled)
 /**
  * End event of Trouble 19 (the request of ピートン, from its debug message):
  * if the field item "wr" still exists, removes it. US and later only.
@@ -336,7 +336,7 @@ static EvtWord* irai_end_event[] = {
     // flags and taken the rings from the pouch, but picking the ring up gives Mario a Wedding Ring again and
     // sets GSWF_TROUBLE_WORK(1), the ring's collect flag, with no request active (or for the next request taken
     // at the board before leaving the room). US and later add irai_end_event19, which deletes the ring.
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD)
     irai_end_event_null, irai_end_event_null, irai_end_event19, irai_end_event_null, irai_end_event_null, irai_end_event_null, irai_end_event_null, irai_end_event_null,
 #else
     irai_end_event_null, irai_end_event_null, irai_end_event_null, irai_end_event_null, irai_end_event_null, irai_end_event_null, irai_end_event_null, irai_end_event_null,

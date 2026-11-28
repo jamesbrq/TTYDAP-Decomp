@@ -1745,7 +1745,7 @@ NpcSetupBattleInfo btlsetup_tou_tbl[] = {
         -1, // swFlag
         NULL, // altSelect
         btlgrpsel_tou_btlno_tou_01_24_off, // select
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: losing to Bowser in the Glitz Pit isn't a game over on JP either
         (NPC_BATTLE_NO_GAME_OVER | NPC_BATTLE_STORY), // battleFlags
 #else
         NPC_BATTLE_STORY, // battleFlags

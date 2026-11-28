@@ -1990,7 +1990,7 @@ static s32 mobj_lock(MapObjectEntry* mobj) {
             if (mobj->typeDataU[0] & 0x80000000) {
                 item = 0;
                 for (i = 0; ; i++) {
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's code on JP too (a keyed lock no longer takes the Strange Sack)
                     s32* list = mobj->typeDataList[0];
                     s32 r;
                     if (list[i] == -1) {

@@ -436,7 +436,11 @@ extern EvtWord kuzi_bomb_talk_normal[];
 extern EvtWord kuzi_bomb_talk_husei[];
 extern EvtWord kuzi_bomb_bomb[];
 #else
+#ifdef AP_MOD
+EvtWord kuzi_bomb_talk_normal[372 + 16]; // AP: + the explanation IF before the SWITCH
+#else
 EvtWord kuzi_bomb_talk_normal[372];
+#endif
 EvtWord kuzi_bomb_talk_husei[589];
 EvtWord kuzi_bomb_bomb[152];
 #endif
@@ -1041,7 +1045,7 @@ static EVT_BEGIN(maffiaboss_ticket_check)
 
     // Mario is near the desk: Don Pianta walks over to him and hands over the Blimp Ticket.
     IF_INT_EQUAL(LW(5), 0)
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's NO_HIT on JP too
         CALL(evt_npc_flag_onoff, 1, STRING("マフィアボス"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_WALL_COLLISION)
 #else
 
@@ -6641,6 +6645,14 @@ EVT_BEGIN(kuzi_bomb_talk_normal)
         // holding the bits of 0, 1 or 2 (0.0 or a denormal) commandsLeft never reaches 1 again, so the chosen case
         // runs to its first message and the event stops there; the talk event waits on it for good and Mario's
         // controls stay off.
+#ifdef AP_MOD
+        // AP: the explanation again goes back to the menu before the SWITCH is entered (its case 1 never runs)
+        IF_INT_EQUAL(LW(0), 1)
+            CALL(evt_msg_print_add, 0, STRING("kuji_bomb_020"))
+            CALL(evt_msg_print, 0, STRING("kuji_bomb_021"), 0, STRING("グルメボム兵"))
+            GOTO(0)
+        END_IF
+#endif
         SWITCH(LW(0))
             CASE_EQUAL(0)
                 CALL(evt_pouch_check_item, ITEM_LOTTERY_PICK, LW(0))

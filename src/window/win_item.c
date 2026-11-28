@@ -1239,6 +1239,13 @@ static void itemUseDisp2(WinMgrEntry* entry) {
             w = entry->width - 20;
         }
         winFontSetWidth((Vec){(f32)entry->x + ((f32)entry->width - w) / 2.0f, 134.0f, 0.0f}, (Vec){1.0f, 1.0f, 1.0f}, color, entry->width - 20, msg);
+#elif defined(AP_MOD) // AP: JP's text squeezed to US's width
+        f32 w = (f32)FontGetMessageWidth(msg);
+        winFontInit();
+        if (w > entry->width - 20) {
+            w = entry->width - 20;
+        }
+        winFontSetWidth((Vec){(f32)entry->x + ((f32)entry->width - w) / 2.0f, 134.0f, 0.0f}, (Vec){1.0f, 1.0f, 1.0f}, color, entry->width - 20, msg);
 #else
         f32 w = (f32)FontGetMessageWidth(msg);
         winFontInit();

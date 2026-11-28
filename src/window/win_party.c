@@ -723,6 +723,9 @@ void winPartyDisp(s32 camId, void* param, s32 idx) {
 #if VERSION >= VERSION_US
         winFontSetWidth((Vec){10.0f + x, fy = (wy - (f32)(i * PARTY_MOVE_ROW_H)) - 30.0f, 0.0f}, (Vec){1.0f, 1.0f, 1.0f},
                         black2, 175.0f, msgSearch(winPartyDt[wp->party.dtIdx].waza[i]->name));
+#elif defined(AP_MOD) // AP: JP's text squeezed to US's width
+        winFontSetWidth((Vec){10.0f + x, fy = (wy - (f32)(i * PARTY_MOVE_ROW_H)) - 30.0f, 0.0f}, (Vec){1.0f, 1.0f, 1.0f},
+                        black2, 175.0f, msgSearch(winPartyDt[wp->party.dtIdx].waza[i]->name));
 #else
         winFontSetLabel((Vec){10.0f + x, fy = (wy - (f32)(i * PARTY_MOVE_ROW_H)) - 30.0f, 0.0f}, (Vec){1.0f, 1.0f, 1.0f},
                         black2, winPartyDt[wp->party.dtIdx].waza[i]->name);

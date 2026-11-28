@@ -2256,7 +2256,7 @@ static void msgWindow_Main(WindowEntry* window) {
                     }
                 }
             }
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's one key per frame on JP too (the B+Z softlock)
             else // US and later: one key per frame
 #endif
             if (keyGetButtonTrg(0) & PAD_TRIGGER_Z) {
@@ -2311,7 +2311,7 @@ static void msgWindow_Main(WindowEntry* window) {
             // and sets REVIEW_UP. When the window was two or more pages back, that page lies further down than the
             // current scroll position, so REVIEW_UP's test (scrollPos >= target) never passes and nothing else
             // leaves the state: the window never closes.
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's one key per frame on JP too (the B+Z softlock)
             else // US and later: one key per frame
 #endif
             if (keyGetButtonTrg(0) & PAD_BUTTON_B) {
@@ -2320,7 +2320,7 @@ static void msgWindow_Main(WindowEntry* window) {
                 data->page = data->pageCount - 1;
                 psndSFXOn(SFX_NAME_WORD(PSND_SFX_MESSAGE_Z1 | PSND_SFX_BYPASS_MUTE));
             }
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's one key per frame on JP too (the B+Z softlock)
             else // US and later: one key per frame
 #endif
             if (keyGetButtonTrg(0) & PAD_TRIGGER_Z) {

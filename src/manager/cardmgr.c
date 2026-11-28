@@ -281,7 +281,7 @@ void cardCopy2Buffer(s32 slot) {
     gp->flags &= ~GW_FLAG_SAVE_LOADED;
     gp->flags &= ~GW_FLAG_NO_ENTRANCE;
     gp->resetType = RESET_TYPE_NONE;
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's clear on JP too (the soft-reset-while-saving softlock)
     gp->softResetWait = gp->resetButtonDown = 0;
 #endif
     gp->dvdError = 0;
@@ -356,7 +356,7 @@ void cardCopy2Main(s32 slot) {
     // load. A file saved while the soft-reset buttons were held keeps softResetWait set, its old softResetTimeout
     // and the held buttons (gp->button); after this copy, viPostCallback's reset check sees them before the next
     // key read, finds the timeout long past and soft-resets, so the file resets the game every time it is loaded.
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: as on save
     gp->softResetWait = 0;
 #endif
     gp->dvdError = 0;

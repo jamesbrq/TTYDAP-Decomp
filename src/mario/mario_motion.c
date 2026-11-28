@@ -356,6 +356,24 @@ BOOL marioChkTalkable(void) {
 }
 
 /**
+ * AP: the two hip-drop sound ids (the drop and Mario's voice) set to "not playing" as the Spin Jump starts.
+ * mot_hip only sets them in its first frame, a frame after this, so a motion change in between made mot_hip_post
+ * psndSFXOff whatever the ids held (on JP the motion work they share; the Spin Jump bug). US keeps them at -1 when
+ * idle, but they're cleared on every version to be safe.
+ */
+static inline void ap_hipSfxReset(MarioWork* mario) {
+#ifdef AP_MOD
+#if VERSION >= VERSION_US
+    mario->hipSfxId[0] = -1;
+    mario->hipSfxId[1] = -1;
+#else
+    mario->mot.hip.sfxId[0] = -1;
+    mario->mot.hip.sfxId[1] = -1;
+#endif
+#endif
+}
+
+/**
  * Per-frame air check (from marioMain, Peach's and Bowser's main) that starts the Spin Jump (MARIO_MOTION_HIP)
  * on A: Mario needs a jump input and marioChkHipAttack;
  * Bowser instead needs kpaHipAttackOk and 6 frames to his peak.
@@ -380,6 +398,7 @@ void marioBoots(void) {
         if (!(mario->buttonTrg & PAD_BUTTON_A)) {
             return;
         }
+        ap_hipSfxReset(mario);
         marioChgMot(MARIO_MOTION_HIP);
         return;
     }
@@ -394,6 +413,7 @@ void marioBoots(void) {
     if (!marioChkHipAttack()) {
         return;
     }
+    ap_hipSfxReset(mario);
     marioChgMot(MARIO_MOTION_HIP);
 }
 
@@ -1014,7 +1034,12 @@ static void mot_talk(void) {
         // BUG: fbatGetPointer()->npc is whichever NPC Mario last talked to or battled, from any map. If that
         // NPC slot is unused on the current map, checkPose is not valid and marioChgPose can crash.
         fbat = fbatGetPointer()->npc;
+#ifdef AP_MOD
+        // AP: only an NPC that is in use on this map (seq_mapchange.c _unload also clears the pointer)
+        if (fbat != NULL && (fbat->flags & NPC_FLAG_IN_USE) && fbat->checkPose != NULL) {
+#else
         if (fbat != NULL) {
+#endif
             marioChgPose(((NpcEntry*)fbat)->checkPose);
         }
 #if VERSION >= VERSION_DEMO_EU
@@ -1097,7 +1122,9 @@ BOOL marioChkJump(void) {
     if (fbatNpcTalkCheck()) {
         return FALSE;
     }
-#if VERSION >= VERSION_DEMO_EU
+// AP: not in the AP build: EU's no-jump-on-water check, so EU allows the one-frame jump off water that speedruns use
+// on US and JP
+#if VERSION >= VERSION_DEMO_EU && !defined(AP_MOD)
     if (mario->hitobjStandOn && (hitGetAttr(mario->hitobjStandOn) & HIT_ATTR_WATER_HAZARD)) {
         return FALSE;
     }

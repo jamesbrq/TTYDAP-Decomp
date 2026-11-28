@@ -49,7 +49,11 @@ static BattleWeapon weapon_gesso_right_arm_front_attack;
 static BattleWeapon weapon_gesso_right_arm_rear_attack;
 static EvtWord attack_event[273];
 static EvtWord wait_event[6];
+#ifdef AP_MOD
+EvtWord gesso_arm_dead_event[130 + 4]; // AP: + btlevtcmd_GetUnitId
+#else
 EvtWord gesso_arm_dead_event[130];
+#endif
 EvtWord gesso_fall_check[219];
 EvtWord gesso_arm_damage_pose_event[35];
 
@@ -495,6 +499,10 @@ EVT_BEGIN(gesso_arm_dead_event)
         // tentacle's 50-frame wait ends while the body still exists.)
         WAIT_FRAMES(80)
         CALL(btlevtcmd_GetUnitWork, UNIT_ID_SELF, GESSO_ARM_WORK_BODY, LW(3))
+#ifdef AP_MOD
+        // AP: the body's id only while the body exists (UNIT_ID_NONE once freed), so the IF below skips it
+        CALL(btlevtcmd_GetUnitId, LW(3), LW(3))
+#endif
         IF_INT_NOT_EQUAL(LW(3), -1)
             CALL(btlevtcmd_SetUnitWork, LW(3), GESSO_UNIT_WORK_LEFT_ARM, -1)
         END_IF

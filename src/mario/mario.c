@@ -556,7 +556,7 @@ BOOL marioCheckMenuDisable(void) {
     if (!mario_bomhei_keychk()) {
         return TRUE;
     }
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's check on JP too (no pause menu while a script uses Vivian)
     if (vivianGetStatus()) {
         if (!(partyGetPtr(marioGetPartyId())->flags & PARTY_FLAG_IS_EVT_USE)) {
             if (vivianGetStatus() == VIVIAN_STATUS_HIDDEN) {

@@ -3579,7 +3579,7 @@ void puniModeWonder(PuniData* p) {
             pos = p->pos;
             pos.y += 15.0f;
             pos.z += 3.0f;
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's code on JP too (don't keep the self-deleting pop burst)
             effPuniBalloonEntry(1, pos.x, pos.y, pos.z, 1.5f);
 #else
             // BUG: keeps the pop burst in p->effect, but that effect deletes itself after 30 frames and effEntry

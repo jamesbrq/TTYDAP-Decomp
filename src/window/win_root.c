@@ -877,6 +877,13 @@ static void winMsgDisp(WindowWork* wp, f32 x, f32 y) {
         winFontInit();
         winFontSetEdgeWidth((Vec){ ofs + ((x - 120.0f) + (240.0f - fw) / 2.0f), ny - 4.0f, 0.0f },
                             (Vec){ 1.0f, 1.0f, 1.0f }, white, 210.0f, m);
+#elif defined(AP_MOD) // AP: JP's text squeezed to US's width
+        if (fw > 210.0f) {
+            fw = 210.0f;
+        }
+        winFontInit();
+        winFontSetEdgeWidth((Vec){ ofs + ((x - 120.0f) + (240.0f - fw) / 2.0f), ny - 4.0f, 0.0f },
+                            (Vec){ 1.0f, 1.0f, 1.0f }, white, 210.0f, m);
 #else
         winFontInit();
         winFontSetEdge((Vec){ ofs + ((x - 120.0f) + (240.0f - fw) / 2.0f), ny - 4.0f, 0.0f }, (Vec){ 1.0f, 1.0f, 1.0f },
@@ -2925,6 +2932,12 @@ static void winMailDisp(WindowWork* wp) {
                                                (8.0f + ((wp->item.mailY - 56.0f) - (f32)(i * MAIL_ROW_H))),
                                            0.0f },
                                     (Vec){ 0.75f, 0.75f, 0.75f }, black, 230.0f, msgSearch(mail->name));
+#elif defined(AP_MOD) // AP: JP's text squeezed to US's width
+                    winFontSetWidth((Vec){ 120.0f + wp->item.mailX,
+                                           wp->item.mailScroll +
+                                               (8.0f + ((wp->item.mailY - 56.0f) - (f32)(i * MAIL_ROW_H))),
+                                           0.0f },
+                                    (Vec){ 0.75f, 0.75f, 0.75f }, black, 230.0f, msgSearch(mail->name));
 #else
                     winFontSetLabel((Vec){ 120.0f + wp->item.mailX,
                                            wp->item.mailScroll +
@@ -2978,6 +2991,9 @@ static void winMailDisp(WindowWork* wp) {
 #if VERSION >= VERSION_US
             winFontSetWidth((Vec){ 120.0f + wp->item.mailX, 8.0f + (wp->item.mailY - 56.0f), 0.0f },
                             (Vec){ 0.75f, 0.75f, 0.75f }, black, 230.0f, msgSearch(mail->name));
+#elif defined(AP_MOD) // AP: JP's text squeezed to US's width
+            winFontSetWidth((Vec){ 120.0f + wp->item.mailX, 8.0f + (wp->item.mailY - 56.0f), 0.0f },
+                            (Vec){ 0.75f, 0.75f, 0.75f }, black, 230.0f, msgSearch(mail->name));
 #else
             winFontSetLabel((Vec){ 120.0f + wp->item.mailX, 8.0f + (wp->item.mailY - 56.0f), 0.0f },
                             (Vec){ 0.75f, 0.75f, 0.75f }, black, mail->name);
@@ -3021,6 +3037,11 @@ static void winMailDisp(WindowWork* wp) {
             {
 #else
 #if VERSION >= VERSION_US
+            winFontSetWidth((Vec){ 80.0f + wp->item.mailX,
+                                   (wp->item.mailY - 80.0f) + (f32)(wp->item.mailLine * MAIL_LINE_H), 0.0f },
+                            (Vec){ 0.75f, 0.75f, 0.75f }, (GXColor){ 0x00, 0x00, 0x00, 0xFF }, 280.0f,
+                            msgSearch(mail->body));
+#elif defined(AP_MOD) // AP: JP's text squeezed to US's width
             winFontSetWidth((Vec){ 80.0f + wp->item.mailX,
                                    (wp->item.mailY - 80.0f) + (f32)(wp->item.mailLine * MAIL_LINE_H), 0.0f },
                             (Vec){ 0.75f, 0.75f, 0.75f }, (GXColor){ 0x00, 0x00, 0x00, 0xFF }, 280.0f,

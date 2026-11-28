@@ -145,7 +145,11 @@ static EvtWord talk_gyousyou[207];
 static NpcSetupInfo npcEnt_gyousyou[2];
 static EvtWord gyousyou_setup[47];
 static EvtWord shikake_setup[117];
+#if defined(AP_MOD) && VERSION < VERSION_US
+static EvtWord dokan_open[74 + 3]; // AP: + evt_cam_letter_box_disable (JP)
+#else
 static EvtWord dokan_open[74];
+#endif
 static EvtWord dokan_open2[70];
 static EvtWord evt_kanban[25];
 static EvtWord evt_kanban2[20];
@@ -2691,6 +2695,9 @@ static EVT_BEGIN(dokan_open)
     // through the gor_03 grate into tik_07 (tik_07.c tik_07_down_evt; PAL clears it there) and an item pickup
     // cancelled in mid-jump (itemdrv.c, item get subState 8). The early-demo branch above has the same wait; US
     // waits a fixed second instead.
+#ifdef AP_MOD
+    CALL(evt_cam_letter_box_disable, 0) // AP: clear a leftover CAMERA_FLAG_LETTER_BOX_OFF so the wait can end
+#endif
     CALL(evt_cam_letter_box_wait)
 #endif
 #endif

@@ -7959,13 +7959,15 @@ EVT_BEGIN(cooking_evt)
     IF_INT_EQUAL(LW(0), -1)
     CALL(evt_msg_print, 0, STRING("gor_01_cook_008"), 0, STRING("ナンシー"))
     CALL(evt_msg_select, 0, STRING("gor_01_select"))
-    SWITCH(LW(0))
-    CASE_EQUAL(0)
+    // AP: IFs instead of a SWITCH whose every case left by GOTO (no END_SWITCH: each pass kept a switch level,
+    // and from the 9th the switch value overwrote the event's own fields, softlocking Zess T.)
+    IF_INT_EQUAL(LW(0), 0)
     GOTO(0)
-    CASE_EQUAL(1)
+    END_IF
+    IF_INT_EQUAL(LW(0), 1)
     CALL(evt_msg_continue)
     GOTO(1)
-    END_SWITCH
+    END_IF
     END_IF
     SET_VALUE(LW(14), LW(0))
     SET_VALUE(LW(11), LW(1))
@@ -7982,16 +7984,18 @@ EVT_BEGIN(cooking_evt)
     IF_INT_EQUAL(LW(0), -1)
     CALL(evt_msg_print, 0, STRING("gor_01_cook_010"), 0, STRING("ナンシー"))
     CALL(evt_msg_select, 0, STRING("gor_01_cook_select"))
-    SWITCH(LW(0))
-    CASE_EQUAL(0)
+    // AP: IFs, as above
+    IF_INT_EQUAL(LW(0), 0)
     SET_VALUE(LF(0), 1)
     GOTO(3)
-    CASE_EQUAL(1)
+    END_IF
+    IF_INT_EQUAL(LW(0), 1)
     CALL(evt_msg_continue)
     GOTO(2)
-    CASE_EQUAL(2)
+    END_IF
+    IF_INT_EQUAL(LW(0), 2)
     GOTO(0)
-    END_SWITCH
+    END_IF
     END_IF
     IF_INT_EQUAL(LW(14), LW(0))
     CALL(evt_msg_print, 0, STRING("gor_01_cook_011"), 0, STRING("ナンシー"))

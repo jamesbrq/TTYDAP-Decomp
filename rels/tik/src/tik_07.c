@@ -250,8 +250,8 @@ EVT_BEGIN(tik_07_down_evt)
         // crack fall (mot_slit.c SLIT_STATE_CRACK_1 sets CAMERA_FLAG_LETTER_BOX_OFF; only SLIT_STATE_CRACK_5, the
         // landing in the same map, clears it), and the map changes to here mid-fall, so the flag stays set: no
         // cutscene bars afterwards until something else clears it, and in JP the Pit exit pipe (jon.c dokan_open)
-        // never rises. The PAL builds clear it here.
-#if VERSION >= VERSION_DEMO_EU
+        // never rises. The PAL builds clear it here (AP: every version's AP build too).
+#if VERSION >= VERSION_DEMO_EU || defined(AP_MOD)
         CALL(evt_cam_letter_box_disable, 0)
 #endif
     END_INLINE_EVENT

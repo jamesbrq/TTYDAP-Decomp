@@ -1040,6 +1040,13 @@ ItemEntry* itemNearDistCheck(f32 x, f32 y, f32 z, f32 range) {
         if (entry->flags2 & ITEM_FLAG2_NO_PARTNER) {
             continue;
         }
+#ifdef AP_MOD
+        // AP: the early demos' skip again: no Koops pickup of items Mario can't touch either (script-held items
+        // such as a Shine Sprite still rising out of its block, which Koops could duplicate)
+        if (entry->flags & ITEM_FLAG_NO_TOUCH_GET) {
+            continue;
+        }
+#endif
 #endif
         itemPos = (Vec){ entry->position.x, entry->position.y, entry->position.z };
         PSVECSubtract(&itemPos, &pos, &diff);

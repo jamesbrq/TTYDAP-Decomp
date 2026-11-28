@@ -30,7 +30,11 @@ BattleDataEntry gesso_left_arm_data_table[13];
 static BattleDataEntry data_table[3];
 static BattleUnitKindPart parts[1];
 static EvtWord init_event[25];
+#ifdef AP_MOD
+static EvtWord damage_event[31 + 4]; // AP: + btlevtcmd_GetUnitId
+#else
 static EvtWord damage_event[31];
+#endif
 
 #if VERSION >= VERSION_JP
 EvtWord gesso_left_arm_damage_event[93];
@@ -198,6 +202,10 @@ static EVT_BEGIN(damage_event)
     // unit pointer. Retail crashes earlier, in the death script's
     // SetUnitWork, so this read is only reached once that one is fixed.
     CALL(btlevtcmd_GetUnitWork, UNIT_ID_SELF, GESSO_ARM_WORK_BODY, LW(3))
+#ifdef AP_MOD
+    // AP: the body's id only while the body exists (UNIT_ID_NONE once freed), so the IF below skips it
+    CALL(btlevtcmd_GetUnitId, LW(3), LW(3))
+#endif
     IF_INT_NOT_EQUAL(LW(3), -1)
         CALL(btlevtcmd_GetUnitWork, LW(3), GESSO_UNIT_WORK_BUSY, LW(0))
         IF_INT_LESS_OR_EQUAL(LW(0), 0)

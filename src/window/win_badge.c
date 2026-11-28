@@ -571,6 +571,9 @@ static void badge_disp(WindowWork* w, f32 xo, f32 yo) {
         // the name, squeezed to at most 170 pixels wide
         winFontSetWidth((Vec){xo - 55.0f, scroll + (12.0f + ((yo + 110.0f) - (f32)(i * BADGE_LIST_ROW_H))), 0.0f},
                         (Vec){0.9f, 0.9f, 0.9f}, colB, 170.0f, msgSearch(item->name));
+#elif defined(AP_MOD) // AP: JP's text squeezed to US's width
+        winFontSetWidth((Vec){xo - 55.0f, scroll + (12.0f + ((yo + 110.0f) - (f32)(i * BADGE_LIST_ROW_H))), 0.0f},
+                        (Vec){0.9f, 0.9f, 0.9f}, colB, 170.0f, item->id);
 #else
         // JP: the name is item->id (the Japanese name) as it is
         winFontSet((Vec){xo - 55.0f, scroll + (12.0f + ((yo + 110.0f) - (f32)(i * BADGE_LIST_ROW_H))), 0.0f},

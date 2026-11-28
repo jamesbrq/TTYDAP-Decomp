@@ -619,7 +619,7 @@ static FileEntry* _fileAlloc(const char* filename, s32 type, void (*callback)(Fi
 
     for (search = afp->firstused; search; search = search->next) {
         if (search->state && !strcmp(search->filename, filename)) {
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's yield on JP too (the hang waiting for a file)
             while (search->entry) {
                 OSYieldThread();
             }

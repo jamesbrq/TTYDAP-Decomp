@@ -1709,6 +1709,9 @@ static void monoshiriGX(WindowWork* w, f32 x, f32 y) {
     winFontSetWidth((Vec){(x - 108.0f) + (100 - tw) / 2, y - 166.0f, 0.0f}, (Vec){0.75f, 0.75f, 0.75f}, k1, 80.0f,
                     msg);
     sprintf(buf, gp->language != LANGUAGE_JP ? "%d/%d" : "%d／%d", w->log.enemyKnown, w->log.enemyNum);
+#elif defined(AP_MOD) // AP: JP's text squeezed to US's width
+    winFontSetWidth((Vec){(x - 108.0f) + (100 - tw) / 2, y - 166.0f, 0.0f}, (Vec){0.75f, 0.75f, 0.75f}, k1, 80.0f, msg);
+    sprintf(buf, "%d／%d", w->log.enemyKnown, w->log.enemyNum);
 #else
     winFontSet((Vec){(x - 108.0f) + (100 - tw) / 2, y - 166.0f, 0.0f}, (Vec){0.75f, 0.75f, 0.75f}, k1, msg);
     sprintf(buf, "%d／%d", w->log.enemyKnown, w->log.enemyNum);
@@ -1754,6 +1757,14 @@ static void monoshiriGX(WindowWork* w, f32 x, f32 y) {
         // the log number (enemy_monoshiri_sort_table) and the name; from US on squeezed into 40 and 145 pixels
 #if VERSION >= VERSION_US
         sprintf(num, gp->language != LANGUAGE_JP ? "%d. " : "%d．", enemy_monoshiri_sort_table[id]);
+        winFontSetWidth((Vec){((24.0f + x) - 5.0f) + (i / TATTLE_LIST_ROWS) * TATTLE_LIST_COL_W,
+                              (y - 16.0f) - (i % TATTLE_LIST_ROWS) * TATTLE_LIST_ROW_H, 0.0f},
+                        (Vec){0.75f, 0.75f, 0.75f}, k2, 40.0f, num);
+        winFontSetWidth((Vec){(56.0f + x) + (i / TATTLE_LIST_ROWS) * TATTLE_LIST_COL_W,
+                              (y - 16.0f) - (i % TATTLE_LIST_ROWS) * TATTLE_LIST_ROW_H, 0.0f},
+                        (Vec){0.75f, 0.75f, 0.75f}, k2, 145.0f, name);
+#elif defined(AP_MOD) // AP: JP's text squeezed to US's width
+        sprintf(num, "%d．", enemy_monoshiri_sort_table[id]);
         winFontSetWidth((Vec){((24.0f + x) - 5.0f) + (i / TATTLE_LIST_ROWS) * TATTLE_LIST_COL_W,
                               (y - 16.0f) - (i % TATTLE_LIST_ROWS) * TATTLE_LIST_ROW_H, 0.0f},
                         (Vec){0.75f, 0.75f, 0.75f}, k2, 40.0f, num);

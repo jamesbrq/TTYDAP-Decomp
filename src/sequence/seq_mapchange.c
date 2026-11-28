@@ -117,7 +117,13 @@ static EVT_BEGIN(key_off)
     RETURN
 EVT_END()
 
+#ifdef AP_MOD
+// AP: 32-byte aligned (OSLink fails a module whose bss alignment the buffer doesn't meet; with main.dol's layout moving
+// every build, the plain u8 array's placement was luck)
+static u8 rel_bss[0xF10] ATTRIBUTE_ALIGN(32);
+#else
 static u8 rel_bss[0xF10];
+#endif
 void _load(const char* prevMapName, const char* newMapName, const char* beroName);
 
 static const char mc_tou[4];
@@ -366,8 +372,24 @@ void seq_mapChangeMain(SequenceWork* work) {
                             // bytes are cleared, the REL's bssSize and bssAlign are not checked against it, and OSLink's result is
                             // ignored. A modified REL with a larger bss or a stricter bss/module alignment fails to link (or
                             // overruns rel_bss) and its prolog is still called. gp->relocationBase itself is always 0x20-aligned.
+#ifdef AP_MOD
+                            {
+                                // AP: the module's whole bss cleared and checked against the buffer, and a failed
+                                // link stops here with its reason instead of running an unlinked prolog
+                                OSModuleHeader* mod = (OSModuleHeader*)gp->relocationBase;
+                                if (mod->bssSize > sizeof(rel_bss) || mod->bssAlign > 32) {
+                                    OSPanic(__FILE__, __LINE__, "AP: %s.rel's bss (%d bytes, align %d) doesn't fit rel_bss",
+                                            area_name, mod->bssSize, mod->bssAlign);
+                                }
+                                memset(rel_bss, 0, mod->bssSize > 0x3c4 ? mod->bssSize : 0x3c4);
+                                if (!OSLink(gp->relocationBase, rel_bss)) {
+                                    OSPanic(__FILE__, __LINE__, "AP: OSLink failed for %s.rel", area_name);
+                                }
+                            }
+#else
                             memset(rel_bss, 0, 0x3c4);
                             OSLink(gp->relocationBase, rel_bss);
+#endif
                             if (relFile) {
                                 // AP: area RELs import only themselves and main.dol, so nothing reads the import
                                 // table after the link (OSLinkFixed's cut): the file can go
@@ -512,6 +534,10 @@ void seq_mapChangeMain(SequenceWork* work) {
     marioInitCamId();
     mapUnLoad();
     npcReset(0);
+#ifdef AP_MOD
+    // AP: the last talked-to/battled NPC belongs to the map being left; mot_talk would pose Mario from that slot
+    fbatGetPointer()->npc = NULL;
+#endif
     extReset();
     mobjReset(0);
     offscreenReset(0);

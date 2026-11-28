@@ -1113,7 +1113,7 @@ void winFontSet(Vec pos, Vec scale, GXColor color, const char* fmt, ...) {
 #endif
 }
 
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: JP's menus squeeze long text too
 
 /** Like winFontSet, but squeezes the text horizontally so it fits in width; used for long localized names. */
 void winFontSetWidth(Vec pos, Vec scale, GXColor color, f32 width, const char* fmt, ...) {
@@ -1258,7 +1258,7 @@ void winFontSetEdge(Vec pos, Vec scale, GXColor color, const char* fmt, ...) {
     FontDrawEdgeOff();
 }
 
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD)
 
 /** Outlined text squeezed horizontally to fit in width (winFontSetEdge plus the winFontSetWidth fit). */
 void winFontSetEdgeWidth(Vec pos, Vec scale, GXColor color, f32 width, const char* fmt, ...) {
