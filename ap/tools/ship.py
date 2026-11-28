@@ -61,7 +61,9 @@ def mod_obj(mod: Path) -> Path:
 
 
 def build_mod(mod: Path):
-    run(PY, "build_dol_obj.py", "--version", TAG, cwd=mod)
+    # the mod's sources already ported into the decomp (src/ap, ap/PLAN-mod-port.md) aren't built
+    ported = json.loads((ROOT / "ap/mod_port.json").read_text(encoding="utf-8"))["ported"]
+    run(PY, "build_dol_obj.py", "--version", TAG, *(["--exclude", *ported] if ported else []), cwd=mod)
 
 
 def build(mod: Path):

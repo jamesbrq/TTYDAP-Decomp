@@ -61,6 +61,7 @@ copies of game declarations.
 | `SaveBlock.cpp` | 156 | item save block (door interiors) |
 | `battle_unit.cpp` | 92 | stat tables |
 | `rel_shrink.cpp`, `printf.cpp`, `area_api.cpp`, `mod.cpp`, `ap_dol.cpp`, `init/main.cpp`, `*/gamePatches.cpp` | ~380 | infrastructure |
+| `rels/<area>/ap/*.cpp` (in the decomp, 14 files) | ~1330 | area-only AP C++ built with the mod's headers and GCC (`ap/tools/build_area_obj.py`) |
 
 ## 2. Target
 
@@ -129,9 +130,25 @@ three versions and its in-game checklist.
 | **4. Tracker, client mailboxes** | `tracker` (2 hook bodies → mobjdrv kururing and animdrv draw edits), `ClientTeleport` | ~1200 | Mailbox layouts are client protocol: offset checks. |
 | **5. Field enemies, boss previews** | `FieldEnemy` (8 hooks → npcdrv/evt_npc edits), `BossPreview` (cameras and dialogue called by area scripts; `animPoseDrawMtx`) | ~1900 | Retest the duplicate-enemy and init-retry cases (tik_01 Piranha, las_04). |
 | **6. Ghosts** | `GhostPeers` (+ its 418-line header: packed peer structs shared with the Python client) | ~3700 | Keep byte layouts exact (offset checks against the client's constants); 24-ghost frame budget check. |
-| **7. Area scripts and natives** | `AP/main.cpp`: shop, tattle, starstone scripts and user funcs → decomp EVT; area-only pieces move into their areas | ~1000 | Removes most of `mod_api.txt`. |
+| **7. Area scripts and natives** | `AP/main.cpp`: shop, tattle, starstone scripts and user funcs → decomp EVT; area-only pieces move into their areas. The area C++ in `rels/<area>/ap/*.cpp` (14 files) → C in the areas | ~2300 | Removes most of `mod_api.txt` and `build_area_obj.py`. |
 | **8. Core** | `OWR.cpp`, `init/OWR.cpp`, `StateManager`, `errorHandling`, `mod.cpp`, `init/main.cpp`, `ap_dol.cpp`. About 40 hooks become edits in pouch, msgdrv, seq_mapchange, battle, psnd, win_item/win_log, evt_mario/party, swdrv, OSLink... | ~6300 | Last because everything depends on its state; split into sub-steps: state + item receive → entrance randomizer → enemy/boss randomizers + scaling → battle/sound/menu hooks → warps/deathlink/RTA. |
 | **9. Remove the bridge** | Stop linking `ap_mod.o`; drop `--ap-mod`, `mod_api.txt`/`mod.h`, the `ap_hook_`/`ap_vanilla_` layer and `dol_hooks.txt`/`dol_hooks.py`, `addr2sym.py`, `ap_ldscript.py`, `ap_relink.py`, `mod_lst.py`, `ap_dol_refs.inc`; `ship.py` loses `build_mod`; devkitPPC no longer needed | — | The TTYDAP `rel/` tree becomes reference only. |
+
+## Phase 0: done (2026-11-28, branch `ap-mod-port`)
+
+* `configure.py` collects `src/ap/*.c` for AP builds (`config.ap_c_sources`); `tools/project.py` compiles them with
+  the game's C flags plus `AP_MOD` and links them into main.dol after the game objects. `ap_ldscript.py` sees them
+  too, so later the mod's remaining C++ can import names defined in ported C.
+* **No small data in `src/ap`** (`-sdata 0 -sdata2 0`) while `ap_mod.o` still links: its globals live in its own
+  section, so the r13-relative access Metrowerks emits for small externs can't link to them. Revisit in phase 9.
+* `include/ap/lowmem.h`: the fixed low-memory contract (addresses shared with Rom.py and the client).
+* `include/ap/state.h`: the C view of `mod::owr::StateManager` (`ApState`) and compile-time layout checks against
+  the C++ layout, measured with devkitPPC (`StateManager` 0x3A2C bytes, the same on US and JP) and against
+  `APSettings`. A wrong value fails the build ("illegal constant expression").
+* `src/ap/ap_state.c`: `ap_state()` (the mod's `gState`, through `ap_gState` in `mod.h`) and `ap_settings()`,
+  kept by `ap/dol_force_active.txt` so the C-to-C++ link is exercised from the start.
+* Hybrid build: `ap/mod_port.json` lists mod sources already ported; `ship.py` passes them to the archive's
+  `build_dol_obj.py --exclude` (the archive copy's only change). Port a file and add it there in the same commit.
 
 ## 4. Checks at every phase
 

@@ -196,6 +196,9 @@ class ProjectConfig:
         self.ap_mod_obj: Optional[Path] = None
         self.ap_mod_lst: Optional[Path] = None
         self.ap_strip_roots: Optional[Path] = None  # dead-strip main.dol to these roots (ap/dol_roots.txt)
+        self.ap_c_sources: List[Path] = []  # AP: src/ap/*.c, the mod's C port (ap/PLAN-mod-port.md)
+        self.ap_c_cflags: List[str] = []
+        self.ap_c_mw_version: Optional[str] = None
         self.shift_jis = (
             True  # Convert source files from UTF-8 to Shift JIS automatically
         )
@@ -992,18 +995,36 @@ def generate_build_ninja(
                     # the mod's sections after the vanilla ones, plus aliases (ap/tools/ap_ldscript.py)
                     assert self.ldscript is not None and config.ap_mod_lst is not None
                     ldscript = self.ldscript.parent / "ldscript_ap.lcf"
+                    ap_c_objs: List[str] = []
+                    # AP: the mod's C port (src/ap/*.c), compiled with the game's C flags and linked after it
+                    for ap_src in config.ap_c_sources:
+                        ap_c_obj = build_path / "src" / ap_src.relative_to("src").with_suffix(".o")
+                        n.build(
+                            outputs=ap_c_obj,
+                            rule="mwcc",
+                            inputs=ap_src,
+                            variables={"mw_version": Path(str(config.ap_c_mw_version)),
+                                       "cflags": make_flags_str(config.ap_c_cflags),
+                                       "basedir": os.path.dirname(ap_c_obj),
+                                       "basefile": ap_c_obj.with_suffix("")},
+                            implicit=mwcc_implicit,
+                            order_only="pre-compile",
+                        )
+                        ap_c_objs.append(serialize_path(ap_c_obj))
                     ap_tool = Path("ap/tools/ap_ldscript.py")
                     n.build(
                         outputs=ldscript,
                         rule="ap_ldscript",
                         inputs=[self.ldscript, config.ap_mod_obj, config.ap_mod_lst],
-                        implicit=[ap_tool, *self.inputs, *([config.ap_strip_roots] if config.ap_strip_roots else [])],
-                        variables={"objects": " ".join(self.inputs),
+                        implicit=[ap_tool, *self.inputs, *ap_c_objs,
+                                  *([config.ap_strip_roots] if config.ap_strip_roots else [])],
+                        variables={"objects": " ".join([*self.inputs, *ap_c_objs]),
                                    "ap_strip": f"--roots {serialize_path(config.ap_strip_roots)}"
                                    if config.ap_strip_roots else ""},
                         order_only="post-compile",
                     )
                     inputs.append(serialize_path(config.ap_mod_obj))
+                    inputs.extend(ap_c_objs)
                     implicit_ap = [config.ap_mod_obj, config.ap_mod_lst, self.ldscript,
                                    Path("ap/tools/ap_relink.py"), ap_tool]
                 elf_ldflags = f"$ldflags -lcf {serialize_path(ldscript)}"

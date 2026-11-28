@@ -25,6 +25,9 @@ USER_FUNC(ap_MagnusTransformCamera);
 USER_FUNC(ap_Magnus2Camera);
 #define ap_evt_msg_numselect _Z17evt_msg_numselectPN4ttyd6evtmgr8EvtEntryEb
 USER_FUNC(ap_evt_msg_numselect);
+#include "ap/state.h"
+#define ap_gState _ZN3mod3owr6gStateE
+extern ApState* ap_gState;
 #define ap_evt_get_setting ap_evt_get_setting
 USER_FUNC(ap_evt_get_setting);
 /** An area's battle groups for the enemy and boss randomizers (ap/tools/area_groups.py; the mod's

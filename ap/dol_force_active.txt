@@ -1,3 +1,7 @@
 # DOL names the AP RELs import that a version's vanilla RELs don't, kept by the DOL link (ap/tools/ap_ldscript.py).
 # JP: tik_00's AP script calls evt_msg_fmt_int (src/event/evt_msg.c, JP's AP-only copy)
 evt_msg_fmt_int
+# The C port's access to the mod's state (src/ap/ap_state.c, ap/PLAN-mod-port.md): kept so the link resolves
+# ap_gState (mod::owr::gState) from the start, before ported code calls them
+ap_state
+ap_settings

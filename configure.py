@@ -2355,6 +2355,17 @@ if config.ap_mod_obj is not None:
                 # the mod's block in the TRK vector table: its static values (protocol, apEnabled, ...)
                 obj.options["extra_asflags"] = [*obj.options["extra_asflags"], "--defsym AP_MOD=1"]
 
+if config.ap_mod_obj is not None:
+    # AP: the mod's C port (ap/PLAN-mod-port.md): every src/ap/*.c, compiled like the game's C (cflags_static,
+    # AP_MOD) and linked into main.dol after the game's objects. They aren't game units, so they're outside the
+    # split config and config.libs.
+    config.ap_c_sources = sorted(Path("src/ap").glob("*.c"))
+    # No small data: while the GCC mod is still linked, its globals (mod::owr::gState, ...) sit in its own section,
+    # not in .sdata/.sbss, so an r13-relative access to them can't link. Full addresses work for both the mod's
+    # data and the game's small-data variables.
+    config.ap_c_cflags = [*cflags_static, "-sdata 0", "-sdata2 0", "-DAP_MOD", "-lang=c"]
+    config.ap_c_mw_version = config.linker_version
+
 if config.version in LATER_VERSIONS:
     # The MatchingFor lists above name the first two versions; these link every unit of theirs from C too.
     for lib in config.libs:

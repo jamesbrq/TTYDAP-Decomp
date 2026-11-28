@@ -14,6 +14,10 @@ ap_MagnusTransformCamera  mod::boss_preview::MagnusTransformCamera  native
 ap_Magnus2Camera          mod::boss_preview::Magnus2Camera          native
 ap_evt_msg_numselect      evt_msg_numselect                         native
 
+# The mod's shared state (mod::owr::gState) for the C port (ap/PLAN-mod-port.md, include/ap/state.h)
+> #include "ap/state.h"
+ap_gState                 mod::owr::gState                          decl "extern ApState* @"
+
 # C functions of the mod (source/area_api.cpp): extern "C", so the name is the symbol
 ap_evt_get_setting        ap_evt_get_setting                        native
 > /** An area's battle groups for the enemy and boss randomizers (ap/tools/area_groups.py; the mod's
