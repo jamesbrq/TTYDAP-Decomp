@@ -33,10 +33,6 @@ lst:mot_plane_post                           motPlanePostHook
 lst:mot_roll                                 motRollHook
 btlevtcmd_BtlStageObjSetRotate               btlStageObjSetRotateHook
 btlevtcmd_BtlStageObjGetRotate               btlStageObjGetRotateHook
-apdol:evt_door__door_entry                   doorEntryHook
-apdol:__evt_door_param                       doorParamHook
-apdol:__smartAlloc                           Allocate
-apdol:__smartFree                            Free
 lst:main_mobj_kururing_floor                 mobjKururingFloorHook
 lst:_animPoseDrawMtx                         animPoseDrawMtxHook
 OSLink                                       OSLinkHook

@@ -28,31 +28,22 @@ USER_FUNC(ap_evt_msg_numselect);
 #include "ap/state.h"
 #define ap_gState _ZN3mod3owr6gStateE
 extern ApState* ap_gState;
-#define ap_evt_get_setting ap_evt_get_setting
-USER_FUNC(ap_evt_get_setting);
-/** An area's battle groups for the enemy and boss randomizers (ap/tools/area_groups.py; the mod's
- *  struct ApAreaGroups in source/area_api.cpp). */
-typedef struct ApAreaGroups {
-    BattleGroupSetup* const* groups;         // battleGroupList[groupStart..groupEnd]
-    s32 groupStart;
-    s32 groupEnd;
-    BattleGroupSetup* const* bosses;         // bossGroupList[bossStart..bossEnd]
-    NpcBattleSelect* const* bossSetups;      // bossSetupList[bossStart..bossEnd]
-    s32 bossStart;
-    s32 bossEnd;
-} ApAreaGroups;
-#define ap_apply_area_groups ap_apply_area_groups
-void ap_apply_area_groups(const ApAreaGroups* groups);
+#include "ap/area_api.h"
+/** mod::battle_unit::BattleGroupIndexRange, passed by reference (a pointer) to the randomizer functions */
+typedef struct ApGroupRange {
+    s32 start;
+    s32 end;
+} ApGroupRange;
+#define ap_owr_ReserveAreaTables _ZN3mod3owr17ReserveAreaTablesEii
+void ap_owr_ReserveAreaTables(s32 enemyGroups, s32 bossGroups);
+#define ap_owr_ApplyEnemyGroups _ZN3mod3owr16ApplyEnemyGroupsEPKPN4ttyd22battle_database_common16BattleGroupSetupERKNS1_11battle_unit21BattleGroupIndexRangeE
+void ap_owr_ApplyEnemyGroups(BattleGroupSetup* const* groups, const ApGroupRange* range);
+#define ap_owr_ApplyBossGroups _ZN3mod3owr15ApplyBossGroupsEPKPN4ttyd22battle_database_common16BattleGroupSetupEPKPNS2_26BattleSetupWeightedLoadoutERKNS1_11battle_unit21BattleGroupIndexRangeE
+void ap_owr_ApplyBossGroups(BattleGroupSetup* const* groups, NpcBattleSelect* const* setups, const ApGroupRange* range);
 #define ap_mirrorKeyGetStickX _ZN3mod6mirror18mirrorKeyGetStickXEi
 s32 ap_mirrorKeyGetStickX(s32 padId);
 #define ap_irai_complete_item_get _Z22irai_complete_item_getPN4ttyd6evtmgr8EvtEntryEb
 USER_FUNC(ap_irai_complete_item_get);
-#define ap_smart_heap_Checkpoint _ZN3mod10smart_heap10CheckpointEPKc
-void ap_smart_heap_Checkpoint(const char* reason);
-#define ap_las17_groups ap_las17_groups
-extern BattleGroupSetup* ap_las17_groups[4];
-#define ap_tou_ranking_reset ap_tou_ranking_reset
-extern void (*ap_tou_ranking_reset)(void);
 #define ap_checkShopFlag checkShopFlag
 void ap_checkShopFlag(u32 item, u32 index);
 #define ap_shopItemDescription shopItemDescription
@@ -69,8 +60,6 @@ s32 ap_itemHandleStarstone(void* item);
 void ap_powerupBlkStarstoneRotation(const char* name, s32 itemId);
 #define ap_GetFieldBattleLevel GetFieldBattleLevel
 s32 ap_GetFieldBattleLevel(void* group);
-#define ap_cFixEvtMapSetFlagCrash cFixEvtMapSetFlagCrash
-void* ap_cFixEvtMapSetFlagCrash(void* party, BOOL isPartner);
 #include <dolphin/mtx.h>
 #include <dolphin/gx.h>
 #define ap_mirrorEffLoadPosMtx _ZN3mod6mirror19mirrorEffLoadPosMtxEPA4_fj
@@ -99,14 +88,10 @@ void ap_numberDigitTransHook(Mtx m, f32 xT, f32 yT, f32 zT);
 s32 ap_mirrorBattleTargetRepeat(s32 mask);
 #define ap_mirrorPowerLiftDirTrigger _ZN3mod6mirror25mirrorPowerLiftDirTriggerEj
 u32 ap_mirrorPowerLiftDirTrigger(u32 chan);
-#define ap_copySaveWork _ZN3mod10save_block12copySaveWorkEPvPKvj
-void* ap_copySaveWork(void* dst, const void* src, u32 size);
 #define ap_pouchRemoveDiscardedItem _ZN3mod3owr24pouchRemoveDiscardedItemEi
 BOOL ap_pouchRemoveDiscardedItem(s32 type);
 #define ap_DisplayStarPowerOrbs _ZN3mod3owr20DisplayStarPowerOrbsEffi
 void ap_DisplayStarPowerOrbs(f32 x, f32 y, s32 starPower);
-#define ap_SmartReturnFailedRecord SmartReturnFailedRecord
-void ap_SmartReturnFailedRecord(void* node);
 #define ap_winItemBuildPartyList winItemBuildPartyList
 void ap_winItemBuildPartyList(void* list, s32 currentId);
 #define ap_giveShopItem _Z12giveShopItemPN4ttyd6evtmgr8EvtEntryEb

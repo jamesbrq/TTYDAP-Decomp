@@ -47,3 +47,9 @@ HitEntry* marioGetSlope(struct MarioWork* mario, f32* gx, f32* gz);
 HitEntry* marioChkLandon(f32* a, f32 d);
 HitEntry* marioSearchHead(Vec* pos, f32* h, f32 dd);
 struct HitEntry* marioChkFront(f32* out, const Vec* pos, f32 angle, f32 dist);
+
+#ifdef AP_MOD
+// AP: Mario's normal ray filter, global for the AP code (src/ap/ap_save_block.c)
+struct HitCheckQuery;
+BOOL chkfilterVec(struct HitCheckQuery* query, struct HitEntry* entry);
+#endif

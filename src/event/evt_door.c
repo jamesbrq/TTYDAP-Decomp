@@ -31,6 +31,7 @@
 #include "evt/evt_party.h"
 #include "system.h"
 #include "driver/casedrv.h"
+#include "ap/save_block.h"
 
 #if VERSION <= VERSION_DEMO_JP
 static USER_FUNC(snd_door_in);
@@ -300,15 +301,11 @@ USER_FUNC(ap_vanilla_door_entry) {
     return EVT_RETURN_DONE;
 }
 
-/** AP: the mod's hook on door_entry (ap/dol_hooks.txt; set by the mod, NULL before). */
-s32 (*ap_hook_door_entry)(EventEntry* event, BOOL isFirstCall) = NULL;
-
-/** AP: the mod's hook when it is set (doorEntryHook), else the game's door_entry (ap_vanilla_door_entry). */
+/** AP: the game's door_entry (ap_vanilla_door_entry), then the item save block records the door's interior. */
 static s32 door_entry(EventEntry* event, BOOL isFirstCall) {
-    if (ap_hook_door_entry != NULL) {
-        return ap_hook_door_entry(event, isFirstCall);
-    }
-    return ap_vanilla_door_entry(event, isFirstCall);
+    s32 result = ap_vanilla_door_entry(event, isFirstCall);
+    ap_save_block_DoorEntry(event);
+    return result;
 }
 
 #if VERSION <= VERSION_DEMO_JP
@@ -1947,14 +1944,9 @@ USER_FUNC(ap_vanilla_evt_door_param) {
     return EVT_RETURN_DONE;
 }
 
-/** AP: the mod's hook on evt_door_param (ap/dol_hooks.txt; set by the mod, NULL before). */
-s32 (*ap_hook_evt_door_param)(EventEntry* event, BOOL isFirstCall) = NULL;
-
-/** AP: the mod's hook when it is set (doorParamHook), else the game's evt_door_param (ap_vanilla_evt_door_param). */
+/** AP: the item save block records a mode-3 door's interior, then the game's evt_door_param (ap_vanilla_evt_door_param). */
 s32 evt_door_param(EventEntry* event, BOOL isFirstCall) {
-    if (ap_hook_evt_door_param != NULL) {
-        return ap_hook_evt_door_param(event, isFirstCall);
-    }
+    ap_save_block_DoorParam(event);
     return ap_vanilla_evt_door_param(event, isFirstCall);
 }
 

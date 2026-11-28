@@ -63,7 +63,6 @@ void _prolog(void) {
         (*ctor)();
     }
     ap_apply_area_groups(&ap_mri_area_groups); // AP: the randomizers' battle groups
-    ap_smart_heap_Checkpoint("MRI relink"); // AP: heap diagnostics (was the subrel's)
 #if defined(AP_MRI2)
     // AP: the Great Tree is two RELs (ap/rel_splits.json: the REL buffer is sized by the largest area REL, and
     // mri was 80 KiB over the next): mri2.rel has the entrance, the Elder's room and the mri_08-mri_10 run

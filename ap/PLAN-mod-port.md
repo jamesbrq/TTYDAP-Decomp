@@ -150,6 +150,24 @@ three versions and its in-game checklist.
 * Hybrid build: `ap/mod_port.json` lists mod sources already ported; `ship.py` passes them to the archive's
   `build_dol_obj.py --exclude` (the archive copy's only change). Port a file and add it there in the same commit.
 
+## Phase 1: done (2026-11-28)
+
+| Mod source | Now | Notes |
+|---|---|---|
+| `area_api.cpp` | `src/ap/area_api.c`, `include/ap/area_api.h` | calls the C++ randomizers (`ReserveAreaTables`, `ApplyEnemyGroups`, `ApplyBossGroups`) through `mod.h`; `ReserveAreaTables` marked `KEEP_FUNC` in the archive |
+| `asm/asm_main.s` | `src/ap/ap_tables.c` | byte-identical table |
+| `gamePatches.cpp` | `src/ap/ap_party.c`, `include/ap/partner.h` | `evt_map.c` calls `ap_partyOrFailsafe` |
+| `SaveBlock.cpp` | `src/ap/ap_save_block.c`, `include/ap/save_block.h` | door hooks → direct calls in `evt_door.c`; `chkfilterVec` global under `AP_MOD`; OWR calls the C names |
+| `SmartHeap.cpp` | `src/memory.c` | only the record recovery and the failed-allocation record return; hooks, scans and the mri checkpoints dropped |
+
+Learned:
+* **A header in `include/ap/` must not share a game header's name**: `#include "party.h"` inside it finds itself first.
+* **Removing a C++ caller can drop its callee** from `ap_mod.o` (`--gc-sections`): mark what C now calls `KEEP_FUNC`.
+* **Statics made global:** `ap_ldscript.py` now falls back to the global name for `apdol_*` aliases.
+* **Deferred from phase 1:** `common.cpp`, `util.cpp` and `battle_unit.cpp` are used by most remaining C++ modules;
+  porting them now would mean editing every caller in the archive. They move with their last callers (phase 8),
+  with C copies of the pieces ported code needs before then (as `ap_party.c` did for the partner spawn).
+
 ## 4. Checks at every phase
 
 * `ship.py` on US, EU and JP: build, patch reproduction, item-word checks.

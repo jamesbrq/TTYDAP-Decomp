@@ -99,6 +99,14 @@ class SymbolTable:
         return None
 
 
+def lookup(table: "SymbolTable", unit: str, name: str):
+    """A decomp symbol's address: the unit's static, else the global of that name (a static the AP port made
+    global, ap/PLAN-mod-port.md), else None."""
+    if (unit, name) in table.by_key:
+        return table.by_key[(unit, name)]
+    return table.by_key.get(("", name))
+
+
 def parse_apdol(name: str) -> tuple[str, str]:
     rest = name[len("apdol_"):]
     i = rest.index("__")
@@ -115,9 +123,9 @@ def alias_values(obj: Path, lst: Path, objects: list[Path], current: Path) -> tu
     values, missing = {}, []
     for name in sorted(undefined - globals_):
         if name.startswith("apdol_"):
-            key = parse_apdol(name)
-            if key in cur.by_key:
-                values[name] = cur.by_key[key]
+            addr = lookup(cur, *parse_apdol(name))
+            if addr is not None:
+                values[name] = addr
             else:
                 missing.append(name)
         elif name in lst_addrs:
@@ -125,8 +133,8 @@ def alias_values(obj: Path, lst: Path, objects: list[Path], current: Path) -> tu
             where = vanilla.containing(addr)
             if where is None:
                 values[name] = addr  # no symbol there (e.g. the .init block): doesn't move
-            elif (where[0], where[1]) in cur.by_key:
-                values[name] = cur.by_key[(where[0], where[1])] + where[2]
+            elif lookup(cur, where[0], where[1]) is not None:
+                values[name] = lookup(cur, where[0], where[1]) + where[2]
             else:
                 missing.append(f"{name} ({where[0]}:{where[1]})")
         else:

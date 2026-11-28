@@ -569,16 +569,31 @@ void ap_vanilla_smartFree(smartEntry* entry) {
     wp->waitsync++;
 }
 
-/** AP: the mod's hook on smartFree (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_smartFree)(smartEntry* entry) = NULL;
-
-/** AP: the mod's hook when it is set (Free), else the game's smartFree (ap_vanilla_smartFree). */
+/** AP build: the game's smartFree (ap_vanilla_smartFree). */
 void smartFree(smartEntry* entry) {
-    if (ap_hook_smartFree != NULL) {
-        ap_hook_smartFree(entry);
-        return;
-    }
     ap_vanilla_smartFree(entry);
+}
+
+/**
+ * AP: puts a record smartAlloc took back on the free list when the allocation fails (the game leaks it: after
+ * enough failures there's no record left and smartAlloc reads through NULL). Ported from the mod's
+ * SmartHeap.cpp (SmartReturnFailedRecord).
+ */
+static void ap_smartReturnFailedRecord(smartEntry* entry) {
+    entry->inUse = 0;
+    entry->size = 0;
+    entry->spaceAfter = 0;
+    entry->address = NULL;
+    entry->file = NULL;
+    entry->type = 0;
+    entry->next = NULL;
+    entry->prev = wp->tail;
+    if (entry->prev) {
+        entry->prev->next = entry;
+    } else {
+        wp->head = entry;
+    }
+    wp->tail = entry;
 }
 
 /**
@@ -605,6 +620,18 @@ smartEntry* ap_vanilla_smartAlloc(u32 size, u8 type) {
         wp->waitsync = 0;
     }
 
+#ifdef AP_MOD
+    // AP: no free record left (all 2048 in use): free the temporary blocks and the unused cached files first, as
+    // the code below only does once it is short of bytes, and it would read wp->head through NULL here. Ported
+    // from the mod's SmartHeap.cpp (Allocate).
+    if (wp->head == NULL) {
+        smartAutoFree(3);
+        _fileGarbage(0);
+        if (wp->head == NULL) {
+            OSPanic(__FILE__, __LINE__, "AP: the smart heap has no free allocation record");
+        }
+    }
+#endif
     entry = wp->head;
 
     if (!entry->prev) {
@@ -696,19 +723,13 @@ smartEntry* ap_vanilla_smartAlloc(u32 size, u8 type) {
                 return entry;
             }
         }
-        ap_SmartReturnFailedRecord(entry); // AP: the mod's heap diagnostics take the record back
+        ap_smartReturnFailedRecord(entry); // AP: the record goes back on the free list
         return NULL;
     }
 }
 
-/** AP: the mod's hook on smartAlloc (ap/dol_hooks.txt; set by the mod, NULL before). */
-smartEntry* (*ap_hook_smartAlloc)(u32 size, u8 type) = NULL;
-
-/** AP: the mod's hook when it is set (Allocate), else the game's smartAlloc (ap_vanilla_smartAlloc). */
+/** AP build: the game's smartAlloc (ap_vanilla_smartAlloc). */
 smartEntry* smartAlloc(u32 size, u8 type) {
-    if (ap_hook_smartAlloc != NULL) {
-        return ap_hook_smartAlloc(size, type);
-    }
     return ap_vanilla_smartAlloc(size, type);
 }
 

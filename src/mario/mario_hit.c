@@ -124,7 +124,11 @@ static BOOL chkFilterAttr2(HitCheckQuery* query, HitEntry* entry) {
  * always tests 0x80 / 0x80000 hits, skips 0x4 hits unless they also have 0x800000,
  * and skips the map objects of hidden ? Blocks, hidden badge blocks and hidden 10-coin blocks.
  */
+#ifdef AP_MOD
+BOOL chkfilterVec(HitCheckQuery* query, HitEntry* entry) { // AP: global for the AP code (src/ap/ap_save_block.c)
+#else
 static BOOL chkfilterVec(HitCheckQuery* query, HitEntry* entry) {
+#endif
     MapObjectEntry* mobj;
     if (entry->attributes & (HIT_ATTR_SHIP_ONLY | HIT_ATTR_ROLL_THROUGH)) {
         return TRUE;

@@ -15,6 +15,7 @@
 #include "mario/mariost.h"
 #include "libc_decls.h"
 #include "ap/mod.h"
+#include "ap/save_block.h"
 
 #define CARD_FILE_BYTES ((s32)(sizeof(CardData) + sizeof(CardSaveSlot) * 4))
 

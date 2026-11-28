@@ -18,20 +18,17 @@ ap_evt_msg_numselect      evt_msg_numselect                         native
 > #include "ap/state.h"
 ap_gState                 mod::owr::gState                          decl "extern ApState* @"
 
-# C functions of the mod (source/area_api.cpp): extern "C", so the name is the symbol
-ap_evt_get_setting        ap_evt_get_setting                        native
-> /** An area's battle groups for the enemy and boss randomizers (ap/tools/area_groups.py; the mod's
->  *  struct ApAreaGroups in source/area_api.cpp). */
-> typedef struct ApAreaGroups {
->     BattleGroupSetup* const* groups;         // battleGroupList[groupStart..groupEnd]
->     s32 groupStart;
->     s32 groupEnd;
->     BattleGroupSetup* const* bosses;         // bossGroupList[bossStart..bossEnd]
->     NpcBattleSelect* const* bossSetups;      // bossSetupList[bossStart..bossEnd]
->     s32 bossStart;
->     s32 bossEnd;
-> } ApAreaGroups;
-ap_apply_area_groups      ap_apply_area_groups                      decl "void @(const ApAreaGroups* groups)"
+# The area entry points (ported: src/ap/area_api.c, include/ap/area_api.h), and the enemy/boss randomizer
+# functions of the mod they call (mod::owr, OWR.cpp) until phase 8 ports them
+> #include "ap/area_api.h"
+> /** mod::battle_unit::BattleGroupIndexRange, passed by reference (a pointer) to the randomizer functions */
+> typedef struct ApGroupRange {
+>     s32 start;
+>     s32 end;
+> } ApGroupRange;
+ap_owr_ReserveAreaTables  mod::owr::ReserveAreaTables               decl "void @(s32 enemyGroups, s32 bossGroups)"
+ap_owr_ApplyEnemyGroups   mod::owr::ApplyEnemyGroups                decl "void @(BattleGroupSetup* const* groups, const ApGroupRange* range)"
+ap_owr_ApplyBossGroups    mod::owr::ApplyBossGroups                 decl "void @(BattleGroupSetup* const* groups, NpcBattleSelect* const* setups, const ApGroupRange* range)"
 
 # mirror mode (source/MirrorMode.cpp)
 ap_mirrorKeyGetStickX     mod::mirror::mirrorKeyGetStickX           decl "s32 @(s32 padId)"
@@ -39,12 +36,7 @@ ap_mirrorKeyGetStickX     mod::mirror::mirrorKeyGetStickX           decl "s32 @(
 # natives of the mod (source/AP/main.cpp)
 ap_irai_complete_item_get irai_complete_item_get                    native
 
-# heap diagnostics (source/SmartHeap.cpp)
-ap_smart_heap_Checkpoint  mod::smart_heap::Checkpoint                decl "void @(const char* reason)"
 
-# pointers into area RELs the mod needs; the area sets them in _prolog, clears them in _epilog (area_api.cpp)
-ap_las17_groups           ap_las17_groups                           decl "extern BattleGroupSetup* @[4]"
-ap_tou_ranking_reset      ap_tou_ranking_reset                      decl "extern void (*@)(void)"
 
 # helpers of the mod for the DOL's code (source/AP/main.cpp, OWR.cpp; extern "C", KEEP_FUNC)
 ap_checkShopFlag              checkShopFlag              decl "void @(u32 item, u32 index)"
@@ -55,7 +47,6 @@ ap_getBlockVisibility         getBlockVisibility         decl "s32 @(s32 brickTy
 ap_itemHandleStarstone        itemHandleStarstone        decl "s32 @(void* item)"
 ap_powerupBlkStarstoneRotation powerupBlkStarstoneRotation decl "void @(const char* name, s32 itemId)"
 ap_GetFieldBattleLevel        GetFieldBattleLevel        decl "s32 @(void* group)"
-ap_cFixEvtMapSetFlagCrash     cFixEvtMapSetFlagCrash     decl "void* @(void* party, BOOL isPartner)"
 
 # call sites the mod redirects (its hooks take the callee's arguments; installed at boot, so direct calls)
 > #include <dolphin/mtx.h>
@@ -73,10 +64,8 @@ ap_yoshiUpdateKeyHook         mod::mirror::yoshiUpdateKeyHook        decl "void 
 ap_numberDigitTransHook       mod::mirror::numberDigitTransHook      decl "void @(Mtx m, f32 xT, f32 yT, f32 zT)"
 ap_mirrorBattleTargetRepeat   mod::mirror::mirrorBattleTargetRepeat  decl "s32 @(s32 mask)"
 ap_mirrorPowerLiftDirTrigger  mod::mirror::mirrorPowerLiftDirTrigger decl "u32 @(u32 chan)"
-ap_copySaveWork               mod::save_block::copySaveWork          decl "void* @(void* dst, const void* src, u32 size)"
 ap_pouchRemoveDiscardedItem   mod::owr::pouchRemoveDiscardedItem     decl "BOOL @(s32 type)"
 ap_DisplayStarPowerOrbs       mod::owr::DisplayStarPowerOrbs         decl "void @(f32 x, f32 y, s32 starPower)"
-ap_SmartReturnFailedRecord    SmartReturnFailedRecord                decl "void @(void* node)"
 ap_winItemBuildPartyList      winItemBuildPartyList                  decl "void @(void* list, s32 currentId)"
 
 # scripts and natives of the mod the DOL's scripts run (source/AP/main.cpp)

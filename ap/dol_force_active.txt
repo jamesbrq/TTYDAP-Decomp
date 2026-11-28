@@ -5,3 +5,10 @@ evt_msg_fmt_int
 # ap_gState (mod::owr::gState) from the start, before ported code calls them
 ap_state
 ap_settings
+# The area RELs' entry points (src/ap/area_api.c): only area RELs use them
+ap_apply_area_groups
+ap_evt_get_setting
+ap_las17_groups
+ap_tou_ranking_reset
+# The trash can tattle table (src/ap/ap_tables.c): the gor REL reads it
+monosiriSWArr

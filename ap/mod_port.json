@@ -1,4 +1,10 @@
 {
  "_comment": "AP mod sources (TTYDAP rel/, relative paths) already ported into the decomp's src/ap (ap/PLAN-mod-port.md). ap/tools/ship.py leaves them out of ap_mod.o (build_dol_obj.py --exclude). Add a file here in the same commit that ports it.",
- "ported": []
+ "ported": [
+  "source/SaveBlock.cpp",
+  "source/SmartHeap.cpp",
+  "source/area_api.cpp",
+  "source/asm/asm_main.s",
+  "source/gamePatches.cpp"
+ ]
 }
