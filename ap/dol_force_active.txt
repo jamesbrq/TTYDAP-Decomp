@@ -12,3 +12,5 @@ ap_las17_groups
 ap_tou_ranking_reset
 # The trash can tattle table (src/ap/ap_tables.c): the gor REL reads it
 monosiriSWArr
+# Mirror mode (src/ap/ap_mirror.c): gra_05's rock push reads the stick through it
+ap_mirror_KeyGetStickX

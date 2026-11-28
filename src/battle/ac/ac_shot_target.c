@@ -11,6 +11,7 @@
 #include "version.h"
 #include "battle/battle_sub.h"
 #include "battle/battle_disp.h"
+#include "ap/mirror.h"
 
 // Local setup parameter slots, named from their exact consumers below.
 typedef enum ShotTargetParam {
@@ -190,15 +191,13 @@ s32 ap_vanilla_battleAcMain_ShotTarget(BattleWork* work) {
     return 1;
 }
 
-/** AP: the mod's hook on battleAcMain_ShotTarget (ap/dol_hooks.txt; set by the mod, NULL before). */
-s32 (*ap_hook_battleAcMain_ShotTarget)(BattleWork* work) = NULL;
-
-/** AP: the mod's hook when it is set (shotTargetHook), else the game's battleAcMain_ShotTarget (ap_vanilla_battleAcMain_ShotTarget). */
+/** AP: the game's battleAcMain_ShotTarget; Body Slam reads the battle stick as mirror mode reflects it (include/ap/mirror.h). */
 s32 battleAcMain_ShotTarget(BattleWork* work) {
-    if (ap_hook_battleAcMain_ShotTarget != NULL) {
-        return ap_hook_battleAcMain_ShotTarget(work);
-    }
-    return ap_vanilla_battleAcMain_ShotTarget(work);
+    s8* stickX = work != NULL ? &work->padWork[0].padData[0].stickX : NULL;
+    s32 flip = ap_mirror_FlipStickX(stickX);
+    s32 result = ap_vanilla_battleAcMain_ShotTarget(work);
+    ap_mirror_RestoreStickX(stickX, flip);
+    return result;
 }
 
 /**

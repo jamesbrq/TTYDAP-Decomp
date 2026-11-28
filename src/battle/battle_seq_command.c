@@ -50,6 +50,7 @@
 #include "ap/ap.h"
 #include "evt/evt_story.h"
 #include "ap/mod.h"
+#include "ap/mirror.h"
 
 #define BATTLE_COMMAND_UNIT_CAPACITY ((s32)(sizeof(((BattleWork*)0)->units) / sizeof(((BattleWork*)0)->units[0])))
 #define BATTLE_COMMAND_WEAPON_CAPACITY ((s32)(sizeof(((BattleCommand*)0)->weapon) / sizeof(((BattleCommand*)0)->weapon[0])))
@@ -1360,7 +1361,7 @@ s32 BattleCommandInput(BattleWork* work) {
                 }
                 targets->currentTarget = i;
                 if (cmd->weapon[cursor->absPos].weapon->targetClassFlags & TARGET_CLASS_SINGLE) {
-                    if (ap_mirrorBattleTargetRepeat(BATTLE_PAD_STICK_RIGHT)) { // AP: mirror mode
+                    if (ap_mirror_BattleTargetRepeat(BATTLE_PAD_STICK_RIGHT)) { // AP: mirror mode
                         targets->currentTarget++;
                         if (targets->currentTarget >= targets->numTargets) {
                             targets->currentTarget = 0;
@@ -1369,7 +1370,7 @@ s32 BattleCommandInput(BattleWork* work) {
                             psndSFXOn(SFX_NAME_WORD("SFX_BTL_CURSOR_MOVE2"));
                         }
                     }
-                    if (ap_mirrorBattleTargetRepeat(BATTLE_PAD_STICK_LEFT)) { // AP: mirror mode
+                    if (ap_mirror_BattleTargetRepeat(BATTLE_PAD_STICK_LEFT)) { // AP: mirror mode
                         targets->currentTarget--;
                         if (targets->currentTarget < 0) {
                             targets->currentTarget = targets->numTargets - 1;

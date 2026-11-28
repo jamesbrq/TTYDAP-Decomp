@@ -22,6 +22,7 @@
 #include "driver/hitdrv.h"
 #include <string.h>
 #include "driver/dispdrv.h"
+#include "ap/mirror.h"
 static void makeDisplayList(BOOL group);
 static MapObject* _mapEnt(MapFileJoint* joint, MapObject* parent, Mtx mtx, s32 index);
 static const GXCullMode culling[4];
@@ -440,6 +441,15 @@ static MapObject* mapEntry(MapFileJoint* joint, Mtx mtx, s32 index) {
 
 static void mapResetPaperCraftAmbColor(void);
 
+/** AP: makeDisplayList's cull modes, writable: mirror mode swaps front and back (mapSetMirroredCulling). */
+static GXCullMode displayListCulling[4] = {GX_CULL_FRONT, GX_CULL_BACK, GX_CULL_ALL, GX_CULL_NONE};
+
+/** AP: mirror mode (src/ap/ap_mirror.c): the display lists recorded from now cull mirrored faces. */
+void mapSetMirroredCulling(BOOL mirrored) {
+    displayListCulling[0] = mirrored ? GX_CULL_BACK : GX_CULL_FRONT;
+    displayListCulling[1] = mirrored ? GX_CULL_FRONT : GX_CULL_BACK;
+}
+
 /**
  * Records the material setup and cull mode of each eligible part of map entry group into GX display lists,
  * in two passes (size, then copy into one buffer at the heap tail).
@@ -447,7 +457,7 @@ static void mapResetPaperCraftAmbColor(void);
  * while a character shadow projection is on.
  */
 static void makeDisplayList(BOOL group) {
-    static const GXCullMode culling[4] = {GX_CULL_FRONT, GX_CULL_BACK, GX_CULL_ALL, GX_CULL_NONE};
+    GXCullMode* culling = displayListCulling; // AP: was a static const table
     MapEntry* e;
     MapWork* wp = mapGetWork();
     void* buf;
@@ -2001,16 +2011,11 @@ void ap_vanilla_test_kururing_mapdisp(CameraId cam) {
     }
 }
 
-/** AP: the mod's hook on test_kururing_mapdisp (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_test_kururing_mapdisp)(CameraId cam) = NULL;
-
-/** AP: the mod's hook when it is set (testKururingMapdispHook), else the game's test_kururing_mapdisp (ap_vanilla_test_kururing_mapdisp). */
+/** AP: the game's test_kururing_mapdisp, drawn mirrored in mirror mode (include/ap/mirror.h). */
 void test_kururing_mapdisp(CameraId cam) {
-    if (ap_hook_test_kururing_mapdisp != NULL) {
-        ap_hook_test_kururing_mapdisp(cam);
-        return;
-    }
+    s32 mirror = ap_mirror_KururingBegin(cam);
     ap_vanilla_test_kururing_mapdisp(cam);
+    ap_mirror_KururingEnd(cam, mirror);
 }
 
 /**

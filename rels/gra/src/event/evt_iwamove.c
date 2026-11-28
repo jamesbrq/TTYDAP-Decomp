@@ -10,6 +10,7 @@
 #include "driver/hitdrv.h"
 #include "system.h"
 #include "ap/mod.h"
+#include "ap/mirror.h"
 
 typedef struct IwaMoveWork {
     s32 init;
@@ -69,7 +70,7 @@ static USER_FUNC(evt_iwamove_main) {
             }
             break;
         case 1:
-            if ((s8)ap_mirrorKeyGetStickX(0) > 10) { // AP: the stick as mirror mode sees it
+            if ((s8)ap_mirror_KeyGetStickX(0) > 10) { // AP: the stick as mirror mode sees it
                 if (wk->timer-- == 0) {
                     wk->state++;
                 }

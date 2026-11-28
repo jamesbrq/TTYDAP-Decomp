@@ -18,6 +18,7 @@
 
 #include <string.h>
 #include "ap/mod.h"
+#include "ap/mirror.h"
 
 typedef struct DamageStarWork {
     s32 type;       // 0x0
@@ -507,7 +508,7 @@ static void effDamageStarDisp(CameraId cameraId, void* payload) {
         PSMTXConcat(partMtx, partFinal, partMtx);
         PSMTXConcat(baseMtx, partMtx, partFinal);
         PSMTXConcat(camGetPtr(cameraId)->view, partFinal, partFinal);
-        ap_mirrorEffLoadPosMtx(partFinal, GX_PNMTX0); // AP: mirror mode
+        ap_mirror_EffLoadPosMtx(partFinal, GX_PNMTX0); // AP: mirror mode
         GXSetCurrentMtx(GX_PNMTX0);
         GXSetCullMode(GX_CULL_BACK);
         GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
@@ -534,7 +535,7 @@ static void effDamageStarDisp(CameraId cameraId, void* payload) {
     GXSetCurrentMtx(GX_PNMTX0);
     PSMTXTransApply(numMtx, finalMtx, 2.5f, -2.5f, 0.0f);
     PSMTXConcat(cam->view, finalMtx, finalMtx);
-    ap_mirrorEffLoadPosMtx(finalMtx, GX_PNMTX0); // AP: mirror mode
+    ap_mirror_EffLoadPosMtx(finalMtx, GX_PNMTX0); // AP: mirror mode
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     GXSetZCompLoc(GX_TRUE);
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
@@ -554,7 +555,7 @@ static void effDamageStarDisp(CameraId cameraId, void* payload) {
         polyRectangle(2.0f, 2.0f);
     }
     PSMTXConcat(cam->view, numMtx, finalMtx);
-    ap_mirrorEffLoadPosMtx(finalMtx, GX_PNMTX0); // AP: mirror mode
+    ap_mirror_EffLoadPosMtx(finalMtx, GX_PNMTX0); // AP: mirror mode
     GXSetNumTevStages(1);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD1, GX_TEXMAP2, GX_COLOR_NULL);
     GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);

@@ -3,6 +3,7 @@
 #include <dolphin/os.h>
 
 #include "__gx.h"
+GXCullMode ap_mirror_CullMode(GXCullMode mode); // AP: mirror mode (include/ap/mirror.h)
 
 void __GXSetDirtyState(void) {
     u32 dState = __GXData->dirtyState;
@@ -123,16 +124,9 @@ void ap_vanilla_GXSetCullMode(GXCullMode mode) {
     __GXData->dirtyState |= GX_DIRTY_GEN_MODE;
 }
 
-/** AP: the mod's hook on GXSetCullMode (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_GXSetCullMode)(GXCullMode mode) = NULL;
-
-/** AP: the mod's hook when it is set (GXSetCullModeHook), else the game's GXSetCullMode (ap_vanilla_GXSetCullMode). */
+/** AP: mirror mode swaps front and back culling while a mirrored camera draws (include/ap/mirror.h). */
 void GXSetCullMode(GXCullMode mode) {
-    if (ap_hook_GXSetCullMode != NULL) {
-        ap_hook_GXSetCullMode(mode);
-        return;
-    }
-    ap_vanilla_GXSetCullMode(mode);
+    ap_vanilla_GXSetCullMode(ap_mirror_CullMode(mode));
 }
 
 void GXGetCullMode(GXCullMode* mode) {

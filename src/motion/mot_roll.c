@@ -19,6 +19,7 @@
 #include "mario/mario_hit.h"
 #include "mot/mot_roll.h"
 #include "party.h"
+#include "ap/mirror.h"
 
 typedef struct MotRollWork {
     f32 spdX;           // 0x00: roll velocity x (marioResetRollSpd clears it)
@@ -1179,16 +1180,12 @@ void ap_vanilla_mot_roll(void) {
     makeOfs();
 }
 
-/** AP: the mod's hook on mot_roll (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_mot_roll)(void) = NULL;
-
-/** AP: the mod's hook when it is set (motRollHook), else the game's mot_roll (ap_vanilla_mot_roll). */
+/** AP: the game's mot_roll, reading the stick as mirror mode reflects it (include/ap/mirror.h). */
 void mot_roll(void) {
-    if (ap_hook_mot_roll != NULL) {
-        ap_hook_mot_roll();
-        return;
-    }
+    s8* stickX = ap_mirror_MarioStickX();
+    s32 flip = ap_mirror_FlipStickX(stickX);
     ap_vanilla_mot_roll();
+    ap_mirror_RestoreStickX(stickX, flip);
 }
 
 /**

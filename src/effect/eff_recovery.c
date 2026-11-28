@@ -20,6 +20,7 @@
 #include "eff/eff_number.h"
 #include "eff/eff_stardust.h"
 #include "ap/mod.h"
+#include "ap/mirror.h"
 
 #if VERSION <= VERSION_DEMO_JP
 static u8 color_rotation_data[] = {
@@ -649,7 +650,7 @@ static void effRecoveryDisp(CameraId cameraId, void* param) {
     PSMTXConcat(cam->view, transMtx, transMtx);
     PSMTXScale(scaleMtx, 0.1f, 0.1f, 0.1f);
     PSMTXConcat(transMtx, scaleMtx, transMtx);
-    ap_mirrorEffLoadPosMtx(transMtx, GX_PNMTX0); // AP: mirror mode
+    ap_mirror_EffLoadPosMtx(transMtx, GX_PNMTX0); // AP: mirror mode
     GXSetCurrentMtx(GX_PNMTX0);
     GXSetNumTevStages(1);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
@@ -686,7 +687,7 @@ static void effRecoveryDisp(CameraId cameraId, void* param) {
         PSMTXConcat(transMtx, scaleMtx, transMtx);
         PSMTXConcat(base, transMtx, transMtx);
         PSMTXConcat(camGetPtr(cameraId)->view, transMtx, transMtx);
-        ap_mirrorEffLoadPosMtx(transMtx, GX_PNMTX0); // AP: mirror mode
+        ap_mirror_EffLoadPosMtx(transMtx, GX_PNMTX0); // AP: mirror mode
         GXSetCurrentMtx(GX_PNMTX0);
         polygon(-6.0f, 6.0f, 12.0f, 12.0f, 2.0f, 1.0f);
     }
@@ -832,7 +833,7 @@ static void effRecoveryDisp3(CameraId cameraId, void* param) {
         }
         PSMTXTrans(mtx, (f32)((1 - i) * 2), (f32)(-(1 - i) * 2), 0.0f);
         PSMTXConcat(base, mtx, mtx);
-        ap_mirrorEffLoadPosMtx(mtx, GX_PNMTX0); // AP: mirror mode
+        ap_mirror_EffLoadPosMtx(mtx, GX_PNMTX0); // AP: mirror mode
         GXSetCurrentMtx(GX_PNMTX0);
         left = -w;
         left *= 0.5f;
@@ -927,7 +928,7 @@ static void effRecoveryDisp4(CameraId cameraId, void* param) {
             PSMTXConcat(mtx, scaleMtx, mtx);
             PSMTXConcat(mtx, rotMtx, mtx);
             PSMTXConcat(cam->view, mtx, mtx);
-            ap_mirrorEffLoadPosMtx(mtx, GX_PNMTX0); // AP: mirror mode
+            ap_mirror_EffLoadPosMtx(mtx, GX_PNMTX0); // AP: mirror mode
             GXSetCurrentMtx(GX_PNMTX0);
             GXBegin(GX_QUADS, GX_VTXFMT0, 4);
             u = 1.0f;

@@ -18,6 +18,7 @@
 #include "cam_road.h"
 #include "cam_shift.h"
 #include "battle/battle_camera.h"
+#include "ap/mirror.h"
 static void camLetterBox(void);
 
 // 12.5 degrees (half of the 25-degree fovY) in radians, passed to tan(): the second value is 12.5 degrees rounded
@@ -276,16 +277,10 @@ void ap_vanilla_camMain(void) {
     }
 }
 
-/** AP: the mod's hook on camMain (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_camMain)(void) = NULL;
-
-/** AP: the mod's hook when it is set (camMainHook), else the game's camMain (ap_vanilla_camMain). */
+/** AP: the game's camMain, then mirror mode reflects the view matrices (include/ap/mirror.h). */
 void camMain(void) {
-    if (ap_hook_camMain != NULL) {
-        ap_hook_camMain();
-        return;
-    }
     ap_vanilla_camMain();
+    ap_mirror_CamMainEnd();
 }
 
 /**

@@ -467,6 +467,7 @@ void mapErrorEntry(s32 type, const char* name);
 const char* getMapDataDvdRoot(void);
 void mapDispOff(void);
 void mapDispOn(void);
+void mapSetMirroredCulling(BOOL mirrored); // AP: mirror mode
 MapWork* mapGetWork(void);
 void mapSetActiveGroup(s32 group);
 s32 mapGetActiveGroup(void);

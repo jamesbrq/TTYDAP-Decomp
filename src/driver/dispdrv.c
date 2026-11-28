@@ -9,6 +9,7 @@
 #include "system.h"
 #include <dolphin/mtx.h>
 #include <string.h>
+#include "ap/mirror.h"
 
 #define DISP_MAX_ENTRIES 1024
 
@@ -185,16 +186,11 @@ void ap_vanilla_dispDraw(CameraId camId) {
     }
 }
 
-/** AP: the mod's hook on dispDraw (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_dispDraw)(CameraId camId) = NULL;
-
-/** AP: the mod's hook when it is set (dispDrawHook), else the game's dispDraw (ap_vanilla_dispDraw). */
+/** AP: the game's dispDraw; mirror mode tracks the camera drawing (include/ap/mirror.h). */
 void dispDraw(CameraId camId) {
-    if (ap_hook_dispDraw != NULL) {
-        ap_hook_dispDraw(camId);
-        return;
-    }
+    ap_mirror_DispDrawBegin(camId);
     ap_vanilla_dispDraw(camId);
+    ap_mirror_DispDrawEnd();
 }
 
 /**

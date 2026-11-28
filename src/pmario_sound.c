@@ -17,6 +17,7 @@
 #include "evt/evt_cmd.h"
 #include "manager/evtmgr_cmd.h"
 #include "ap/ap.h"
+#include "ap/mirror.h"
 static s32 __psndSFXOn(const char* name, u8 vol, u8 pan, u16 pitch, Vec* pos, u32 posOnly, u16 dist, s32 ignoreSfxOff);
 
 #if VERSION >= VERSION_US
@@ -9288,15 +9289,9 @@ u32 ap_vanilla_calc3D(s32 id, Vec* pos, u8 vol, u16 dist) {
     return *(u32*)PAN;
 }
 
-/** AP: the mod's hook on calc3D (ap/dol_hooks.txt; set by the mod, NULL before). */
-u32 (*ap_hook_calc3D)(s32 id, Vec* pos, u8 vol, u16 dist) = NULL;
-
-/** AP: the mod's hook when it is set (sfxSpatialParamsHook), else the game's calc3D (ap_vanilla_calc3D). */
+/** AP: the game's calc3D, with mirror mode's reflected stereo pan (include/ap/mirror.h). */
 static u32 calc3D(s32 id, Vec* pos, u8 vol, u16 dist) {
-    if (ap_hook_calc3D != NULL) {
-        return ap_hook_calc3D(id, pos, vol, dist);
-    }
-    return ap_vanilla_calc3D(id, pos, vol, dist);
+    return ap_mirror_Pan(ap_vanilla_calc3D(id, pos, vol, dist));
 }
 
 /** Looks BGM name up in psbgmlist (or decodes a numeric id): the early demos return it, JP and later write it to *pi. */

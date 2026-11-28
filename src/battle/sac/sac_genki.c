@@ -36,6 +36,7 @@
 #include "battle/battle_disp.h"
 #include "battle/battle_sub.h"
 #include "eff/eff_stardust.h"
+#include "ap/mirror.h"
 
 static EvtWord status_recover_evt[180];
 
@@ -1059,13 +1060,13 @@ static void disp_3D(CameraId cam, void* param) {
         rec->position.y = my - 10.0f;
         rec->position.z = 5.0f + mz;
         if (w->marioHpDisp >= 10.0f) {
-            p = (Vec){6.0f + mx, my, 8.0f + mz};
+            p = (Vec){ap_mirror_OffsetX(6.0f) + mx, my, 8.0f + mz};
         } else {
             p = (Vec){mx, my, 8.0f + mz};
         }
         PSMTXTrans(m, p.x, p.y, p.z);
         if (genki_blink(w->marioHpBlink)) {
-            iconNumberDispGx3D(m, w->marioHpDisp, 0, (GXColor){255, 255, 255, 255});
+            ap_mirror_IconNumberDispGx3D(m, w->marioHpDisp, 0, (GXColor){255, 255, 255, 255});
         }
         if (w->partyUnitId != -1) {
             BtlUnit_GetHomePos(party, &px, &py, &pz);
@@ -1075,13 +1076,13 @@ static void disp_3D(CameraId cam, void* param) {
             rec->position.y = py - 10.0f;
             rec->position.z = 5.0f + pz;
             if (w->partyHpDisp >= 10.0f) {
-                p1 = (Vec){6.0f + px, py, 8.0f + pz};
+                p1 = (Vec){ap_mirror_OffsetX(6.0f) + px, py, 8.0f + pz};
             } else {
                 p1 = (Vec){px, py, 8.0f + pz};
             }
             PSMTXTrans(m, p1.x, p1.y, p1.z);
             if (genki_blink(w->partyHpBlink)) {
-                iconNumberDispGx3D(m, w->partyHpDisp, 0, (GXColor){255, 255, 255, 255});
+                ap_mirror_IconNumberDispGx3D(m, w->partyHpDisp, 0, (GXColor){255, 255, 255, 255});
             }
             BtlUnit_GetHomePos(mario, &mx, &my, &mz);
             BtlUnit_GetHomePos(party, &px, &py, &pz);
@@ -1092,13 +1093,13 @@ static void disp_3D(CameraId cam, void* param) {
             rec->position.y = my - 10.0f;
             rec->position.z = 5.0f + mz;
             if (w->fpDisp >= 10.0f) {
-                p = (Vec){6.0f + mx, my, 8.0f + mz};
+                p = (Vec){ap_mirror_OffsetX(6.0f) + mx, my, 8.0f + mz};
             } else {
                 p = (Vec){mx, my, 8.0f + mz};
             }
             PSMTXTrans(m, p.x, p.y, p.z);
             if (genki_blink(w->fpBlink)) {
-                iconNumberDispGx3D(m, w->fpDisp, 0, (GXColor){255, 255, 255, 255});
+                ap_mirror_IconNumberDispGx3D(m, w->fpDisp, 0, (GXColor){255, 255, 255, 255});
             }
         } else {
             BtlUnit_GetHomePos(mario, &mx, &my, &mz);
@@ -1108,13 +1109,13 @@ static void disp_3D(CameraId cam, void* param) {
             rec->position.y = my - 10.0f;
             rec->position.z = 5.0f + mz;
             if (w->fpDisp >= 10.0f) {
-                p = (Vec){6.0f + mx, my, 8.0f + mz};
+                p = (Vec){ap_mirror_OffsetX(6.0f) + mx, my, 8.0f + mz};
             } else {
                 p = (Vec){mx, my, 8.0f + mz};
             }
             PSMTXTrans(m, p.x, p.y, p.z);
             if (genki_blink(w->fpBlink)) {
-                iconNumberDispGx3D(m, w->fpDisp, 0, (GXColor){255, 255, 255, 255});
+                ap_mirror_IconNumberDispGx3D(m, w->fpDisp, 0, (GXColor){255, 255, 255, 255});
             }
         }
     }

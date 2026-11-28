@@ -18,6 +18,7 @@
 #include "mot/mot_slit.h"
 #include "mot/mot_walk.h"
 #include "libc_decls.h"
+#include "ap/mirror.h"
 
 typedef struct RubWork {
     s32 state;       // 0x0
@@ -554,16 +555,10 @@ void ap_vanilla_marioGetStick(f32* dir, f32* mag) {
     *mag = m;
 }
 
-/** AP: the mod's hook on marioGetStick (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_marioGetStick)(f32* dir, f32* mag) = NULL;
-
-/** AP: the mod's hook when it is set (marioGetStickHook), else the game's marioGetStick (ap_vanilla_marioGetStick). */
+/** AP: the game's marioGetStick, with mirror mode's reflected angle (include/ap/mirror.h). */
 void marioGetStick(f32* dir, f32* mag) {
-    if (ap_hook_marioGetStick != NULL) {
-        ap_hook_marioGetStick(dir, mag);
-        return;
-    }
     ap_vanilla_marioGetStick(dir, mag);
+    ap_mirror_MarioStick(dir);
 }
 
 #if VERSION >= VERSION_JP

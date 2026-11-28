@@ -40,8 +40,6 @@ void ap_owr_ReserveAreaTables(s32 enemyGroups, s32 bossGroups);
 void ap_owr_ApplyEnemyGroups(BattleGroupSetup* const* groups, const ApGroupRange* range);
 #define ap_owr_ApplyBossGroups _ZN3mod3owr15ApplyBossGroupsEPKPN4ttyd22battle_database_common16BattleGroupSetupEPKPNS2_26BattleSetupWeightedLoadoutERKNS1_11battle_unit21BattleGroupIndexRangeE
 void ap_owr_ApplyBossGroups(BattleGroupSetup* const* groups, NpcBattleSelect* const* setups, const ApGroupRange* range);
-#define ap_mirrorKeyGetStickX _ZN3mod6mirror18mirrorKeyGetStickXEi
-s32 ap_mirrorKeyGetStickX(s32 padId);
 #define ap_irai_complete_item_get _Z22irai_complete_item_getPN4ttyd6evtmgr8EvtEntryEb
 USER_FUNC(ap_irai_complete_item_get);
 #define ap_checkShopFlag checkShopFlag
@@ -62,32 +60,6 @@ void ap_powerupBlkStarstoneRotation(const char* name, s32 itemId);
 s32 ap_GetFieldBattleLevel(void* group);
 #include <dolphin/mtx.h>
 #include <dolphin/gx.h>
-#define ap_mirrorEffLoadPosMtx _ZN3mod6mirror19mirrorEffLoadPosMtxEPA4_fj
-void ap_mirrorEffLoadPosMtx(const f32 mtx[3][4], u32 id);
-#define ap_mirrorEffAnimPoseDrawMtx _ZN3mod6mirror24mirrorEffAnimPoseDrawMtxEiPA4_fiff
-void ap_mirrorEffAnimPoseDrawMtx(s32 poseId, Mtx matrix, s32 xluMode, f32 rotY, f32 scale);
-#define ap_mirrorEffConcatReflect _ZN3mod6mirror22mirrorEffConcatReflectEPN2gc6mat3x4ES3_S3_
-void ap_mirrorEffConcatReflect(const Mtx a, const Mtx b, Mtx ab);
-#define ap_mirrorLvupTexPlane2 _ZN3mod6mirror19mirrorLvupTexPlane2EPN2gc6mat3x4EjPvjj
-void ap_mirrorLvupTexPlane2(Mtx mtx, u32 id, GXColor color, s32 unused);
-#define ap_mirrorLvupTexPlane _ZN3mod6mirror18mirrorLvupTexPlaneEjPvfffff
-void ap_mirrorLvupTexPlane(f32 tX, f32 tY, f32 tZ, f32 sX, f32 sY, u32 id, GXColor color, s32 unused);
-#define ap_mirrorLvupIconNumber _ZN3mod6mirror20mirrorLvupIconNumberEPN2gc6mat3x4EiiPv
-void ap_mirrorLvupIconNumber(Mtx mtx, s32 number, BOOL small, GXColor color);
-#define ap_mirrorLvupIconCol _ZN3mod6mirror17mirrorLvupIconColEPN2gc6mat3x4EjjPv
-void ap_mirrorLvupIconCol(Mtx pos, u16 flags, s32 iconId, GXColor color);
-#define ap_moonPaperTexMtxHook _ZN3mod6mirror19moonPaperTexMtxHookEPN2gc6mat3x4ES3_S3_
-void ap_moonPaperTexMtxHook(Mtx mtx1, Mtx mtx2, Mtx mtx3);
-#define ap_touScreenTexMtxHook _ZN3mod6mirror19touScreenTexMtxHookEPA4_fjj
-void ap_touScreenTexMtxHook(const f32 mtx[][4], u32 id, u32 type);
-#define ap_yoshiUpdateKeyHook _ZN3mod6mirror18yoshiUpdateKeyHookEPv
-void ap_yoshiUpdateKeyHook(void* party);
-#define ap_numberDigitTransHook _ZN3mod6mirror20numberDigitTransHookEPA3_A4_ffff
-void ap_numberDigitTransHook(Mtx m, f32 xT, f32 yT, f32 zT);
-#define ap_mirrorBattleTargetRepeat _ZN3mod6mirror24mirrorBattleTargetRepeatEj
-s32 ap_mirrorBattleTargetRepeat(s32 mask);
-#define ap_mirrorPowerLiftDirTrigger _ZN3mod6mirror25mirrorPowerLiftDirTriggerEj
-u32 ap_mirrorPowerLiftDirTrigger(u32 chan);
 #define ap_pouchRemoveDiscardedItem _ZN3mod3owr24pouchRemoveDiscardedItemEi
 BOOL ap_pouchRemoveDiscardedItem(s32 type);
 #define ap_DisplayStarPowerOrbs _ZN3mod3owr20DisplayStarPowerOrbsEffi

@@ -16,6 +16,7 @@
 #include "driver/mapdrv.h"
 #include "sdk/DEMOInit.h"
 #include "ap/mod.h"
+#include "ap/mirror.h"
 
 //.sbss
 static ImageWork work;
@@ -157,7 +158,7 @@ void ap_vanilla_imgDisp(CameraId camId, void* param) {
 #if VERSION >= VERSION_JP
     entry->flags &= ~IMAGE_FLAG_NO_CAPTURE;
 #endif
-    ap_moonPaperTexMtxHook(mp[0], mp[1], mp[2]); // AP: mirror mode (gra_00's moon tear)
+    ap_mirror_MoonPaperTexMtx(mp[0], mp[1], mp[2]); // AP: mirror mode (gra_00's moon tear)
     animSetPaperTexObj(texs[0], texs[1], texs[2], datas[0], datas[1], datas[2],
                        entry->shadows[0].offscreenId != -1 ? 1 : 0, entry->shadows[1].offscreenId != -1 ? 1 : 0);
     if (entry->animName != NULL) {
@@ -236,16 +237,9 @@ void ap_vanilla_imgDisp(CameraId camId, void* param) {
 #endif
 }
 
-/** AP: the mod's hook on imgDisp (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_imgDisp)(CameraId camId, void* param) = NULL;
-
-/** AP: the mod's hook when it is set (moonImageDispHook), else the game's imgDisp (ap_vanilla_imgDisp). */
+/** AP: the game's imgDisp; mirror mode draws gra_00's moon tear reflected (include/ap/mirror.h). */
 static void imgDisp(CameraId camId, void* param) {
-    if (ap_hook_imgDisp != NULL) {
-        ap_hook_imgDisp(camId, param);
-        return;
-    }
-    ap_vanilla_imgDisp(camId, param);
+    ap_mirror_ImageDraw(ap_vanilla_imgDisp, camId, param);
 }
 
 /**
@@ -303,16 +297,9 @@ void ap_vanilla_imgDisp_ProjPlane(CameraId camId, void* param) {
     GXColor4u8(0, 0, 0, 0);
 }
 
-/** AP: the mod's hook on imgDisp_ProjPlane (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_imgDisp_ProjPlane)(CameraId camId, void* param) = NULL;
-
-/** AP: the mod's hook when it is set (moonImagePlaneHook), else the game's imgDisp_ProjPlane (ap_vanilla_imgDisp_ProjPlane). */
+/** AP: the game's imgDisp_ProjPlane; mirror mode draws gra_00's moon tear reflected (include/ap/mirror.h). */
 static void imgDisp_ProjPlane(CameraId camId, void* param) {
-    if (ap_hook_imgDisp_ProjPlane != NULL) {
-        ap_hook_imgDisp_ProjPlane(camId, param);
-        return;
-    }
-    ap_vanilla_imgDisp_ProjPlane(camId, param);
+    ap_mirror_ImageDraw(ap_vanilla_imgDisp_ProjPlane, camId, param);
 }
 
 /**
@@ -430,16 +417,11 @@ void ap_vanilla_imgCapture_Prim(ImageEntry* entry, s32 id) {
     }
 }
 
-/** AP: the mod's hook on imgCapture_Prim (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_imgCapture_Prim)(ImageEntry* entry, s32 id) = NULL;
-
-/** AP: the mod's hook when it is set (moonCaptureHook), else the game's imgCapture_Prim (ap_vanilla_imgCapture_Prim). */
+/** AP: the game's imgCapture_Prim; mirror mode captures gra_00's moon tear from the mirrored side (include/ap/mirror.h). */
 static void imgCapture_Prim(ImageEntry* entry, s32 id) {
-    if (ap_hook_imgCapture_Prim != NULL) {
-        ap_hook_imgCapture_Prim(entry, id);
-        return;
-    }
+    s32 mirror = ap_mirror_CaptureBegin(entry, id);
     ap_vanilla_imgCapture_Prim(entry, id);
+    ap_mirror_CaptureEnd(mirror);
 }
 
 /**

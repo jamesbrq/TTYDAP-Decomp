@@ -30,9 +30,6 @@ ap_owr_ReserveAreaTables  mod::owr::ReserveAreaTables               decl "void @
 ap_owr_ApplyEnemyGroups   mod::owr::ApplyEnemyGroups                decl "void @(BattleGroupSetup* const* groups, const ApGroupRange* range)"
 ap_owr_ApplyBossGroups    mod::owr::ApplyBossGroups                 decl "void @(BattleGroupSetup* const* groups, NpcBattleSelect* const* setups, const ApGroupRange* range)"
 
-# mirror mode (source/MirrorMode.cpp)
-ap_mirrorKeyGetStickX     mod::mirror::mirrorKeyGetStickX           decl "s32 @(s32 padId)"
-
 # natives of the mod (source/AP/main.cpp)
 ap_irai_complete_item_get irai_complete_item_get                    native
 
@@ -51,19 +48,6 @@ ap_GetFieldBattleLevel        GetFieldBattleLevel        decl "s32 @(void* group
 # call sites the mod redirects (its hooks take the callee's arguments; installed at boot, so direct calls)
 > #include <dolphin/mtx.h>
 > #include <dolphin/gx.h>
-ap_mirrorEffLoadPosMtx        mod::mirror::mirrorEffLoadPosMtx       decl "void @(const f32 mtx[3][4], u32 id)"
-ap_mirrorEffAnimPoseDrawMtx   mod::mirror::mirrorEffAnimPoseDrawMtx  decl "void @(s32 poseId, Mtx matrix, s32 xluMode, f32 rotY, f32 scale)"
-ap_mirrorEffConcatReflect     mod::mirror::mirrorEffConcatReflect    decl "void @(const Mtx a, const Mtx b, Mtx ab)"
-ap_mirrorLvupTexPlane2        mod::mirror::mirrorLvupTexPlane2       decl "void @(Mtx mtx, u32 id, GXColor color, s32 unused)"
-ap_mirrorLvupTexPlane         mod::mirror::mirrorLvupTexPlane        decl "void @(f32 tX, f32 tY, f32 tZ, f32 sX, f32 sY, u32 id, GXColor color, s32 unused)"
-ap_mirrorLvupIconNumber       mod::mirror::mirrorLvupIconNumber      decl "void @(Mtx mtx, s32 number, BOOL small, GXColor color)"
-ap_mirrorLvupIconCol          mod::mirror::mirrorLvupIconCol         decl "void @(Mtx pos, u16 flags, s32 iconId, GXColor color)"
-ap_moonPaperTexMtxHook        mod::mirror::moonPaperTexMtxHook       decl "void @(Mtx mtx1, Mtx mtx2, Mtx mtx3)"
-ap_touScreenTexMtxHook        mod::mirror::touScreenTexMtxHook       decl "void @(const f32 mtx[][4], u32 id, u32 type)"
-ap_yoshiUpdateKeyHook         mod::mirror::yoshiUpdateKeyHook        decl "void @(void* party)"
-ap_numberDigitTransHook       mod::mirror::numberDigitTransHook      decl "void @(Mtx m, f32 xT, f32 yT, f32 zT)"
-ap_mirrorBattleTargetRepeat   mod::mirror::mirrorBattleTargetRepeat  decl "s32 @(s32 mask)"
-ap_mirrorPowerLiftDirTrigger  mod::mirror::mirrorPowerLiftDirTrigger decl "u32 @(u32 chan)"
 ap_pouchRemoveDiscardedItem   mod::owr::pouchRemoveDiscardedItem     decl "BOOL @(s32 type)"
 ap_DisplayStarPowerOrbs       mod::owr::DisplayStarPowerOrbs         decl "void @(f32 x, f32 y, s32 starPower)"
 ap_winItemBuildPartyList      winItemBuildPartyList                  decl "void @(void* list, s32 currentId)"

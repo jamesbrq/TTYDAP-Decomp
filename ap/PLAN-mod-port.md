@@ -181,6 +181,23 @@ Learned:
 * **The build compiles with `-once`: a file can't be included twice**, even as an X-macro list (the second include
   is empty). `unit_packs.py` writes the stub list twice (`ap_unit_stubs.inc`, `ap_unit_stub_ptrs.inc`).
 
+## Phase 3: done (2026-11-28)
+
+`MirrorMode.cpp` → `src/ap/ap_mirror.c`, `include/ap/mirror.h` (`ap_mirror_*`).
+* **17 hooks become direct calls:** each generated `ap_hook_F` wrapper now calls `ap_vanilla_F` with mirror mode
+  around it (camdrv, dispdrv, mapdrv, imgdrv, cam_shift, mario_sbr, mot_plane/roll, battle_event_cmd,
+  ac_shot_target, pmario_sound, GXGeometry, GXFrameBuf). The GX library files declare their one function locally
+  instead of including game headers.
+* **Call-site redirects renamed:** the 14 `mod_api.txt` mirror entries (`ap_mirrorEffLoadPosMtx`...) are
+  `ap_mirror_*` in C, including gra_05's `ap_mirror_KeyGetStickX` (in `dol_force_active.txt`: only the REL uses it).
+* **Raw offsets → fields:** the mod's per-version constants became `MarioWork.wStickDir1`/`targetYaw`,
+  `BattleWork.padWork[0]`/`stageObjects`, `PartyEntry.stickX`, `CameraEntry.view`, `ImageEntry` fields.
+* mapdrv's display-list cull table (`makeDisplayList`'s static const, the mod's `main_cullingDlTable`) is a
+  writable file-scope table set by `mapSetMirroredCulling`. The archive's OSLink hook calls
+  `ap_mirror_SyncCulling` through `MirrorMode.h`, now an inline forwarder; `InstallMirrorModeHooks` is gone.
+* Fixed (also in v0.14.1): Sweet Treat's HP/FP totals (`sac_genki.c`, `iconNumberDispGx3D` in world space) read
+  reversed; now `ap_mirror_IconNumberDispGx3D` (local x reflected) with the 2-digit centring offset mirrored.
+
 ## 4. Checks at every phase
 
 * `ship.py` on US, EU and JP: build, patch reproduction, item-word checks.

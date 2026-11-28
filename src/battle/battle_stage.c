@@ -18,6 +18,7 @@
 #include "eff/eff_magic1_n64.h"
 #include "ap/ap.h"
 #include "ap/mod.h"
+#include "ap/mirror.h"
 
 typedef struct ScreenWork {
     void* tex;         // 0x0
@@ -1048,7 +1049,7 @@ void tou_gamen_screen_tev(MapTevCallbackInfo* p) {
         PSMTXScale(m, 4.75f, 3.75f, 0.0f);
     }
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX0, GX_FALSE, GX_PTIDENTITY);
-    ap_touScreenTexMtxHook(m, GX_TEXMTX0, GX_MTX2x4); // AP: mirror mode (the capture)
+    ap_mirror_TouScreenTexMtx(m, GX_TEXMTX0, GX_MTX2x4); // AP: mirror mode (the capture)
     camera = camGetPtr(CAMERA_3D);
     PSMTXScale(m, 1.0f, 16.0f + 6.0f * ((100.0f - camera->cameraPos.z) / 1000.0f), 1.0f);
     GXSetTexCoordGen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX1, GX_FALSE, GX_PTIDENTITY);

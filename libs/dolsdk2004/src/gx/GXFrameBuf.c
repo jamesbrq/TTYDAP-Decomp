@@ -2,6 +2,7 @@
 #include <dolphin/os.h>
 
 #include "__gx.h"
+u16 ap_mirror_TexCopyLeft(u16 left, u16 wd); // AP: mirror mode (include/ap/mirror.h)
 
 GXRenderModeObj GXNtsc240Ds = {
     1,
@@ -135,16 +136,9 @@ void ap_vanilla_GXSetTexCopySrc(u16 left, u16 top, u16 wd, u16 ht) {
     SET_REG_FIELD(1272, __GXData->cpTexSize,  8, 24, 0x4A);
 }
 
-/** AP: the mod's hook on GXSetTexCopySrc (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_GXSetTexCopySrc)(u16 left, u16 top, u16 wd, u16 ht) = NULL;
-
-/** AP: the mod's hook when it is set (moonTexCopySrcHook), else the game's GXSetTexCopySrc (ap_vanilla_GXSetTexCopySrc). */
+/** AP: mirror mode moves the moon tear's copy source to the mirrored side (include/ap/mirror.h). */
 void GXSetTexCopySrc(u16 left, u16 top, u16 wd, u16 ht) {
-    if (ap_hook_GXSetTexCopySrc != NULL) {
-        ap_hook_GXSetTexCopySrc(left, top, wd, ht);
-        return;
-    }
-    ap_vanilla_GXSetTexCopySrc(left, top, wd, ht);
+    ap_vanilla_GXSetTexCopySrc(ap_mirror_TexCopyLeft(left, wd), top, wd, ht);
 }
 
 void GXSetDispCopyDst(u16 wd, u16 ht) {

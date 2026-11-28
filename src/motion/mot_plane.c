@@ -23,6 +23,7 @@
 #include "mot/mot_damage.h"
 #include "driver/animdrv.h"
 #include "mot/mot_jump.h"
+#include "ap/mirror.h"
 
 static BOOL chkCollision(f32* outY);
 static void flyMain(void);
@@ -543,16 +544,12 @@ void ap_vanilla_mot_plane(void) {
     mp->moveDist = mp->baseSpeed;
 }
 
-/** AP: the mod's hook on mot_plane (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_mot_plane)(void) = NULL;
-
-/** AP: the mod's hook when it is set (motPlaneHook), else the game's mot_plane (ap_vanilla_mot_plane). */
+/** AP: the game's mot_plane, reading the stick as mirror mode reflects it (include/ap/mirror.h). */
 void mot_plane(void) {
-    if (ap_hook_mot_plane != NULL) {
-        ap_hook_mot_plane();
-        return;
-    }
+    s8* stickX = ap_mirror_MarioStickX();
+    s32 flip = ap_mirror_FlipStickX(stickX);
     ap_vanilla_mot_plane();
+    ap_mirror_RestoreStickX(stickX, flip);
 }
 
 #define PI 3.1415927f
@@ -845,16 +842,12 @@ void ap_vanilla_mot_plane_post(void) {
     allPartyRideOff2();
 }
 
-/** AP: the mod's hook on mot_plane_post (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_mot_plane_post)(void) = NULL;
-
-/** AP: the mod's hook when it is set (motPlanePostHook), else the game's mot_plane_post (ap_vanilla_mot_plane_post). */
+/** AP: the game's mot_plane_post, reading the stick as mirror mode reflects it (include/ap/mirror.h). */
 void mot_plane_post(void) {
-    if (ap_hook_mot_plane_post != NULL) {
-        ap_hook_mot_plane_post();
-        return;
-    }
+    s8* stickX = ap_mirror_MarioStickX();
+    s32 flip = ap_mirror_FlipStickX(stickX);
     ap_vanilla_mot_plane_post();
+    ap_mirror_RestoreStickX(stickX, flip);
 }
 
 /**

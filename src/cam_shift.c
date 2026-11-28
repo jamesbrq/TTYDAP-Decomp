@@ -6,6 +6,7 @@
 #include "system.h"
 #include "cam_road.h"
 #include "cam_shift.h"
+#include "ap/mirror.h"
 
 // The early demos use the field clock; JP and later use the render clock.
 #if VERSION <= VERSION_DEMO_JP
@@ -150,16 +151,12 @@ void ap_vanilla_camShiftMain(CameraEntry* camera, MarioWork* mario, f32* out) {
     *out = wp->current;
 }
 
-/** AP: the mod's hook on camShiftMain (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_camShiftMain)(CameraEntry* camera, MarioWork* mario, f32* out) = NULL;
-
-/** AP: the mod's hook when it is set (camShiftMainHook), else the game's camShiftMain (ap_vanilla_camShiftMain). */
+/** AP: the game's camShiftMain, reading the stick as mirror mode reflects it (include/ap/mirror.h). */
 void camShiftMain(CameraEntry* camera, MarioWork* mario, f32* out) {
-    if (ap_hook_camShiftMain != NULL) {
-        ap_hook_camShiftMain(camera, mario, out);
-        return;
-    }
+    s8* stickX = mario != NULL ? &mario->wStickDir1 : NULL;
+    s32 flip = ap_mirror_FlipStickX(stickX);
     ap_vanilla_camShiftMain(camera, mario, out);
+    ap_mirror_RestoreStickX(stickX, flip);
 }
 
 /** Records this frame's clock so the next camShiftMain can scale by the time elapsed. */

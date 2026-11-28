@@ -41,6 +41,7 @@
 #include "data/item_data.h"
 #include "driver/animdrv.h"
 #include "eff/n64/eff_coin_n64.h"
+#include "ap/mirror.h"
 
 /** s32* eventId */
 USER_FUNC(btlevtcmd_WaitEventEnd) {
@@ -8122,15 +8123,11 @@ USER_FUNC(ap_vanilla_btlevtcmd_BtlStageObjSetRotate) {
     return EVT_RETURN_DONE;
 }
 
-/** AP: the mod's hook on btlevtcmd_BtlStageObjSetRotate (ap/dol_hooks.txt; set by the mod, NULL before). */
-s32 (*ap_hook_btlevtcmd_BtlStageObjSetRotate)(EventEntry* event, BOOL isFirstCall) = NULL;
-
-/** AP: the mod's hook when it is set (btlStageObjSetRotateHook), else the game's btlevtcmd_BtlStageObjSetRotate (ap_vanilla_btlevtcmd_BtlStageObjSetRotate). */
+/** AP: the game's btlevtcmd_BtlStageObjSetRotate; mirror mode turns the level-up spotlight mirrored (include/ap/mirror.h). */
 s32 btlevtcmd_BtlStageObjSetRotate(EventEntry* event, BOOL isFirstCall) {
-    if (ap_hook_btlevtcmd_BtlStageObjSetRotate != NULL) {
-        return ap_hook_btlevtcmd_BtlStageObjSetRotate(event, isFirstCall);
-    }
-    return ap_vanilla_btlevtcmd_BtlStageObjSetRotate(event, isFirstCall);
+    s32 result = ap_vanilla_btlevtcmd_BtlStageObjSetRotate(event, isFirstCall);
+    ap_mirror_StageObjSetRotate(event);
+    return result;
 }
 
 /** Script: returns the rotation of the battle stage object named args[0] in args[1..3]; EVT_NULLPTR skips an axis. */
@@ -8164,15 +8161,11 @@ USER_FUNC(ap_vanilla_btlevtcmd_BtlStageObjGetRotate) {
     return EVT_RETURN_DONE;
 }
 
-/** AP: the mod's hook on btlevtcmd_BtlStageObjGetRotate (ap/dol_hooks.txt; set by the mod, NULL before). */
-s32 (*ap_hook_btlevtcmd_BtlStageObjGetRotate)(EventEntry* event, BOOL isFirstCall) = NULL;
-
-/** AP: the mod's hook when it is set (btlStageObjGetRotateHook), else the game's btlevtcmd_BtlStageObjGetRotate (ap_vanilla_btlevtcmd_BtlStageObjGetRotate). */
+/** AP: the game's btlevtcmd_BtlStageObjGetRotate; mirror mode returns the spotlight's vanilla angles (include/ap/mirror.h). */
 s32 btlevtcmd_BtlStageObjGetRotate(EventEntry* event, BOOL isFirstCall) {
-    if (ap_hook_btlevtcmd_BtlStageObjGetRotate != NULL) {
-        return ap_hook_btlevtcmd_BtlStageObjGetRotate(event, isFirstCall);
-    }
-    return ap_vanilla_btlevtcmd_BtlStageObjGetRotate(event, isFirstCall);
+    s32 result = ap_vanilla_btlevtcmd_BtlStageObjGetRotate(event, isFirstCall);
+    ap_mirror_StageObjGetRotate(event);
+    return result;
 }
 
 /**

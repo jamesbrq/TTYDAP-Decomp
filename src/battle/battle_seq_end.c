@@ -57,6 +57,7 @@
 #include "battle/battle_camera.h"
 #include "battle/battle_seq.h"
 #include "ap/mod.h"
+#include "ap/mirror.h"
 
 static EvtWord _rank_up_event[11];
 static EvtWord _confetti_control_event[42];
@@ -2023,7 +2024,7 @@ static s32 _keta_get(s32 n) {
 #endif
 
 // Macro, not inline: as a static inline (matrices passed in) the object changes.
-// AP: the board draws go through the mod's mirror mode hooks (ap_mirrorLvupTexPlane2, ap_mirrorLvupTexPlane)
+// AP: the board draws go through mirror mode (ap_mirror_LvupTexPlane2, ap_mirror_LvupTexPlane; include/ap/mirror.h)
 #define LVOBJ_PLANE(o, n, tbl)                                                         \
     if ((o)->blinkOn) {                                                                \
         PSMTXIdentity(m);                                                              \
@@ -2037,8 +2038,8 @@ static s32 _keta_get(s32 n) {
         PSMTXConcat(rotX, m, m);                                                       \
         PSMTXConcat(rotY, m, m);                                                       \
         PSMTXConcat(trans, m, m);                                                      \
-        ap_mirrorLvupTexPlane2(m, LVOBJ_TEX2 + n, (o)->color, 0);                            \
-        ap_mirrorLvupTexPlane((o)->pos.x - 16.0f, 20.0f + (o)->pos.y, 2.0f + (o)->pos.z,     \
+        ap_mirror_LvupTexPlane2(m, LVOBJ_TEX2 + n, (o)->color, 0);                            \
+        ap_mirror_LvupTexPlane((o)->pos.x - 16.0f, 20.0f + (o)->pos.y, 2.0f + (o)->pos.z,     \
                         (o)->scale.x, (o)->scale.y, LVOBJ_TEX(n, tbl), (o)->color, 0); \
     }
 
@@ -2095,7 +2096,7 @@ static void _lvup_select_object_disp(CameraId camId, void* param) {
                     PSMTXScale(ms, 0.8f, 0.8f, 1.0f);
                     PSMTXTrans(m1, pos.x, pos.y, pos.z);
                     PSMTXConcat(m1, ms, m1);
-                    ap_mirrorLvupIconNumber(m1, obj->value, 0, obj->color); // AP: mirror mode
+                    ap_mirror_LvupIconNumber(m1, obj->value, 0, obj->color); // AP: mirror mode
 
                     pos2 = obj->pos;
                     pos2.x = 1.2f * (_keta_get(obj->nextValue) * 8 + 6) + pos2.x;
@@ -2104,7 +2105,7 @@ static void _lvup_select_object_disp(CameraId camId, void* param) {
                     PSMTXTrans(m2, pos2.x, pos2.y, pos2.z);
                     PSMTXScale(ms, 1.2f, 1.2f, 1.0f);
                     PSMTXConcat(m2, ms, m2);
-                    ap_mirrorLvupIconNumber(m2, obj->nextValue, 0, obj->color); // AP: mirror mode
+                    ap_mirror_LvupIconNumber(m2, obj->nextValue, 0, obj->color); // AP: mirror mode
 
                     pos3 = obj->pos;
                     pos3.y = pos3.y - 96.0f * obj->scale.y;
@@ -2112,7 +2113,7 @@ static void _lvup_select_object_disp(CameraId camId, void* param) {
                     PSMTXTrans(m3, pos3.x, pos3.y, pos3.z);
                     PSMTXScale(ms, -0.6f, 0.6f, 1.0f);
                     PSMTXConcat(m3, ms, m3);
-                    ap_mirrorLvupIconCol(m3, 0, ICON_ARROW, obj->color); // AP: mirror mode
+                    ap_mirror_LvupIconCol(m3, 0, ICON_ARROW, obj->color); // AP: mirror mode
                 }
             } else if (obj->paramDisp == 2 || obj->paramDisp == 5) {
                 pos2 = obj->pos;
@@ -2120,7 +2121,7 @@ static void _lvup_select_object_disp(CameraId camId, void* param) {
                 pos2.y = pos2.y - (96.0f * obj->scale.y + 2.0f);
                 pos2.z += 5.0f;
                 PSMTXTrans(m2, pos2.x, pos2.y, pos2.z);
-                ap_mirrorLvupIconNumber(m2, obj->nextValue, 0, obj->color); // AP: mirror mode
+                ap_mirror_LvupIconNumber(m2, obj->nextValue, 0, obj->color); // AP: mirror mode
             }
         }
     }

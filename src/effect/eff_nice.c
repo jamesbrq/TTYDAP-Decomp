@@ -14,6 +14,7 @@
 #include "driver/effdrv.h"
 #include "driver/mapdrv.h"
 #include "ap/mod.h"
+#include "ap/mirror.h"
 
 static const char* anim_jp[] = {
     "EFF_nice",
@@ -357,9 +358,9 @@ static void effNiceDisp(CameraId cameraId, void* param) {
         PSMTXConcat(mtx, scale, mtx);
     }
 #endif
-    ap_mirrorEffAnimPoseDrawMtx(wp->poseId, mtx, 1, 0.0f, 1.0f); // AP: mirror mode
-    ap_mirrorEffAnimPoseDrawMtx(wp->poseId, mtx, 2, 0.0f, 1.0f); // AP: mirror mode
-    ap_mirrorEffAnimPoseDrawMtx(wp->poseId, mtx, 3, 0.0f, 1.0f); // AP: mirror mode
+    ap_mirror_EffAnimPoseDrawMtx(wp->poseId, mtx, 1, 0.0f, 1.0f); // AP: mirror mode
+    ap_mirror_EffAnimPoseDrawMtx(wp->poseId, mtx, 2, 0.0f, 1.0f); // AP: mirror mode
+    ap_mirror_EffAnimPoseDrawMtx(wp->poseId, mtx, 3, 0.0f, 1.0f); // AP: mirror mode
 }
 
 static void effAcrobatDisp(CameraId cameraId, void* param);
@@ -490,7 +491,7 @@ static void effAcrobatDisp(CameraId cameraId, void* param) {
     PSMTXScale(scale, wp->overallScale, wp->overallScale, wp->overallScale);
     PSMTXRotRad(rot, 'y', 0.017453292f * -camGetPtr(cameraId)->viewYaw);
     PSMTXConcat(trans, rot, mtx);
-    ap_mirrorEffConcatReflect(mtx, scale, mtx); // AP: mirror mode
+    ap_mirror_EffConcatReflect(mtx, scale, mtx); // AP: mirror mode
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     GXSetZCompLoc(GX_TRUE);
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
