@@ -4,6 +4,7 @@
   "source/BossPreview.cpp",
   "source/ClientTeleport.cpp",
   "source/FieldEnemy.cpp",
+  "source/GhostPeers.cpp",
   "source/MirrorMode.cpp",
   "source/SaveBlock.cpp",
   "source/SmartHeap.cpp",

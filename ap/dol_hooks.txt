@@ -44,4 +44,3 @@ lst:main_psndBGMOn_f_d                       psndBGMOn_f_d_Hook
 marioStMain                                  updateEarly
 npcNameToPtr                                 checkForNpcNameToPtrError
 animPoseMain                                 preventAnimPoseMainCrash
-animPoseAutoRelease                          animPoseAutoReleaseHook

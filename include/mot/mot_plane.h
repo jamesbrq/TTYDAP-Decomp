@@ -46,6 +46,10 @@ void mot_plane(void);
 void mot_plane_post(void);
 
 void paper_plane_off(void);
+#ifdef AP_MOD
+// AP: the plane model of each of Mario's colours, global for the AP code (src/ap/ap_ghosts.c)
+extern const char* paper_plane[4];
+#endif
 BOOL checkAirPort(void);
 #if VERSION <= VERSION_DEMO_JP
 void mario_plane_cancel(void);

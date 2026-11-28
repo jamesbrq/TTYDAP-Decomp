@@ -531,6 +531,10 @@ NpcEntry* npcNearDistCheck(f32 x, f32 y, f32 z, f32 range);
 void npcSetStayPose(char* name);
 void npcSetTalkPose(char* name);
 NpcEntry* fbatHitCheckAll(void);
+#ifdef AP_MOD
+// AP: the hammer swing test against one NPC, global for the AP code (src/ap/ap_ghosts.c: hits on ghosts)
+NpcEntry* _npcHitCheckHammerAllMotion(NpcEntry* npc, f32* dist, f32 r, f32 angle);
+#endif
 s32 npcKoopaModeMobjBoundDeadCheck(struct HitEntry* hit);
 BOOL npcCheckEnableTouchMario(NpcEntry* npc);
 BOOL npcCheckEnableLookMario(void);

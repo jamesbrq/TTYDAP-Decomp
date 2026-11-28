@@ -103,8 +103,9 @@ static void zoomOff(void) {
 
 /** Paper airplane animation for each of Mario's colours (marioGetColor). */
 #ifdef AP_MOD
-// AP: Mario's own plane in every colour; the mod recolours it to the emblem
-static const char* paper_plane[4] = {"p_hikohki", "p_hikohki", "p_hikohki", "p_hikohki"};
+// AP: Mario's own plane in every colour; the mod recolours it to the emblem. Global for the AP code
+// (src/ap/ap_ghosts.c: the name a ghost's plane loads)
+const char* paper_plane[4] = {"p_hikohki", "p_hikohki", "p_hikohki", "p_hikohki"};
 #else
 static const char* paper_plane[4] = {"p_hikohki", "p_hikohki_g", "p_hikohki_y", "p_hikohki_v"};
 #endif

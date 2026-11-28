@@ -26,3 +26,7 @@ void mot_ship(void);
 void mot_ship_post(void);
 s32 marioShipGetDir(void);
 BOOL marioChkShipPlace(HitEntry* hit);
+#ifdef AP_MOD
+// AP: the boat model of each of Mario's colours, global for the AP code (src/ap/ap_ghosts.c)
+extern const char* paper_ship[4];
+#endif

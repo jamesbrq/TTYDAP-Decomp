@@ -226,6 +226,30 @@ Learned:
 * Functions only the RELs use (the scene natives, the setters the area C++ calls through the archive's
   `BossPreview.h` forwarders, `ap_field_enemy_PlaceScriptedSpawn` for jon_ap.cpp) are in `dol_force_active.txt`.
 
+## Phase 6: done (2026-11-28)
+
+| Mod source | Now | Notes |
+|---|---|---|
+| `GhostPeers.cpp` | `src/ap/ap_ghosts.c`, `include/ap/ghosts.h` | `ap_ghosts_*`, the block is `ap_ghost_state`; its `animPoseAutoRelease` hook → a direct call (`ap_ghosts_AutoRelease`, which runs `ap_boss_preview_BeforeAutoRelease` first); the recolour stays the `ap_hook_animPoseRecolor` pointer `ap_ghosts_Init` sets |
+
+* The archive's `GhostPeers.h` keeps the block's C++ structs (OWR.cpp reads `selfGameRole`, `StateManager.h` holds
+  `GhostState*`) with `g_ghostState` a reference to the C `ap_ghost_state`, plus inline forwarders. `mod.cpp` passes
+  the C draw functions to `dispEntry` directly: an inline forwarder whose address is taken is emitted as a weak
+  mangled copy.
+* **The protocol structs need no packing under mwcc:** every field of PeerSlot, SharedBlock, the lobby header and
+  member and GhostState sits at its natural alignment, so the C structs are plain and the C++ `packed` changes nothing.
+  `ghosts.h` asserts each of the C++ static_asserts (PeerSlot 220, `gameRole` 0xB6, `colorIndex` 0xB7, the 25
+  GhostState offsets, the total) plus every PeerSlot field's offset in a comment.
+* Raw offsets → fields: MarioWork `currMotionId`, `multiTimer` (the swing frame), `displayDirection`,
+  `wPlayerCollisionBox`, `paperAnimGroupId[0]`, `paperPoseId`, `dokanType`, `animName`/`trigFlags`/`dispFlags`
+  (`MARIO_TRIG_FLAG_CHG_ANIM`, `MARIO_DISP_FLAG_EVT_POSE`), `position`/`dispOfs`/`dispOfs2`; CameraEntry `viewYaw`,
+  `view`, `projection`. The spin hammer's sound was raw 0x2D0 on every version, right on US/EU only: now
+  `mot.hammer2.sfxId` (0x2B8 on JP, where the mod wrote -1 over `bottomlessResetPosition.y`).
+* Statics made global under `AP_MOD` (`// AP:`): `paper_plane` (mot_plane.c), `paper_ship` (mot_ship.c),
+  `_npcHitCheckHammerAllMotion` (npcdrv.c).
+* No statics with non-zero defaults: the C++ set its -1 pose ids and `animDirty` in `Init` after a memset, and the
+  C does the same.
+
 ## 4. Checks at every phase
 
 * `ship.py` on US, EU and JP: build, patch reproduction, item-word checks.

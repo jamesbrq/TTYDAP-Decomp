@@ -18,6 +18,7 @@
 #include "himo.h"
 #include "ap/tracker.h"
 #include "ap/boss_preview.h"
+#include "ap/ghosts.h"
 
 #include <stdio.h>
 
@@ -3619,16 +3620,9 @@ void ap_vanilla_animPoseAutoRelease(s32 type) {
     animPoseRefresh();
 }
 
-/** AP: the mod's hook on animPoseAutoRelease (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_animPoseAutoRelease)(s32 type) = NULL;
-
-/** AP: the mod's hook when it is set (animPoseAutoReleaseHook), else the game's animPoseAutoRelease (ap_vanilla_animPoseAutoRelease). */
+/** AP: the boss previews and the multiplayer ghosts release their poses first (include/ap/ghosts.h). */
 void animPoseAutoRelease(s32 type) {
-    if (ap_hook_animPoseAutoRelease != NULL) {
-        ap_hook_animPoseAutoRelease(type);
-        return;
-    }
-    ap_vanilla_animPoseAutoRelease(type);
+    ap_ghosts_AutoRelease(type);
 }
 
 /** Offscreen draw callback: renders every pose that has a paper overlay into its own texture. */

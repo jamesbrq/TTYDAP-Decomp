@@ -2610,7 +2610,9 @@ typedef struct FbatHitResult {
 } FbatHitResult;
 
 static NpcEntry* _npcHitCheckSphere(NpcEntry* npc, f32* dist, f32 x, f32 y, f32 z, f32 r);
+#ifndef AP_MOD
 static NpcEntry* _npcHitCheckHammerAllMotion(NpcEntry* npc, f32* dist, f32 r, f32 angle);
+#endif
 s32 _getHammerMotionParam(void);
 void _getHammerPoint(f32 f, f32 r, f32 angle, f32* x, f32* y, f32* z);
 void _getKaitenHammerPoint(f32 angle, f32 r, f32* x, f32* y, f32* z);
@@ -3118,7 +3120,11 @@ static NpcEntry* _npcHitCheckSphere(NpcEntry* npc, f32* dist, f32 x, f32 y, f32 
  * Tests the hammer head at every frame of the swing (0 to 11) against an NPC;
  * returns the NPC at the first frame that hits, with the distance in *dist.
  */
+#ifdef AP_MOD
+NpcEntry* _npcHitCheckHammerAllMotion(NpcEntry* npc, f32* dist, f32 r, f32 angle) { // AP: global for the AP code (src/ap/ap_ghosts.c)
+#else
 static NpcEntry* _npcHitCheckHammerAllMotion(NpcEntry* npc, f32* dist, f32 r, f32 angle) {
+#endif
     f32 t;
     f32 d;
     NpcEntry* hit;
