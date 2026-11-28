@@ -48,7 +48,7 @@ BUILD = ROOT / "build/G8ME01"
 ORIG = ROOT / "orig/G8ME01"
 BASELINE = ROOT / "build/ap_baseline"  # the vanilla RELs (US disc files) the patches apply to
 PY = sys.executable
-INCS = ("ap_unit_info.inc", "ap_unit_defense.inc", "ap_unit_stubs.inc")
+INCS = ("ap_unit_info.inc", "ap_unit_defense.inc", "ap_unit_stubs.inc", "ap_unit_stub_ptrs.inc")
 
 
 def run(*cmd, cwd=ROOT):
@@ -88,9 +88,12 @@ def splits() -> list[tuple[str, str]]:
 def unit_packs(mod: Path) -> dict[str, bytes]:
     run(PY, "ap/tools/unit_packs.py")
     incs = {}
+    # src/ap/ap_unit_packs.c includes them as "ap_generated/<name>": build/<version>/include is on the AP C
+    # sources' include path, so each version builds with its own tables
+    (BUILD / "include/ap_generated").mkdir(parents=True, exist_ok=True)
     for name in INCS:
         incs[name] = (BUILD / "ap_packs" / name).read_bytes()
-        shutil.copyfile(BUILD / "ap_packs" / name, mod / "include/generated" / name)
+        shutil.copyfile(BUILD / "ap_packs" / name, BUILD / "include/ap_generated" / name)
     return incs
 
 

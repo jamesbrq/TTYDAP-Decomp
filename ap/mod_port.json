@@ -5,6 +5,9 @@
   "source/SmartHeap.cpp",
   "source/area_api.cpp",
   "source/asm/asm_main.s",
-  "source/gamePatches.cpp"
+  "source/boss_script.cpp",
+  "source/gamePatches.cpp",
+  "source/rel_shrink.cpp",
+  "source/unit_packs.cpp"
  ]
 }

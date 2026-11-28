@@ -168,6 +168,19 @@ Learned:
   porting them now would mean editing every caller in the archive. They move with their last callers (phase 8),
   with C copies of the pieces ported code needs before then (as `ap_party.c` did for the partner spawn).
 
+## Phase 2: done (2026-11-28)
+
+| Mod source | Now | Notes |
+|---|---|---|
+| `unit_packs.cpp` | `src/ap/ap_unit_packs.c`, `include/ap/unit_packs.h` | `ap_unit_packs_*`; the archive's `unit_packs.h` keeps `mod::unit_packs::` as inline forwarders, so its callers don't change |
+| `rel_shrink.cpp` | folded into `ap_unit_packs.c` (`makeRelFixed`) | the heap-block shrink is `ap_OSShrinkHeapBlock` in `OSAlloc.c` (`AP_MOD` only), using the allocator's own `DLInsert` |
+| `boss_script.cpp` | `src/ap/ap_boss_script.c`, `include/ap/boss_script.h` | names unchanged (OWR calls them through `extern "C"`); the Fuzzy Horde's replacement event is decomp EVT |
+| generated tables | `build/<version>/include/ap_generated/*.inc` | `ship.py` copies them there instead of into the mod; `unit_packs.py` emits C (`NULL`) |
+
+Learned:
+* **The build compiles with `-once`: a file can't be included twice**, even as an X-macro list (the second include
+  is empty). `unit_packs.py` writes the stub list twice (`ap_unit_stubs.inc`, `ap_unit_stub_ptrs.inc`).
+
 ## 4. Checks at every phase
 
 * `ship.py` on US, EU and JP: build, patch reproduction, item-word checks.

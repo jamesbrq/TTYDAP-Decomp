@@ -607,3 +607,25 @@ void OSVisitAllocated(void (*visitor)(void*, u32)) {
         }
     }
 }
+
+#ifdef AP_MOD
+/**
+ * AP: gives the tail of a block allocated from heap back to it: the block at ptr keeps newSize bytes (rounded to the
+ * heap's 32), the rest becomes a free cell. Nothing happens if too little would be freed. The AP code's unit packs
+ * free a linked REL's relocation tables this way (src/ap/ap_unit_packs.c; PistonMiner's ShrinkAllocation).
+ */
+void ap_OSShrinkHeapBlock(int heap, void* ptr, u32 newSize) {
+    Cell* used = (Cell*)((u8*)ptr - HEADERSIZE);
+    s32 oldSize = used->size - (s32)HEADERSIZE;
+    Cell* rest;
+
+    newSize = (newSize + ALIGNMENT - 1) & ~(ALIGNMENT - 1);
+    if ((s32)newSize + 2 * (s32)HEADERSIZE > oldSize) {
+        return;
+    }
+    used->size = (s32)(newSize + HEADERSIZE);
+    rest = (Cell*)((u8*)ptr + newSize);
+    rest->size = oldSize - (s32)newSize;
+    HeapArray[heap].free = DLInsert(HeapArray[heap].free, rest);
+}
+#endif
