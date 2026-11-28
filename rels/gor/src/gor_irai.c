@@ -674,7 +674,6 @@ static USER_FUNC(irai_cancel_func) {
  */
 static USER_FUNC(irai_init_func) {
     IraiWork* wp;
-    s32 seq;
     s32 n;
     s32 i;
     const char* msg;
@@ -683,7 +682,7 @@ static USER_FUNC(irai_init_func) {
     wp = _mapAlloc(sizeof(IraiWork));
     memset(wp, 0, sizeof(IraiWork));
     wp->state = 0;
-    seq = swByteGet(GSW_ID(GSW_STORY_PROGRESS));
+    // AP: vanilla read seq = GSW_STORY_PROGRESS here; every threshold below is the mod's chapter byte
     wp->list[0] = 1;
     wp->list[1] = 2;
     wp->list[2] = 3;

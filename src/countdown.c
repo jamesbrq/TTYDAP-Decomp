@@ -15,6 +15,7 @@
 #include <string.h>
 #include "pmario_sound.h"
 #include "icon_ids.h"
+#include "ap/ap.h"
 
 //.sbss
 static CountdownWork* wp;
@@ -52,7 +53,8 @@ void countDownSaveReStart(void) {
             work->elapsed = (s64)ticks * (u32)(work->limit - work->restart);
         }
         wp->prevTime = gp->renderTime;
-        if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG7_00_START) {
+        // AP: the mod's chapter-7 progress byte, 1 = STG7_00 as in aji_02 (vanilla: GSW_STORY_PROGRESS < STG7_00_START)
+        if (evtGetValue(NULL, GSW(AP_GSW(7))) < 1) {
             wp->sfxId = psndSFXOn("SFX_STG2_BOMB_TIMER1");
         } else {
             wp->sfxId = psndSFXOn("SFX_STG7_ALART_WARNING1");
@@ -81,7 +83,8 @@ void countDownStart(u32 limit, u32 restart) {
     wp->y = -180.0f;
     wp->flags = 0;
     wp->flags |= COUNTDOWN_FLAG_RUNNING;
-    if (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG7_00_START) {
+    // AP: as in the restart above (vanilla: GSW_STORY_PROGRESS < STG7_00_START)
+    if (evtGetValue(NULL, GSW(AP_GSW(7))) < 1) {
         wp->sfxId = psndSFXOn("SFX_STG2_BOMB_TIMER1");
     } else {
         wp->sfxId = psndSFXOn("SFX_STG7_ALART_WARNING1");

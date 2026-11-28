@@ -36,7 +36,7 @@ static BeroEntry bero_entry_data[5];
 #endif
 
 static EvtWord puni_walk_se[20];
-static EvtWord puni_soguu_1[102];
+static EvtWord puni_soguu_1[99];
 static EvtWord puni_soguu_2[146];
 static EvtWord plane_tobashi_check[87];
 static EvtWord tik04_wall_blow_evt[5];
@@ -211,7 +211,7 @@ static EVT_BEGIN(puni_soguu_1)
     WAIT_MS(500)
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
-    SET_VALUE(GSW_STORY_PROGRESS, STG0_12_PUNI_ENCOUNTER)
+    // AP: vanilla SET_VALUE(GSW_STORY_PROGRESS, STG0_12_PUNI_ENCOUNTER) removed (no AP equivalent)
     RETURN
 EVT_END()
 

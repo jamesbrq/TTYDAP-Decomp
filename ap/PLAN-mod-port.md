@@ -284,3 +284,19 @@ Learned:
    frame or allocation; keep a cheap form, make them a debug build option, or drop them.
 4. **Dead features to drop rather than port:** the debug-mode patch in `gamePatches`, unreferenced asm, any
    mod feature no longer used.
+
+## GSW 0 removed (2026-11-28)
+
+Rule: **no reachable GSW 0** (GSW_STORY_PROGRESS) in the AP builds. The mod keeps story progress in GSW(1700..1720);
+GSW 0 means nothing in AP and still drifts (vanilla scripts the mod never patched wrote it). The port had matched
+v0.14 exactly (verify_area.py, the init subrel's DOL redirects): v0.14 itself left these accesses, live or only made
+unreachable. All 76 (on JP, US, EU) are converted to the AP byte or flag for the same story point (the user's
+"GSW(0) Removal Documentation" table, cross-checked with the code's existing conversions; the code wins where they
+differ) or deleted where dead or never read. `ap/tools/...` scan: only `tou_01.c` init_bijyo (cosmetic: the table
+has no AP values for the Major League sub-steps it needs) and `seq_e3.c` (demo builds only) remain.
+
+Behaviour changes, approved: the Pianta Changer's rates follow the badge shop's stages; gra_00 sets the
+first-meeting flag GSWF(6044) it reads; sys.c's chapter-title music check uses GSW(1709) (stays at 11 after Beldam:
+later titles keep the music); pmario's Boggly Woods and chapter-3 Bowser music windows are approximated. Fixes on
+the way: rsh_05_a's second-ride crash (no variant flag: variant A), gor_01's luigi_f1_fade_check `CALL(7)` (a v0.14
+patch meant for f2), tou_05's Grubba scene replaying (GSW(1703) = 4 on sign-up).

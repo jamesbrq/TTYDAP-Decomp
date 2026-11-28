@@ -207,7 +207,7 @@ static EvtWord evt_michel_8[VERSION_PICK(620, 616)];
 #endif
 
 static EvtWord evt_michel_9[40];
-static EvtWord evt_mail_1[157];
+static EvtWord evt_mail_1[154];
 static EvtWord evt_mail_2[154];
 
 #if VERSION <= VERSION_DEMO_JP
@@ -220,9 +220,9 @@ EvtWord evt_cake_init[31];
 
 static EvtWord evt_cake[37];
 static EvtWord evt_koopa_after[5];
-static EvtWord evt_mail_3[157];
+static EvtWord evt_mail_3[154];
 static EvtWord evt_mail_4[151];
-static EvtWord evt_mail_5[157];
+static EvtWord evt_mail_5[154];
 static EvtWord evt_tamago_hello[41];
 static EvtWord evt_tamago_hello2[75];
 EvtWord evt_tou_ranking_msg[62];
@@ -986,7 +986,7 @@ USER_FUNC(evt_tou_set_rule_result) {
 static void printRanking(void) {
     s32 i;
 
-    evtGetValue(NULL, GSW_STORY_PROGRESS);
+    // AP: vanilla's unused evtGetValue(NULL, GSW_STORY_PROGRESS) removed
     for (i = 0; i < rank_wp->count; i++) {
     }
 }
@@ -3532,7 +3532,7 @@ static EVT_BEGIN(evt_mail_1)
     CALL(evt_pouch_receive_mail, 7)
     CALL(evt_pouch_open_mail, 7)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU1"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_20_00_MAJORS_8TH_PLACE)
+    // AP: vanilla SET_VALUE(GSW_STORY_PROGRESS, STG3_20_00_MAJORS_8TH_PLACE) removed (no AP equivalent)
     RETURN
 EVT_END()
 
@@ -3744,7 +3744,7 @@ static EVT_BEGIN(evt_mail_3)
     CALL(evt_pouch_receive_mail, 10)
     CALL(evt_pouch_open_mail, 10)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU1"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_20_05_MAJORS_4TH_PL)
+    // AP: vanilla SET_VALUE(GSW_STORY_PROGRESS, STG3_20_05_MAJORS_4TH_PL) removed (no AP equivalent)
     RETURN
 EVT_END()
 
@@ -3848,7 +3848,7 @@ static EVT_BEGIN(evt_mail_5)
     CALL(evt_pouch_receive_mail, 14)
     CALL(evt_pouch_open_mail, 14)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU1"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_20_13_MAJORS_1ST_PL)
+    // AP: vanilla SET_VALUE(GSW_STORY_PROGRESS, STG3_20_13_MAJORS_1ST_PL) removed (no AP equivalent)
     RETURN
 EVT_END()
 

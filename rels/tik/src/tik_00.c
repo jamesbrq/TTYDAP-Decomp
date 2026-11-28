@@ -166,7 +166,7 @@ static EvtWord borodo3_talk[4];
 static EvtWord borodo4_init[2];
 static EvtWord borodo4_talk[4];
 static EvtWord pinkbom_init[2];
-static EvtWord pinkbom_talk[76];
+static EvtWord pinkbom_talk[96];
 static EvtWord master_2_init[8];
 static EvtWord master_2_talk[4];
 static NpcSetupInfo npcEnt[11];
@@ -704,7 +704,8 @@ static USER_FUNC(evt_osreport) {
 
     switch (evtGetValue(event, args[0])) {
         case 0:
-            evtSetValue(event, args[1], (EvtWord)search_evt_moji(evtGetValue(event, GSW_STORY_PROGRESS)));
+            // AP: the mod's chapter bytes summed, the fortune teller's progress (vanilla: GSW_STORY_PROGRESS)
+            evtSetValue(event, args[1], (EvtWord)search_evt_moji(apProgressSum()));
             break;
     }
     return EVT_RETURN_DONE;
@@ -1952,26 +1953,42 @@ EVT_END()
 
 /** Talk script for the Pink Bob-omb. Says a different line (tik_005_01 to tik_005_09) for each story step. */
 static EVT_BEGIN(pinkbom_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG1_17_FATHER_SON_REUNITED)
-            CALL(evt_msg_print, 0, STRING("tik_005_01"), 0, STRING("me"))
-        CASE_LESS(STG2_25_AFTER_THE_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("tik_005_02"), 0, STRING("me"))
-        CASE_LESS(STG3_32_BOSS_BATTLE)
-            CALL(evt_msg_print, 0, STRING("tik_005_03"), 0, STRING("me"))
-        CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            CALL(evt_msg_print, 0, STRING("tik_005_04"), 0, STRING("me"))
-        CASE_LESS(STG5_43_X_NAUTS_RETREAT)
-            CALL(evt_msg_print, 0, STRING("tik_005_05"), 0, STRING("me"))
-        CASE_LESS(STG6_54_WELCOME_BACK)
-            CALL(evt_msg_print, 0, STRING("tik_005_06"), 0, STRING("me"))
-        CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            CALL(evt_msg_print, 0, STRING("tik_005_07"), 0, STRING("me"))
-        CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
-            CALL(evt_msg_print, 0, STRING("tik_005_08"), 0, STRING("me"))
-        CASE_DEFAULT
-            CALL(evt_msg_print, 0, STRING("tik_005_09"), 0, STRING("me"))
-    END_SWITCH
+    // AP: the mod's chapter bytes with borodo4_talk_evt's thresholds (the subrel's borodo4/master_2 talk
+    // patches; vanilla: SWITCH(GSW_STORY_PROGRESS) CASE_LESS STG1_17, STG2_25, STG3_32, STG4_15_05, STG5_43,
+    // STG6_54, STG7_20, STG8_16)
+    IF_INT_LESS(GSW(1711), 8)
+        CALL(evt_msg_print, 0, STRING("tik_005_01"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1713), 11)
+        CALL(evt_msg_print, 0, STRING("tik_005_02"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1703), 20)
+        CALL(evt_msg_print, 0, STRING("tik_005_03"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1715), 10)
+        CALL(evt_msg_print, 0, STRING("tik_005_04"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1717), 18)
+        CALL(evt_msg_print, 0, STRING("tik_005_05"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1706), 43)
+        CALL(evt_msg_print, 0, STRING("tik_005_06"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1707), 16)
+        CALL(evt_msg_print, 0, STRING("tik_005_07"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_LESS(GSW(1708), 17)
+        CALL(evt_msg_print, 0, STRING("tik_005_08"), 0, STRING("me"))
+        RETURN
+    END_IF
+    CALL(evt_msg_print, 0, STRING("tik_005_09"), 0, STRING("me"))
     RETURN
 EVT_END()
 

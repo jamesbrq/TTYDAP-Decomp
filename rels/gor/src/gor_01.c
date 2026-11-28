@@ -301,7 +301,7 @@ static ShopItem goods_luigi4[6];
 static ShopItem goods_luigi5[6];
 static ShopDb trade_list[19];
 static ShopperData35 shopper_data;
-static EvtWord gor_01_shop_setup[156];
+static EvtWord gor_01_shop_setup[30];
 static KinopioData kino_dt;
 static EvtWord bar_door_anime[99];
 static EvtWord christine_nakama_init[58];
@@ -2005,7 +2005,9 @@ static EVT_BEGIN(shoptender_talk)
             CALL(evt_set_dir_to_target, STRING("me"), STRING("mario"))
             WAIT_MS(500)
             CALL(evt_msg_print, 0, STRING("gor_01_013_01"), 0, STRING("me"))
-            IF_INT_LESS(GSW_STORY_PROGRESS, STG1_17_FATHER_SON_REUNITED)
+            // AP: Luigi's progress byte GSW(1710), as in gor_01_init_evt's lens arrival check
+            // (vanilla: GSW_STORY_PROGRESS < STG1_17_FATHER_SON_REUNITED)
+            IF_INT_LESS(GSW(1710), 1)
                 SET_VALUE(GSWF_GOR_CONTACT_LENS_ORDERED_EARLY, 1)
             ELSE
                 SET_VALUE(GSWF_GOR_CONTACT_LENS_ORDERED_LATE, 1)
@@ -3669,7 +3671,8 @@ static USER_FUNC(evt_osreport) {
 
     switch (evtGetValue(event, args[0])) {
         case 0:
-            evtSetValue(event, args[1], (EvtWord)search_evt_moji(evtGetValue(event, GSW_STORY_PROGRESS)));
+            // AP: the mod's chapter bytes summed, the board's progress (vanilla: GSW_STORY_PROGRESS)
+            evtSetValue(event, args[1], (EvtWord)search_evt_moji(apProgressSum()));
             break;
     }
     return EVT_RETURN_DONE;
@@ -3738,7 +3741,9 @@ static EVT_BEGIN(luigi_f1_fade_check)
     SWITCH(GSW(1710))
     CASE_BETWEEN(2, 3)
     CASE_BETWEEN(4, 5)
-    CALL(7, STRING("ルイージ"), LW(0), LW(0), LW(0), 255)
+    // AP: evt_npc_set_color restored; v0.14's second luigi_f1_fade_check patch (meant for
+    // luigi_f2_fade_check) overwrote this word with 7
+    CALL(evt_npc_set_color, STRING("ルイージ"), LW(0), LW(0), LW(0), 255)
     CALL(evt_npc_set_color, STRING("トルク"), LW(0), LW(0), LW(0), 255)
     CASE_GREATER_OR_EQUAL(7)
     END_SWITCH
@@ -3777,10 +3782,14 @@ EVT_END()
  * depending on the story stage.
  */
 static EVT_BEGIN(luigi_f2_fade_check)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG2_25_AFTER_THE_BOSS_BATTLE, STG3_31_GRUBBAS_PLANS)
-        CASE_BETWEEN(STG4_15_05_PEACH_X_NAUT_PHD_REPORT, STG5_42_PIRATES_VS_X_NAUTS)
-        CASE_GREATER_OR_EQUAL(STG7_20_LORD_CRUMP_DEFEATED)
+    // AP: Luigi's progress byte GSW(1710) with luigi_f1_fade_check's values (the subrel's second
+    // luigi_f1_fade_check patch, words 1/3/4/6/7/9, was meant for this script; vanilla: GSW_STORY_PROGRESS
+    // STG2_25_AFTER_THE_BOSS_BATTLE..STG3_31_GRUBBAS_PLANS, STG4_15_05_PEACH_X_NAUT_PHD_REPORT..
+    // STG5_42_PIRATES_VS_X_NAUTS, >= STG7_20_LORD_CRUMP_DEFEATED)
+    SWITCH(GSW(1710))
+        CASE_BETWEEN(2, 3)
+        CASE_BETWEEN(4, 5)
+        CASE_GREATER_OR_EQUAL(7)
             CALL(evt_npc_set_color, STRING("ルイージ"), LW(0), LW(0), LW(0), 255)
             CALL(evt_npc_set_color, STRING("キック２"), LW(0), LW(0), LW(0), 255)
     END_SWITCH
@@ -4379,58 +4388,10 @@ static EVT_BEGIN(gor_01_shop_setup)
             CALL(evt_shop_setup, PTR(obj_list), PTR(goods_list), PTR(&shopper_data), PTR(trade_list))
             END_IF
             ELSE
-            CALL(evt_pouch_check_item, ITEM_SUPER_LUIGI1, LW(1))
-            CALL(evt_pouch_check_item, ITEM_SUPER_LUIGI2, LW(2))
-            CALL(evt_pouch_check_item, ITEM_SUPER_LUIGI3, LW(3))
-            CALL(evt_pouch_check_item, ITEM_SUPER_LUIGI4, LW(4))
-            CALL(evt_pouch_check_item, ITEM_SUPER_LUIGI5, LW(5))
-            SWITCH(GSW_STORY_PROGRESS)
-            CASE_LESS(STG4_15_05_PEACH_X_NAUT_PHD_REPORT)
-            SET_VALUE(LW(11), 0)
-            CASE_LESS(STG5_43_X_NAUTS_RETREAT)
-            SET_VALUE(LW(11), 1)
-            CASE_LESS(STG6_54_WELCOME_BACK)
-            SET_VALUE(LW(11), 2)
-            CASE_LESS(STG7_20_LORD_CRUMP_DEFEATED)
-            SET_VALUE(LW(11), 3)
-            CASE_LESS(STG8_16_THE_RETURN_OF_THE_QUEEN)
-            SET_VALUE(LW(11), 4)
-            CASE_DEFAULT
-            SET_VALUE(LW(11), 5)
-            END_SWITCH
-            SET_VALUE(LW(12), 0)
-            IF_INT_NOT_EQUAL(LW(1), 0)
-            ADD(LW(12), 1)
-            END_IF
-            IF_INT_NOT_EQUAL(LW(2), 0)
-            ADD(LW(12), 1)
-            END_IF
-            IF_INT_NOT_EQUAL(LW(3), 0)
-            ADD(LW(12), 1)
-            END_IF
-            IF_INT_NOT_EQUAL(LW(4), 0)
-            ADD(LW(12), 1)
-            END_IF
-            IF_INT_NOT_EQUAL(LW(5), 0)
-            ADD(LW(12), 1)
-            END_IF
-            IF_INT_GREATER_OR_EQUAL(LW(12), LW(11))
-            SET_VALUE(LW(10), PTR(goods_list))
-            ELSE
-            SWITCH(LW(12))
-            CASE_EQUAL(0)
-            SET_VALUE(LW(10), PTR(goods_list))
-            CASE_EQUAL(1)
-            SET_VALUE(LW(10), PTR(goods_list))
-            CASE_EQUAL(2)
-            SET_VALUE(LW(10), PTR(goods_list))
-            CASE_EQUAL(3)
-            SET_VALUE(LW(10), PTR(goods_list))
-            CASE_EQUAL(4)
-            SET_VALUE(LW(10), PTR(goods_list))
-            END_SWITCH
-        END_IF
-        CALL(evt_shop_setup, PTR(obj_list), LW(10), PTR(&shopper_data), PTR(trade_list))
+        // AP: every Super Luigi stage sells goods_list (the subrel's gor_01_shop_setup patches), so the
+        // book count against the story stage (vanilla: SWITCH(GSW_STORY_PROGRESS) at STG4_15_05, STG5_43,
+        // STG6_54, STG7_20, STG8_16) is dropped
+        CALL(evt_shop_setup, PTR(obj_list), PTR(goods_list), PTR(&shopper_data), PTR(trade_list))
     END_IF
     RETURN
 EVT_END()

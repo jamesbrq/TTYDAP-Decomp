@@ -107,7 +107,6 @@ EvtWord evt_check01[90];
 #endif
 
 static EvtWord bluejail_alpha[119];
-static EvtWord bluejail_event[249];
 static EvtWord mario_kirimomi_event[50];
 static EvtWord party_kirimomi_event[57];
 static s32 JailAwayTable_New[15];
@@ -121,15 +120,9 @@ static EvtWord guide_sister[775];
 
 static EvtWord elder_shaberi[13];
 
-#if VERSION <= VERSION_DEMO_JP
-extern EvtWord toraware_elder[];
-#else
-EvtWord toraware_elder[423];
-#endif
-
-static EvtWord guide_sister_before[128];
+static EvtWord guide_sister_before[125];
 static KusaAccess ueki_access_data[5];
-EvtWord mri_03_init_evt[175];
+EvtWord mri_03_init_evt[162];
 
 /**
  * TEV callback for the prison's see-through wall:
@@ -961,70 +954,6 @@ static EVT_BEGIN(bluejail_alpha)
 EVT_END()
 
 /**
- * Cutscene inside the blue cell (story STG2_18_JABBLE):
- * after the fade clears, a Puni talks with Punio's sister, who brings out a Dried Shroom.
- * Sets the story to STG2_19_INSIDE_THE_BLUE_CELL and changes map with an iris wipe.
- */
-static EVT_BEGIN(bluejail_event)
-    CALL(evt_mario_key_onoff, 0)
-    CALL(evt_puni_puninum_onoff, 0)
-    CALL(evt_mario_cont_onoff, 0)
-    CALL(evt_party_cont_onoff, 0, 0)
-    CALL(evt_mario_set_pos, 0, -1000, 0)
-    CALL(evt_party_set_pos, 0, 0, -1000, 0)
-    DELETE_EVENT(GW(0))
-    CALL(evt_snd_bgmoff, PSND_FADEOUT)
-    CALL(evt_snd_envoff, PSND_FADEOUT)
-    CALL_CHILD(bluejail_alpha)
-    CALL(evt_npc_set_position, STRING("ガイド妹"), -192, 0, -120)
-    CALL(evt_npc_set_ry_lr, STRING("ガイド妹"), 1)
-    CALL(evt_npc_flag_onoff, 1, STRING("ガイド妹"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_WALL_COLLISION)
-    CALL(evt_puni_set_position, 14, 0, -1000, 0)
-    CALL(evt_npc_set_position, STRING("プニ族"), -114, 0, -120)
-    CALL(evt_npc_set_ry_lr, STRING("プニ族"), 0)
-    CALL(evt_npc_flag_onoff, 1, STRING("プニ族"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_WALL_COLLISION)
-    CALL(evt_npc_flag_onoff, 1, STRING("プニ族"), NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM)
-    CALL(evt_cam3d_evt_set, -160, 160, 540, -160, 60, 0, 0, EASING_SINE_IN_OUT)
-    CALL(evt_seq_wait, SEQ_GAME)
-    BEGIN_INLINE_EVENT
-        WAIT_MS(1500)
-        CALL(evt_sub_intpl_msec_init, EASING_SINE_IN_OUT, 255, 80, 1500)
-        LOOP(0)
-            CALL(evt_sub_intpl_msec_get_value)
-            CALL(evt_map_set_blend, 0, 255, 255, 255, LW(0))
-            IF_INT_EQUAL(LW(1), 0)
-                BREAK_LOOP
-            END_IF
-            WAIT_FRAMES(1)
-        END_LOOP
-    END_INLINE_EVENT
-    CALL(evt_cam3d_evt_set, -160, 90, 147, -160, 60, 0, 3000, EASING_SINE_IN_OUT)
-    WAIT_MS(3000)
-    CALL(evt_msg_print, 0, STRING("stg2_mri_e19_00"), 0, STRING("プニ族"))
-    CALL(evt_npc_get_position, STRING("ガイド妹"), LW(0), LW(1), LW(2))
-    CALL(evt_snd_sfxon_3d, STRING("SFX_STG2_PUNIKO_KINOKO1"), LW(0), LW(1), LW(2), 0)
-    CALL(evt_item_entry, STRING("item00"), ITEM_DRIED_SHROOM, LW(0), LW(1), LW(2), ITEM_TYPE_STILL, -1, 0)
-    CALL(evt_item_flag_on, STRING("item00"), ITEM_FLAG_NO_TOUCH_GET)
-    ADD(LW(0), 20)
-    CALL(evt_item_move_3d_position, STRING("item00"), LW(0), LW(1), LW(2), 300, EASING_LINEAR)
-    CALL(evt_msg_print, 0, STRING("stg2_mri_e19_01"), 0, STRING("ガイド妹"))
-    CALL(evt_cam3d_evt_set, -159, 197, 270, -159, 81, -32, 0, EASING_SINE_IN_OUT)
-    WAIT_MS(500)
-    CALL(evt_msg_print, 0, STRING("stg2_mri_e19_02"), 0, STRING("プニ族"))
-    CALL(evt_npc_get_position, STRING("ガイド妹"), LW(0), LW(1), LW(2))
-    CALL(evt_item_move_3d_position, STRING("item00"), LW(0), LW(1), LW(2), 300, EASING_LINEAR)
-    CALL(evt_item_set_position, STRING("item00"), 0, -1000, 0)
-    CALL(evt_msg_print, 0, STRING("stg2_mri_e19_03"), 0, STRING("ガイド妹"))
-    WAIT_MS(500)
-    CALL(evt_msg_print, 0, STRING("stg2_mri_e19_04"), 0, STRING("プニ族"))
-    WAIT_MS(1500)
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_19_INSIDE_THE_BLUE_CELL)
-    CALL(evt_fade_set_mapchange_type, 0, FADE_OUT_IRIS, 500, FADE_IN_IRIS, 500)
-    CALL(evt_bero_mapchange, STRING("mri_08"), STRING("e_bero"))
-    RETURN
-EVT_END()
-
-/**
  * Makes Mario spin around on the spot (1980 degrees, five and a half turns) over 2 seconds with his facing
  * locked, after a short wait; afterwards he faces east and the partner runs again.
  * Spawned with party_kirimomi_event at the start of guide_sister, when the blue cell is opened
@@ -1469,140 +1398,6 @@ static EVT_BEGIN(elder_shaberi)
 EVT_END()
 
 /**
- * Cutscene on entering the prison during story STG2_12_01_A_DARK_FIGURE:
- * the Punies find the elder captured, Punio and the party talk about it.
- * Sets the story to STG2_12_02_PUNI_ELDER_IMPRISONED.
- */
-EVT_BEGIN(toraware_elder)
-    // Mario enters the prison; Punio and the Punies find the Elder locked in her cell.
-    CALL(evt_mario_key_onoff, 0)
-#if VERSION >= VERSION_JP
-    CALL(evt_puni_wait_systemmode, 2)
-#endif
-    CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
-    WAIT_WHILE(GF(0))
-    BEGIN_INLINE_EVENT
-        CALL(evt_mario_set_dir, 270, 200, 0)
-    END_INLINE_EVENT
-    BEGIN_INLINE_EVENT
-        CALL(evt_party_set_dir, 0, 270, 200)
-    END_INLINE_EVENT
-#if VERSION >= VERSION_JP
-    CALL_CHILD(mri_guide_hagure_check)
-    IF_INT_NOT_EQUAL(LW(1), 0)
-        CALL(evt_puni_set_lsw_index, LSW_MRI_PUNI_RECORDS, 0, 0, 0, 0, 0)
-        CALL(evt_puni_set_trap_index, 1, 0)
-        CALL(evt_puni_init_puni, 1, 30, 0, -1000, 0, 0)
-        CALL(evt_puni_flag_onoff, 1, 1, 65536)
-        CALL(evt_puni_set_position, 1, 240, 0, 0)
-        CALL(evt_puni_move_position, 1, 240, 40, FLOAT(120.0f))
-        CALL(evt_puni_set_mode, 1, PUNI_MODE_JOIN)
-    END_IF
-#endif
-    CALL(evt_puni_flag_onoff, 1, 0, PUNI_FLAG_SCRIPT_CONTROL)
-    CALL(evt_puni_set_anim, 1, 0)
-    CALL(evt_npc_flag_onoff, 1, STRING("ガイドsp"), NPC_FLAG_NO_HIT | NPC_FLAG_TALK_POSE | NPC_FLAG_AUTO_MOVE_ANIM | NPC_FLAG_NO_WALL_COLLISION)
-    CALL(evt_npc_set_ry, STRING("ガイドsp"), 270)
-    SET_VALUE(LW(0), STRING("ガイドsp"))
-    SPAWN_EVENT_GET_ID(PTR(mri_puni_walk_se), LW(9))
-    CALL(evt_npc_move_position, STRING("ガイドsp"), 195, 40, 0, FLOAT(120.0f), 0)
-    DELETE_EVENT(LW(9))
-    CALL(evt_eff_fukidashi, FUKIDASHI_AT_NPC, STRING(""), STRING("ガイドsp"), 0, 0, 0, 0, 0, 0, 0, 60)
-    WAIT_MS(1000)
-    CALL(evt_msg_print, 0, STRING("stg2_mri_e12_26_01"), 0, STRING("ガイドsp"))
-    CALL(evt_cam3d_evt_set, 135, 85, 204, 135, 50, 7, 500, EASING_SINE_IN_OUT)
-    SET_VALUE(GF(0), 1)
-    BEGIN_INLINE_EVENT
-        SET_VALUE(LW(0), STRING("ガイドsp"))
-        SPAWN_EVENT_GET_ID(PTR(mri_puni_walk_se), LW(9))
-        CALL(evt_npc_move_position, STRING("ガイドsp"), 145, -60, 0, FLOAT(120.0f), 0)
-        DELETE_EVENT(LW(9))
-        SET_VALUE(GF(0), 0)
-    END_INLINE_EVENT
-    SET_VALUE(LW(10), STRING("プニ族長老"))
-    CALL(evt_npc_flag_onoff, 1, LW(10), NPC_FLAG_NO_HIT | NPC_FLAG_NO_WALL_COLLISION)
-    CALL(evt_npc_set_ry, LW(10), 90)
-    SET_VALUE(LW(0), LW(10))
-    SPAWN_EVENT_GET_ID(PTR(mri_puni_walk_se), LW(9))
-    CALL(evt_npc_move_position, LW(10), 115, -100, 0, FLOAT(60.0f), 0)
-    DELETE_EVENT(LW(9))
-    WAIT_WHILE(GF(0))
-
-    // The Elder, calm in her cell, welcomes Punio; he asks why she is not afraid and she shrugs off the
-    // rescue.
-    CALL(evt_msg_print, 0, STRING("stg2_mri_e12_26_02"), 0, LW(10))
-    BEGIN_INLINE_EVENT
-        CALL(evt_mario_mov_pos2, 175, -30, FLOAT(120.0f))
-    END_INLINE_EVENT
-    BEGIN_INLINE_EVENT
-        CALL(evt_party_stop, 0)
-        CALL(evt_party_move_pos2, 0, 210, -30, FLOAT(120.0f))
-    END_INLINE_EVENT
-    WAIT_MS(333)
-    CALL(evt_msg_print, 0, STRING("stg2_mri_e12_26_03"), 0, STRING("ガイドsp"))
-    WAIT_MS(500)
-    CALL(evt_msg_print, 0, STRING("stg2_mri_e12_26_04"), 0, LW(10))
-    WAIT_MS(500)
-    CALL(evt_msg_print, 0, STRING("stg2_mri_e12_26_05"), 0, STRING("ガイドsp"))
-    SPAWN_EVENT_GET_ID(PTR(elder_shaberi), LW(15))
-    SET_VALUE(LW(10), STRING("ガイド妹"))
-    CALL(evt_npc_set_ry, LW(10), 90)
-    CALL(evt_npc_set_position, LW(10), -165, 0, -100)
-
-    // Petuni, in another cell, hears her brother's voice and cries out.
-    CALL(evt_msg_print, 0, STRING("stg2_mri_e12_26_07"), 0, LW(10))
-    CALL(evt_eff_fukidashi, FUKIDASHI_AT_NPC, STRING(""), STRING("ガイドsp"), 0, 0, 0, 0, 0, 0, 0, 60)
-    WAIT_MS(1000)
-    CALL(evt_cam3d_evt_set, -155, 85, 240, -155, 50, 7, 3000, EASING_SINE_IN_OUT)
-    BEGIN_INLINE_EVENT
-        WAIT_MS(2000)
-        DELETE_EVENT(LW(15))
-        CALL(evt_msg_close, STRING("stg2_mri_e12_26_06"))
-    END_INLINE_EVENT
-    SET_VALUE(LW(0), STRING("ガイドsp"))
-    SPAWN_EVENT_GET_ID(PTR(mri_puni_walk_se), LW(9))
-    CALL(evt_npc_move_position, STRING("ガイドsp"), -140, -40, 0, FLOAT(120.0f), 0)
-    DELETE_EVENT(LW(9))
-    WAIT_MS(500)
-    CALL(evt_msg_print, 0, STRING("stg2_mri_e12_26_08"), 0, STRING("ガイドsp"))
-    BEGIN_INLINE_EVENT
-        CALL(evt_mario_mov_pos2, -110, -30, FLOAT(120.0f))
-    END_INLINE_EVENT
-    BEGIN_INLINE_EVENT
-        CALL(evt_party_move_pos2, 0, -75, -30, FLOAT(120.0f))
-    END_INLINE_EVENT
-    WAIT_MS(250)
-
-    // Punio and Petuni are reunited through the bars and Punio promises to rescue them all.
-    CALL(evt_msg_print, 0, STRING("stg2_mri_e12_26_09"), 0, LW(10))
-    CALL(evt_msg_print, 0, STRING("stg2_mri_e12_26_10"), 0, STRING("ガイドsp"))
-    WAIT_MS(500)
-    CALL(evt_msg_print, 0, STRING("stg2_mri_e12_26_11"), 0, LW(10))
-    WAIT_MS(500)
-    CALL(evt_npc_set_ry, STRING("ガイドsp"), 90)
-    WAIT_MS(833)
-
-    // Punio tells Mario they need the cell key.
-    CALL(evt_msg_print, 0, STRING("stg2_mri_e12_26_12"), 0, STRING("ガイドsp"))
-    SET_VALUE(LW(0), STRING("ガイドsp"))
-    SPAWN_EVENT_GET_ID(PTR(mri_puni_walk_se), LW(9))
-    CALL(evt_npc_move_position, STRING("ガイドsp"), -125, -10, 0, FLOAT(120.0f), 0)
-    DELETE_EVENT(LW(9))
-    CALL(evt_puni_flag_onoff, 1, 1, PUNI_FLAG_SCRIPT_CONTROL)
-    CALL(evt_npc_get_position, STRING("ガイドsp"), LW(0), LW(1), LW(2))
-    CALL(evt_puni_set_position, 1, LW(0), LW(1), LW(2))
-    CALL(evt_cam3d_evt_off, 500, EASING_SINE_IN_OUT)
-    WAIT_MS(500)
-
-    // The story advances and Mario regains control.
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_12_02_PUNI_ELDER_IMPRISONED)
-    CALL(evt_npc_restart_regular_event, STRING("ガイド妹"))
-    CALL(evt_party_run, 0)
-    CALL(evt_mario_key_onoff, 1)
-    RETURN
-EVT_END()
-
-/**
  * Short scene before the blue cell opens (story STG2_19_INSIDE_THE_BLUE_CELL): Punio waits by the cell and talks;
  * sets GSWF_MRI_PUNIO_WAITING_AT_JAIL and the story to STG2_19_01_PUNIO_PETUNI_BEFORE.
  */
@@ -1636,7 +1431,8 @@ static EVT_BEGIN(guide_sister_before)
         CALL(evt_npc_flag_onoff, 0, STRING("ガイド"), NPC_FLAG_NO_HIT | NPC_FLAG_NO_WALL_COLLISION)
         CALL(evt_npc_change_interrupt, STRING("ガイド"), 6, PTR(guide_talk))
     END_INLINE_EVENT
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_19_01_PUNIO_PETUNI_BEFORE)
+    // AP: vanilla SET_VALUE(GSW_STORY_PROGRESS, STG2_19_01_PUNIO_PETUNI_BEFORE) removed (no AP equivalent;
+    // GSWF(6020) marks the next step)
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
     RETURN
@@ -1722,13 +1518,8 @@ EVT_BEGIN(mri_03_init_evt)
     END_IF
     END_IF
     SPAWN_EVENT_GET_ID(PTR(jail_alpha), GW(0))
-    GOTO(100)
-    SPAWN_EVENT(bluejail_event)
-    END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG2_12_01_A_DARK_FIGURE)
-    SPAWN_EVENT(toraware_elder)
-    END_IF
-    LABEL(100)
+    // AP: the subrel's GOTO skipped the blue-cell scene (bluejail_event) and the captured-elder scene
+    // (toraware_elder, vanilla: GSW_STORY_PROGRESS == STG2_12_01_A_DARK_FIGURE); both are removed
     IF_INT_EQUAL(GSWF(6020), 0)
         SPAWN_EVENT(guide_sister_before)
     END_IF

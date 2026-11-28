@@ -10001,7 +10001,9 @@ BOOL ap_vanilla_psndBGMOn_f_d(u32 flags, const char* bgm_name, u32 fadetime, u32
     idx = fl & 0xF;
     id = i;
     fade = &psbgm[fl & 0xF].fade;
-    if ((evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG2_20_PUNIO_PETUNI) && ((evtGetValue(NULL, GSW_STORY_PROGRESS) < STG2_21_BUBBLES_2) || (evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG2_21_04_ESCAPE))) {
+    // AP: the 101 Punies' flag GSWF(6020) (mri_03's music); the trap window STG2_21_BUBBLES_2 to STG2_21_04_ESCAPE
+    // has no AP marker (vanilla: GSW_STORY_PROGRESS >= STG2_20_PUNIO_PETUNI && (< STG2_21_BUBBLES_2 || >= STG2_21_04_ESCAPE))
+    if (evtGetValue(NULL, GSWF(6020)) == 1) {
         if (strcmp(gp->currentMapName, "mri_00") && (i == PSND_BGM_STG2_MRI1)) {
             id = PSND_BGM_STG2_MRI2;
         }
@@ -10046,7 +10048,10 @@ BOOL ap_vanilla_psndBGMOn_f_d(u32 flags, const char* bgm_name, u32 fadetime, u32
             psndBGMOff_f_d(PSND_PAUSE, 750, 1);
         }
     }
-    if ((evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG3_00_WELCOME_TO_GLITZVILLE) && (evtGetValue(NULL, GSW_STORY_PROGRESS) < STG4_00_WELCOME_TO_STAGE_4)) {
+    // AP: chapter 3's progress byte GSW(1703), 1 (arrival) to 27 (the Bowser intermission), before 28 =
+    // STG3_34_RETURN_TO_ROGUEPORT, which stays set (vanilla: GSW_STORY_PROGRESS >= STG3_00_WELCOME_TO_GLITZVILLE &&
+    // < STG4_00_WELCOME_TO_STAGE_4)
+    if ((evtGetValue(NULL, GSW(AP_GSW(3))) >= 1) && (evtGetValue(NULL, GSW(AP_GSW(3))) < 28)) {
         PaperSoundBGM* b0;
         if (id == PSND_BGM_BOSS_STG8_KOOPA) {
 #else
@@ -10085,7 +10090,8 @@ BOOL ap_vanilla_psndBGMOn_f_d(u32 flags, const char* bgm_name, u32 fadetime, u32
             psndBGMOff_f_d(PSND_PAUSE, 750, 1);
         }
     }
-    if ((evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG3_32_BOSS_BATTLE) && (id == PSND_BGM_STG3_TOU1)) {
+    // AP: chapter 3's progress byte, 20 = STG3_32 as in gor_irai.c (vanilla: GSW_STORY_PROGRESS >= STG3_32_BOSS_BATTLE)
+    if ((evtGetValue(NULL, GSW(AP_GSW(3))) >= 20) && (id == PSND_BGM_STG3_TOU1)) {
         id = PSND_BGM_STG3_TOU2;
     }
     if ((id == PSND_BGM_BATTLE_WIN1) || (id == PSND_BGM_BATTLE_WIN2)) {
@@ -10333,7 +10339,9 @@ BOOL psndBGMOff_f_d(s32 flags, u32 fadetime, u32 force) {
         if (evtGetValue(NULL, GSW(AP_GSW(13))) >= 8 && evtGetValue(NULL, GSW(AP_GSW(13))) < 10 && bgm->listId == PSND_BGM_EVT_DANGER4) {
             return FALSE;
         }
-        if (evtGetValue(NULL, GSW_STORY_PROGRESS) >= STG3_00_WELCOME_TO_GLITZVILLE && evtGetValue(NULL, GSW_STORY_PROGRESS) < STG4_00_WELCOME_TO_STAGE_4 && psbgm[0].listId == PSND_BGM_EVT_KUPPA2) {
+        // AP: chapter 3's progress byte, 1 to 27 as in psndBGMOn_f_d (vanilla: GSW_STORY_PROGRESS >=
+        // STG3_00_WELCOME_TO_GLITZVILLE && < STG4_00_WELCOME_TO_STAGE_4)
+        if (evtGetValue(NULL, GSW(AP_GSW(3))) >= 1 && evtGetValue(NULL, GSW(AP_GSW(3))) < 28 && psbgm[0].listId == PSND_BGM_EVT_KUPPA2) {
             if (bgm->listId != PSND_BGM_BATTLE_WIN3) {
                 return FALSE;
             }

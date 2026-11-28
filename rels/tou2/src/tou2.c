@@ -998,7 +998,7 @@ USER_FUNC(evt_tou_set_rule_result) {
 static void printRanking(void) {
     s32 i;
 
-    evtGetValue(NULL, GSW_STORY_PROGRESS);
+    // AP: vanilla's unused evtGetValue(NULL, GSW_STORY_PROGRESS) removed
     for (i = 0; i < rank_wp->count; i++) {
     }
 }

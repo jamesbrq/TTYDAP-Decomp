@@ -2279,7 +2279,9 @@ USER_FUNC(stone_bg) {
     }
 
     // The name is Shift-JIS "にせマリオ", the NPC evt_sub_starstone uses when LW(0) is -1
-    if (npcNameToPtr_NoAssert("にせマリオ") != NULL && evtGetValue(event, GSW_STORY_PROGRESS) < STG4_15_DOOPLISS_BATTLE_2) {
+    // AP: the mod's chapter-4 progress byte, 6 = STG4_15_DOOPLISS_BATTLE_2 as jin_04 sets it (vanilla:
+    // GSW_STORY_PROGRESS < STG4_15_DOOPLISS_BATTLE_2)
+    if (npcNameToPtr_NoAssert("にせマリオ") != NULL && evtGetValue(event, GSW(1715)) < 6) {
         npcNameToPtr_NoAssert("にせマリオ")->cameraId = CAMERA_3D_EFFECTA;
     } else {
         marioSetCamId(CAMERA_3D_EFFECTA);

@@ -541,7 +541,9 @@ EVT_BEGIN(evt_rsh_door_open)
                     CALL(evt_mario_key_onoff, 1)
             END_SWITCH
 #if VERSION >= VERSION_DEMO_EU
-            IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_25_ZIP_TOAD_APPEARS)
+            // AP: the mod's chapter-6 progress byte, 28 = the Zip Toad chase (rsh_02 init_toron;
+            // vanilla: GSW_STORY_PROGRESS == STG6_25_ZIP_TOAD_APPEARS)
+            IF_INT_EQUAL(GSW(1706), 28)
                 CALL(evt_npc_check, STRING("トロン"), LW(10))
                 IF_INT_EQUAL(LW(10), 1)
                     CALL(evt_npc_flag_onoff, 0, STRING("トロン"), NPC_FLAG_NO_HIT)
@@ -570,7 +572,9 @@ EVT_BEGIN(evt_rsh_door_open)
                 CALL(evt_snd_bgmoff, PSND_SILENT)
             END_IF
 #if VERSION >= VERSION_DEMO_EU
-            IF_INT_EQUAL(GSW_STORY_PROGRESS, STG6_25_ZIP_TOAD_APPEARS)
+            // AP: the mod's chapter-6 progress byte, 28 = the Zip Toad chase (rsh_02 init_toron;
+            // vanilla: GSW_STORY_PROGRESS == STG6_25_ZIP_TOAD_APPEARS)
+            IF_INT_EQUAL(GSW(1706), 28)
                 CALL(evt_npc_check, STRING("トロン"), LW(10))
                 IF_INT_EQUAL(LW(10), 1)
                     CALL(evt_npc_flag_onoff, 1, STRING("トロン"), NPC_FLAG_NO_HIT)

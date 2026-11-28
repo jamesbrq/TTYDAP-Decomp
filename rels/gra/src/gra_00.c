@@ -44,7 +44,7 @@ static EvtWord evt_yabure_on[56];
 static EvtWord evt_yabure_off[5];
 static EvtWord evt_nameent[107];
 static EvtWord name_seikai[682];
-static EvtWord evt_machibuse[646];
+static EvtWord evt_machibuse[610];
 static BeroEntry bero_entry_data[3];
 static NpcSetupInfo npcEnt[2];
 static TreeAccess tree_tbl[2];
@@ -504,11 +504,9 @@ static EVT_BEGIN(evt_machibuse)
     END_INLINE_EVENT
     CALL(evt_npc_set_position, STRING("にせマリオ"), -125, 240, -25)
 #if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, 99)
-    CALL(evt_msg_print, 0, STRING("stg4_gra_05"), 0, STRING("にせマリオ"))
-    ELSE
+    // AP: always stg4_gra_00 (the subrel set the story value to 99, "never"; vanilla:
+    // GSW_STORY_PROGRESS == STG4_13_VIVIAN_JOINS printed stg4_gra_05)
     CALL(evt_msg_print, 0, STRING("stg4_gra_00"), 0, STRING("にせマリオ"))
-    END_IF
     CALL(evt_npc_set_position, STRING("にせマリオ"), 0, -1000, 0)
     CALL(evt_cam3d_evt_set, -88, 352, 517, -88, 257, -25, 800, EASING_SINE_IN_OUT)
     WAIT_MS(800)
@@ -584,12 +582,8 @@ static EVT_BEGIN(evt_machibuse)
     ELSE
     CALL(evt_msg_print, 0, STRING("stg4_gra_09"), 0, STRING("\x82\xC9\x82\xB9\x83\x7D\x83\x8A\x83\x49"))
     END_IF
-    SWITCH(GSW_STORY_PROGRESS)
-    CASE_LESS(0)
-    SET_VALUE(LW(0), NAMEENT_DOOPLISS)
-    CALL_CHILD(evt_nameent)
-    WAIT_MS(300)
-    CASE_DEFAULT
+    // AP: always the name entry with the P (the subrel's CASE_LESS(0) never matches; vanilla:
+    // SWITCH(GSW_STORY_PROGRESS) CASE_LESS(STG4_13_04_THE_LETTER_P) without it)
     SET_VALUE(LW(0), NAMEENT_DOOPLISS_P)
     CALL_CHILD(evt_nameent)
     WAIT_MS(300)
@@ -626,13 +620,13 @@ static EVT_BEGIN(evt_machibuse)
     CALL(evt_party_run, 0)
     RETURN
     END_IF
-    END_SWITCH
     CALL(evt_msg_print, 0, STRING("stg4_gra_04"), 0, STRING("にせマリオ"))
     CALL(evt_npc_set_battle_info, STRING("にせマリオ"), 2)
     CALL(evt_npc_battle_start, STRING("にせマリオ"))
     CALL(evt_npc_wait_battle_end)
-    SWITCH(GSWF(6044))
-    CASE_LESS(1)
+    // AP: the first-meeting flag GSWF(6044) this script reads (vanilla: GSW_STORY_PROGRESS raised to
+    // STG4_11_02_WAITING_DOOPLISS, then to STG4_13_02_WAITING_DOOPLISS_2 after Vivian joins)
+    SET_VALUE(GSWF(6044), 1)
 #else
     IF_INT_EQUAL(GSW_STORY_PROGRESS, STG4_13_VIVIAN_JOINS)
         CALL(evt_msg_print, 0, STRING("stg4_gra_05"), 0, STRING("にせマリオ"))
@@ -793,12 +787,12 @@ static EVT_BEGIN(evt_machibuse)
     // or on to the next trail screen (gra_01).
     SWITCH(GSW_STORY_PROGRESS)
         CASE_LESS(STG4_11_02_WAITING_DOOPLISS)
-#endif
             SET_VALUE(GSW_STORY_PROGRESS, STG4_11_02_WAITING_DOOPLISS)
         CASE_LESS(STG4_13_VIVIAN_JOINS)
         CASE_LESS(STG4_13_02_WAITING_DOOPLISS_2)
             SET_VALUE(GSW_STORY_PROGRESS, STG4_13_02_WAITING_DOOPLISS_2)
     END_SWITCH
+#endif
     CALL(evt_mario_dispflag_onoff, 0, MARIO_DISP_FLAG_POSE_LOCK)
     CALL(evt_gra_vivian_pose_set, 1, STRING("PTR_S_4"))
     CALL(evt_gra_vivian_pose_set, 7, STRING("PTR_T_5"))

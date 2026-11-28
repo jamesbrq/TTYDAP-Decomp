@@ -431,7 +431,8 @@ static USER_FUNC(ride_chk) {
             mapGrpFlagOff(name, MAP_OBJ_FLAG_HIDDEN);
         }
     }
-    if (evtGetValue(event, GSW_STORY_PROGRESS) >= STG7_09_ELEVATOR_KEY_A_LIT_FLOOR) {
+    // AP: the elevator-key flag GSWF(6066) that evt_box sets (vanilla: GSW_STORY_PROGRESS >= STG7_09_ELEVATOR_KEY_A_LIT_FLOOR)
+    if (evtGetValue(event, GSWF(6066)) >= 1) {
         return EVT_RETURN_DONE;
     }
     return EVT_RETURN_BLOCK;

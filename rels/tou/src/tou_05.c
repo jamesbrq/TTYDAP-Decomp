@@ -1196,7 +1196,9 @@ static EVT_BEGIN(evt_sensyu2)
     IF_INT_EQUAL(LW(0), 1)
         CALL(evt_msg_print_add, 0, STRING("stg3_tou_53"))
         CALL(evt_run_case_evt, CASE_FRONT_A, 1, STRING("a_p_tukue"), 0, PTR(talk_gans), 0)
-        SET_VALUE(GSW_STORY_PROGRESS, STG3_03_GRUBBA)
+        // AP: the mod's chapter-3 progress byte, 4 = STG3_03 as in tou_05_init_evt_evt2 (GSW(1703) < 4 replays
+        // this scene) and the subrel's talk_gans signing (vanilla: GSW_STORY_PROGRESS = STG3_03_GRUBBA)
+        SET_VALUE(GSW(1703), 4)
     ELSE
         CALL(evt_msg_continue)
         CALL(evt_msg_print, 0, STRING("stg3_tou_55"), 0, 0)

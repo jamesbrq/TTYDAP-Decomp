@@ -135,7 +135,7 @@ static EvtWord talk_sakaba[280];
 static EvtWord init_mise[12];
 static EvtWord talk_mise[2];
 static EvtWord init_hot[13];
-static EvtWord talk_hot[13];
+static EvtWord talk_hot[8];
 static EvtWord init_papa[20];
 static EvtWord talk_papa[78];
 static EvtWord init_mama[20];
@@ -1119,12 +1119,11 @@ EVT_END()
  * one line before STG3_11_RUNAWAY_EGG and another until STG3_12_THE_MINI_YOSHI_EGG, then nothing.
  */
 static EVT_BEGIN(talk_hot)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_LESS(STG3_11_RUNAWAY_EGG)
-            CALL_CHILD(PTR(evt_hotdog))
-            CASE_LESS(STG3_12_THE_MINI_YOSHI_EGG)
-            CALL_CHILD(PTR(evt_hotdog))
-    END_SWITCH
+    // AP: the mod's chapter-3 progress byte, 11 = STG3_12 as for the counter in tou_01_init_evt (vanilla:
+    // GSW_STORY_PROGRESS < STG3_11_RUNAWAY_EGG and < STG3_12_THE_MINI_YOSHI_EGG, both evt_hotdog in the subrel)
+    IF_INT_LESS(GSW(1703), 11)
+        CALL_CHILD(PTR(evt_hotdog))
+    END_IF
     RETURN
 EVT_END()
 

@@ -21,6 +21,7 @@
 
 #include <stdio.h>
 #include "icon_ids.h"
+#include "ap/ap.h"
 
 //.sbss
 static IconWork work[2];
@@ -291,7 +292,9 @@ void iconEntry(const char* name, u16 iconId) {
     entry->uflags |= ICON_FLAG_ACTIVE;
     if (mapGetWork()->entries[0].flags & MAP_ENTRY_BLEND) {
 #if VERSION >= VERSION_JP
-        if (!strncmp(gp->currentMapName, "aji", 3) && evtGetValue(0, GSW_STORY_PROGRESS) == STG7_25_THE_LAST_MAIL) {
+        // AP: the mod's chapter-7 progress byte, 19 = STG7_25 as aji_17 sets it (vanilla: GSW_STORY_PROGRESS ==
+        // STG7_25_THE_LAST_MAIL)
+        if (!strncmp(gp->currentMapName, "aji", 3) && evtGetValue(0, GSW(AP_GSW(7))) == 19) {
             entry->uflags &= ~ICON_FLAG_NO_MAP_BLEND;
         } else {
             entry->uflags |= ICON_FLAG_NO_MAP_BLEND;

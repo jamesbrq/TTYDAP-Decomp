@@ -20,7 +20,7 @@ static EvtWord s_close[12];
 static EvtWord s_open[12];
 static BeroEntry bero_data[3];
 static EvtWord evt_jump[21];
-EvtWord eki_04_init_evt[66];
+EvtWord eki_04_init_evt[59];
 
 /**
  * Door animation callback, closing for the e_bero exit to eki_03:
@@ -131,8 +131,7 @@ EVT_BEGIN(eki_04_init_evt)
     CALL(evt_item_entry, STRING("item02"), ITEM_P_UP_D_DOWN, -250, 230, 40, ITEM_TYPE_STILL, GSWF_EKI_04_P_UP_D_DOWN, 0)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("futi_"), MAP_OBJ_FLAG_CLIP)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("hasira"), MAP_OBJ_FLAG_CLIP)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG6_33_BLOW_THE_POSTER)
-        SET_VALUE(GSW_STORY_PROGRESS, STG6_33_BLOW_THE_POSTER)
-    END_IF
+    // AP: vanilla raised GSW_STORY_PROGRESS to STG6_33_BLOW_THE_POSTER here; the AP equivalent GSWF(6061)
+    // (set by eki_03's evt_chk) is read by nothing, so the write is dropped
     RETURN
 EVT_END()

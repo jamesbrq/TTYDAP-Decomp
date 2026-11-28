@@ -71,10 +71,9 @@ extern EvtWord move_g[];
 EvtWord move_g[233];
 #endif
 
-static EvtWord move_g_1_dokimasen[25];
-static EvtWord init_g_1[57];
-static EvtWord move_g_1_dokimasu[51];
-static EvtWord talk_g_1[90];
+static EvtWord init_g_1[19];
+static EvtWord move_g_1_dokimasu[48];
+static EvtWord talk_g_1[86];
 static EvtWord move_g_1[52];
 
 #if VERSION <= VERSION_DEMO_JP
@@ -154,7 +153,7 @@ static EvtWord evt_chk[23];
 
 static EvtWord evt_lock[14];
 static EvtWord evt_souko_talk[272];
-static EvtWord evt_bred_nigeru[116];
+static EvtWord evt_bred_nigeru[113];
 static EvtWord boss_msg[14];
 static EvtWord out_from_tou_10_re[22];
 
@@ -650,16 +649,6 @@ EVT_BEGIN(move_g)
     RETURN
 EVT_END()
 
-/** Guard 1 refuses to move: he is placed at (-580, 0, 350), then walks to (-580, 300) once the door entry transition is done. */
-static EVT_BEGIN(move_g_1_dokimasen)
-    CALL(evt_npc_set_position, STRING("me"), -580, 0, 350)
-    CALL(evt_bero_exec_wait, BERO_EXEC_ENTRY_DONE)
-    CALL(evt_mario_key_onoff, 0)
-    CALL(evt_npc_move_position, STRING("me"), -580, 300, 0, FLOAT(80.0f), 1)
-    CALL(evt_mario_key_onoff, 1)
-    RETURN
-EVT_END()
-
 /**
  * NPC init for guard 1: his position depends on GSWF_TOU_04_GUARD_1_ESCORT_UNUSED and on the story
  * (STG3_20_02_BACK_TO_THE_MINORS, STG3_20_03_THE_YELLOW_BLOCK). At STG3_20_04_CONFISCATED, the first time Mario
@@ -672,21 +661,9 @@ static EVT_BEGIN(init_g_1)
         CALL(evt_npc_set_position, STRING("me"), -620, 0, 300)
     END_IF
     RETURN
-        CALL(evt_npc_set_position, STRING("me"), -580, 0, 350)
-    END_IF
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_20_03_THE_YELLOW_BLOCK)
-        CALL(evt_npc_set_position, STRING("me"), -580, 0, 350)
-    END_IF
-    IF_INT_EQUAL(GSWF_TOU_04_CONFISCATED_EXIT_SEEN, 0)
-        IF_INT_EQUAL(GSW_STORY_PROGRESS, STG3_20_04_CONFISCATED)
-            CALL(evt_bero_get_entername, LW(0))
-            IF_STR_EQUAL(LW(0), STRING("s_bero_7"))
-                SET_VALUE(GSWF_TOU_04_CONFISCATED_EXIT_SEEN, 1)
-                SPAWN_EVENT(move_g_1_dokimasen)
-            END_IF
-        END_IF
-    END_IF
-    RETURN
+    // AP: the code the subrel's RETURN made unreachable is removed: the story placements
+    // (vanilla: GSW_STORY_PROGRESS == STG3_20_02_BACK_TO_THE_MINORS / STG3_20_03_THE_YELLOW_BLOCK) and, at
+    // STG3_20_04_CONFISCATED, move_g_1_dokimasen
 EVT_END()
 
 /**
@@ -706,7 +683,7 @@ static EVT_BEGIN(move_g_1_dokimasu)
     CALL(evt_npc_flag_onoff, 0, STRING("me"), NPC_FLAG_NO_HIT)
     SET_VALUE(LW(0), STRING("s_bero_7"))
     CALL_CHILD(bero_case_switch_on)
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_20_02_BACK_TO_THE_MINORS)
+    // AP: vanilla SET_VALUE(GSW_STORY_PROGRESS, STG3_20_02_BACK_TO_THE_MINORS) removed (no AP equivalent)
     RETURN
 EVT_END()
 
@@ -726,9 +703,9 @@ static EVT_BEGIN(talk_g_1)
     CALL(evt_msg_print, 0, STRING("stg3_tou_39"), 0, 0)
     CASE_BETWEEN(0, 0)
     CALL(evt_msg_print, 0, STRING("stg3_tou_297_13"), 0, 0)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_20_02_BACK_TO_THE_MINORS)
+    // AP: unconditional: this case is only GSW(1703) 0, always before the vanilla check
+    // GSW_STORY_PROGRESS < STG3_20_02_BACK_TO_THE_MINORS (and CASE_LESS(7) above already catches 0)
     CALL_CHILD(move_g_1_dokimasu)
-    END_IF
     CASE_EQUAL(19)
     CALL(evt_msg_print, 0, STRING("stg3_tou_96_01"), 0, 0)
     CASE_LESS(28)
@@ -2562,7 +2539,7 @@ static EVT_BEGIN(evt_bred_nigeru)
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_snd_bgmon_f, PSND_FADEIN | PSND_FADEOUT, STRING("BGM_STG3_TOU1"), 2000)
-    SET_VALUE(GSW_STORY_PROGRESS, STG3_20_06_RAWK_HAWKS_WARNING)
+    // AP: vanilla SET_VALUE(GSW_STORY_PROGRESS, STG3_20_06_RAWK_HAWKS_WARNING) removed (no AP equivalent)
     RETURN
 EVT_END()
 

@@ -1851,10 +1851,13 @@ static EVT_BEGIN(evt_random_battle2)
 #endif
         WAIT_MS(300)
     END_IF
-    SET_VALUE(LW(0), GSW_STORY_PROGRESS)
-    SET_VALUE(GSW_STORY_PROGRESS, STG4_00_WELCOME_TO_STAGE_4)
+    // AP: the mod's chapter-3 progress byte is moved out of the window pmario_sound.c keeps Bowser's music
+    // in (GSW(1703) 1 to 27) for the fade-out, then put back (vanilla: GSW_STORY_PROGRESS saved, set to
+    // STG4_00_WELCOME_TO_STAGE_4 and restored)
+    SET_VALUE(LW(0), GSW(1703))
+    SET_VALUE(GSW(1703), 28)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 2000)
-    SET_VALUE(GSW_STORY_PROGRESS, LW(0))
+    SET_VALUE(GSW(1703), LW(0))
     RETURN
 EVT_END()
 
@@ -4586,7 +4589,7 @@ EVT_BEGIN(evt_default_win)
         WAIT_MS(100)
         CALL(evt_snd_sfxon_3d, STRING("SFX_STG3_WIN_AUDIENCE2"), LW(0), LW(1), LW(2), 0)
     END_INLINE_EVENT
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
+    IF_INT_LESS(GSW(1703), 28) // AP: the mod's chapter-3 byte, as in tou.c (vanilla: GSW_STORY_PROGRESS < STG3_34_RETURN_TO_ROGUEPORT)
 #if VERSION >= VERSION_US
         CALL(evt_msg_print, 0, STRING("stg3_tou_118_39"), 0, STRING("ガンス"))
         ELSE
@@ -4612,7 +4615,7 @@ EVT_BEGIN(evt_default_win)
     CALL(evt_cam3d_evt_set, -65, 143, 263, -65, 95, -8, 0, EASING_LINEAR)
 #endif
     WAIT_FRAMES(1)
-    IF_INT_LESS(GSW_STORY_PROGRESS, STG3_34_RETURN_TO_ROGUEPORT)
+    IF_INT_LESS(GSW(1703), 28) // AP: the mod's chapter-3 byte, as in tou.c (vanilla: GSW_STORY_PROGRESS < STG3_34_RETURN_TO_ROGUEPORT)
         CALL(evt_mario_get_party, LW(0))
         IF_INT_NOT_EQUAL(LW(0), 0)
             CALL(evt_party_stop, 0)

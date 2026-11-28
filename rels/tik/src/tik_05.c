@@ -133,14 +133,14 @@ static EvtWord n_door_close[22];
 static EvtWord n_door_open[22];
 static BeroEntry bero_entry_data[4];
 static EvtWord kurihakase_init[4];
-static EvtWord kurihakase_talk[23];
+static EvtWord kurihakase_talk[30];
 static NpcSetupInfo npcEnt[2];
 static EvtWord mahojin_alpha[70];
 static EvtWord mahojin_alpha_up[5];
 static EvtWord mahojin_alpha_down[5];
 static EvtWord large_door_stg0_init[17];
 static EvtWord large_door_stg0[129];
-static EvtWord look_large_door[25];
+static EvtWord look_large_door[16];
 static EvtWord kaidan_event[69];
 static EvtWord evt_mahojin_move[51];
 static EvtWord evt_mahojin_move2[24];
@@ -327,12 +327,18 @@ EVT_END()
  * and mac_7_014 from STG7_52_THE_PEDESTAL through STG8_03_THE_PALACE_GARDEN.
  */
 static EVT_BEGIN(kurihakase_talk)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG7_50_A_WAITING_PROF_FRANKLY, STG7_51_THOUSAND_YEAR_DOOR)
-            CALL(evt_msg_print, 0, STRING("mac_7_008"), 0, STRING("me"))
-        CASE_BETWEEN(STG7_52_THE_PEDESTAL, STG8_03_THE_PALACE_GARDEN)
+    // AP: the same conditions as tik_kurihakase_init_evt, which places him (vanilla: GSW_STORY_PROGRESS
+    // STG7_50_A_WAITING_PROF_FRANKLY..STG7_51_THOUSAND_YEAR_DOOR, STG7_52_THE_PEDESTAL..STG8_03_THE_PALACE_GARDEN)
+    CALL(ap_tik_checkChapterRequirements, LW(0))
+    IF_INT_EQUAL(LW(0), 1)
+        CALL(evt_msg_print, 0, STRING("mac_7_008"), 0, STRING("me"))
+        RETURN
+    END_IF
+    IF_INT_GREATER_OR_EQUAL(GSW(1708), 1)
+        IF_INT_LESS_OR_EQUAL(GSW(1708), 6)
             CALL(evt_msg_print, 0, STRING("mac_7_014"), 0, STRING("me"))
-    END_SWITCH
+        END_IF
+    END_IF
     RETURN
 EVT_END()
 
@@ -599,10 +605,8 @@ static EVT_BEGIN(look_large_door)
             SPAWN_EVENT(large_door_stg0)
             SET_VALUE(LW(0), 1)
             RETURN
-        CASE_EQUAL(STG7_50_A_WAITING_PROF_FRANKLY)
-            SET_VALUE(GSW_STORY_PROGRESS, STG7_51_THOUSAND_YEAR_DOOR)
-            SET_VALUE(LW(0), 0)
-            RETURN
+        // AP: vanilla CASE_EQUAL(STG7_50_A_WAITING_PROF_FRANKLY) setting GSW_STORY_PROGRESS to
+        // STG7_51_THOUSAND_YEAR_DOOR removed: 378 can never match the byte GSW(1700)
     END_SWITCH
     SET_VALUE(LW(0), 0)
     RETURN

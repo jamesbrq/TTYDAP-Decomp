@@ -3607,8 +3607,10 @@ EVT_END()
  */
 static EVT_BEGIN(borodo1_init)
     CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_NO_WALL_COLLISION)
-    SWITCH(GSW_STORY_PROGRESS)
-        CASE_BETWEEN(STG4_15_05_PEACH_X_NAUT_PHD_REPORT, STG5_43_X_NAUTS_RETREAT)
+    // AP: the mod's chapter-5 progress byte, as the subrel set in borodo1_regl
+    // (vanilla: GSW_STORY_PROGRESS STG4_15_05_PEACH_X_NAUT_PHD_REPORT..STG5_43_X_NAUTS_RETREAT)
+    SWITCH(GSW(1705))
+        CASE_BETWEEN(1, 99)
 #if VERSION >= VERSION_US
             CALL(evt_npc_set_position, STRING("me"), 475, 0, 275)
 #else

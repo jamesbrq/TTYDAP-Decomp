@@ -53,7 +53,7 @@ static EvtWord apper_elmos[43];
 extern EvtWord peramajin_before[];
 extern EvtWord peramajin_after[];
 #else
-EvtWord peramajin_before[396];
+EvtWord peramajin_before[393];
 EvtWord peramajin_after[42];
 #endif
 
@@ -183,7 +183,8 @@ static void majin_callback(s32 type) {
  */
 EVT_BEGIN(peramajin_before)
     // The Ember has already appeared (Black Key stage): the chest now wants the key.
-    IF_INT_EQUAL(GSW_STORY_PROGRESS, STG5_21_GROTTO_KEY)
+    // AP: the Ember-appeared flag apper_elmos sets in the same scene (vanilla: GSW_STORY_PROGRESS == STG5_21_GROTTO_KEY)
+    IF_INT_EQUAL(GSWF_DOU_07_EMBER_APPEARED, 1)
         CALL(evt_mario_key_onoff, 0)
         CALL(evt_mario_normalize)
         CALL(evt_party_stop, 0)
@@ -312,7 +313,7 @@ EVT_BEGIN(peramajin_before)
     CALL(evt_snd_sfxon, STRING("SFX_STG5_ELMOS_APPEAR1"), 0)
     CALL_CHILD(apper_elmos)
     CALL(evt_mobj_exec_cancel, STRING("mobj_box00"))
-    SET_VALUE(GSW_STORY_PROGRESS, STG5_21_GROTTO_KEY)
+    // AP: vanilla SET_VALUE(GSW_STORY_PROGRESS, STG5_21_GROTTO_KEY) removed (GSWF_DOU_07_EMBER_APPEARED marks it)
     CALL(evt_party_run, 0)
     CALL(evt_mario_key_onoff, 1)
     RETURN

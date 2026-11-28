@@ -88,21 +88,26 @@ static void ap_rel_copy(OSModuleHeader* dst, OSModuleHeader* src) {
     dst->relOffset = (u32)src + src->relOffset - (u32)dst;
 }
 
+/**
+ * AP: map fixes at the transition (the mod's fixMapProblems). Its nok_00 fix (clear fbatGetPointer()->npc before the
+ * intro scene, vanilla story < STG1_01A_PETALBURG_1ST_TIME) is gone: _unload clears it before every map load.
+ */
 static void ap_fix_map_problems(void) {
-    s32 seq = swByteGet(0);
-
-    if (!strcmp(_next_map, "nok_00")) {
-        if (seq < 26) {
-            fbatGetPointer()->npc = NULL;
-        }
-    } else if (!strcmp(_next_map, "rsh_05_a")) {
-        if (seq > 338) {
-            swByteSet(0, 338);
+    if (!strcmp(_next_map, "rsh_05_a")) {
+        // rsh_05_a's second-ride init (rsh_05_a_init_evt_nidome, chosen from GSW(1706) 43 = STG6_54_WELCOME_BACK)
+        // takes its doors from the variant flag rsh_01/rsh_04's second-ride inits set; with none set it passes a
+        // NULL door table to evt_bero_get_info. The mod set GSW(0) back to STG6_53 (338) for that, which no
+        // longer picks the init; variant A, the default of the first-ride init, is set instead
+        if (swByteGet(1706) >= 43 && !swGet(GSWF_ID(GSWF_RSH_REVISIT_MAP_A)) && !swGet(GSWF_ID(GSWF_RSH_REVISIT_MAP_B)) &&
+            !swGet(GSWF_ID(GSWF_RSH_REVISIT_MAP_C))) {
+            swSet(GSWF_ID(GSWF_RSH_REVISIT_MAP_A));
         }
     } else if (!strcmp(_next_map, "aji_13")) {
         evtGetWork()->gwData[11] = 0;
     } else if (!strcmp(_next_map, "las_08")) {
-        if (seq == 385 && swByteGet(1121) > 6) {
+        // AP: the mod's chapter-8 progress byte, 4 = STG8_01_02_LOCK as in las_08 (vanilla: GSW(0) == 385);
+        // GSW(1121) is still las_08's corridor counter
+        if (swByteGet(1708) == 4 && swByteGet(1121) > 6) {
             swByteSet(1121, 6);
         }
     }

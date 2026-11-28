@@ -82,7 +82,7 @@ EvtWord evt_tou_08_cake[53];
 static EvtWord epilogue_npc_entry[84];
 static EvtWord epilogue_evt_sub[322];
 static EvtWord epilogue_evt[83];
-EvtWord tou_08_init_evt[280];
+EvtWord tou_08_init_evt[238];
 
 /**
  * Run when Mario arrives from the toilet pipe before STG3_21_1ST_MATCH_WITH_RAWK_HAWK:
@@ -1304,27 +1304,10 @@ EVT_END()
  * flags (GSWF_TOU_08_JUMP_STORY_*), then sets up the room for the story stage.
  */
 EVT_BEGIN(tou_08_init_evt)
-    // The story is moved up to match Mario's rank, then the pending story-jump flags are applied.
-    CALL(evt_tou_get_ranking, LW(0))
-    SWITCH(LW(0))
 #if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
-        CASE_LESS_OR_EQUAL(0)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG3_20_12_JOLENES_SECRET)
-        SET_VALUE(GSW_STORY_PROGRESS, STG3_20_12_JOLENES_SECRET)
-        END_IF
-        CASE_LESS_OR_EQUAL(0)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG3_20_04_CONFISCATED)
-        SET_VALUE(GSW_STORY_PROGRESS, STG3_20_04_CONFISCATED)
-        END_IF
-        CASE_LESS_OR_EQUAL(0)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG3_20_00_MAJORS_8TH_PLACE)
-        SET_VALUE(GSW_STORY_PROGRESS, STG3_20_00_MAJORS_8TH_PLACE)
-        END_IF
-        CASE_LESS_OR_EQUAL(0)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG3_20_MAJORS_10TH_PLACE)
-        SET_VALUE(GSW_STORY_PROGRESS, STG3_20_MAJORS_10TH_PLACE)
-        END_IF
-        END_SWITCH
+    // AP: the rank story bumps are removed (the subrel flattened their rank thresholds to 0; vanilla: by rank,
+    // GSW_STORY_PROGRESS raised to STG3_20_12_JOLENES_SECRET, STG3_20_04_CONFISCATED, STG3_20_00_MAJORS_8TH_PLACE,
+    // STG3_20_MAJORS_10TH_PLACE); the pending story-jump flags are still cleared
         IF_INT_EQUAL(GSWF_TOU_08_JUMP_STORY_CONFISCATED, 1)
         SET_VALUE(GSWF_TOU_08_JUMP_STORY_CONFISCATED, 0)
         END_IF
@@ -1407,6 +1390,9 @@ EVT_BEGIN(tou_08_init_evt)
         END_IF
         IF_INT_EQUAL(GSW(1708), 18)
 #else
+    // The story is moved up to match Mario's rank, then the pending story-jump flags are applied.
+    CALL(evt_tou_get_ranking, LW(0))
+    SWITCH(LW(0))
         CASE_LESS_OR_EQUAL(3)
             IF_INT_LESS(GSW_STORY_PROGRESS, STG3_20_12_JOLENES_SECRET)
                 SET_VALUE(GSW_STORY_PROGRESS, STG3_20_12_JOLENES_SECRET)

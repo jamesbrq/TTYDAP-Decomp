@@ -3,11 +3,11 @@
 #ifndef AP_REL_BUFFER_H
 #define AP_REL_BUFFER_H
 #include "version.h"
-#if VERSION == VERSION_JP // gor.rel, 234688 bytes
+#if VERSION == VERSION_JP // gor.rel, 234200 bytes
+#define AP_REL_BUFFER_KIB 229
+#elif VERSION == VERSION_EU // gor.rel, 235232 bytes
 #define AP_REL_BUFFER_KIB 230
-#elif VERSION == VERSION_EU // gor.rel, 235720 bytes
-#define AP_REL_BUFFER_KIB 231
-#else // US: gor.rel, 235544 bytes
-#define AP_REL_BUFFER_KIB 231
+#else // US: gor.rel, 235056 bytes
+#define AP_REL_BUFFER_KIB 230
 #endif
 #endif

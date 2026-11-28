@@ -547,7 +547,7 @@ static void loadMain(SequenceWork* seq) {
                     gp->areaFadeOutType = FADE_NONE;
                     gp->areaFadeInType = FADE_CURTAIN_SIDES_A2_3D;
                     swInit();
-                    swByteSet(GSW_ID(GSW_STORY_PROGRESS), STG0_00_PROLOGUE);
+                    // AP: vanilla swByteSet(GSW_ID(GSW_STORY_PROGRESS), STG0_00_PROLOGUE) removed (swInit cleared it)
                     if (code == 0) {
                         gp->saveSlot = wp->slot;
 #if VERSION >= VERSION_US
@@ -1083,7 +1083,6 @@ static void loadDraw(CameraId camera, void* param) {
         u16 flags;
         OSTime time;
         u16 stars;
-        s32 gsw0;
         char* name;
         s16 level;
 #else
@@ -1093,7 +1092,7 @@ static void loadDraw(CameraId camera, void* param) {
         s16 level = save->data.pouch.level;
         OSTime time = save->data.global.playTime;
         u16 stars = save->data.pouch.starPowersObtained;
-        s32 gsw0 = save->data.global.gSW0;
+        // AP: the file's GSW(0) (gsw0) is no longer read (see "start from the beginning" below)
         char* name = (char*)save->data.global.playerName;
 #endif
         const char* str;
@@ -1104,7 +1103,7 @@ static void loadDraw(CameraId camera, void* param) {
         level = save->data.pouch.level;
         time = save->data.global.playTime;
         stars = save->data.pouch.starPowersObtained;
-        gsw0 = save->data.global.gSW0;
+        // AP: the file's GSW(0) (gsw0) is no longer read (see "start from the beginning" below)
         name = (char*)save->data.global.playerName;
 #endif
 #endif
@@ -1417,7 +1416,7 @@ static void newGame(void) {
     gp->areaFadeOutType = FADE_NONE;
     gp->areaFadeInType = FADE_CURTAIN_SIDES_A2_3D;
     swInit();
-    swByteSet(GSW_ID(GSW_STORY_PROGRESS), STG0_00_PROLOGUE);
+    // AP: vanilla swByteSet(GSW_ID(GSW_STORY_PROGRESS), STG0_00_PROLOGUE) removed (swInit cleared it)
     seqSetSeq(SEQ_MAP_CHANGE, "aaa_00", "prologue");
 }
 

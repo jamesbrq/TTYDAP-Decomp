@@ -2517,7 +2517,9 @@ static USER_FUNC(fune_eff) {
     speed = distABf(oldX, oldZ, pos.x, pos.z);
     angleABf(oldX, oldZ, pos.x, pos.z);
     off85 = 85.0f;
-    if (evtGetValue(event, GSW_STORY_PROGRESS) == STG0_02_MARIOS_HOUSE) {
+    // AP: the mod's prologue progress byte GSW(1700), as in database.c setupDataLoad
+    // (vanilla: GSW_STORY_PROGRESS == STG0_02_MARIOS_HOUSE)
+    if (evtGetValue(event, GSW(1700)) == STG0_02_MARIOS_HOUSE) {
         speed = 2.0f;
     }
     ((EffFunemizuWork*)eff1->userdata)->scale = 3.0f;

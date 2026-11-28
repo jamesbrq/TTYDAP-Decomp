@@ -61,7 +61,7 @@ static EvtWord wana_offscreen[219];
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord trap_event[];
 #else
-EvtWord trap_event[716];
+EvtWord trap_event[713];
 #endif
 
 static EvtWord trap_check[185];
@@ -72,7 +72,7 @@ static EvtWord breakyuka_init[11];
 #if VERSION <= VERSION_DEMO_JP
 static EvtWord breakyuka_main[135];
 #else
-static EvtWord breakyuka_main[131];
+static EvtWord breakyuka_main[128];
 #endif
 
 static EvtWord strange_statue[56];
@@ -81,7 +81,7 @@ static EvtWord strange_statue[56];
 extern EvtWord switch_event[];
 extern EvtWord mri_17_init_evt[];
 #else
-EvtWord switch_event[41];
+EvtWord switch_event[38];
 EvtWord mri_17_init_evt[210];
 #endif
 
@@ -580,7 +580,7 @@ EVT_BEGIN(trap_event)
 #if VERSION >= VERSION_JP
     CALL(evt_puni_set_mode, 1, PUNI_MODE_TRAP)
 #endif
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_21_BUBBLES_2)
+    // AP: vanilla SET_VALUE(GSW_STORY_PROGRESS, STG2_21_BUBBLES_2) removed (no AP equivalent)
     SET_VALUE(GF(1), 0)
     CALL(evt_cam3d_evt_off, 300, EASING_SINE_IN_OUT)
     WAIT_MS(500)
@@ -787,7 +787,7 @@ static EVT_BEGIN(breakyuka_main)
             BREAK_LOOP
         END_IF
     END_LOOP
-    SET_VALUE(GSW_STORY_PROGRESS, 0)
+    // AP: the subrel's SET_VALUE(GSW_STORY_PROGRESS, 0) removed (vanilla: STG2_21_04_ESCAPE)
     CALL(evt_mario_key_onoff, 1)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG2_MRI1"))
     RETURN
@@ -837,7 +837,7 @@ EVT_BEGIN(switch_event)
 #if VERSION >= VERSION_JP
     CALL(evt_party_run, 0)
 #endif
-    SET_VALUE(GSW_STORY_PROGRESS, STG2_21_01_MYSTERY_PILLAR)
+    // AP: vanilla SET_VALUE(GSW_STORY_PROGRESS, STG2_21_01_MYSTERY_PILLAR) removed (no AP equivalent)
     CALL(evt_mario_key_onoff, 1)
     RETURN
 EVT_END()

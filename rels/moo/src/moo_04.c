@@ -36,7 +36,7 @@ static EvtWord mario_fly[168];
 static EvtWord kanbu_fly[198];
 static NpcSetupInfo npcEnt[2];
 static EvtWord epilogue_evt[64];
-EvtWord moo_04_init_evt[167];
+EvtWord moo_04_init_evt[164];
 
 /** Three control points (x, y, z) of the path Mario and his partner fly along during the five seconds of the flight scene. */
 static f32 spline_dt[] = {
@@ -302,7 +302,8 @@ EVT_BEGIN(moo_04_init_evt)
     CALL(evt_eff64, 0, STRING("crystal_n64"), 6, 30, 90, -75, FLOAT(1.0f), 50, 0, 0, 0, 0, 0, 0)
     WAIT_MS(1000)
     CALL(evt_eff64, STRING("hikari"), STRING("radiation_n64"), 2, 30, 90, -75, FLOAT(1.0f), 0, 0, 0, 0, 0, 0, 0)
-    SET_VALUE(GSW_STORY_PROGRESS, STG7_26_THE_HIDEOUT_EXPLODES)
+    // AP: vanilla SET_VALUE(GSW_STORY_PROGRESS, STG7_26_THE_HIDEOUT_EXPLODES) removed (the mod's
+    // chapter-end native sets GSW(1707) 21)
     CALL(evt_fade_entry, FADE_OUT_WHITE, 2000, 255, 255, 255)
     CALL(evt_fade_end_wait)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S"), MAP_OBJ_FLAG_HIDDEN)

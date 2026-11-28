@@ -188,10 +188,21 @@ void _prolog(void) {
     }
     relSetEvtAddr("sys_00", dummy_evt);
     relSetEvtAddr("sys_01", sys_01_init_evt);
+#if defined(AP_MOD)
+    // AP: the mod's progress bytes at the same story points (vanilla: GSW_STORY_PROGRESS !=
+    // STG0_02_MARIOS_HOUSE, STG2_47_AFTER_GETTING_THE_TICKET, STG4_END_OFF_TO_THE_KEYS, STG5_66_BELDAM_FINDS_OUT):
+    // GSW(1700) 2 (database.c), GSW(1709) 3 and 11 (evt_sub.c's mail checks), GSW(1705) 7 (gor_00, set right
+    // before the stg_5 title)
+    if (!(evtGetValue(NULL, GSW(1700)) == 2) && !(evtGetValue(NULL, GSW(1709)) == 3) &&
+        !(evtGetValue(NULL, GSW(1705)) == 7) && !(evtGetValue(NULL, GSW(1709)) == 11)) {
+        psndStopAllFadeOut();
+    }
+#else
     if (evtGetValue(NULL, GSW_STORY_PROGRESS) != STG0_02_MARIOS_HOUSE && evtGetValue(NULL, GSW_STORY_PROGRESS) != STG2_47_AFTER_GETTING_THE_TICKET && evtGetValue(NULL, GSW_STORY_PROGRESS) != STG4_END_OFF_TO_THE_KEYS &&
         evtGetValue(NULL, GSW_STORY_PROGRESS) != STG5_66_BELDAM_FINDS_OUT) {
         psndStopAllFadeOut();
     }
+#endif
     camGetPtr(CAMERA_2D)->flags |= CAMERA_FLAG_LETTER_BOX_OFF;
     camGetPtr(CAMERA_2D)->flags &= ~CAMERA_FLAG_LETTER_BOX;
     camGetPtr(CAMERA_2D)->flags |= CAMERA_FLAG_LETTER_BOX_INSTANT;

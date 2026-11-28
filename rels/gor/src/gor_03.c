@@ -67,6 +67,7 @@
 #include "mario/mario_pouch.h"
 #include <dolphin/pad.h>
 #include <demo/DEMOPad.h>
+#include "ap/ap.h"
 #include "ap/mod.h"
 #include "gor_ap.h"
 
@@ -530,6 +531,17 @@ static USER_FUNC(gor_npc_fuwafuwa) {
  * that end chapters 1 to 7, then STG8_END_AFTER_THE_BATTLE).
  */
 static s32 exchange_ret_tbl_no(void) {
+#if defined(AP_MOD)
+    // AP: the Crystal Stars owned (the mod's chapters cleared, as for the badge shop's stock stages in
+    // evt_badgeshop.c), row 8 once the Shadow Queen is beaten: GSW(1708) >= 18 (vanilla: the
+    // GSW_STORY_PROGRESS thresholds below; STG8_END_AFTER_THE_BATTLE is GSW(1708) 18 in pik_04)
+    s32 no = apStarsOwned();
+
+    if (swByteGet(AP_GSW(8)) >= 18) {
+        no = 8;
+    }
+    return no;
+#else
     s32 n = evtGetValue(NULL, GSW_STORY_PROGRESS);
     s32 no = 0;
 
@@ -551,6 +563,7 @@ static s32 exchange_ret_tbl_no(void) {
         no = 1;
     }
     return no;
+#endif
 }
 
 /**
@@ -2345,7 +2358,9 @@ EVT_BEGIN(peton_talk_common)
         CASE_GREATER_OR_EQUAL(STG9_00_EPILOGUE)
             CALL(evt_msg_print, 0, STRING("gor_03_05_04"), 0, STRING("ピートン"))
     END_SWITCH
-    IF_INT_GREATER(GSW_STORY_PROGRESS, STG5_65_TRAIN_TICKET)
+    // AP: the mod's progress byte GSW(1709) and value of the matching check at the top of this script
+    // (vanilla: GSW_STORY_PROGRESS > STG5_65_TRAIN_TICKET)
+    IF_INT_GREATER(GSW(1709), 9)
         SET_VALUE(LSWF_GOR_03_TALK_SCENE_ACTIVE, 0)
     END_IF
     RETURN
@@ -3112,7 +3127,7 @@ EVT_BEGIN(bteresa_table_talk)
 
     // Teresa greets Mario: a first greeting, a repeat greeting, or the epilogue greeting.
     IF_INT_EQUAL(GSWF_GOR_PARLOR_GREETED_THIS_VISIT, 0)
-        IF_INT_LESS(GSW_STORY_PROGRESS, STG9_00_EPILOGUE)
+        IF_INT_LESS(GSW(1708), 19) // AP: the mod's chapter-8 progress byte (vanilla: GSW_STORY_PROGRESS < STG9_00_EPILOGUE)
             IF_INT_EQUAL(GSWF_GOR_PARLOR_ATTENDANT_FIRST_TALK, 0)
                 CALL(evt_msg_print, 0, STRING("bunny_teresa_00"), 0, STRING("me"))
                 SET_VALUE(GSWF_GOR_PARLOR_ATTENDANT_FIRST_TALK, 1)
