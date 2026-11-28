@@ -35,17 +35,27 @@ Writes, besides the packs:
     include/generated/; unit_packs.cpp);
   * include/ap/unit_stubs.h: the stubs' declarations and per-area names for the decomp's C.
 
+Speed: the packs build in parallel, and <out>/work keeps two caches, keyed by their inputs, so a run with nothing
+changed only hashes: elfcache.pickle (each object's symbols and signature, by file size and mtime) and cache.json
+(each pack's link and the field data read from it, by the table source and the objects' bytes). A pack's link
+doesn't depend on main.dol (its imports stay unresolved until elf2rel), so a DOL change only reruns elf2rel.
+Delete <out>/work to rebuild everything.
+
     python ap/tools/unit_packs.py [-o build/G8ME01/ap_packs]   (after ninja)
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
+import pickle
 import struct
 import subprocess
 import sys
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Optional
 
@@ -100,21 +110,65 @@ def dol_globals(elf: Path) -> dict[str, int]:
     return out
 
 
-def area_objects(area: str, dol: dict[str, int]):
-    """obj -> (defined globals, undefined non-DOL names) for every object of an area build."""
-    out = {}
-    for o in (BUILD / area / "src").rglob("*.o"):
+# Per object file, by (size, mtime): its symbols and its signature (obj_sig), so unchanged objects aren't parsed
+# again (pyelftools is most of a run's Python time)
+_ELF_CACHE: dict = {}
+_ELF_CACHE_DIRTY = False
+
+
+def _stamp(o: Path) -> tuple:
+    st = o.stat()
+    return (st.st_size, st.st_mtime_ns)
+
+
+def _cached(o: Path, what: str, compute):
+    global _ELF_CACHE_DIRTY
+    key = str(o)
+    entry = _ELF_CACHE.get(key)
+    if entry is None or entry["stamp"] != _stamp(o):
+        entry = {"stamp": _stamp(o)}
+        _ELF_CACHE[key] = entry
+    if what not in entry:
+        entry[what] = compute()
+        _ELF_CACHE_DIRTY = True
+    return entry[what]
+
+
+def load_elf_cache(path: Path) -> None:
+    global _ELF_CACHE
+    try:
+        _ELF_CACHE = pickle.loads(path.read_bytes())
+    except (OSError, pickle.PickleError, EOFError, ValueError, AttributeError):
+        _ELF_CACHE = {}
+
+
+def save_elf_cache(path: Path) -> None:
+    if _ELF_CACHE_DIRTY:
+        path.write_bytes(pickle.dumps(_ELF_CACHE))
+
+
+def object_symbols(o: Path):
+    """An object's defined globals and undefined names."""
+    def compute():
+        d, u = set(), set()
         with open(o, "rb") as f:
-            d, u = set(), set()
             for s in ELFFile(f).get_section_by_name(".symtab").iter_symbols():
                 if not s.name or s["st_info"]["type"] in ("STT_SECTION", "STT_FILE"):
                     continue
                 if s["st_shndx"] == "SHN_UNDEF":
-                    if s.name not in dol:
-                        u.add(s.name)
+                    u.add(s.name)
                 elif s["st_info"]["bind"] != "STB_LOCAL":
                     d.add(s.name)
-        out[o] = (d, u)
+        return d, u
+    return _cached(o, "symbols", compute)
+
+
+def area_objects(area: str, dol: dict[str, int]):
+    """obj -> (defined globals, undefined non-DOL names) for every object of an area build."""
+    out = {}
+    for o in (BUILD / area / "src").rglob("*.o"):
+        d, u = object_symbols(o)
+        out[o] = (d, {n for n in u if n not in dol})
     return out
 
 
@@ -140,9 +194,12 @@ def obj_sig(o: Path) -> str:
     """What an object does, independent of string pooling and local symbol names: its sections' bytes
     (rodata left to the pointers into it) with relocated words blanked, plus each relocation's target
     (external name, local section + offset, or the C string it points at)."""
-    if o in _SIG:
-        return _SIG[o]
-    import hashlib
+    if o not in _SIG:
+        _SIG[o] = _cached(o, "sig", lambda: _obj_sig(o))
+    return _SIG[o]
+
+
+def _obj_sig(o: Path) -> str:
     with open(o, "rb") as f:
         e = ELFFile(f)
         data = {s.name: bytearray(s.data()) for s in e.iter_sections()
@@ -179,8 +236,7 @@ def obj_sig(o: Path) -> str:
             h.update(bytes(data[n]))
     for it in sorted(items):
         h.update(repr(it).encode())
-    _SIG[o] = h.hexdigest()
-    return _SIG[o]
+    return h.hexdigest()
 
 
 def closure_sig(objs) -> tuple:
@@ -290,23 +346,90 @@ def field_info(plf: Plf, sym: str) -> dict:
 
 # ---- build --------------------------------------------------------------------------------
 
-def build_pack(work, name, entries, objs, plf, rel, lst, module_id):
-    c = work / f"{name}.c"
-    lines = ["typedef struct { int id; void* kind; int offset; } ApPackEntry;",
+def pack_source(entries) -> str:
+    """The C of a pack's table: what its _prolog returns."""
+    lines =["typedef struct { int id; void* kind; int offset; } ApPackEntry;",
              f"typedef struct {{ unsigned magic; int count; ApPackEntry entries[{len(entries)}]; }} ApPackTable;"]
     lines += [f"extern char {sym}[];" for sym in sorted({s for _, s, _ in entries})]
     lines.append(f"static ApPackTable table = {{ 0x{MAGIC:08X}, {len(entries)}, {{")
     lines += [f"    {{ 0x{uid:02X}, {sym}, {off} }}," for uid, sym, off in sorted(entries)]  # units, then extras
     lines += ["} };", "ApPackTable* _prolog(void) { return &table; }",
               "void _epilog(void) {}", "void _unresolved(void) {}", ""]
-    c.write_text("\n".join(lines), encoding="utf-8")
+    return "\n".join(lines)
+
+
+def link_pack(work, name, entries, objs, plf, lcf):
+    """The pack's table compiled and linked with its objects into plf (its imports left unresolved)."""
+    c = work / f"{name}.c"
+    c.write_text(pack_source(entries), encoding="utf-8")
     hdr_o = work / f"{name}.o"
     run([SJISWRAP, MWCC, *CFLAGS, c, "-o", hdr_o], cwd=ROOT)
-    lcf = work / "pack.lcf"
-    lcf.write_text(LCF, encoding="utf-8")
     run([MWLD, "-fp", "hardware", "-nodefaults", "-sdata", "0", "-sdata2", "0", "-r1",
          "-lcf", lcf, "-m", "_prolog", "-o", plf, hdr_o, *objs], cwd=ROOT)
-    run(["elf2rel", plf, lst, rel, "--rel-id", str(module_id)])
+
+
+def file_hash(path: Path) -> str:
+    return hashlib.sha1(path.read_bytes()).hexdigest()
+
+
+def link_key(entries, objs) -> str:
+    """What a pack's link depends on: its table source, its objects (in order), the linker script, the flags."""
+    h = hashlib.sha1()
+    for part in (pack_source(entries), LCF, " ".join(CFLAGS), str(MWCC), str(MWLD)):
+        h.update(part.encode())
+        h.update(b"\0")
+    for o in objs:
+        h.update(o.name.encode())
+        h.update(o.read_bytes())
+    return h.hexdigest()
+
+
+def fixed_entries(p, entries, extras, name):
+    """The extras' offsets as the link placed them (taken from the objects first; the link may drop data in
+    between)."""
+    fixed = []
+    for uid, sym, off in entries:
+        if uid >= EXTRA_BASE:
+            ex = extras[uid - EXTRA_BASE]
+            usec, uoff = p.syms[sym]
+            lsec, loff = p.locals[(ex["unit"], ex["local"])]
+            if lsec != usec:
+                raise SystemExit(f"{name}: {ex['local']} left {sym}'s section in the link")
+            off = loff - uoff
+        fixed.append((uid, sym, off))
+    return fixed
+
+
+def make_pack(work, out, index, objs, entries, extras, lcf, lst, lst_hash, cached):
+    """Links one pack (or reuses its cached link) and converts it to a REL. Returns its cache record:
+    the final entries, the field data per unit symbol and the hashes the cache checks."""
+    name = f"pack{index:03d}"
+    rel = out / f"{name}.rel"
+    plf = work / f"{name}.plf"
+    key = link_key(entries, objs)
+    if cached and cached.get("key") == key and plf.exists() and file_hash(plf) == cached.get("plf"):
+        record = dict(cached)
+    else:
+        for attempt in range(2):
+            link_pack(work, name, entries, objs, plf, lcf)
+            p = Plf(plf)
+            fixed = fixed_entries(p, entries, extras, name)
+            p.f.close()
+            if fixed == entries:
+                break
+            entries = fixed
+        else:
+            raise SystemExit(f"{name}: extra offsets don't settle")
+        p = Plf(plf)
+        infos = {sym: field_info(p, sym) for uid, sym, _ in entries if uid < EXTRA_BASE}
+        p.f.close()
+        record = {"key": key, "plf": file_hash(plf), "entries": [list(e) for e in entries], "infos": infos}
+    # the REL resolves the imports against this main.dol
+    if not (record.get("lst") == lst_hash and rel.exists() and file_hash(rel) == record.get("rel")):
+        run(["elf2rel", plf, lst, rel, "--rel-id", str(PACK_ID_BASE + index)])
+        record["lst"] = lst_hash
+        record["rel"] = file_hash(rel)
+    return record
 
 
 def run(cmd, **kw):
@@ -323,9 +446,10 @@ def main() -> None:
     out = a.out
     work = out / "work"
     work.mkdir(parents=True, exist_ok=True)
+    load_elf_cache(work / "elfcache.pickle")
 
     units = json.loads((ROOT / "ap/unit_ids.json").read_text(encoding="utf-8"))["units"]
-    dol = dol_globals(DOL_ELF)
+    dol = _cached(DOL_ELF, "globals", lambda: dol_globals(DOL_ELF))
     lst = work / "dol.lst"
     lst.write_text("\n".join(f"{v:08X}:{n}" for n, v in sorted(dol.items())) + "\n", encoding="utf-8")
 
@@ -383,38 +507,31 @@ def main() -> None:
     manifest = {"units": {}, "packs": [], "stubs": []}
     pack_index = {k: i for i, (k, _) in enumerate(order)}
     infos: dict = {}  # (pack index, symbol) -> field data
+    lcf = work / "pack.lcf"
+    lcf.write_text(LCF, encoding="utf-8")
+    lst_hash = file_hash(lst)
+    cache_path = work / "cache.json"
+    try:
+        cache = json.loads(cache_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cache = {}
+    with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
+        jobs = [pool.submit(make_pack, work, out, index, objs, list(entries), extras, lcf, lst, lst_hash,
+                            cache.get(f"pack{index:03d}"))
+                for index, ((area, objs), entries) in enumerate(order)]
+        records = [job.result() for job in jobs]
+    cache = {f"pack{index:03d}": record for index, record in enumerate(records)}
+    cache_path.write_text(json.dumps(cache, indent=0) + "\n", encoding="utf-8")
+    save_elf_cache(work / "elfcache.pickle")
     for index, ((area, objs), entries) in enumerate(order):
         name = f"pack{index:03d}"
         rel = out / f"{name}.rel"
-        plf = work / f"{name}.plf"
-        for attempt in range(2):
-            build_pack(work, name, entries, objs, plf, rel, lst, PACK_ID_BASE + index)
-            # the extras' offsets were taken from the objects; the link may drop data in between
-            p = Plf(plf)
-            fixed = []
-            for uid, sym, off in entries:
-                if uid >= EXTRA_BASE:
-                    ex = extras[uid - EXTRA_BASE]
-                    usec, uoff = p.syms[sym]
-                    lsec, loff = p.locals[(ex["unit"], ex["local"])]
-                    if lsec != usec:
-                        raise SystemExit(f"{name}: {ex['local']} left {sym}'s section in the link")
-                    off = loff - uoff
-                fixed.append((uid, sym, off))
-            p.f.close()
-            if fixed == entries:
-                break
-            entries[:] = fixed
-        else:
-            raise SystemExit(f"{name}: extra offsets don't settle")
-        p = Plf(plf)
-        for uid, sym, _ in entries:
-            if uid >= EXTRA_BASE:
-                continue
-            info = field_info(p, sym)
+        record = records[index]
+        entries[:] = [tuple(e) for e in record["entries"]]
+        for sym, info in record["infos"].items():
+            info = dict(info)
             info.update({"symbol": sym, "pack": index})
             infos[(index, sym)] = info
-        p.f.close()
         manifest["packs"].append({"file": f"{name}.rel", "area": area, "size": rel.stat().st_size,
                                   "objects": [o.stem for o in objs], "ids": [f"0x{i:02X}" for i, _, _ in sorted(entries) if i < EXTRA_BASE],
                                   "extras": [extras[i - EXTRA_BASE]["name"] for i, _, _ in sorted(entries) if i >= EXTRA_BASE]})
