@@ -105,3 +105,22 @@ refs/ttyd-tools/
 
 # Matching pipeline helpers: kept on disk, not committed (L, 2026-10-22)
 /tools/decomp/
+
+# Documentation and helper tooling: kept locally, not in the repo (only what the build uses is tracked)
+/README.md
+/docs/
+/assets/
+/ap/*.md
+/ap/archive/
+/ap/tools/evtdis.py
+/ap/tools/fix_sizes.py
+/ap/tools/layoutcheck.py
+/ap/tools/split_text.py
+/ap/tools/srcedit.py
+/ap/tools/us_edit.py
+/tools/MAPS_CHANGELOG.md
+/tools/export_maps.py
+/tools/progress_treemap.html
+/tools/progress_treemap.py
+/tools/ttydasm/
+/tools/update_readme.py
