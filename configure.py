@@ -141,12 +141,6 @@ parser.add_argument(
     help="the Archipelago build: AP_MOD, src/ap in main.dol, unit packs (ap/README.md; implies --non-matching)",
 )
 parser.add_argument(
-    "--ap-strip",
-    dest="ap_strip",
-    action="store_true",
-    help="with --ap: dead-strip main.dol to what the RELs and the apworld use (ap/dol_roots.txt)",
-)
-parser.add_argument(
     "--no-progress",
     dest="progress",
     action="store_false",
@@ -175,8 +169,6 @@ if args.ap:
     # The AP build changes main.dol, so it can't match
     config.non_matching = True
     config.ap_build = True
-    if args.ap_strip:
-        config.ap_strip_roots = Path("ap/dol_roots.txt")
 # Don't build asm unless we're --non-matching
 if not config.non_matching:
     config.asm_dir = None

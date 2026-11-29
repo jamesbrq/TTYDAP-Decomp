@@ -193,7 +193,6 @@ class ProjectConfig:
         # Archipelago build (configure.py --ap): AP_MOD everywhere, src/ap linked into main.dol, the AP
         # linker script (ap/tools/ap_ldscript.py), unit packs and split RELs (ap/README.md)
         self.ap_build: bool = False
-        self.ap_strip_roots: Optional[Path] = None  # dead-strip main.dol to these roots (ap/dol_roots.txt)
         self.ap_c_sources: List[Path] = []  # AP: src/ap/*.c, the mod's C port (ap/archive/PLAN-mod-port.md)
         self.ap_c_cflags: List[str] = []
         self.ap_c_mw_version: Optional[str] = None
@@ -767,7 +766,7 @@ def generate_build_ninja(
         n.comment("AP: the DOL linker script's FORCEACTIVE list (ap/tools/ap_ldscript.py)")
         n.rule(
             name="ap_ldscript",
-            command="$python ap/tools/ap_ldscript.py $in -o $out $ap_strip",
+            command="$python ap/tools/ap_ldscript.py $in -o $out",
             description="AP LDSCRIPT $out",
         )
         n.newline()
@@ -988,10 +987,7 @@ def generate_build_ninja(
                         outputs=ldscript,
                         rule="ap_ldscript",
                         inputs=self.ldscript,
-                        implicit=[ap_tool, Path("ap/dol_force_active.txt"),
-                                  *([config.ap_strip_roots] if config.ap_strip_roots else [])],
-                        variables={"ap_strip": f"--roots {serialize_path(config.ap_strip_roots)}"
-                                   if config.ap_strip_roots else ""},
+                        implicit=[ap_tool, Path("ap/dol_force_active.txt")],
                         order_only="post-compile",
                     )
                     inputs.extend(ap_c_objs)
