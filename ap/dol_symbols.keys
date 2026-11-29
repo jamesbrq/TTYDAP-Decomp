@@ -1,0 +1,12 @@
+# main.dol symbols Rom.py and the client use by name (dol_symbols.py). "<name>" = global,
+# "<source file>:<name>" = static. Regenerate data/dol_symbols.json with ttyd-decomp
+# ap/tools/dol_symbols.py whenever main.dol is rebuilt.
+
+# Rom.py
+itemDataTable              # sell prices
+
+# client (TTYDClient.py, ttyd_runtime.py)
+marioSt                    # game work: received-item index, run-integrity GSW bytes
+psnd                       # sound state (room)
+mario:mp                   # Mario's work pointer
+animdrv:work               # animation driver work

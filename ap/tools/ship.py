@@ -142,7 +142,7 @@ def apworld_data(world: Path):
     for p in packs:
         shutil.copyfile(p, data / "units" / p.name)
 
-    run(PY, "ap/tools/dol_symbols.py", BUILD / "MarioSt.elf", world / "data/dol_symbols.keys",
+    run(PY, "ap/tools/dol_symbols.py", BUILD / "MarioSt.elf", ROOT / "ap/dol_symbols.keys",
         "-o", data / "dol_symbols.json")
     locations = locations_file(world)
     if not locations.is_file():  # another version's: names, ids and logic from US's, offsets resolved below

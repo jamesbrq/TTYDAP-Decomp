@@ -5,14 +5,14 @@ mwld drops every DOL function/data no root reaches. The matching build's FORCEAC
 keeps far more than anything loaded needs; this writes the real root set instead:
   * every DOL global any area REL imports (their link inputs, from build.ninja) - the unit packs
     are built from those same objects;
-  * the apworld's dol_symbols.keys;
+  * ap/dol_symbols.keys (what the apworld's Rom.py and client look up);
   * every symbol in .init, .ctors, .dtors: startup code and the low-memory AP block (.init must not
     change size or the AP block would move).
 The AP C (src/ap) is part of the DOL link, so what it uses is reached from the game's own roots.
 Statics can't be listed (FORCEACTIVE takes names); the apworld's are only checked (dol_symbols.py fails
 loudly if one is gone).
 
-    python ap/tools/dol_roots.py [--apworld <worlds/ttyd>] -o ap/dol_roots.txt
+    python ap/tools/dol_roots.py -o ap/dol_roots.txt
 """
 
 from __future__ import annotations
@@ -70,7 +70,6 @@ def undefined(path: Path) -> set[str]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--apworld", type=Path, default=ROOT.parents[1] / "ArchipelagoMainMLSS/worlds/ttyd")
     ap.add_argument("-o", "--out", type=Path, default=ROOT / "ap/dol_roots.txt")
     a = ap.parse_args()
 
@@ -89,7 +88,7 @@ def main() -> None:
             for n in undefined(ROOT / p) & globals_:
                 roots.setdefault(n, f"REL {Path(target).stem}")
     # the apworld (Rom.py, client)
-    for line in (a.apworld / "data/dol_symbols.keys").read_text(encoding="utf-8").splitlines():
+    for line in (ROOT / "ap/dol_symbols.keys").read_text(encoding="utf-8").splitlines():
         key = line.split("#", 1)[0].strip()
         if key:
             (statics if ":" in key else roots).setdefault(key, "apworld")
