@@ -124,7 +124,7 @@ static ShopperData35 shopper_data;
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord evt_hotdog[];
 #else
-EvtWord evt_hotdog[64];
+EvtWord evt_hotdog[71]; // AP: 64 + the restored END_IFs and the "No" branch
 #endif
 
 static EvtWord evt_ship_shadow[91];
@@ -800,7 +800,11 @@ EVT_BEGIN(evt_hotdog)
             CALL(evt_msg_print_add, 0, STRING("stg3_tou_15"))
         ELSE
             SET_VALUE(LW(3), ITEM_HOT_DOG)
-            CALL_CHILD(hotdog_item)
+            CALL_CHILD(hotdog_item) // AP: the check first, then Hot Dogs (the mod's GOTO back into the script below)
+        END_IF
+    ELSE
+        CALL(evt_msg_print_add, 0, STRING("stg3_tou_16"))
+    END_IF
     CALL(evt_win_coin_off, LW(10))
     CALL(evt_mario_key_onoff, 1)
     RETURN

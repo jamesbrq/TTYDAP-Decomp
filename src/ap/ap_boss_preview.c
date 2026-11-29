@@ -615,8 +615,45 @@ static void drawBattlePart(s32 pose, Mtx matrix, f32 scale) {
     }
 }
 
+// Smorg's swarm: particles along its chains, as in battle. The battle has 750 (extdrv sprites); drawn here as models
+// they cost ~53 us each, and 750 (~40 ms) made the Shadow Queen's las_29 scene run at 18 fps on JP, where its
+// evt_npc_move_position, which stops within one 60 fps step of the target, overshot both ways forever (a softlock).
+// 120, spread over the same chain points, keep the scene near 60 fps.
+#define SMORG_PARTICLES 750 // the battle's: the chain points the drawn ones are picked from
+#define SMORG_PARTICLES_DRAWN 120
+
+/** Particle i's point on the swarm's chains, FALSE while its rig isn't evaluated. */
+static BOOL smorgParticle(s32 i, Vec* point) {
+    s32 chainIndex = i % SMORG_CHAIN_COUNT;
+    const SmorgChain* chain = &smorgChains[chainIndex];
+    s32 rig = chainIndex < 15 ? extras[3 - chainIndex / 5].pose : previewPose;
+    Vec start;
+    Vec end;
+    u32 sample;
+    f32 t;
+
+    if (!groupPosition(rig, chain->start, &start) || !groupPosition(rig, chain->end, &end)) {
+        return FALSE;
+    }
+    // the battle's interpolation and +/-10 unit spread; fixed samples leave the game's random sequence alone
+    sample = (u32)(i + 1) * 2654435761u;
+    t = (sample & 1023) / 1024.0f;
+    point->x = start.x + (end.x - start.x) * t;
+    point->y = start.y + (end.y - start.y) * t;
+    point->z = start.z + (end.z - start.z) * t;
+    sample = sample * 1664525u + 1013904223u;
+    point->x += ((s32)((sample >> 16) % 20) - 10) * visualScale;
+    sample = sample * 1664525u + 1013904223u;
+    point->y += ((s32)((sample >> 16) % 20) - 10) * visualScale;
+    sample = sample * 1664525u + 1013904223u;
+    point->z += ((s32)((sample >> 16) % 20) - 10) * visualScale;
+    return TRUE;
+}
+
 static void drawSmorg(Mtx matrix, f32 scale) {
     s32 i;
+    Vec point;
+    Mtx particle;
 
     for (i = 0; i < extraCount; i++) {
         if (extras[i].pose < 0) {
@@ -628,34 +665,11 @@ static void drawSmorg(Mtx matrix, f32 scale) {
     for (i = 1; i < extraCount; i++) {
         drawBattlePart(extras[i].pose, matrix, scale);
     }
-    for (i = 0; i < 750; i++) {
-        s32 chainIndex = i % SMORG_CHAIN_COUNT;
-        const SmorgChain* chain = &smorgChains[chainIndex];
-        s32 rig = chainIndex < 15 ? extras[3 - chainIndex / 5].pose : previewPose;
-        Vec start;
-        Vec end;
-        Vec point;
-        Mtx particle;
-        u32 sample;
-        f32 t;
-
-        if (!groupPosition(rig, chain->start, &start) || !groupPosition(rig, chain->end, &end)) {
-            continue;
+    for (i = 0; i < SMORG_PARTICLES_DRAWN; i++) {
+        if (smorgParticle(i * SMORG_PARTICLES / SMORG_PARTICLES_DRAWN, &point)) {
+            facingMatrix(particle, &point, visualScale, TRUE);
+            drawBattlePart(extras[0].pose, particle, scale);
         }
-        // the battle's interpolation and +/-10 unit spread; fixed samples leave the game's random sequence alone
-        sample = (u32)(i + 1) * 2654435761u;
-        t = (sample & 1023) / 1024.0f;
-        point.x = start.x + (end.x - start.x) * t;
-        point.y = start.y + (end.y - start.y) * t;
-        point.z = start.z + (end.z - start.z) * t;
-        sample = sample * 1664525u + 1013904223u;
-        point.x += ((s32)((sample >> 16) % 20) - 10) * visualScale;
-        sample = sample * 1664525u + 1013904223u;
-        point.y += ((s32)((sample >> 16) % 20) - 10) * visualScale;
-        sample = sample * 1664525u + 1013904223u;
-        point.z += ((s32)((sample >> 16) % 20) - 10) * visualScale;
-        facingMatrix(particle, &point, visualScale, TRUE);
-        drawBattlePart(extras[0].pose, particle, scale);
     }
 }
 

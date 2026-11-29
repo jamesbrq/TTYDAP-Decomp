@@ -36,7 +36,7 @@ static EvtWord mario_fly[168];
 static EvtWord kanbu_fly[198];
 static NpcSetupInfo npcEnt[2];
 static EvtWord epilogue_evt[64];
-EvtWord moo_04_init_evt[164];
+EvtWord moo_04_init_evt[163];
 
 /** Three control points (x, y, z) of the path Mario and his partner fly along during the five seconds of the flight scene. */
 static f32 spline_dt[] = {
@@ -286,7 +286,8 @@ EVT_BEGIN(moo_04_init_evt)
     IF_INT_EQUAL(LW(4), 1)
     RETURN
     END_IF
-    END_SWITCH
+    // AP: no END_SWITCH here (the mod turned the vanilla CASE_ETC into one; with no SWITCH open it wrote
+    // switchStates[-1])
     CALL(evt_cam3d_evt_set, 75, 160, 533, 75, 65, -8, 0, EASING_SINE_IN_OUT)
     BEGIN_INLINE_EVENT
     CALL(evt_mario_cont_onoff, 0)

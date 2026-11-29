@@ -1,6 +1,7 @@
 // moo_00 (月, the Moon): the landing site with the save block; paths to moo_01 and moo_07.
 
 #include "version.h"
+#include "moo.h"
 #include "battle/battle_unit.h"
 #include "evt/evt_cmd.h"
 #include "libc_decls.h"
@@ -49,7 +50,7 @@ static EvtWord evt_first[517];
 static EvtWord evt_first[525];
 #endif
 
-#if VERSION >= VERSION_US
+#if MOO_ROCK_US
 EvtWord rock_main[105];
 static EvtWord rock_evt0[15];
 static EvtWord rock_evt1[15];
@@ -329,7 +330,7 @@ EVT_END()
  * then its model and collision are removed. US and PAL skip the animation if the capture has zero width or height.
  * LW(10) is the map object and LW(11) the collision object of the rock.
  */
-#if VERSION >= VERSION_US
+#if MOO_ROCK_US
 EVT_BEGIN(rock_main)
 #else
 static EVT_BEGIN(rock_main)
@@ -342,7 +343,7 @@ static EVT_BEGIN(rock_main)
     END_INLINE_EVENT
     CALL(evt_offscreen_entry, STRING("offscreen"))
     CALL(evt_mapobj_set_offscreen, 0, LW(10), STRING("offscreen"))
-#if VERSION >= VERSION_US
+#if MOO_ROCK_US
     CALL(evt_offscreen_get_boundingbox2, STRING("offscreen"), LW(0), LW(1), LW(2), LW(3))
     IF_INT_GREATER(LW(2), 0)
         IF_INT_GREATER(LW(3), 0)
@@ -373,7 +374,7 @@ static EVT_BEGIN(rock_main)
 #endif
     CALL(evt_offscreen_delete, STRING("offscreen"))
     CALL(evt_mapobj_clear_offscreen, 0, LW(10))
-#if VERSION < VERSION_US
+#if !MOO_ROCK_US
     CALL(evt_hitobj_onoff, LW(11), 1, 0)
 #endif
     RETURN
@@ -385,7 +386,7 @@ EVT_END()
  * it.
  */
 static EVT_BEGIN(rock_evt0)
-#if VERSION >= VERSION_US
+#if MOO_ROCK_US
     SET_VALUE(GSWF_MOO_00_ROCK_01_BLOWN, 1)
 #else
     CALL(evt_mario_key_onoff, 0)
@@ -393,7 +394,7 @@ static EVT_BEGIN(rock_evt0)
     SET_VALUE(LW(10), STRING("S_iwa_01"))
     SET_VALUE(LW(11), STRING("A_iwa_01"))
     CALL_CHILD(rock_main)
-#if VERSION < VERSION_US
+#if !MOO_ROCK_US
     SET_VALUE(GSWF_MOO_00_ROCK_01_BLOWN, 1)
     CALL(evt_mario_key_onoff, 1)
 #endif
@@ -403,7 +404,7 @@ EVT_END()
 
 /** rock_evt0 for rock 08 (A_iwa_08 / S_iwa_08, GSWF_MOO_00_ROCK_08_BLOWN). */
 static EVT_BEGIN(rock_evt1)
-#if VERSION >= VERSION_US
+#if MOO_ROCK_US
     SET_VALUE(GSWF_MOO_00_ROCK_08_BLOWN, 1)
 #else
     CALL(evt_mario_key_onoff, 0)
@@ -411,7 +412,7 @@ static EVT_BEGIN(rock_evt1)
     SET_VALUE(LW(10), STRING("S_iwa_08"))
     SET_VALUE(LW(11), STRING("A_iwa_08"))
     CALL_CHILD(rock_main)
-#if VERSION < VERSION_US
+#if !MOO_ROCK_US
     SET_VALUE(GSWF_MOO_00_ROCK_08_BLOWN, 1)
     CALL(evt_mario_key_onoff, 1)
 #endif

@@ -25,7 +25,7 @@ static EvtWord n_bero_in[25];
 static EvtWord n_bero_out[12];
 static BeroEntry bero_entry_data[6];
 
-#if VERSION >= VERSION_US
+#if MOO_ROCK_US
 static EvtWord dokan_evt[122];
 static EvtWord rock_evt0[15];
 static EvtWord rock_evt1[15];
@@ -156,10 +156,10 @@ static BeroEntry bero_entry_data[] = {
 
 /**
  * Event script: Bobbery blows up the rock S_iwa_04.
- * The rock crumbles, the pipe appears, and the story progress is set to STG7_07_A_PIPE_APPEARS.
+ * The rock crumbles, the pipe appears, and the story progress is set to STG7_07_A_PIPE_APPEARS. (MOO_ROCK_US: moo.h)
  */
 static EVT_BEGIN(dokan_evt)
-#if VERSION >= VERSION_US
+#if MOO_ROCK_US
     SET_VALUE(GSW(1707), 7)
 #else
     CALL(evt_mario_key_onoff, 0)
@@ -171,7 +171,7 @@ static EVT_BEGIN(dokan_evt)
     END_INLINE_EVENT
     CALL(evt_offscreen_entry, STRING("offscreen"))
     CALL(evt_mapobj_set_offscreen, 0, STRING("S_iwa_04"), STRING("offscreen"))
-#if VERSION >= VERSION_US
+#if MOO_ROCK_US
     CALL(evt_offscreen_get_boundingbox2, STRING("offscreen"), LW(0), LW(1), LW(2), LW(3))
     IF_INT_GREATER(LW(2), 0)
         IF_INT_GREATER(LW(3), 0)
@@ -206,20 +206,20 @@ static EVT_BEGIN(dokan_evt)
 #endif
     CALL(evt_offscreen_delete, STRING("offscreen"))
     CALL(evt_mapobj_clear_offscreen, 0, STRING("S_iwa_04"))
-#if VERSION >= VERSION_US
+#if MOO_ROCK_US
     CALL(evt_mapobj_flag_onoff, MAPOBJ_SINGLE, 1, STRING("S_iwa_04"), MAP_OBJ_FLAG_HIDDEN)
 #else
     SET_VALUE(GSW(1707), 7) // AP: the mod's chapter-7 byte (as US)
 #endif
     CALL(evt_hitobj_onoff, STRING("A_iwa_04"), 1, 0)
-#if VERSION < VERSION_US
+#if !MOO_ROCK_US
     CALL(evt_mario_key_onoff, 1)
 #endif
     CALL(evt_exit_case_evt)
     RETURN
 EVT_END()
 
-#if VERSION < VERSION_US
+#if !MOO_ROCK_US
 
 /**
  * Rock-blasting script (JP and demos): the rock crumbles into an offscreen animation,
@@ -255,7 +255,7 @@ EVT_END()
  * lock Mario's controls and set it after the explosion.
  */
 static EVT_BEGIN(rock_evt0)
-#if VERSION >= VERSION_US
+#if MOO_ROCK_US
     SET_VALUE(GSWF_MOO_02_ROCK_01_BLOWN, 1)
 #else
     CALL(evt_mario_key_onoff, 0)
@@ -263,7 +263,7 @@ static EVT_BEGIN(rock_evt0)
     SET_VALUE(LW(10), STRING("S_iwa_01"))
     SET_VALUE(LW(11), STRING("A_iwa_01"))
     CALL_CHILD(rock_main)
-#if VERSION < VERSION_US
+#if !MOO_ROCK_US
     SET_VALUE(GSWF_MOO_02_ROCK_01_BLOWN, 1)
     CALL(evt_mario_key_onoff, 1)
 #endif
@@ -277,7 +277,7 @@ EVT_END()
  * lock Mario's controls and set it after the explosion.
  */
 static EVT_BEGIN(rock_evt1)
-#if VERSION >= VERSION_US
+#if MOO_ROCK_US
     SET_VALUE(GSWF_MOO_02_ROCK_07_BLOWN, 1)
 #else
     CALL(evt_mario_key_onoff, 0)
@@ -285,7 +285,7 @@ static EVT_BEGIN(rock_evt1)
     SET_VALUE(LW(10), STRING("S_iwa_07"))
     SET_VALUE(LW(11), STRING("A_iwa_07"))
     CALL_CHILD(rock_main)
-#if VERSION < VERSION_US
+#if !MOO_ROCK_US
     SET_VALUE(GSWF_MOO_02_ROCK_07_BLOWN, 1)
     CALL(evt_mario_key_onoff, 1)
 #endif

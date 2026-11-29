@@ -20,7 +20,7 @@
 
 static BeroEntry bero_entry_data[3];
 
-#if VERSION < VERSION_US
+#if !MOO_ROCK_US
 static EvtWord rock_main[79];
 static EvtWord rock_evt0[21];
 #else
@@ -66,7 +66,7 @@ static BeroEntry bero_entry_data[] = {
     {0},
 };
 
-#if VERSION < VERSION_US
+#if !MOO_ROCK_US
 
 /**
  * Rock-blasting script (JP and demos): the rock crumbles into an offscreen animation,
@@ -102,7 +102,7 @@ EVT_END()
  * lock Mario's controls and set it after the explosion.
  */
 static EVT_BEGIN(rock_evt0)
-#if VERSION >= VERSION_US
+#if MOO_ROCK_US
     SET_VALUE(GSWF_MOO_05_ROCK_07_BLOWN, 1)
 #else
     CALL(evt_mario_key_onoff, 0)
@@ -110,7 +110,7 @@ static EVT_BEGIN(rock_evt0)
     SET_VALUE(LW(10), STRING("S_iwa_07"))
     SET_VALUE(LW(11), STRING("A_iwa_07"))
     CALL_CHILD(rock_main)
-#if VERSION < VERSION_US
+#if !MOO_ROCK_US
     SET_VALUE(GSWF_MOO_05_ROCK_07_BLOWN, 1)
     CALL(evt_mario_key_onoff, 1)
 #endif
