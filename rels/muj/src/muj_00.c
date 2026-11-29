@@ -55,7 +55,6 @@
 #include "driver/hitdrv.h"
 #include "data_tables.h"
 #include "driver/seqdrv.h"
-#include "ap/mod.h"
 #include "muj_ap.h"
 
 static u8* _ap;

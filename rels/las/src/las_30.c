@@ -19,7 +19,7 @@
 #include "evt/evt_snd.h"
 #include "manager/evtmgr_cmd.h"
 #include "ap/ap.h"
-#include "ap/mod.h"
+#include "ap/area_api.h"
 
 #if VERSION >= VERSION_JP
 static char name[8];

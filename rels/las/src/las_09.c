@@ -37,7 +37,6 @@
 #include "driver/hitdrv.h"
 #include "driver/seqdrv.h"
 #include "las_ap.h"
-#include "ap/mod.h"
 
 static USER_FUNC(eff_guruguru);
 

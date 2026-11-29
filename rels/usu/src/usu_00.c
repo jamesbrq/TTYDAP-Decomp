@@ -62,7 +62,7 @@
 #include "driver/msgdrv.h"
 #include "driver/extdrv.h"
 #include "driver/seqdrv.h"
-#include "ap/mod.h"
+#include "ap/misc.h"
 
 typedef struct KpaSen {
     s8 state;

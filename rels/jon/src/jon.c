@@ -55,7 +55,7 @@
 #include "jon.h"
 #include "driver/seqdrv.h"
 #include "jon_ap.h"
-#include "ap/mod.h"
+#include "ap/area_api.h"
 #include "ap/ap.h"
 
 static USER_FUNC(wait_landon);

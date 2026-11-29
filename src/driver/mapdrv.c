@@ -1989,7 +1989,10 @@ static void mapDispMapGrp_off(CameraId cam, void* payload) {
  * whose kururing_capture renders that floor from above into the panel's texture;
  * the sac_deka action command uses it the same way to photograph the stage floor.
  */
-void ap_vanilla_test_kururing_mapdisp(CameraId cam) {
+void test_kururing_mapdisp(CameraId cam) {
+#ifdef AP_MOD
+    s32 apMirror = ap_mirror_KururingBegin(cam); // AP: drawn mirrored in mirror mode (include/ap/mirror.h)
+#endif
     MapEntry* entry;
     MapWork* wp = mapGetWork();
     u32 flags;
@@ -2009,13 +2012,9 @@ void ap_vanilla_test_kururing_mapdisp(CameraId cam) {
             }
         }
     }
-}
-
-/** AP: the game's test_kururing_mapdisp, drawn mirrored in mirror mode (include/ap/mirror.h). */
-void test_kururing_mapdisp(CameraId cam) {
-    s32 mirror = ap_mirror_KururingBegin(cam);
-    ap_vanilla_test_kururing_mapdisp(cam);
-    ap_mirror_KururingEnd(cam, mirror);
+#ifdef AP_MOD
+    ap_mirror_KururingEnd(cam, apMirror);
+#endif
 }
 
 /**

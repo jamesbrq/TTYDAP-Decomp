@@ -1,3 +1,0 @@
-# rsh: differences from the subrel's run-time result that were reviewed by hand (ap/tools/verify_area.py).
-evt_great_moamoa: bossRandomizer with Smorg replaced -> the subrel's SmorgIntro (on evt_msg_print, word 14) cleared words 57..63 131..141 144..182 187..244 249..306 394..444 465..467 and the wait at 312 at run time; the script now skips those blocks on ap_rsh_SmorgReplaced (LW(13)) and word 14 stays evt_msg_print
-_prolog: the subrel's two instruction patches (swByteGet(1706) < 43) match; the only other change is the ap_apply_area_groups call (ap/tools/area_groups.py)

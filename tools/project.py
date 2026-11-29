@@ -190,15 +190,16 @@ class ProjectConfig:
         self.rel_empty_file: Optional[str] = (
             None  # Object name for generating empty RELs
         )
-        # Archipelago mod in main.dol (configure.py --ap-mod): a relocatable object built with GCC
-        # (TTYDAP rel/build_dol_obj.py) linked after the vanilla DOL sections, and the mod's lst for
-        # the absolute aliases (ap/tools/ap_ldscript.py)
-        self.ap_mod_obj: Optional[Path] = None
-        self.ap_mod_lst: Optional[Path] = None
+        # Archipelago build (configure.py --ap): AP_MOD everywhere, src/ap linked into main.dol, the AP
+        # linker script (ap/tools/ap_ldscript.py), unit packs and split RELs (ap/README.md)
+        self.ap_build: bool = False
         self.ap_strip_roots: Optional[Path] = None  # dead-strip main.dol to these roots (ap/dol_roots.txt)
-        self.ap_c_sources: List[Path] = []  # AP: src/ap/*.c, the mod's C port (ap/PLAN-mod-port.md)
+        self.ap_c_sources: List[Path] = []  # AP: src/ap/*.c, the mod's C port (ap/archive/PLAN-mod-port.md)
         self.ap_c_cflags: List[str] = []
         self.ap_c_mw_version: Optional[str] = None
+        # AP: the areas' AP-only C (rels/<area>/src/<area>_ap*.c): module name -> (sources, cflags, mw_version),
+        # compiled like the area's units and linked into its REL after them
+        self.ap_area_sources: Dict[str, Tuple[List[Path], List[str], str]] = {}
         self.shift_jis = (
             True  # Convert source files from UTF-8 to Shift JIS automatically
         )
@@ -762,48 +763,19 @@ def generate_build_ninja(
     )
     n.newline()
 
-    if config.ap_mod_obj is not None:
-        n.comment("AP mod: DOL linker script with the mod's sections (ap/tools/ap_ldscript.py)")
+    if config.ap_build:
+        n.comment("AP: the DOL linker script's FORCEACTIVE list (ap/tools/ap_ldscript.py)")
         n.rule(
             name="ap_ldscript",
-            command="$python ap/tools/ap_ldscript.py $in @$out.rsp -o $out $ap_strip",
+            command="$python ap/tools/ap_ldscript.py $in -o $out $ap_strip",
             description="AP LDSCRIPT $out",
-            rspfile="$out.rsp",
-            rspfile_content="$objects",
         )
         n.newline()
-        n.comment("AP mod: an area's C++ object (ap/tools/build_area_obj.py)")
-        n.rule(
-            name="ap_area_obj",
-            command="$python ap/tools/build_area_obj.py $area --mod $ap_mod_dir -o $out --depfile $out.d",
-            description="AP AREA $out",
-            depfile="$out.d",
-            deps="gcc",
-        )
-        n.newline()
-        n.comment("AP mod: an area's C++ object from some of its files (a split REL, ap/rel_splits.json)")
-        n.rule(
-            name="ap_area_obj_some",
-            command="$python ap/tools/build_area_obj.py $area --mod $ap_mod_dir -o $out --depfile $out.d --sources $sources",
-            description="AP AREA $out",
-            depfile="$out.d",
-            deps="gcc",
-        )
-        n.newline()
-        n.comment("AP mod: the second REL of a split area (ap/rel_splits.json, ap/tools/split_rel.py)")
+        n.comment("AP: the second REL of a split area (ap/rel_splits.json, ap/tools/split_rel.py)")
         n.rule(
             name="ap_split_rel",
             command="$python ap/tools/split_rel.py $area --dol-elf $dol_elf -o $out @$out.rsp",
             description="AP SPLIT REL $out",
-            rspfile="$out.rsp",
-            rspfile_content="$in_newline",
-        )
-        n.newline()
-        n.comment("AP mod: link main.dol, and again if the mod's aliases moved (ap/tools/ap_relink.py)")
-        n.rule(
-            name="ap_link",
-            command=f"$python ap/tools/ap_relink.py $dtk_lcf $ap_obj $ap_lst $ap_lcf -- {mwld_cmd}",
-            description="LINK $out (AP)",
             rspfile="$out.rsp",
             rspfile_content="$in_newline",
         )
@@ -815,7 +787,7 @@ def generate_build_ninja(
         command=f"{dtk} elf2dol $in $out",
         description="DOL $out",
     )
-    if config.ap_mod_obj is not None:
+    if config.ap_build:
         n.rule(
             name="elf2dol_ap",
             command=f"{CHAIN}{dtk} elf2dol $in $out && $python ap/tools/dol_tail.py $out $vanilla",
@@ -991,9 +963,9 @@ def generate_build_ninja(
                 ldscript = self.ldscript
                 inputs = list(self.inputs)
                 implicit_ap: List[Path] = []
-                if config.ap_mod_obj is not None:
-                    # the mod's sections after the vanilla ones, plus aliases (ap/tools/ap_ldscript.py)
-                    assert self.ldscript is not None and config.ap_mod_lst is not None
+                if config.ap_build:
+                    # the AP FORCEACTIVE list (ap/tools/ap_ldscript.py)
+                    assert self.ldscript is not None
                     ldscript = self.ldscript.parent / "ldscript_ap.lcf"
                     ap_c_objs: List[str] = []
                     # AP: the mod's C port (src/ap/*.c), compiled with the game's C flags and linked after it
@@ -1015,18 +987,15 @@ def generate_build_ninja(
                     n.build(
                         outputs=ldscript,
                         rule="ap_ldscript",
-                        inputs=[self.ldscript, config.ap_mod_obj, config.ap_mod_lst],
-                        implicit=[ap_tool, *self.inputs, *ap_c_objs,
+                        inputs=self.ldscript,
+                        implicit=[ap_tool, Path("ap/dol_force_active.txt"),
                                   *([config.ap_strip_roots] if config.ap_strip_roots else [])],
-                        variables={"objects": " ".join([*self.inputs, *ap_c_objs]),
-                                   "ap_strip": f"--roots {serialize_path(config.ap_strip_roots)}"
+                        variables={"ap_strip": f"--roots {serialize_path(config.ap_strip_roots)}"
                                    if config.ap_strip_roots else ""},
                         order_only="post-compile",
                     )
-                    inputs.append(serialize_path(config.ap_mod_obj))
                     inputs.extend(ap_c_objs)
-                    implicit_ap = [config.ap_mod_obj, config.ap_mod_lst, self.ldscript,
-                                   Path("ap/tools/ap_relink.py"), ap_tool]
+                    implicit_ap = [self.ldscript, ap_tool]
                 elf_ldflags = f"$ldflags -lcf {serialize_path(ldscript)}"
                 if config.generate_map:
                     elf_map = map_path(elf_path)
@@ -1034,12 +1003,9 @@ def generate_build_ninja(
                 else:
                     elf_map = None
                 link_vars = {"ldflags": elf_ldflags}
-                if config.ap_mod_obj is not None:
-                    link_vars.update({"dtk_lcf": serialize_path(self.ldscript), "ap_obj": serialize_path(config.ap_mod_obj),
-                                      "ap_lst": serialize_path(config.ap_mod_lst), "ap_lcf": serialize_path(ldscript)})
                 n.build(
                     outputs=elf_path,
-                    rule="ap_link" if config.ap_mod_obj is not None else "link",
+                    rule="link",
                     inputs=inputs,
                     implicit=[
                         ldscript,
@@ -1052,54 +1018,33 @@ def generate_build_ninja(
                 )
             else:
                 preplf_path = build_path / self.name / f"{self.name}.preplf"
-                if config.ap_mod_obj is not None and (Path("rels") / self.name / "ap").is_dir():
-                    # AP: the area's C++ (rels/<area>/ap, GCC; ap/tools/build_area_obj.py)
-                    ap_area_obj = build_path / self.name / f"ap_{self.name}.o"
-                    n.build(
-                        outputs=ap_area_obj,
-                        rule="ap_area_obj",
-                        inputs=sorted((Path("rels") / self.name / "ap").glob("*.cpp")),
-                        implicit=[Path("ap/tools/build_area_obj.py")],
-                        variables={"area": self.name, "ap_mod_dir": serialize_path(config.ap_mod_obj.parent)},
-                    )
-                    self.inputs = [*self.inputs, serialize_path(ap_area_obj)]
                 # AP: the unit objects battles now load from unit packs (ap/area_units.json, ap/tools/area_units.py)
                 # aren't linked into the area REL; they're still built, for ap/tools/unit_packs.py
                 ap_unit_objs: List[str] = []
                 area_units = Path(f"ap/area_units_{config.version}.json")  # AP: per version (US: the plain name)
                 if not area_units.is_file():
                     area_units = Path("ap/area_units.json")
-                if config.ap_mod_obj is not None and area_units.is_file():
+                if config.ap_build and area_units.is_file():
                     dropped = {serialize_path(build_path / self.name / "src" / f"{o}.o")
                                for o in json.loads(area_units.read_text(encoding="utf-8")).get(self.name, [])}
                     ap_unit_objs = [i for i in self.inputs if i in dropped]
                     self.inputs = [i for i in self.inputs if i not in dropped]
-                # AP: a split area (ap/rel_splits.json): its second REL gets the moved objects, the shared ones and
-                # the prolog source built with the split's define; this REL leaves the moved ones out
-                split = AP_REL_SPLITS.get(self.name) if config.ap_mod_obj is not None else None
+                # AP: a split area (ap/rel_splits.json): its second REL gets the moved objects, the shared ones (the
+                # area's AP C too, unless "kept" lists it) and the prolog source built with the split's define; this
+                # REL leaves the moved ones out
+                split = AP_REL_SPLITS.get(self.name) if config.ap_build else None
                 if split is not None:
                     src_dir = build_path / self.name / "src"
                     obj_of = lambda o: serialize_path(src_dir / f"{o}.o")
                     moved = {obj_of(o) for o in split["moved"]}
                     kept_only = {obj_of(o) for o in split["kept"]}
                     prolog = obj_of(split["prolog"])
-                    ap_area = serialize_path(build_path / self.name / f"ap_{self.name}.o")
-                    shared = [i for i in self.inputs if i not in moved | kept_only | {prolog, ap_area}]
+                    shared = [i for i in self.inputs if i not in moved | kept_only | {prolog}]
                     split_dir = build_path / split["name"]
-                    split_ap = split_dir / f"ap_{split['name']}.o"
-                    n.build(
-                        outputs=split_ap,
-                        rule="ap_area_obj_some",
-                        inputs=[serialize_path(Path("rels") / self.name / "ap" / f) for f in split["ap_sources"]],
-                        implicit=[Path("ap/tools/build_area_obj.py")],
-                        variables={"area": self.name, "ap_mod_dir": serialize_path(config.ap_mod_obj.parent),
-                                   "sources": " ".join(split["ap_sources"])},
-                    )
                     n.build(
                         outputs=split_dir / f"{split['name']}.rel",
                         rule="ap_split_rel",
-                        inputs=[*shared, *sorted(moved), serialize_path(split_dir / "src" / f"{split['prolog']}.o"),
-                                serialize_path(split_ap)],
+                        inputs=[*shared, *sorted(moved), serialize_path(split_dir / "src" / f"{split['prolog']}.o")],
                         implicit=[Path("ap/tools/split_rel.py"), Path("ap/rel_splits.json"),
                                   build_path / "MarioSt.elf", *ap_unit_objs],
                         implicit_outputs=[split_dir / f"{split['name']}.plf"],
@@ -1199,7 +1144,7 @@ def generate_build_ninja(
 
         def ap_split_of_prolog(obj_path: Optional[Path]):
             """The rel_splits.json entry whose prolog source compiles to obj_path (build/<v>/<area>/src/<x>.o)."""
-            if obj_path is None or config.ap_mod_obj is None or not AP_REL_SPLITS:
+            if obj_path is None or not config.ap_build or not AP_REL_SPLITS:
                 return None
             parts = Path(obj_path).parts
             if len(parts) < 4 or parts[-2] != "src":
@@ -1407,6 +1352,24 @@ def generate_build_ninja(
                 module_link_step = LinkStep(module)
                 for unit in module["units"]:
                     add_unit(unit, module_link_step, module["name"])
+                # AP: the area's AP-only C (configure.py ap_area_sources), after its units
+                if module["name"] in config.ap_area_sources:
+                    ap_srcs, ap_cflags, ap_mw = config.ap_area_sources[module["name"]]
+                    used_compiler_versions.add(ap_mw)
+                    for ap_src in ap_srcs:
+                        ap_obj = (config.out_path() / module["name"] / "src" /
+                                  ap_src.relative_to(Path("rels") / module["name"] / "src")).with_suffix(".o")
+                        n.comment(f"{ap_src}: {module['name']} (AP)")
+                        n.build(
+                            outputs=ap_obj,
+                            rule="mwcc_sjis" if config.shift_jis else "mwcc",
+                            inputs=ap_src,
+                            variables={"mw_version": Path(ap_mw), "cflags": make_flags_str(ap_cflags),
+                                       "basedir": os.path.dirname(ap_obj), "basefile": ap_obj.with_suffix("")},
+                            implicit=mwcc_sjis_implicit if config.shift_jis else mwcc_implicit,
+                            order_only="pre-compile",
+                        )
+                        module_link_step.add(ap_obj)
                 # Add empty object to empty RELs
                 if len(module_link_step.inputs) == 0:
                     if config.rel_empty_file is None:
@@ -1450,9 +1413,9 @@ def generate_build_ninja(
         ###
         # Generate DOL
         ###
-        if config.ap_mod_obj is not None:
-            # AP: the vanilla sections keep their vanilla file offsets, the mod's section goes last
-            # (Rom.py patches main.dol by file offset; ap/tools/dol_tail.py)
+        if config.ap_build:
+            # AP: .init stays first, at file offset 0x100 (Rom.py writes the low-memory block by file offset;
+            # ap/tools/dol_tail.py)
             vanilla_dol = Path("orig") / str(config.version) / "sys" / "main.dol"
             n.build(
                 outputs=link_steps[0].output(),

@@ -35,7 +35,6 @@
 #include "evt/evt_npc.h"
 #include "manager/evtmgr_cmd.h"
 #include "driver/seqdrv.h"
-#include "ap/mod.h"
 #include "jin_ap.h"
 #include <dolphin/pad.h>
 

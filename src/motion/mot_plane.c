@@ -213,7 +213,12 @@ static inline void planeRoll1(MarioWork* mp, f32 rate, f32 max) {
  * Handles landing on the ground or against a wall, hitting a ceiling (dropping straight down),
  * dropping into water (splash, then the water damage motion) and the camera following the flight.
  */
-void ap_vanilla_mot_plane(void) {
+void mot_plane(void) {
+#ifdef AP_MOD
+    // AP: the stick as mirror mode reflects it, for the whole call (include/ap/mirror.h)
+    s8* apStickX = ap_mirror_MarioStickX();
+    s32 apFlip = ap_mirror_FlipStickX(apStickX);
+#endif
     MarioWork* mp;
     BOOL done;
     EventEntry* evt;
@@ -543,14 +548,9 @@ void ap_vanilla_mot_plane(void) {
     }
     marioUpdateCamCollision(mp->position);
     mp->moveDist = mp->baseSpeed;
-}
-
-/** AP: the game's mot_plane, reading the stick as mirror mode reflects it (include/ap/mirror.h). */
-void mot_plane(void) {
-    s8* stickX = ap_mirror_MarioStickX();
-    s32 flip = ap_mirror_FlipStickX(stickX);
-    ap_vanilla_mot_plane();
-    ap_mirror_RestoreStickX(stickX, flip);
+#ifdef AP_MOD
+    ap_mirror_RestoreStickX(apStickX, apFlip);
+#endif
 }
 
 #define PI 3.1415927f
@@ -829,7 +829,12 @@ static void flyMain(void) {
  * Cleanup when the plane motion ends: camera follow and shift reset, flight sound off, Mario reset to normal,
  * the motion's work freed and the partners dismounted.
  */
-void ap_vanilla_mot_plane_post(void) {
+void mot_plane_post(void) {
+#ifdef AP_MOD
+    // AP: the stick as mirror mode reflects it, for the whole call (include/ap/mirror.h)
+    s8* apStickX = ap_mirror_MarioStickX();
+    s32 apFlip = ap_mirror_FlipStickX(apStickX);
+#endif
     MarioWork* mario = marioGetPtr();
     camFollowYOn();
     flying_se_off();
@@ -841,14 +846,9 @@ void ap_vanilla_mot_plane_post(void) {
         mario->motStruct = NULL;
     }
     allPartyRideOff2();
-}
-
-/** AP: the game's mot_plane_post, reading the stick as mirror mode reflects it (include/ap/mirror.h). */
-void mot_plane_post(void) {
-    s8* stickX = ap_mirror_MarioStickX();
-    s32 flip = ap_mirror_FlipStickX(stickX);
-    ap_vanilla_mot_plane_post();
-    ap_mirror_RestoreStickX(stickX, flip);
+#ifdef AP_MOD
+    ap_mirror_RestoreStickX(apStickX, apFlip);
+#endif
 }
 
 /**

@@ -18,6 +18,8 @@
 #include "manager/evtmgr_cmd.h"
 #include "ap/ap.h"
 #include "ap/mirror.h"
+#include "ap/ghosts.h"
+#include "ap/sound.h"
 static s32 __psndSFXOn(const char* name, u8 vol, u8 pan, u16 pitch, Vec* pos, u32 posOnly, u16 dist, s32 ignoreSfxOff);
 
 #if VERSION >= VERSION_US
@@ -53,15 +55,7 @@ typedef enum PsndSfxFadeState {
     PSND_SFX_FADE_OUT = 2,
 } PsndSfxFadeState;
 
-typedef struct SoundBGMEntry {
-    const char* name;
-    u32 flags;
-    const char* path;
-    u8 volume;
-    u8 pan;
-    u8 group;
-    u8 scope;
-} SoundBGMEntry; // scope 1: scopeTimer starts at 0xFF
+// SoundBGMEntry: pmario_sound.h (the AP music options read psbgmlist)
 
 //.data
 SoundBGMEntry psbgmlist[] = {
@@ -375,6 +369,10 @@ SoundBGMEntry psbgmlist[] = {
     {"BGM_FF_MAIL_RECEPTION2", SFX_FLAG_STREAM, "sound/stream/ff_mail_chakusin2_32k", 0x46, 0x40, 0x00, 0x01},
     {"BGM_FF_MAIL_RECEPTION3", SFX_FLAG_STREAM, "sound/stream/ff_mail_chakusin3_32k", 0x46, 0x40, 0x00, 0x01}
 };
+#ifdef AP_MOD
+// AP: the music options read the table by id up to 262 (src/ap/ap_sound.c)
+typedef char ap_psbgmlist_count[(sizeof(psbgmlist) / sizeof(psbgmlist[0]) == 262) ? 1 : -1];
+#endif
 
 SoundEffectEntry pssfxlist[] = {
     {"", 0, "", 0, 0, 0, 0, 0, 0, 0},
@@ -9178,7 +9176,7 @@ static void movePos(f32* x, f32* z, f32 dist, f32 dir) {
 /** calc3D, returns the packed 3D sound info word (vol, pan, span, unused) */
 // Volume, pan and surround pan of a 3D sound as heard by the listener, packed in bytes 0, 1 and 2 of the returned word
 // (byte 3 unused). With dist != 0 the volume falls from full at 200 units to 0 at 200 + dist * 100 units.
-u32 ap_vanilla_calc3D(s32 id, Vec* pos, u8 vol, u16 dist) {
+static u32 calc3D(s32 id, Vec* pos, u8 vol, u16 dist) {
     static u8 PAN[4];
     Vec v = *pos;
     f32 d;
@@ -9286,12 +9284,11 @@ u32 ap_vanilla_calc3D(s32 id, Vec* pos, u8 vol, u16 dist) {
     }
     PAN[1] = pan;
     PAN[2] = srndPan;
+#ifdef AP_MOD
+    return ap_mirror_Pan(*(u32*)PAN); // AP: mirror mode's reflected stereo pan (include/ap/mirror.h)
+#else
     return *(u32*)PAN;
-}
-
-/** AP: the game's calc3D, with mirror mode's reflected stereo pan (include/ap/mirror.h). */
-static u32 calc3D(s32 id, Vec* pos, u8 vol, u16 dist) {
-    return ap_mirror_Pan(ap_vanilla_calc3D(id, pos, vol, dist));
+#endif
 }
 
 /** Looks BGM name up in psbgmlist (or decodes a numeric id): the early demos return it, JP and later write it to *pi. */
@@ -9928,7 +9925,7 @@ BOOL psndBGMOn_f_d(u32 flags, char* bgm_name, u32 fadetime, s32 unused) {
     }
 #else
 /** JP and later form of psndBGMOn_f_d above; fadeout is the fade-out time for the BGM being replaced. */
-BOOL ap_vanilla_psndBGMOn_f_d(u32 flags, const char* bgm_name, u32 fadetime, u32 fadeout, s32 unused) {
+BOOL psndBGMOn_f_d(u32 flags, const char* bgm_name, u32 fadetime, u32 fadeout, s32 unused) {
     PaperSoundBGM* bgm;
     s32 idx;
     PaperSoundFade* fade2;
@@ -9950,6 +9947,11 @@ BOOL ap_vanilla_psndBGMOn_f_d(u32 flags, const char* bgm_name, u32 fadetime, u32
     fo = fadeout;
     ft = fadetime;
     fl = flags;
+#ifdef AP_MOD
+    if (!ap_sound_BGMAllowed(bgm_name)) {
+        return -1; // AP: with the music option "jingles only" the field and battle music is left out (include/ap/sound.h)
+    }
+#endif
 #endif
     if (psnd.flags & PSND_FLAG_BGM_OFF) {
         return FALSE;
@@ -10293,17 +10295,6 @@ fail:
 done:
     psndBGMMain();
     return TRUE;
-}
-
-/** AP: the mod's hook on psndBGMOn_f_d (ap/dol_hooks.txt; set by the mod, NULL before). */
-BOOL (*ap_hook_psndBGMOn_f_d)(u32 flags, const char* bgm_name, u32 fadetime, u32 fadeout, s32 unused) = NULL;
-
-/** AP: the mod's hook when it is set (psndBGMOn_f_d_Hook), else the game's psndBGMOn_f_d (ap_vanilla_psndBGMOn_f_d). */
-BOOL psndBGMOn_f_d(u32 flags, const char* bgm_name, u32 fadetime, u32 fadeout, s32 unused) {
-    if (ap_hook_psndBGMOn_f_d != NULL) {
-        return ap_hook_psndBGMOn_f_d(flags, bgm_name, fadetime, fadeout, unused);
-    }
-    return ap_vanilla_psndBGMOn_f_d(flags, bgm_name, fadetime, fadeout, unused);
 }
 
 /** Stops or fades BGM channel flags & 0xF with a 1 second fade (psndBGMOff_f_d). */
@@ -10715,7 +10706,7 @@ sgfound:
  * off without ignoreSfxOff, list entry 0x365 up to STG0_02_MARIOS_HOUSE, or (JP and later) the coin sound and three
  * others within their shared 6-frame cooldown).
  */
-s32 ap_vanilla___psndSFXOn(const char* name, u8 vol, u8 pan, u16 pitch, Vec* pos, u32 posOnly, u16 dist, s32 ignoreSfxOff) {
+static s32 __psndSFXOn(const char* name, u8 vol, u8 pan, u16 pitch, Vec* pos, u32 posOnly, u16 dist, s32 ignoreSfxOff) {
     s32 sid;
     s32 k;
     PaperSoundEffect* s;
@@ -10833,18 +10824,14 @@ s32 ap_vanilla___psndSFXOn(const char* name, u8 vol, u8 pan, u16 pitch, Vec* pos
     sfx->lpf = PSND_DEFAULT_LPF_FREQUENCY;
     sfx->serial = ++psnd.sfxSerial;
     idx |= psnd.sfxSerial << 8;
-    return idx;
-}
-
-/** AP: the mod's hook on __psndSFXOn (ap/dol_hooks.txt; set by the mod, NULL before). */
-s32 (*ap_hook___psndSFXOn)(const char* name, u8 vol, u8 pan, u16 pitch, Vec* pos, u32 posOnly, u16 dist, s32 ignoreSfxOff) = NULL;
-
-/** AP: the mod's hook when it is set (main__psndSFXOnHook), else the game's __psndSFXOn (ap_vanilla___psndSFXOn). */
-static s32 __psndSFXOn(const char* name, u8 vol, u8 pan, u16 pitch, Vec* pos, u32 posOnly, u16 dist, s32 ignoreSfxOff) {
-    if (ap_hook___psndSFXOn != NULL) {
-        return ap_hook___psndSFXOn(name, vol, pan, pitch, pos, posOnly, dist, ignoreSfxOff);
+#ifdef AP_MOD
+    // AP: a sound that started goes to the ghosts by its sound id, 3D or not (they record the local player's loops:
+    // include/ap/ghosts.h)
+    if (idx != -1 && pssfx[idx & 0xFF].listId != 0xFFFFFFFF) {
+        ap_ghosts_OnLocalSfxFired((s32)(pssfx[idx & 0xFF].listId & 0x1FFF), pos != NULL, idx);
     }
-    return ap_vanilla___psndSFXOn(name, vol, pan, pitch, pos, posOnly, dist, ignoreSfxOff);
+#endif
+    return idx;
 }
 
 /** psndSFXOn that plays even while sound effects are off (PSND_FLAG_NO_SFX). */
@@ -10995,11 +10982,14 @@ void psndSFX_dist(s32 id, u16 dist) {
 }
 
 /** Stops effect id (its stream, song or driver effect, whichever the list entry uses) and frees its slot. */
-void ap_vanilla_psndSFXOff(s32 id) {
+void psndSFXOff(s32 id) {
     PaperSoundEffect* sfx;
     SoundEffectEntry* entry;
     u32 lid;
 
+#ifdef AP_MOD
+    ap_ghosts_OnLocalSfxStopped(id); // AP: the ghosts forget a stopped loop (include/ap/ghosts.h)
+#endif
     if (id == 0xFFFFFFFF) {
         return;
     }
@@ -11025,18 +11015,6 @@ void ap_vanilla_psndSFXOff(s32 id) {
     }
     sfx->listId = -1;
     sfx->channel = -1;
-}
-
-/** AP: the mod's hook on psndSFXOff (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_psndSFXOff)(s32 id) = NULL;
-
-/** AP: the mod's hook when it is set (psndSFXOffHook), else the game's psndSFXOff (ap_vanilla_psndSFXOff). */
-void psndSFXOff(s32 id) {
-    if (ap_hook_psndSFXOff != NULL) {
-        ap_hook_psndSFXOff(id);
-        return;
-    }
-    ap_vanilla_psndSFXOff(id);
 }
 
 /** Returns 0 while effect id is still the same effect (its serial matches) and has not been freed, else -1. */

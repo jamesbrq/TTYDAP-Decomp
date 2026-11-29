@@ -48,7 +48,12 @@ static void _ac_rumble_param_set(u32 difficulty, s16* period, s16* count, f32* a
  * if the cursor is within 28 units of the hit point of unit params[0], part params[1].
  * Auto Command steers it onto the target at 3 units a frame.
  */
-s32 ap_vanilla_battleAcMain_ShotTarget(BattleWork* work) {
+s32 battleAcMain_ShotTarget(BattleWork* work) {
+#ifdef AP_MOD
+    // AP: the stick as mirror mode reflects it, for the whole call (include/ap/mirror.h)
+    s8* apStickX = work != NULL ? &work->padWork[0].padData[0].stickX : NULL;
+    s32 apFlip = ap_mirror_FlipStickX(apStickX);
+#endif
     const char* sfxName;
     BattleActions* ac;
     ShotTargetWork* cw;
@@ -188,16 +193,10 @@ s32 ap_vanilla_battleAcMain_ShotTarget(BattleWork* work) {
                 break;
         }
     } while (repeat);
+#ifdef AP_MOD
+    ap_mirror_RestoreStickX(apStickX, apFlip);
+#endif
     return 1;
-}
-
-/** AP: the game's battleAcMain_ShotTarget; Body Slam reads the battle stick as mirror mode reflects it (include/ap/mirror.h). */
-s32 battleAcMain_ShotTarget(BattleWork* work) {
-    s8* stickX = work != NULL ? &work->padWork[0].padData[0].stickX : NULL;
-    s32 flip = ap_mirror_FlipStickX(stickX);
-    s32 result = ap_vanilla_battleAcMain_ShotTarget(work);
-    ap_mirror_RestoreStickX(stickX, flip);
-    return result;
 }
 
 /**

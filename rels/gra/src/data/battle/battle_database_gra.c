@@ -1921,8 +1921,8 @@ NpcTerritoryInfo btl_gra_setup_no_tbl[] = {
     {0},
 };
 
-/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
-#include "ap/mod.h"
+/* AP: battle groups for the enemy and boss randomizers */
+#include "ap/area_api.h"
 #include "gra_ap.h"
 
 static BattleGroupSetup* const ap_groups[] = {

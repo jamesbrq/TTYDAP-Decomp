@@ -517,7 +517,7 @@ EVT_END()
  */
 static EVT_BEGIN(evt_train_door)
     // AP: the mod's chapter-6 progress byte (vanilla: GSW_STORY_PROGRESS != STG6_42_DRAWBRIDGE_DOWN). The
-    // subrel wrote the 8 one word too far, into the next command's header (see ap/port/hom.accept).
+    // subrel wrote the 8 one word too far, into the next command's header.
     IF_INT_NOT_EQUAL(GSW(1720), 8)
         SET_VALUE(LW(0), 0)
         RETURN

@@ -42,7 +42,7 @@
 #include "driver/seqdrv.h"
 #include <dolphin/pad.h>
 #include "ap/ap.h"
-#include "ap/mod.h"
+#include "ap/area_api.h"
 #include "tou_ap.h"
 
 static s32* tbl;

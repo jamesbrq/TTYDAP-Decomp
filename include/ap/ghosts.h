@@ -1,5 +1,5 @@
 // AP: multiplayer ghosts (src/ap/ap_ghosts.c, ported from TTYDAP rel/source/GhostPeers.cpp;
-// ap/PLAN-mod-port.md phase 6).
+// ap/archive/PLAN-mod-port.md phase 6).
 //
 // The client writes the other players on the multiworld (their map, position, animation, paper rig, colours and
 // sounds) into GhostState, which ap_ghosts_Init allocates and points APSettings.ghostState at. Each frame the peers
@@ -263,5 +263,9 @@ void ap_ghosts_OnLocalSfxFired(s32 sfxId, BOOL is3D, s32 channel);
 /** Every psndSFXOff of the local game. */
 void ap_ghosts_OnLocalSfxStopped(s32 channel);
 
-/** animPoseAutoRelease (animdrv.c): the boss previews and the ghosts release their poses, then the game's pass. */
-void ap_ghosts_AutoRelease(s32 group);
+/** animPoseAutoRelease (animdrv.c), first: the boss previews and the ghosts release their poses. */
+void ap_ghosts_BeforeAutoRelease(s32 group);
+/** animdrv.c materialProc: the ghosts' and the player's colours on Mario's models for pose poseId's draw of texture
+ *  texId (the TPL index its first texture slot binds, so a model's mouth, say, can be left as drawn) of model data
+ *  (fileName and textureName say which model), NULL for none (mapdrv.c ap_tev_recolor) and before ap_ghosts_Init. */
+const struct ApTevRecolor* ap_ghosts_Recolor(s32 poseId, s32 texId, const struct AnimationPoseData* data);

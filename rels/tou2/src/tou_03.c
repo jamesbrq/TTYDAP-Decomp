@@ -50,7 +50,6 @@
 #include "evt/evt_fade.h"
 #include "evt/evt_paper.h"
 #include "tou2_ap.h"
-#include "ap/mod.h"
 typedef struct ScreenWork {
     void* buf;
     s32 ready;

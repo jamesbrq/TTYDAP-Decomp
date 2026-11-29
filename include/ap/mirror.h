@@ -1,4 +1,4 @@
-// AP: mirror mode (src/ap/ap_mirror.c, ported from TTYDAP rel/source/MirrorMode.cpp; ap/PLAN-mod-port.md phase 3).
+// AP: mirror mode (src/ap/ap_mirror.c, ported from TTYDAP rel/source/MirrorMode.cpp; ap/archive/PLAN-mod-port.md phase 3).
 //
 // With the seed's mirrorMode setting on (never on the title demo's dmo REL), the world is drawn reflected in x:
 // camMain negates the x row of the 3D, effect and background cameras' view matrices, cull modes swap while those
@@ -68,7 +68,14 @@ void ap_mirror_StageObjSetRotate(struct EventEntry* event);
 void ap_mirror_StageObjGetRotate(struct EventEntry* event);
 
 // --- captures: gra_00's moon tear and the Glitz Pit jumbotron ---
-void ap_mirror_ImageDraw(void (*draw)(CameraId, void*), CameraId camId, void* image); // imgDisp, imgDisp_ProjPlane
+/** imgDisp, imgDisp_ProjPlane: around the draw (Begin first, End at every exit; the image is the callback's param). */
+typedef struct ApMirrorImageDraw {
+    f32 savedRow[4]; // the camera's view row 0, negated while the moon tear draws
+    BOOL savedMoonDraw;
+    BOOL active;     // the image is the moon tear and mirror mode is on
+} ApMirrorImageDraw;
+void ap_mirror_ImageDrawBegin(ApMirrorImageDraw* save, CameraId camId, void* image);
+void ap_mirror_ImageDrawEnd(ApMirrorImageDraw* save, CameraId camId);
 s32 ap_mirror_CaptureBegin(struct ImageEntry* entry, s32 id);                       // imgCapture_Prim
 void ap_mirror_CaptureEnd(s32 begin);
 u16 ap_mirror_TexCopyLeft(u16 left, u16 wd);                                           // GXSetTexCopySrc

@@ -57,6 +57,9 @@ typedef struct ShopWork {
 USER_FUNC(evt_shop_setup);
 
 BOOL evtShopIsActive(void);
+#if defined(AP_MOD)
+ShopWork* evtShopGetWork(void); // AP: the current shop's work, NULL without a shop (src/ap/ap_shop.c)
+#endif
 USER_FUNC(evt_shop_main_func);
 USER_FUNC(point_wait);
 

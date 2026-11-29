@@ -28,7 +28,7 @@
 #include "battle/unit/unit_barriern.h"
 #include "battle/unit/satellite_spline.h"
 
-#if VERSION >= VERSION_US
+#if BATTLE_MAP_SUBHEAP // US and later, AP JP (memory.h)
 #define BARRIERN_ALLOC(size) BattleAlloc(size)
 #define BARRIERN_FREE(p) BattleFree(p)
 #else

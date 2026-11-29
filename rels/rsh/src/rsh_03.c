@@ -42,7 +42,7 @@
 #include "evt/evt_npc.h"
 #include "evt/evt_shop.h"
 #include "data_tables.h"
-#include "ap/mod.h"
+#include "ap/misc.h"
 
 static USER_FUNC(fire);
 static USER_FUNC(iri_22_make_item_tbl);

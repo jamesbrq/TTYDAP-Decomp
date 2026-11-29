@@ -69,10 +69,10 @@ typedef void (*voidfunctionptr)(void);
 extern voidfunctionptr _ctors[];
 extern voidfunctionptr _dtors[];
 static void rankingInit(void);
-RankWork* rank_wp; // AP: global, the area's C++ uses it (rels/tou/ap)
+RankWork* rank_wp; // AP: global, tou_ap.c uses it
 static void rankingExit(void);
 static DispWork* dwp;
-void rankingControll(void); // AP: global, the area's C++ calls it
+void rankingControll(void); // AP: global, tou_ap.c calls it
 
 // Count the visible fighters preceding the player entry.
 // A macro, not an inline function: as an inline returning the rank, the loop index's start becomes a copy of the

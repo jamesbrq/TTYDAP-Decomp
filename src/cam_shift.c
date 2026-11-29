@@ -44,7 +44,12 @@ void camShiftInit(void) {
  * Mario moves sets the target to the camera road's shift rate that way, and the lead eases toward it at a limited speed
  * while the stick is held. CAMERA_FLAG_ROAD_SHIFT_OFF brings it back to 0.
  */
-void ap_vanilla_camShiftMain(CameraEntry* camera, MarioWork* mario, f32* out) {
+void camShiftMain(CameraEntry* camera, MarioWork* mario, f32* out) {
+#ifdef AP_MOD
+    // AP: the stick as mirror mode reflects it, for the whole update (include/ap/mirror.h)
+    s8* apStickX = mario != NULL ? &mario->wStickDir1 : NULL;
+    s32 apFlip = ap_mirror_FlipStickX(apStickX);
+#endif
     f32 shiftRate;
     f32 stick;
     f32 speed;
@@ -149,14 +154,9 @@ void ap_vanilla_camShiftMain(CameraEntry* camera, MarioWork* mario, f32* out) {
         wp->rate = 0.0f;
     }
     *out = wp->current;
-}
-
-/** AP: the game's camShiftMain, reading the stick as mirror mode reflects it (include/ap/mirror.h). */
-void camShiftMain(CameraEntry* camera, MarioWork* mario, f32* out) {
-    s8* stickX = mario != NULL ? &mario->wStickDir1 : NULL;
-    s32 flip = ap_mirror_FlipStickX(stickX);
-    ap_vanilla_camShiftMain(camera, mario, out);
-    ap_mirror_RestoreStickX(stickX, flip);
+#ifdef AP_MOD
+    ap_mirror_RestoreStickX(apStickX, apFlip);
+#endif
 }
 
 /** Records this frame's clock so the next camShiftMain can scale by the time elapsed. */

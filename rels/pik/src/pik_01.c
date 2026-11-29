@@ -46,7 +46,7 @@
 #include "driver/hitdrv.h"
 #include "mario/mario_pouch.h"
 #include "driver/seqdrv.h"
-#include "ap/mod.h"
+#include "ap/misc.h"
 
 static USER_FUNC(anim_tevcallback);
 static USER_FUNC(chk_luigi_color);

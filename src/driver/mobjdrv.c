@@ -333,6 +333,13 @@ void mobjKoopaOn(void) {
     }
 }
 
+#ifdef AP_MOD
+/** AP: the field's map object work (work[0]), for the AP's received flags (src/ap/ap_items.c). */
+MapObjectWork* ap_mobjGetFieldWork(void) {
+    return &work[0];
+}
+#endif
+
 /** Returns the map object table in use: Bowser's stage table while it runs, else the field or battle one. */
 static MapObjectWork* mobjGetWork(void) {
     if (koopaRunFlag) {

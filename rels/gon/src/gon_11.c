@@ -73,7 +73,6 @@ static EvtWord gonbaba_fog_change[87];
 static EvtWord gonbaba_down_shake[83];
 #include "version.h"
 #include "gon_ap.h"
-#include "ap/mod.h"
 
 #if VERSION <= VERSION_DEMO_JP
 extern EvtWord gonbaba_event[];

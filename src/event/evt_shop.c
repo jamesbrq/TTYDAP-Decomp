@@ -41,7 +41,7 @@
 #include "icon_ids.h"
 #include "evt/evt_save_flags.h"
 #include "ap/ap.h"
-#include "ap/mod.h"
+#include "ap/shop.h"
 
 //.sbss
 static ShopWork* _wp;
@@ -188,7 +188,7 @@ static void help_disp(WinMgrEntry* entry) {
 
     if (!winMgrAction(wp->win[1])) {
         // AP: an AP item's description is the seed's text for that shelf (TTYDAP shopItemDescription)
-        entry->msg = msgSearch(ap_shopItemDescription(itemDataTable[item->id].description));
+        entry->msg = msgSearch(ap_shop_ItemDescription(wp, itemDataTable[item->id].description));
         winMgrHelpDraw(entry);
     }
 }
@@ -525,7 +525,7 @@ USER_FUNC(evt_shop_setup) {
         // AP: the shop's purchase limits decide what is sold out (TTYDAP AP/main.cpp checkShopFlag), not
         // whether Mario has the Contact Lens or the Super Luigi books
         if (wp->items[i].id != 0) {
-            ap_checkShopFlag(wp->items[i].id, i);
+            ap_shop_CheckFlag(wp, wp->items[i].id, i);
         }
     }
 
@@ -770,6 +770,13 @@ static USER_FUNC(get_ptr) {
     return EVT_RETURN_DONE;
 }
 
+#if defined(AP_MOD)
+/** AP: the current shop's work (NULL without a shop), for the AP code (src/ap/ap_shop.c). */
+ShopWork* evtShopGetWork(void) {
+    return _wp;
+}
+#endif
+
 /** Writes the shop's talk hook script (ShopperData.fook_evt, may be NULL) to args[0]. */
 static USER_FUNC(get_fook_evt) {
     evtSetValue(event, event->args[0], (EvtWord)_wp->shopper->fook_evt);
@@ -989,6 +996,23 @@ static EVT_BEGIN(evt_shoplist)
 EVT_END()
 #endif
 
+#if defined(AP_MOD)
+/**
+ * AP: the end of a purchase (TTYDAP main_buy_evt_evt): the shelf's check flag and purchase limit
+ * (src/ap/ap_shop.c), then the shop's own after-purchase script with LW(0) = the item, as vanilla.
+ */
+static EVT_BEGIN(ap_buy_evt_evt)
+    CALL(get_ptr, LW(0))
+    CALL(ap_shop_SetFlags, LW(0))
+    CALL(get_buy_evt, LW(1))
+    IF_INT_NOT_EQUAL(LW(1), 0)
+        SET_VALUE(LW(0), LW(12))
+        CALL_CHILD(LW(1))
+    END_IF
+    RETURN
+EVT_END()
+#endif
+
 /**
  * Runs when Mario presses A on a shelf item (started by evt_shop_main_func with LW(0) = the ShopWork):
  * the shopkeeper names the item and price, and on yes takes the coins, gives the item,
@@ -1051,7 +1075,7 @@ static EVT_BEGIN(buy_evt)
         CALL(point_disp_onoff, 0)
         RETURN
     END_IF
-    CALL(ap_giveShopItem, LW(12), LW(0)) // AP: the shop's item or AP item (was evt_pouch_add_item)
+    CALL(ap_shop_GiveItem, LW(12), LW(0)) // AP: the shop's item or AP item (was evt_pouch_add_item)
     IF_INT_EQUAL(LW(0), -1)
         CALL(get_msg, LW(10), 2, LW(14))
         CALL(evt_msg_print_add, 0, LW(14))
@@ -1145,7 +1169,7 @@ static EVT_BEGIN(buy_evt)
     // Finally the shop's own after-purchase script runs, if it has one.
     LABEL(123)
     // AP: the mod's purchase limits, then the item's buy script (TTYDAP main_buy_evt_evt)
-    CALL_CHILD(ap_main_buy_evt_evt)
+    CALL_CHILD(ap_buy_evt_evt)
     RETURN
     CALL(get_buy_evt, LW(1))
     IF_INT_NOT_EQUAL(LW(1), 0)

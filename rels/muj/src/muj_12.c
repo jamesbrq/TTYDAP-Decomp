@@ -34,7 +34,6 @@
 #include "evt/evt_sub.h"
 #include "muj.h"
 #include "driver/seqdrv.h"
-#include "ap/mod.h"
 
 static USER_FUNC(evtflash);
 static USER_FUNC(muj_item_move_3d_position);

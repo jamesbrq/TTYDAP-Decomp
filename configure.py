@@ -135,24 +135,16 @@ parser.add_argument(
     help="how to handle warnings",
 )
 parser.add_argument(
-    "--ap-mod",
-    metavar="OBJ",
-    dest="ap_mod",
-    type=Path,
-    help="link the Archipelago mod into main.dol: ap_mod.o from TTYDAP rel/build_dol_obj.py (implies --non-matching)",
-)
-parser.add_argument(
-    "--ap-mod-lst",
-    metavar="LST",
-    dest="ap_mod_lst",
-    type=Path,
-    help="the mod's ttyd.us.lst, for addresses of names the decomp keeps static (default: next to ap_mod.o)",
+    "--ap",
+    dest="ap",
+    action="store_true",
+    help="the Archipelago build: AP_MOD, src/ap in main.dol, unit packs (ap/README.md; implies --non-matching)",
 )
 parser.add_argument(
     "--ap-strip",
     dest="ap_strip",
     action="store_true",
-    help="with --ap-mod: dead-strip main.dol to what the RELs, the mod and the apworld use (ap/dol_roots.txt)",
+    help="with --ap: dead-strip main.dol to what the RELs and the apworld use (ap/dol_roots.txt)",
 )
 parser.add_argument(
     "--no-progress",
@@ -179,11 +171,10 @@ config.ninja_path = args.ninja
 config.progress = args.progress
 if not is_windows():
     config.wrapper = args.wrapper
-if args.ap_mod is not None:
+if args.ap:
     # The AP build changes main.dol, so it can't match
     config.non_matching = True
-    config.ap_mod_obj = args.ap_mod
-    config.ap_mod_lst = args.ap_mod_lst or (args.ap_mod.parent / "include" / "ttyd.us.lst")
+    config.ap_build = True
     if args.ap_strip:
         config.ap_strip_roots = Path("ap/dol_roots.txt")
 # Don't build asm unless we're --non-matching
@@ -2344,8 +2335,8 @@ for lib in config.libs:
         elif obj.name in MATH_PCH_DEMO:
             obj.options["extra_cflags"] = [*obj.options["extra_cflags"], "-prefix msl_math.mch"]
 
-if config.ap_mod_obj is not None:
-    # Every C source of an AP build sees AP_MOD: the AP versions of DOL code (mariost.c's ap_boot, memory.c's
+if config.ap_build:
+    # Every C source of an AP build sees AP_MOD: the AP versions of DOL code (mariost.c's ap_main_Init, memory.c's
     # heaps, the emblem model choices, animdrv's heap, ...) and of the area scripts (the subrel port's
     # `#if defined(AP_MOD)` blocks) for every game version
     for lib in config.libs:
@@ -2355,16 +2346,27 @@ if config.ap_mod_obj is not None:
                 # the mod's block in the TRK vector table: its static values (protocol, apEnabled, ...)
                 obj.options["extra_asflags"] = [*obj.options["extra_asflags"], "--defsym AP_MOD=1"]
 
-if config.ap_mod_obj is not None:
-    # AP: the mod's C port (ap/PLAN-mod-port.md): every src/ap/*.c, compiled like the game's C (cflags_static,
+if config.ap_build:
+    # AP: the mod's C (ap/archive/PLAN-mod-port.md): every src/ap/*.c, compiled like the game's C (cflags_static,
     # AP_MOD) and linked into main.dol after the game's objects. They aren't game units, so they're outside the
     # split config and config.libs.
     config.ap_c_sources = sorted(Path("src/ap").glob("*.c"))
-    # No small data: while the GCC mod is still linked, its globals (mod::owr::gState, ...) sit in its own section,
-    # not in .sdata/.sbss, so an r13-relative access to them can't link. Full addresses work for both the mod's
-    # data and the game's small-data variables.
-    config.ap_c_cflags = [*cflags_static, "-sdata 0", "-sdata2 0", "-DAP_MOD", "-lang=c"]
+    # The game's small-data thresholds (cflags_sdata): small AP globals go to .sdata/.sbss like the game's, so the
+    # game units can read them r13-relative (ap/archive/PLAN-mod-port.md, cleanup).
+    config.ap_c_cflags = [*cflags_static, "-DAP_MOD", "-lang=c"]
     config.ap_c_mw_version = config.linker_version
+    # AP: the areas' AP-only C (rels/<area>/src/<area>_ap*.c, ap/archive/PLAN-mod-port.md phase 7): compiled with the REL's
+    # flags and AP_MOD, linked into its REL after its units (tools/project.py). Smallest code: no inlining and not the
+    # MSL PCH (its 160 bytes of math constants in every unit are only there to match the vanilla units). A split
+    # area's (ap/rel_splits.json) go into both its RELs unless its "kept" list names them.
+    for lib in config.libs:
+        src_dir = Path(lib.get("src_dir", ""))
+        if len(src_dir.parts) < 2 or src_dir.parts[0] != "rels":
+            continue
+        ap_area_srcs = sorted(src_dir.glob(f"{lib['lib']}_ap*.c"))
+        if ap_area_srcs:
+            config.ap_area_sources[lib["lib"]] = (
+                ap_area_srcs, [*lib["cflags"], "-inline off", "-DAP_MOD", "-lang=c"], lib["mw_version"])
 
 if config.version in LATER_VERSIONS:
     # The MatchingFor lists above name the first two versions; these link every unit of theirs from C too.

@@ -38,7 +38,8 @@
 #include "mario/mario.h"
 #include <dolphin/pad.h>
 #include "evt/evt_window.h"
-#include "ap/mod.h"
+#include "ap/area_api.h"
+#include "ap/misc.h"
 #include "tou.h"
 #include "tou_ap.h"
 #include "ap/ap.h"
@@ -627,9 +628,9 @@ static EVT_BEGIN(tou_talk_kinoshikowa_evt)
     CALL(evt_tou_get_ranking, LW(2))
     SET_VALUE(GSW(1724), LW(2))
     IF_INT_LESS(GSW(1703), 12) // see tou_05_talk_gans_evt
-        SET_VALUE(LW(14), PTR("<numselect 11 20 20 1>\n %ld")) // Min, Max, Start, Step
+        SET_VALUE(LW(14), PTR("<numselect 11 20 20 1>\n100")) // Min, Max, Start, Step
     ELSE
-        SET_VALUE(LW(14), PTR("<numselect 1 20 20 1>\n %ld")) // Min, Max, Start, Step
+        SET_VALUE(LW(14), PTR("<numselect 1 20 20 1>\n100")) // Min, Max, Start, Step
     END_IF
     CALL(evt_msg_fmt_int, 1, LW(14), LW(14), LW(2))
     CALL(ap_evt_msg_numselect, LW(14), LW(0))
@@ -852,9 +853,9 @@ static EVT_BEGIN(ap_talk_gans)
     // Majors (rank 10 and up) only once promoted past the Armored Harriers (evt_1st_leagu sets
     // GSW(1703) 12). GSWF(6075) is the Yoshi hatch, which can happen without beating them.
     IF_INT_LESS(GSW(1703), 12)
-        SET_VALUE(LW(14), PTR("<numselect 11 20 20 1>\n %ld"))// Min, Max, Start, Step
+        SET_VALUE(LW(14), PTR("<numselect 11 20 20 1>\n100"))// Min, Max, Start, Step
     ELSE
-        SET_VALUE(LW(14), PTR("<numselect 1 20 20 1>\n %ld"))// Min, Max, Start, Step
+        SET_VALUE(LW(14), PTR("<numselect 1 20 20 1>\n100"))// Min, Max, Start, Step
     END_IF
     CALL(evt_msg_fmt_int, 1, LW(14), LW(14), LW(2))
     CALL(ap_evt_msg_numselect, LW(14), LW(0))

@@ -68,7 +68,8 @@
 #include "data_tables.h"
 #include "driver/msgdrv.h"
 #include "driver/seqdrv.h"
-#include "ap/mod.h"
+#include "ap/area_api.h"
+#include "ap/misc.h"
 #include "gor_ap.h"
 #include "ap/ap.h"
 

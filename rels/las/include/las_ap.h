@@ -1,15 +1,15 @@
-// The las area's AP code (rels/las/ap/*.cpp, GCC; ap/tools/build_area_obj.py) and
+// The las area's AP code (rels/las/src/las_ap*.c, in AP builds; configure.py) and
 // AP data, for the area's C sources.
 
 #pragma once
 
-#include "ap/mod.h"
+#include "ap/area_api.h"
 
-/** The area's battle groups for the enemy and boss randomizers (ap/tools/area_groups.py). */
+/** The area's battle groups for the enemy and boss randomizers. */
 extern const ApAreaGroups ap_las_area_groups;
 
-// rels/las/ap/las_ap.cpp. "dispatch: A | B": a native that picks, by the seed's settings, what the subrel
-// chose when the area loaded (ap/tools/verify_area.py accepts it where the subrel wrote A or B).
+// rels/las/src/las_ap.c. "dispatch: A | B": a native that picks, by the seed's settings, what the subrel
+// chose when the area loaded.
 USER_FUNC(ap_las_GloomtailRoar);       // dispatch: evt_snd_sfxon_3d_ex | SkipGloomtailRoar
 USER_FUNC(ap_las_GloomtailCamera);     // dispatch: SceneCamera | GloomtailPreviewCamera
 USER_FUNC(ap_las_GloomtailArch);       // dispatch: evt_mapobj_flag_onoff | RestoreGloomtailPreviewGeometry

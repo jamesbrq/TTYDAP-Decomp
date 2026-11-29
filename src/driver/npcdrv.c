@@ -57,10 +57,12 @@
 #include "mot/mot_hammer.h"
 #include "driver/mapdrv.h"
 #include "mario/mario_sbr.h"
-#include "ap/mod.h"
 #include "ap/ap.h"
 #include "seq/seq_mapchange.h"
 #include "ap/field_enemy.h"
+#include "ap/error.h"
+#include "ap/ghosts.h"
+#include "ap/randomizer.h"
 
 static EvtWord _evt_majinai_coin_up_effect[31];
 
@@ -603,10 +605,13 @@ NpcTribeInfo* npcGetTribe(const char* tribeName) {
  * Removes one NPC: unlinks its slaves and its prev/next group links, frees its animation pose and slot,
  * and lowers the list count.
  */
-void ap_vanilla_npcDelete(NpcEntry* entry) {
+void npcDelete(NpcEntry* entry) {
     int i;
     NpcEntry* slave;
 
+#ifdef AP_MOD
+    ap_field_enemy_Delete(entry); // AP: the field enemy randomizer forgets the NPC (include/ap/field_enemy.h)
+#endif
     for (i = 0; i < 4; i++) {
         slave = entry->slaves[i];
         if (slave) {
@@ -634,11 +639,6 @@ void ap_vanilla_npcDelete(NpcEntry* entry) {
     npcGetWorkPtrInline()->count--;
 }
 
-/** AP: the field enemy randomizer forgets the NPC (include/ap/field_enemy.h). */
-void npcDelete(NpcEntry* entry) {
-    ap_field_enemy_Delete(entry);
-}
-
 /** Deletes this NPC, everything linked after it with next, and all their slaves, last link first. */
 static void _npcDeleteGroup(NpcEntry* entry) {
     int i;
@@ -660,7 +660,10 @@ static void _npcDeleteGroup(NpcEntry* entry) {
  * Deletes an NPC's whole group: goes to its master, then back along prev to the first link,
  * and deletes the chain with all slaves.
  */
-void ap_vanilla_npcDeleteGroup(NpcEntry* entry) {
+void npcDeleteGroup(NpcEntry* entry) {
+#ifdef AP_MOD
+    ap_field_enemy_DeleteGroup(entry); // AP: the field enemy randomizer forgets the group (include/ap/field_enemy.h)
+#endif
     if (entry->master) {
         entry = entry->master;
     }
@@ -668,11 +671,6 @@ void ap_vanilla_npcDeleteGroup(NpcEntry* entry) {
         entry = entry->prev;
     }
     _npcDeleteGroup(entry);
-}
-
-/** AP: the field enemy randomizer forgets the group (include/ap/field_enemy.h). */
-void npcDeleteGroup(NpcEntry* entry) {
-    ap_field_enemy_DeleteGroup(entry);
 }
 
 static void _fbatFirstAttackAnnouceDisp(CameraId camId, void* param);
@@ -1083,7 +1081,7 @@ void npcMain(void) {
  * Finds a live NPC by name in the current list.
  * If none matches it returns the slot past the end of the list, so callers must know the NPC exists.
  */
-NpcEntry* ap_vanilla_npcNameToPtr(const char* name) {
+NpcEntry* npcNameToPtr(const char* name) {
     NpcWork* wp;
     s32 i;
     s32 total;
@@ -1097,18 +1095,10 @@ NpcEntry* ap_vanilla_npcNameToPtr(const char* name) {
             break;
         }
     }
+#ifdef AP_MOD
+    ap_error_NpcNameToPtr(entry); // AP: a name no NPC has is noted on screen (include/ap/error.h)
+#endif
     return entry;
-}
-
-/** AP: the mod's hook on npcNameToPtr (ap/dol_hooks.txt; set by the mod, NULL before). */
-NpcEntry* (*ap_hook_npcNameToPtr)(const char* name) = NULL;
-
-/** AP: the mod's hook when it is set (checkForNpcNameToPtrError), else the game's npcNameToPtr (ap_vanilla_npcNameToPtr). */
-NpcEntry* npcNameToPtr(const char* name) {
-    if (ap_hook_npcNameToPtr != NULL) {
-        return ap_hook_npcNameToPtr(name);
-    }
-    return ap_vanilla_npcNameToPtr(name);
 }
 
 /** Finds a live NPC by name in the current list; NULL if none matches. */
@@ -3248,7 +3238,7 @@ void npcSetupBattleAudienceRate(NpcBattleInfo* info, NpcSetupBattleInfo* setup) 
  * picked at random by weight (from altSelect when the setup's saved flag is set), a held item rolled from each enemy's
  * drop table, and the first enemy's base coins. Then marks npc NPC_FLAG_STOP_FOR_EVENT.
  */
-void ap_vanilla_npcSetupBattleInfo(NpcEntry* npc, NpcSetupBattleInfo* setup) {
+void npcSetupBattleInfo(NpcEntry* npc, NpcSetupBattleInfo* setup) {
     s32 i;
     s32 num;
     NpcBattleInfo* info;
@@ -3257,6 +3247,13 @@ void ap_vanilla_npcSetupBattleInfo(NpcEntry* npc, NpcSetupBattleInfo* setup) {
     ItemDropData* table;
     ItemDropData* drop;
     s32 total;
+#ifdef AP_MOD
+    // AP: no battles during a hide-and-seek round: touching an enemy while hiding would start a fight the timer
+    // can't wait for. selfGameRole is only non-zero during HIDE and SEEK, so normal play keeps its encounters.
+    if (ap_ghost_state != NULL && ap_ghost_state->selfGameRole != AP_GHOST_ROLE_NONE) {
+        setup = NULL;
+    }
+#endif
 
     info = &npc->battleInfo;
     memset(info, 0, sizeof(NpcBattleInfo));
@@ -3330,18 +3327,6 @@ void ap_vanilla_npcSetupBattleInfo(NpcEntry* npc, NpcSetupBattleInfo* setup) {
         }
         npc->flags |= NPC_FLAG_STOP_FOR_EVENT;
     }
-}
-
-/** AP: the mod's hook on npcSetupBattleInfo (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_npcSetupBattleInfo)(NpcEntry* npc, NpcSetupBattleInfo* setup) = NULL;
-
-/** AP: the mod's hook when it is set (npcSetupBattleInfoHook), else the game's npcSetupBattleInfo (ap_vanilla_npcSetupBattleInfo). */
-void npcSetupBattleInfo(NpcEntry* npc, NpcSetupBattleInfo* setup) {
-    if (ap_hook_npcSetupBattleInfo != NULL) {
-        ap_hook_npcSetupBattleInfo(npc, setup);
-        return;
-    }
-    ap_vanilla_npcSetupBattleInfo(npc, setup);
 }
 
 /** Sets (on) or clears battle setup flags (battleInfo.battleFlags, NpcBattleFlags) on an NPC. */
@@ -3508,7 +3493,12 @@ NpcTerritoryType dbGetDefData(NpcTerritoryInfo* info, const char* description) {
  * On map load (seq_mapchange): starts the init event of every NPC that has one (replacing an old one);
  * the NPCs stay inactive until npcWaitAllInitEvtEnd sees it finish.
  */
-void ap_vanilla_npcExecAllInitEvt(void) {
+#ifdef AP_MOD
+/** AP: the game's npcExecAllInitEvt, which the field enemy randomizer's (below; include/ap/field_enemy.h) calls. */
+void npcExecAllInitEvt_vanilla(void) {
+#else
+void npcExecAllInitEvt(void) {
+#endif
     NpcWork* wp;
     s32 i;
     s32 total;
@@ -3536,22 +3526,29 @@ void ap_vanilla_npcExecAllInitEvt(void) {
     }
 }
 
+#ifdef AP_MOD
 /** AP: the randomized field enemies replaced before the init events run (include/ap/field_enemy.h). */
 void npcExecAllInitEvt(void) {
     ap_field_enemy_ExecAllInitEvt();
 }
+#endif
 
 /**
  * On map load: activates each NPC whose init event has finished (or that has none).
  * Returns TRUE once no inactive NPC had a nonzero init-event ID at the start of the check.
  */
-BOOL ap_vanilla_npcWaitAllInitEvtEnd(void) {
+BOOL npcWaitAllInitEvtEnd(void) {
     NpcWork* wp;
     BOOL done;
     s32 i;
     s32 total;
     NpcEntry* entry;
 
+#ifdef AP_MOD
+    if (!ap_field_enemy_WaitAllInitEvtEnd()) {
+        return FALSE; // AP: the randomized field enemies' models aren't ready yet (include/ap/field_enemy.h)
+    }
+#endif
     wp = npcGetWorkPtrInline();
     total = wp->total;
     done = TRUE;
@@ -3571,11 +3568,6 @@ BOOL ap_vanilla_npcWaitAllInitEvtEnd(void) {
         }
     }
     return done;
-}
-
-/** AP: waits for the randomized field enemies' models too (include/ap/field_enemy.h). */
-BOOL npcWaitAllInitEvtEnd(void) {
-    return ap_field_enemy_WaitAllInitEvtEnd();
 }
 
 /** On map load, after the init events: starts every NPC's move (regular) event, replacing any running one. */

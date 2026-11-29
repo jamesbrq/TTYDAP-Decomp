@@ -1,4 +1,4 @@
-// AP: mirror mode (include/ap/mirror.h; ap/PLAN-mod-port.md phase 3). Ported from TTYDAP
+// AP: mirror mode (include/ap/mirror.h; ap/archive/PLAN-mod-port.md phase 3). Ported from TTYDAP
 // rel/source/MirrorMode.cpp: its 17 hooks are now calls from the game's functions into here.
 
 #include "ap/mirror.h"
@@ -389,23 +389,26 @@ static BOOL isMoonImage(const ImageEntry* image) {
            image->offsetX == -460.0f && image->offsetY == -261.0f;
 }
 
-void ap_mirror_ImageDraw(void (*draw)(CameraId, void*), CameraId camId, void* image) {
+void ap_mirror_ImageDrawBegin(ApMirrorImageDraw* save, CameraId camId, void* image) {
     f32* view;
-    f32 savedRow[4];
-    BOOL saved;
 
-    if (!isMoonImage((const ImageEntry*)image)) {
-        draw(camId, image);
+    save->active = isMoonImage((const ImageEntry*)image);
+    if (!save->active) {
         return;
     }
     view = camGetPtr(camId)->view[0];
-    memcpy(savedRow, view, sizeof(savedRow));
+    memcpy(save->savedRow, view, sizeof(save->savedRow));
     negateRow0(view);
-    saved = moonDraw;
+    save->savedMoonDraw = moonDraw;
     moonDraw = TRUE;
-    draw(camId, image);
-    moonDraw = saved;
-    memcpy(view, savedRow, sizeof(savedRow));
+}
+
+void ap_mirror_ImageDrawEnd(ApMirrorImageDraw* save, CameraId camId) {
+    if (!save->active) {
+        return;
+    }
+    moonDraw = save->savedMoonDraw;
+    memcpy(camGetPtr(camId)->view[0], save->savedRow, sizeof(save->savedRow));
 }
 
 s32 ap_mirror_CaptureBegin(ImageEntry* entry, s32 id) {

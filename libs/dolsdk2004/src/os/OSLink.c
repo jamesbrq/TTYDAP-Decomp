@@ -319,20 +319,28 @@ static BOOL Link(OSModuleInfo* newModule, void* bss, BOOL fixed) {
     return TRUE;
 }
 
-BOOL ap_vanilla_OSLink(OSModuleInfo* newModule, void* bss) {
+#ifdef AP_MOD
+/** AP: the game's OSLink, without the AP's per-area reset: the unit packs link through it (src/ap/ap_unit_packs.c). */
+BOOL OSLink_vanilla(OSModuleInfo* newModule, void* bss) {
     return Link(newModule, bss, FALSE);
 }
 
-/** AP: the mod's hook on OSLink (ap/dol_hooks.txt; set by the mod, NULL before). */
-BOOL (*ap_hook_OSLink)(OSModuleInfo* newModule, void* bss) = NULL;
+void ap_seq_OnModuleLinked(OSModuleInfo* newModule);
 
-/** AP: the mod's hook when it is set (OSLinkHook), else the game's OSLink (ap_vanilla_OSLink). */
+/** AP: the game's OSLink; a linked area REL resets the AP code's per-area state (include/ap/seq.h). */
 BOOL OSLink(OSModuleInfo* newModule, void* bss) {
-    if (ap_hook_OSLink != NULL) {
-        return ap_hook_OSLink(newModule, bss);
+    BOOL result = OSLink_vanilla(newModule, bss);
+
+    if (newModule != NULL && result) {
+        ap_seq_OnModuleLinked(newModule);
     }
-    return ap_vanilla_OSLink(newModule, bss);
+    return result;
 }
+#else
+BOOL OSLink(OSModuleInfo* newModule, void* bss) {
+    return Link(newModule, bss, FALSE);
+}
+#endif
 
 BOOL OSLinkFixed(OSModuleInfo* newModule, void* bss) {
     ASSERTLINE(400, newModule->version <= OS_MODULE_VERSION && 3 <= newModule->version);

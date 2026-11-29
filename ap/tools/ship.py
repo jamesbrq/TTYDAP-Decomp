@@ -6,21 +6,20 @@ build is wrong for the next: REL and unit-pack relocations into main.dol are abs
 apworld's item offsets and DOL symbols are file positions. So nothing here is incremental or skipped
 when it "didn't change"; every step runs, in dependency order, then the result is checked:
 
-   1. unit_packs.py: the mod's unit tables (ap_unit_*.inc -> the mod's include/generated/) and
-      include/ap/unit_stubs.h (they don't depend on addresses);
-   2. the mod as one object (TTYDAP rel/build_dol_obj.py -> ap_mod.o), and include/ap/mod.h from it;
-   3. configure.py + ninja: main.dol (with the mod), every area REL and the split areas' second RELs
+   1. unit_packs.py: the unit tables (ap_unit_*.inc -> build/<version>/include/ap_generated/, for
+      src/ap/ap_unit_packs.c) and include/ap/unit_stubs.h (they don't depend on addresses);
+   2. configure.py --ap + ninja: main.dol (with src/ap), every area REL and the split areas' second RELs
       (ap/rel_splits.json);
-   4. area_units.py: the unit objects each area leaves to the packs; rel_buffer.py: the area-REL buffer
-      (and the default heap) sized from the largest area REL; if either changed, 3 again;
-   5. unit_packs.py again: the packs, linked against this main.dol (its unit tables must not change);
-   6. the apworld: main.dol.bsdiff4, a bsdiff4 patch for every REL on the disc and every split REL
+   3. area_units.py: the unit objects each area leaves to the packs; rel_buffer.py: the area-REL buffer
+      (and the default heap) sized from the largest area REL; if either changed, 2 again;
+   4. unit_packs.py again: the packs, linked against this main.dol (its unit tables must not change);
+   5. the apworld: main.dol.bsdiff4, a bsdiff4 patch for every REL on the disc and every split REL
       (against the disc REL of its area; + index.json),
       data/units/pack*.rel, dol_symbols.json, and json/locations.json from ap/item_anchors.json;
-   7. checks: the patches reproduce the build from the disc files, every disc REL has one, the pack
+   6. checks: the patches reproduce the build from the disc files, every disc REL has one, the pack
       count is Rom.py's UNIT_PACK_COUNT, every item word Rom.py will overwrite is the expected one.
 
-    python ap/tools/ship.py [--version G8ME01|G8MP01|G8MJ01] [--apworld <worlds/ttyd>] [--mod <TTYDAP rel dir>]
+    python ap/tools/ship.py [--version G8ME01|G8MP01|G8MJ01] [--apworld <worlds/ttyd>]
 
 The version (US by default) is passed to every tool as AP_VERSION (ap/tools/apversion.py). US writes the
 apworld's data/ and json/locations.json; another version writes data/<version>/ and json/locations_<version>.json.
@@ -43,7 +42,6 @@ import bsdiff4
 
 ROOT = Path(__file__).resolve().parents[2]
 VERSION = "G8ME01"  # set by main() from --version
-TAG = "US"
 BUILD = ROOT / "build/G8ME01"
 ORIG = ROOT / "orig/G8ME01"
 BASELINE = ROOT / "build/ap_baseline"  # the vanilla RELs (US disc files) the patches apply to
@@ -56,18 +54,8 @@ def run(*cmd, cwd=ROOT):
     subprocess.run([str(c) for c in cmd], cwd=cwd, check=True)
 
 
-def mod_obj(mod: Path) -> Path:
-    return mod / ("ap_mod.o" if VERSION == "G8ME01" else f"ap_mod.{TAG.lower()}.o")
-
-
-def build_mod(mod: Path):
-    # the mod's sources already ported into the decomp (src/ap, ap/PLAN-mod-port.md) aren't built
-    ported = json.loads((ROOT / "ap/mod_port.json").read_text(encoding="utf-8"))["ported"]
-    run(PY, "build_dol_obj.py", "--version", TAG, *(["--exclude", *ported] if ported else []), cwd=mod)
-
-
-def build(mod: Path):
-    run(PY, "configure.py", "--version", VERSION, "--ap-mod", mod_obj(mod).as_posix())
+def build():
+    run(PY, "configure.py", "--version", VERSION, "--ap")
     run("ninja")
 
 
@@ -85,7 +73,7 @@ def splits() -> list[tuple[str, str]]:
     return [(a, s["name"]) for a, s in json.loads(p.read_text(encoding="utf-8")).items()] if p.is_file() else []
 
 
-def unit_packs(mod: Path) -> dict[str, bytes]:
+def unit_packs() -> dict[str, bytes]:
     run(PY, "ap/tools/unit_packs.py")
     incs = {}
     # src/ap/ap_unit_packs.c includes them as "ap_generated/<name>": build/<version>/include is on the AP C
@@ -174,35 +162,31 @@ def check(world: Path, areas: list[str], packs: int):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--apworld", type=Path, default=ROOT.parents[1] / "ArchipelagoMainMLSS/worlds/ttyd")
-    ap.add_argument("--mod", type=Path, default=ROOT.parent / "ap-proto/rel")
     ap.add_argument("--version", choices=["G8ME01", "G8MP01", "G8MJ01"], default="G8ME01")
     a = ap.parse_args()
-    global VERSION, TAG, BUILD, ORIG
-    VERSION, TAG = a.version, {"G8ME01": "US", "G8MP01": "EU", "G8MJ01": "JP"}[a.version]
+    global VERSION, BUILD, ORIG
+    VERSION = a.version
     BUILD, ORIG = ROOT / "build" / VERSION, ROOT / "orig" / VERSION
     os.environ["AP_VERSION"] = VERSION  # every tool (ap/tools/apversion.py)
 
     if not (BUILD / "MarioSt.elf").is_file():  # unit_packs.py reads main.dol's symbols (a failed link deletes it)
-        build_mod(a.mod)
-        build(a.mod)
-    incs = unit_packs(a.mod)                                   # 1
-    build_mod(a.mod)                                           # 2
-    run(PY, "ap/tools/mod_api.py", mod_obj(a.mod))
-    build(a.mod)                                               # 3
+        build()
+    incs = unit_packs()                                        # 1
+    build()                                                    # 2
     units_file = ROOT / ("ap/area_units.json" if VERSION == "G8ME01" else f"ap/area_units_{VERSION}.json")
     units = units_file.read_bytes() if units_file.is_file() else b""
-    run(PY, "ap/tools/area_units.py")                          # 4
+    run(PY, "ap/tools/area_units.py")                          # 3
     buffer = subprocess.run([PY, "ap/tools/rel_buffer.py"], cwd=ROOT)
     if buffer.returncode not in (0, 2):
         sys.exit("rel_buffer.py failed")
     if units_file.read_bytes() != units or buffer.returncode == 2:
-        build(a.mod)
+        build()
         if subprocess.run([PY, "ap/tools/rel_buffer.py"], cwd=ROOT).returncode != 0:
             sys.exit("the REL buffer size changed again after the rebuild")
-    if unit_packs(a.mod) != incs:                              # 5
+    if unit_packs() != incs:                                   # 4
         sys.exit("the unit tables changed after the build: run ship.py again")
-    areas, packs = apworld_data(a.apworld)                     # 6
-    check(a.apworld, areas, packs)                             # 7
+    areas, packs = apworld_data(a.apworld)                     # 5
+    check(a.apworld, areas, packs)                             # 6
 
 
 if __name__ == "__main__":

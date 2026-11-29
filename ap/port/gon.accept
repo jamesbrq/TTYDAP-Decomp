@@ -1,2 +1,0 @@
-# gon: differences from the subrel's run-time result that were reviewed by hand (ap/tools/verify_area.py).
-gonbaba_event: bossRandomizer with a non-dragon Hooktail replacement -> the subrel shortened 9 waits (words 113 163 212 227 256 303 336 359 371); the script now picks the wait on ap_gon_HooktailReplaced (LW(13)); the natives are dispatchers (gon_ap.h)

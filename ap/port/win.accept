@@ -1,2 +1,0 @@
-# win: differences from the subrel's run-time result that were reviewed by hand (ap/tools/verify_area.py).
-mario_vs_witchtrio: bossRandomizer with the Shadow Sirens replaced -> the subrel cleared words 197..407 (except evt_mario_cont_onoff(0) at 269) and 414..433; the script now jumps over them (LABEL 100 / 101) on ap_win_BossReplaced

@@ -57,7 +57,12 @@ USER_FUNC(evt_npc_entry) {
 }
 
 /** const char* lookupName, s32 slaveId, const char* animName, s32 retIndex, void* deadEvent */
-USER_FUNC(ap_vanilla_evt_npc_slave_entry) {
+#ifdef AP_MOD
+/* AP: the game's evt_npc_slave_entry, which the field enemy randomizer's (below; include/ap/field_enemy.h) calls */
+USER_FUNC(evt_npc_slave_entry_vanilla) {
+#else
+USER_FUNC(evt_npc_slave_entry) {
+#endif
     EvtWord* args = event->args;
     const char* name;
     NpcEntry* npc;
@@ -90,10 +95,12 @@ USER_FUNC(ap_vanilla_evt_npc_slave_entry) {
     return EVT_RETURN_DONE;
 }
 
+#ifdef AP_MOD
 /** AP: a replaced field enemy's parts keep its model (include/ap/field_enemy.h). */
 s32 evt_npc_slave_entry(EventEntry* event, BOOL isFirstCall) {
     return ap_field_enemy_SlaveEntry(event, isFirstCall);
 }
+#endif
 
 // FAKE: stand-in for evt_npc_set_position_xls (0xb4), which the JP demo map lists UNUSED after
 // evt_npc_set_position; it only keeps its "%f%f%f" (map @2521) at the end of .rodata (all versions).
@@ -139,7 +146,12 @@ USER_FUNC(evt_npc_get_ReactionOfLivingBody) {
 }
 
 /** NpcSetupInfo* setuplist */
-USER_FUNC(ap_vanilla_evt_npc_setup) {
+#ifdef AP_MOD
+/* AP: the game's evt_npc_setup, which the field enemy randomizer's (below; include/ap/field_enemy.h) calls */
+USER_FUNC(evt_npc_setup_vanilla) {
+#else
+USER_FUNC(evt_npc_setup) {
+#endif
     NpcSetupInfo *setuplist, *setup;
     EventEntry* newEvt;
     NpcTribeInfo* tribe;
@@ -222,10 +234,12 @@ USER_FUNC(ap_vanilla_evt_npc_setup) {
     }
 }
 
+#ifdef AP_MOD
 /** AP: the randomized field enemies set up with the room's NPCs (include/ap/field_enemy.h). */
 s32 evt_npc_setup(EventEntry* event, BOOL isFirstCall) {
     return ap_field_enemy_NpcSetup(event, isFirstCall);
 }
+#endif
 
 /** const char* lookupName, f32 x, f32 y, f32 z */
 USER_FUNC(evt_npc_set_position) {
@@ -1302,7 +1316,12 @@ USER_FUNC(evt_npc_get_dir) {
 }
 
 /** const char* lookupName, const char* animName */
-USER_FUNC(ap_vanilla_evt_npc_set_anim) {
+#ifdef AP_MOD
+/* AP: the game's evt_npc_set_anim, which the field enemy randomizer's (below; include/ap/field_enemy.h) calls */
+USER_FUNC(evt_npc_set_anim_vanilla) {
+#else
+USER_FUNC(evt_npc_set_anim) {
+#endif
     EvtWord* args = event->args;
     const char* name;
     const char* anim;
@@ -1318,10 +1337,12 @@ USER_FUNC(ap_vanilla_evt_npc_set_anim) {
     return EVT_RETURN_DONE;
 }
 
+#ifdef AP_MOD
 /** AP: a replaced Magikoopa's spell poses (include/ap/field_enemy.h). */
 s32 evt_npc_set_anim(EventEntry* event, BOOL isFirstCall) {
     return ap_field_enemy_SetAnim(event, isFirstCall);
 }
+#endif
 
 #define NPC_SET_TRIBE_ANIM(funcName, field)              \
     USER_FUNC(funcName) {                                \
@@ -2373,7 +2394,12 @@ USER_FUNC(evt_npc_set_balloontype) {
  * Changes NPC args[0] to the tribe (NPC type) named in args[1]:
  * takes its size, stand, talk and initial animations and its footstep, jump and landing sounds.
  */
-USER_FUNC(ap_vanilla_evt_npc_set_tribe) {
+#ifdef AP_MOD
+/* AP: the game's evt_npc_set_tribe, which the field enemy randomizer's (below; include/ap/field_enemy.h) calls */
+USER_FUNC(evt_npc_set_tribe_vanilla) {
+#else
+USER_FUNC(evt_npc_set_tribe) {
+#endif
     EvtWord* args = event->args;
     const char* npcName = (const char*)evtGetValue(event, *args++);
     const char* tribeName = (const char*)evtGetValue(event, *args++);
@@ -2403,10 +2429,12 @@ USER_FUNC(ap_vanilla_evt_npc_set_tribe) {
     return EVT_RETURN_YIELD;
 }
 
+#ifdef AP_MOD
 /** AP: a replaced field enemy keeps its new tribe (include/ap/field_enemy.h). */
 s32 evt_npc_set_tribe(EventEntry* event, BOOL isFirstCall) {
     return ap_field_enemy_SetTribe(event, isFirstCall);
 }
+#endif
 
 /**
  * Sets the stand and talk animations (args[1], args[2]; for an NPC, NULL keeps the current one) that NPC args[0]

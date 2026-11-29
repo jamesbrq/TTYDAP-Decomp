@@ -20,7 +20,7 @@
 #include "sfx_name_word.h"
 #include "libc_decls.h"
 #include "ap/ap.h"
-#include "ap/mod.h"
+#include "ap/star_power.h"
 
 typedef StatusValue SVal;
 
@@ -57,7 +57,7 @@ static alwaysDtEntry partysDt[] = {
     { 124, 70, ICON_SLASH, 1.0f },
 };
 static u16 party_icon[8] = { ICON_STATUS_GOOMBELLA, ICON_STATUS_GOOMBELLA, ICON_STATUS_KOOPS, ICON_STATUS_BOBBERY, ICON_STATUS_YOSHI, ICON_STATUS_FLURRIE, ICON_STATUS_VIVIAN, ICON_STATUS_MS_MOWZ };
-u16 gauge_back[8] = // AP: global: the mod's Star Power orbs (DisplayStarPowerOrbs) draw with these
+u16 gauge_back[8] = // AP: global: the Star Power orbs (src/ap/ap_star_power.c) draw with these
     { ICON_SP_ORB_1, ICON_SP_ORB_2, ICON_SP_ORB_3, ICON_SP_ORB_4, ICON_SP_ORB_5, ICON_SP_ORB_6, ICON_SP_ORB_7, ICON_SP_ORB_8 };
 u16 gauge_wakka[16] = // AP: global, as gauge_back
     { ICON_SP_ORB_PART_0, ICON_SP_ORB_PART_1, ICON_SP_ORB_PART_2, ICON_SP_ORB_PART_3, ICON_SP_ORB_PART_4, ICON_SP_ORB_PART_5, ICON_SP_ORB_PART_6, ICON_SP_ORB_PART_7,
@@ -235,16 +235,16 @@ void numberDisp(f32 x, f32 y, s32 value, BOOL small) {
  * Draws the Star Power gauge at (x, y): one 32-pixel slot per crystal star obtained,
  * full slots for each 100 of sp and the partly filled slot in 15 steps.
  */
-// AP: the mod draws the Star Power gauge (TTYDAP DisplayStarPowerOrbs, with gauge_back / gauge_wakka)
+// AP: up to 8 orbs (include/ap/star_power.h, with gauge_back / gauge_wakka)
 static void gaugeDisp(s32 sp, f32 x, f32 y) {
-    ap_DisplayStarPowerOrbs(x, y, sp);
+    ap_star_power_DisplayOrbs(x, y, sp);
 }
 
 /**
  * Draws the HUD: the HP, FP, Star Power and coin/Star Point banners with their icons and numbers,
  * Mario's and the partner's HP, and the gauge, blinking any value flagged by the stat blink functions.
  */
-void ap_vanilla_statusWinDisp(CameraId camId, void* param) {
+static void statusWinDisp(CameraId camId, void* param) {
     alwaysDtEntry* e;
     s32 i;
     s32 blinkOn;
@@ -253,6 +253,13 @@ void ap_vanilla_statusWinDisp(CameraId camId, void* param) {
     Mtx m, s;
     Mtx m2, s2;
 
+#ifdef AP_MOD
+    // AP: the Star Power number under the HUD; no HUD before any Star Power or while the window is off screen
+    // (include/ap/star_power.h)
+    if (!ap_star_power_DisplayNumber(wp->y)) {
+        return;
+    }
+#endif
     x = wp->x;
     y = wp->y;
     blinkOn = 1;
@@ -396,18 +403,6 @@ void ap_vanilla_statusWinDisp(CameraId camId, void* param) {
 #endif
     }
 #endif
-}
-
-/** AP: the mod's hook on statusWinDisp (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_statusWinDisp)(CameraId camId, void* param) = NULL;
-
-/** AP: the mod's hook when it is set (DisplayStarPowerNumber), else the game's statusWinDisp (ap_vanilla_statusWinDisp). */
-static void statusWinDisp(CameraId camId, void* param) {
-    if (ap_hook_statusWinDisp != NULL) {
-        ap_hook_statusWinDisp(camId, param);
-        return;
-    }
-    ap_vanilla_statusWinDisp(camId, param);
 }
 
 /**

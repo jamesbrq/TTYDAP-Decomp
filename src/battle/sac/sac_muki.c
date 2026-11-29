@@ -32,7 +32,6 @@
 #include "battle/battle_disp.h"
 #include "eff/eff_hit.h"
 #include "battle/battle_sub.h"
-#include "ap/mod.h"
 #include "ap/mirror.h"
 
 typedef struct MukiObj { // 0x38

@@ -628,4 +628,20 @@ void ap_OSShrinkHeapBlock(int heap, void* ptr, u32 newSize) {
     rest->size = oldSize - (s32)newSize;
     HeapArray[heap].free = DLInsert(HeapArray[heap].free, rest);
 }
+
+/** AP: the number of heaps OSInitAlloc made room for (the AP code's heap checks, src/ap/ap_error.c). */
+int ap_OSNumHeaps(void) {
+    return NumHeaps;
+}
+
+/**
+ * AP: heap's first allocated (used) or free cell (Cell: prev, next, size) and in *size the heap's size, for the AP
+ * code's heap checks (src/ap/ap_error.c, the mod's errorHandling.cpp: OSAlloc_HeapArray).
+ */
+void* ap_OSHeapList(int heap, BOOL used, u32* size) {
+    HeapDesc* hd = &HeapArray[heap];
+
+    *size = (u32)hd->size;
+    return used ? hd->allocated : hd->free;
+}
 #endif

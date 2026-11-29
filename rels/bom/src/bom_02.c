@@ -43,7 +43,7 @@
 #include "data_tables.h"
 #include "mario/mario_pouch.h"
 #include "driver/seqdrv.h"
-#include "ap/mod.h"
+#include "ap/misc.h"
 
 static USER_FUNC(anim_tevcallback);
 static USER_FUNC(anim_tevcallback_mobj);

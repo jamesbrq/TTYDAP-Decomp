@@ -2,6 +2,7 @@
 // collision objects he touches.
 
 #include "version.h"
+#include "ap/field_fixes.h"
 #include "evt/evt_cmd.h"
 #include "evt/evt_npc.h"
 #include "driver/camdrv.h"
@@ -777,12 +778,15 @@ USER_FUNC(evt_mario_set_normal_pose) {
  * Plays the Mario animation named in arg 0, unless he is a plane, boat, tube or sideways paper.
  * Names not in a_mario_group come from the second animation set. The PAL demo and PAL swap M_I_2 for M_I_3.
  */
-USER_FUNC(ap_vanilla_evt_mario_set_pose) {
+USER_FUNC(evt_mario_set_pose) {
     s32 i;
     BOOL notFound;
     const char* name;
     EvtWord* args = event->args;
     MarioWork* mp = marioGetPtr();
+#ifdef AP_MOD
+    ap_field_LeaveYoshi(); // AP: Mario gets off Yoshi first (include/ap/field_fixes.h)
+#endif
     if (mp->currMotionId == MARIO_MOTION_PLANE || mp->currMotionId == MARIO_MOTION_SHIP || mp->currMotionId == MARIO_MOTION_ROLL ||
         mp->currMotionId == MARIO_MOTION_SLIT) {
         return EVT_RETURN_DONE;
@@ -794,17 +798,6 @@ USER_FUNC(ap_vanilla_evt_mario_set_pose) {
     }
 #endif
     SETPOSE_BODY
-}
-
-/** AP: the mod's hook on evt_mario_set_pose (ap/dol_hooks.txt; set by the mod, NULL before). */
-s32 (*ap_hook_evt_mario_set_pose)(EventEntry* event, BOOL isFirstCall) = NULL;
-
-/** AP: the mod's hook when it is set (evtMarioSetPoseHook), else the game's evt_mario_set_pose (ap_vanilla_evt_mario_set_pose). */
-s32 evt_mario_set_pose(EventEntry* event, BOOL isFirstCall) {
-    if (ap_hook_evt_mario_set_pose != NULL) {
-        return ap_hook_evt_mario_set_pose(event, isFirstCall);
-    }
-    return ap_vanilla_evt_mario_set_pose(event, isFirstCall);
 }
 
 /**

@@ -30,7 +30,7 @@
 #include "evt/evt_bero.h"
 #include "evt/evt_npc.h"
 #include "mario/mario_pouch.h"
-#include "ap/mod.h"
+#include "ap/misc.h"
 
 static USER_FUNC(effect_stardust);
 static USER_FUNC(majinaisi_ryokin_kaisu);

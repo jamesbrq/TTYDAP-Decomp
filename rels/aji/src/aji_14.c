@@ -30,7 +30,6 @@
 #include "evt/evt_npc.h"
 #include "driver/seqdrv.h"
 #include "aji_ap.h"
-#include "ap/mod.h"
 
 static USER_FUNC(waku);
 

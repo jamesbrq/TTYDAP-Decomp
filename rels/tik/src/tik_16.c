@@ -17,7 +17,7 @@
 #include "system.h"
 #include "pmario_sound.h"
 #include "ap/ap.h"
-#include "ap/mod.h"
+#include "ap/area_api.h"
 
 static BeroEntry bero_entry_data[7];
 static HitDamageReturn hitDmgRetPoints[9];

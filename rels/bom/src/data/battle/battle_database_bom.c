@@ -620,8 +620,8 @@ static USER_FUNC(_snow_control) {
     return EVT_RETURN_BLOCK;
 }
 
-/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
-#include "ap/mod.h"
+/* AP: battle groups for the enemy and boss randomizers */
+#include "ap/area_api.h"
 #include "bom_ap.h"
 
 static BattleGroupSetup* const ap_groups[] = {

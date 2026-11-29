@@ -53,7 +53,7 @@
 #include "driver/seqdrv.h"
 #include "las_ap.h"
 #include "ap/ap.h"
-#include "ap/mod.h"
+#include "ap/area_api.h"
 
 typedef struct HikariData {
     s32 key;

@@ -6,15 +6,25 @@
 #include <dolphin/gx.h>
 #include "manager/filemgr.h"
 
+// BATTLE_MAP_SUBHEAP: battle memory comes from a sub-heap carved from the map heap for each battle (battleMapAlloc,
+// BattleAlloc), and there is no fixed battle heap: US and later, and the AP build of JP (it takes US's scheme so
+// JP's 256 KiB battle heap isn't held for the whole game; ap/PLAN-eu-jp.md). JP and the early demos otherwise
+// have the fixed HEAP_BATTLE, and their map heap functions take no base. 0 or 1, tested with #if.
+#if VERSION >= VERSION_US || (defined(AP_MOD) && VERSION == VERSION_JP)
+#define BATTLE_MAP_SUBHEAP 1
+#else
+#define BATTLE_MAP_SUBHEAP 0
+#endif
+
 // Heap indexes for __memAlloc/__memFree (sizes in memory.c size_table). JP and the early demos have a fixed battle
-// heap at index 4; US and later have none (battle memory comes from a map sub-heap, see BattleAlloc), so the last
-// heap moves from 5 to 4.
+// heap at index 4; US and later (and AP JP, BATTLE_MAP_SUBHEAP) have none (battle memory comes from a map sub-heap,
+// see BattleAlloc), so the last heap moves from 5 to 4.
 typedef enum HEAP_TYPE {
     HEAP_DEFAULT = 0,
     HEAP_MALLOC = 1, // memInit/memClear turn it into the map heap (_mapAlloc)
     HEAP_EXT = 2,
     HEAP_EFFECT = 3,
-#if VERSION >= VERSION_US
+#if BATTLE_MAP_SUBHEAP
     HEAP_SMART = 4, // the smart heap for loaded files (smartAlloc)
     HEAP_COUNT = 5
 #else
@@ -54,6 +64,21 @@ typedef struct SmartWork {
     s32 waitsync; // 0xE018
 } SmartWork;
 
+// HEAP_MALLOC block is a series of these nodes
+typedef struct MapAllocEntry MapAllocEntry;
+struct MapAllocEntry {
+    MapAllocEntry* next; // 0x0
+    u32 size; // 0x4
+    u16 inuse; // 0x8
+    u16 currId; // 0xA
+    u8 pad_C[0x20 - 0xC]; // 0xC
+};
+
+extern u32 mapalloc_size; // the map heap's size
+#if BATTLE_MAP_SUBHEAP
+extern u32 R_battlemapalloc_size; // the battle's map sub-heap (battleMapAlloc)
+#endif
+
 void memInit(void);
 void memClear(HEAP_TYPE heap);
 void* __memAlloc(HEAP_TYPE heap, u32 size);
@@ -61,7 +86,8 @@ void __memFree(HEAP_TYPE heap, void* ptr);
 void* __memAllocDBG(HEAP_TYPE heap, u32 size);
 void __memFreeDBG(HEAP_TYPE heap, void* ptr);
 
-#if VERSION >= VERSION_US // US and later: the map heap functions take the heap base; these macros pass mapalloc_base_ptr
+#if BATTLE_MAP_SUBHEAP // US and later (and AP JP): the map heap functions take the heap base; these macros pass
+                       // mapalloc_base_ptr
 extern void* mapalloc_base_ptr;
 void* _mapAlloc(void* base, u32 size);
 void* _mapAllocTail(void* base, u32 size);
@@ -95,7 +121,7 @@ SmartWork* smartGetWorkPtr(void);
 
 extern BOOL g_bFirstSmartAlloc;
 
-#if VERSION >= VERSION_US
+#if BATTLE_MAP_SUBHEAP
 extern void* R_battlemapalloc_base_ptr;
 #endif
 

@@ -1,4 +1,4 @@
-// AP: battle units loaded per battle from unit packs (ap/PLAN-mod-port.md phase 2; include/ap/unit_packs.h).
+// AP: battle units loaded per battle from unit packs (ap/archive/PLAN-mod-port.md phase 2; include/ap/unit_packs.h).
 // Ported from TTYDAP rel/source/unit_packs.cpp and rel_shrink.cpp (PistonMiner's MakeRelFixed).
 
 #include "ap/unit_packs.h"
@@ -12,7 +12,7 @@
 #include <stdio.h>
 #include <string.h>
 
-BOOL ap_vanilla_OSLink(OSModuleInfo* newModule, void* bss); // OSLink.c: the game's OSLink, without the mod's hook
+BOOL OSLink_vanilla(OSModuleInfo* newModule, void* bss); // OSLink.c: the game's OSLink, without the per-area reset
 void ap_OSShrinkHeapBlock(int heap, void* ptr, u32 newSize); // OSAlloc.c
 
 /** A stub unit: what field code reads from a group's units (vanilla: level, base coins, run rate; the AP code:
@@ -200,26 +200,31 @@ static const ApLoadedPack* loadPack(s32 pack) {
         return found;
     }
     if (loadedCount >= AP_MAX_LOADED) {
+        OSReport("UNIT PACK %d: no free slot\n", (int)pack);
         return NULL;
     }
     sprintf(path, "/mod/units/pack%03d.rel", (int)pack);
     if (!DVDOpen(path, &file)) {
+        OSReport("UNIT PACK %d: open failed\n", (int)pack);
         return NULL;
     }
     size = (file.length + 31) & ~31;
     rel = (OSModuleHeader*)__memAlloc(HEAP_DEFAULT, size);
     if (rel == NULL) {
+        OSReport("UNIT PACK %d: alloc %u failed\n", (int)pack, size);
         DVDClose(&file);
         return NULL;
     }
     read = DVDReadPrio(&file, rel, (s32)size, 0, 0);
     DVDClose(&file);
     if (read <= 0) {
+        OSReport("UNIT PACK %d: read failed (%d)\n", (int)pack, (int)read);
         __memFree(HEAP_DEFAULT, rel);
         return NULL;
     }
     bss = (u8*)__memAlloc(HEAP_DEFAULT, rel->bssSize ? rel->bssSize : 1);
-    if (bss == NULL || !ap_vanilla_OSLink(&rel->info, bss)) {
+    if (bss == NULL || !OSLink_vanilla(&rel->info, bss)) {
+        OSReport("UNIT PACK %d: %s failed\n", (int)pack, bss == NULL ? "bss alloc" : "link");
         if (bss != NULL) {
             OSUnlink(&rel->info);
             __memFree(HEAP_DEFAULT, bss);
@@ -232,6 +237,7 @@ static const ApLoadedPack* loadPack(s32 pack) {
 
     table = ((ApPackTable * (*)(void)) rel->prolog)();
     if (table == NULL || table->magic != AP_PACK_MAGIC) {
+        OSReport("UNIT PACK %d: bad table\n", (int)pack);
         OSUnlink(&rel->info);
         __memFree(HEAP_DEFAULT, bss);
         __memFree(HEAP_DEFAULT, rel);

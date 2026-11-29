@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Disassemble event scripts from a decomp PLF (partially linked REL ELF).
 
-Prints every command of a script with the word index of its header, so a
-mod patch written as `script[N] = value` can be traced to its command.
+Prints every command of a script with the word index of its header (word N of `script[N]`).
 
     python ap/tools/evtdis.py build/G8ME01/gor/gor.plf garawaru_init mony_init_00
     python ap/tools/evtdis.py build/G8ME01/gor/gor.plf --at 0x1b78
@@ -151,28 +150,41 @@ def disasm(plf: Plf, shndx: int, off: int, size: int, out=sys.stdout) -> None:
             break
 
 
+def qualified_symbols(path: Path) -> dict[str, tuple[int, int, int]]:
+    """name -> (section, offset, size); statics as "<unit>:<name>" (the same name can be local to several units)."""
+    with open(path, "rb") as f:
+        elf = ELFFile(f)
+        by_name: dict[str, tuple[int, int, int]] = {}
+        unit = None
+        for sym in elf.get_section_by_name(".symtab").iter_symbols():
+            if sym["st_info"]["type"] == "STT_FILE":
+                unit = sym.name
+                continue
+            sh = sym["st_shndx"]
+            if not isinstance(sh, int) or not sym.name or sym["st_info"]["type"] == "STT_SECTION":
+                continue
+            if sym.name.startswith(("@", "...")):
+                continue
+            name = f"{unit}:{sym.name}" if sym["st_info"]["bind"] == "STB_LOCAL" else sym.name
+            by_name[name] = (sh, sym["st_value"], sym["st_size"])
+    return by_name
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("plf", type=Path)
-    ap.add_argument("symbols", nargs="*")
+    ap.add_argument("symbols", nargs="*", help="names, or <unit>:<name> for statics")
     ap.add_argument("--at", help="section offset (hex) inside .data")
-    ap.add_argument("--lst", type=Path, help="mod lst: lets symbols be given by their lst names")
-    ap.add_argument("--module", type=lambda x: int(x, 16), default=0, help="module id for --lst (hex, as in the lst)")
     a = ap.parse_args()
     plf = Plf(a.plf)
     data_idx = plf.elf.get_section_index(".data")
-    sys.path.insert(0, str(Path(__file__).parent))
-    import lstmap
-
-    _, qualified = lstmap.plf_symbols(a.plf)
-    lst_names = lstmap.link(a.lst, a.module, a.plf) if a.lst else {}
+    qualified = qualified_symbols(a.plf)
     targets = []
     for n in a.symbols:
-        q = lst_names.get(n, n)
-        if q in qualified:
-            sh, off, size = qualified[q]
-            targets.append((sh, off, size, q))
+        if n in qualified:
+            sh, off, size = qualified[n]
+            targets.append((sh, off, size, n))
             continue
         s = plf.by_name.get(n)
         if s is None:

@@ -13,7 +13,6 @@
 #include "win/win_main.h"
 #include "system.h"
 #include "driver/animdrv.h"
-#include "ap/mod.h"
 
 static void puniMakeTexture(CameraId camId, void* param);
 

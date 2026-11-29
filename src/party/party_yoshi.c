@@ -25,7 +25,6 @@
 #include "party/party_yoshi.h"
 #include "pmario_sound.h"
 #include "sfx_name_word.h"
-#include "ap/mod.h"
 #include "ap/mirror.h"
 
 typedef struct YoshiWork {

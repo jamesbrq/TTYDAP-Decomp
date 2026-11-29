@@ -1,8 +1,8 @@
 // Archipelago (AP) randomizer support shared by the units the mod rewrites.
 //
 // The AP patcher (worlds/ttyd/Rom.py) writes the seed's settings into main.dol so they sit at
-// 0x80003220 in memory; the mod's own code reads the same block (TTYDAP rel/include/StateManager.h,
-// struct APSettings). Keep the two layouts in step.
+// 0x80003220 in memory (AP_SETTINGS_ADDR) and the client reads and writes bytes of it there; the offset checks in
+// include/ap/state.h keep this layout in step with Rom.py's.
 //
 // The mod also keeps the story progress per area in save bytes GSW(1700) and up instead of
 // GSW_STORY_PROGRESS, so the rewritten scripts test those bytes. Their numbering follows the mod.

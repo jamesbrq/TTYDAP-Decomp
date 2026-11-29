@@ -64,7 +64,7 @@
 #include "evt/evt_npc.h"
 #include "driver/seqdrv.h"
 #include "ap/ap.h"
-#include "ap/mod.h"
+#include "ap/area_api.h"
 
 typedef struct SightWork {
     FileEntry* tpl;
@@ -1456,7 +1456,7 @@ static EVT_BEGIN(evt_taihou)
     // AP: with cutscene skip, straight to the end (the guide is taken, the map changes to moo_03)
     CALL(ap_evt_get_setting, AP_SETTING_CUTSCENE_SKIP, LW(13))
     IF_INT_NOT_EQUAL(LW(13), 0)
-        GOTO(100)
+        GOTO(99)
     END_IF
     CALL(evt_msg_print, 0, STRING("stg7_bom_63"), 0, STRING("me"))
     WAIT_MS(300)
@@ -2121,7 +2121,7 @@ static EVT_BEGIN(evt_taihou)
     CALL(evt_snd_bgmoff_f, PSND_FADEOUT, 2000)
     WAIT_MS(300)
     WAIT_MS(2000)
-    LABEL(100) // AP: cutscene skip
+    LABEL(99) // AP: cutscene skip (100 is the vanilla moon-sighting loop's label)
     CALL(evt_pouch_remove_item, ITEM_GOLDBOB_GUIDE, LW(0))
     CALL(evt_bero_mapchange, STRING("moo_03"), 0)
     RETURN

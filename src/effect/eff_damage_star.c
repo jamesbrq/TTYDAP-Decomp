@@ -17,7 +17,6 @@
 #include "eff/eff_number.h"
 
 #include <string.h>
-#include "ap/mod.h"
 #include "ap/mirror.h"
 
 typedef struct DamageStarWork {

@@ -3,7 +3,9 @@
 #include <dolphin/os.h>
 
 #include "__gx.h"
+#ifdef AP_MOD
 GXCullMode ap_mirror_CullMode(GXCullMode mode); // AP: mirror mode (include/ap/mirror.h)
+#endif
 
 void __GXSetDirtyState(void) {
     u32 dState = __GXData->dirtyState;
@@ -105,9 +107,12 @@ void GXEnableTexOffsets(GXTexCoordID coord, u8 line_enable, u8 point_enable) {
     __GXData->bpSentNot = 0;
 }
 
-void ap_vanilla_GXSetCullMode(GXCullMode mode) {
+void GXSetCullMode(GXCullMode mode) {
     GXCullMode hwMode;
 
+#ifdef AP_MOD
+    mode = ap_mirror_CullMode(mode); // AP: front and back swap while a mirrored camera draws (include/ap/mirror.h)
+#endif
     CHECK_GXBEGIN(557, "GXSetCullMode");
 #if DEBUG
     switch (mode) {
@@ -122,11 +127,6 @@ void ap_vanilla_GXSetCullMode(GXCullMode mode) {
 
     SET_REG_FIELD(570, __GXData->genMode, 2, 14, hwMode);
     __GXData->dirtyState |= GX_DIRTY_GEN_MODE;
-}
-
-/** AP: mirror mode swaps front and back culling while a mirrored camera draws (include/ap/mirror.h). */
-void GXSetCullMode(GXCullMode mode) {
-    ap_vanilla_GXSetCullMode(ap_mirror_CullMode(mode));
 }
 
 void GXGetCullMode(GXCullMode* mode) {

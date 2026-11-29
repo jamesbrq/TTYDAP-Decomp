@@ -58,7 +58,7 @@
 #include "driver/seqdrv.h"
 #include "map/sharin.h"
 #include "map/sharin.h"
-#include "ap/mod.h"
+#include "ap/misc.h"
 
 static USER_FUNC(img_flag);
 static USER_FUNC(ramp_r);

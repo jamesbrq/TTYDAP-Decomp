@@ -403,7 +403,7 @@ static void battle_init(void) {
             msgLoad("gon_11", 0);
         }
     }
-#if VERSION >= VERSION_US
+#if BATTLE_MAP_SUBHEAP // US and later, AP JP (memory.h)
     battleMapAlloc();
 #else
     memClear(HEAP_BATTLE);
@@ -492,7 +492,7 @@ static void battle_exit(void) {
     Mtx mtx;
 
     BattleEnd();
-#if VERSION >= VERSION_US
+#if BATTLE_MAP_SUBHEAP
     battleMapFree();
     smartAutoFree(SMART_GROUP_BATTLE);
 #endif
@@ -514,7 +514,7 @@ static void battle_exit(void) {
     evtmgrReInit();
     npcRecoveryFiledNpc();
     gp->inBattle = 0;
-#if VERSION < VERSION_US
+#if !BATTLE_MAP_SUBHEAP
     memClear(HEAP_BATTLE);
 #endif
     evtStartAll(4);

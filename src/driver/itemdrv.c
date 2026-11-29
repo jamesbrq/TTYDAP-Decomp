@@ -46,7 +46,8 @@
 #include "mario/mario_cam.h"
 #include "eff/n64/eff_hagetaka_flush_n64.h"
 #include "ap/ap.h"
-#include "ap/mod.h"
+#include "ap/starstone.h"
+#include "ap/items.h"
 
 static void winNameDisp(WinMgrEntry* win);
 static void winNameDisp2(WinMgrEntry* win);
@@ -75,6 +76,13 @@ WinMgrDesc itemdrv_window_desc[4] = {
 static inline ItemWork* itemGetWork(void) {
     return gp->inBattle ? &work[1] : &work[0];
 }
+
+#ifdef AP_MOD
+/** AP: the field's item work (work[0]), for the AP's received flags (src/ap/ap_items.c). */
+ItemWork* ap_itemGetFieldWork(void) {
+    return &work[0];
+}
+#endif
 
 static void itemseq_Bound(ItemEntry* entry);
 static void itemSetVanishTimeFromType(ItemEntry* entry);
@@ -527,8 +535,8 @@ void itemMain(void) {
 #endif
                 break;
             case ITEM_MODE_GET:
-                // AP: a Crystal Star's get runs the mod's sequence instead (TTYDAP itemHandleStarstone)
-                if (ap_itemHandleStarstone(entry) != 1) {
+                // AP: a Crystal Star's get runs the AP star scene instead (src/ap/ap_starstone.c)
+                if (ap_starstone_ItemHandle(entry) != 1) {
                     itemseq_GetItem(entry);
                 }
                 break;
@@ -1533,7 +1541,7 @@ static void itemseq_GetItem(ItemEntry* entry) {
                 }
             } else {
 #endif
-                ap_pouchRemoveDiscardedItem(select); // AP: the mod's discard handling
+                ap_items_PouchRemoveDiscardedItem(select); // AP: the AP's discard handling (include/ap/items.h)
                 itemGetItem(entry);
                 entry->flags2 &= ~ITEM_FLAG2_IN_POUCH;
                 entry->itemId = select;

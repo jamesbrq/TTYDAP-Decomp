@@ -1,12 +1,12 @@
-// The hei area's AP code (rels/hei/ap/*.cpp, GCC; ap/tools/build_area_obj.py) and
+// The hei area's AP code (rels/hei/src/hei_ap*.c, in AP builds; configure.py) and
 // AP data, for the area's C sources.
 
 #pragma once
 
-#include "ap/mod.h"
+#include "ap/area_api.h"
 
-/** The area's battle groups for the enemy and boss randomizers (ap/tools/area_groups.py). */
+/** The area's battle groups for the enemy and boss randomizers. */
 extern const ApAreaGroups ap_hei_area_groups;
 
-// rels/hei/ap/hei_ap.cpp
+// rels/hei/src/hei_ap.c
 USER_FUNC(ap_hei_KoopsJoinMarioPos);

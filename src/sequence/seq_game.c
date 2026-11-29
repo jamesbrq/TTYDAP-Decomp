@@ -3,6 +3,7 @@
  */
 
 #include "seq/seq_game.h"
+#include "ap/seq.h"
 #include "driver/fadedrv.h"
 #include "evt/evt_fade.h"
 #include "mario/mario.h"
@@ -34,21 +35,12 @@ OSTime e3GetNoneKeyTime(void) {
  * Field sequence entry: records the time in this file's static none_key (not mariost's idle timer; read only by the
  * stripped e3GetNoneKeyTime) and clears SYSTEM_LEVEL_NO_FIELD_BATTLE.
  */
-void ap_vanilla_seq_gameInit(SequenceWork* wp) {
+void seq_gameInit(SequenceWork* wp) {
+#ifdef AP_MOD
+    ap_seq_GameInit(wp); // AP: the area-visit flag of the map being entered (include/ap/seq.h)
+#endif
     none_key = OSGetTime();
     gp->systemLevelFlags &= ~SYSTEM_LEVEL_NO_FIELD_BATTLE;
-}
-
-/** AP: the mod's hook on seq_gameInit (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_seq_gameInit)(SequenceWork* wp) = NULL;
-
-/** AP: the mod's hook when it is set (seq_gameInitHook), else the game's seq_gameInit (ap_vanilla_seq_gameInit). */
-void seq_gameInit(SequenceWork* wp) {
-    if (ap_hook_seq_gameInit != NULL) {
-        ap_hook_seq_gameInit(wp);
-        return;
-    }
-    ap_vanilla_seq_gameInit(wp);
 }
 
 /**

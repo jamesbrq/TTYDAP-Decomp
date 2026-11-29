@@ -525,7 +525,7 @@ void marioUpdateKeyData(void) {
  * Stick input as a world direction (degrees, camera yaw applied) and magnitude (0..70);
  * during a forced move it returns the forced direction and speed instead.
  */
-void ap_vanilla_marioGetStick(f32* dir, f32* mag) {
+void marioGetStick(f32* dir, f32* mag) {
     MarioWork* mario = marioGetPtr();
     s32 x;
     s32 y;
@@ -553,12 +553,9 @@ void ap_vanilla_marioGetStick(f32* dir, f32* mag) {
     }
     *dir = revise360(a + mario->targetYaw);
     *mag = m;
-}
-
-/** AP: the game's marioGetStick, with mirror mode's reflected angle (include/ap/mirror.h). */
-void marioGetStick(f32* dir, f32* mag) {
-    ap_vanilla_marioGetStick(dir, mag);
-    ap_mirror_MarioStick(dir);
+#ifdef AP_MOD
+    ap_mirror_MarioStick(dir); // AP: mirror mode's reflected angle (include/ap/mirror.h; not for forced movement)
+#endif
 }
 
 #if VERSION >= VERSION_JP

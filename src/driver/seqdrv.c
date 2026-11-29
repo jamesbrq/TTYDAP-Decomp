@@ -2,6 +2,7 @@
  * change, battle, game over, load, E3 demo); seq_data holds each sequence's Init, Main and Exit callbacks.
  */
 #include "driver/seqdrv.h"
+#include "ap/seq.h"
 #include "system.h"
 #include <string.h> // memset prototype
 
@@ -49,26 +50,28 @@ void seqMain(void) {
     seq_data[now_seq][1](&seqWork); // call Main function
 }
 
+#ifdef AP_MOD
+/** AP: the current sequence's state (seqWork.state), for death link's safe moment (src/ap/ap_deathlink.c). */
+s32 ap_seqGetState(void) {
+    return seqWork.state;
+}
+#endif
+
 /**
  * Requests a switch to sequence seq (game, battle, game over, ...) with a map name
  * and entrance (bero) name for the new sequence; the switch happens at the next seqMain.
  */
-void ap_vanilla_seqSetSeq(SequenceType seq, const char* map, const char* bero) {
+void seqSetSeq(SequenceType seq, const char* map, const char* bero) {
+#ifdef AP_MOD
+    // AP: the AP rules for a requested sequence (include/ap/seq.h: the entrance randomizer, the story fixes, ...)
+    // pick its map and entrance, or drop it
+    if (!ap_seq_SetSeq(seq, &map, &bero)) {
+        return;
+    }
+#endif
     next_seq = seq;
     next_p0 = map;
     next_p1 = bero;
-}
-
-/** AP: the mod's hook on seqSetSeq (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_seqSetSeq)(SequenceType seq, const char* map, const char* bero) = NULL;
-
-/** AP: the mod's hook when it is set (seqSetSeqHook), else the game's seqSetSeq (ap_vanilla_seqSetSeq). */
-void seqSetSeq(SequenceType seq, const char* map, const char* bero) {
-    if (ap_hook_seqSetSeq != NULL) {
-        ap_hook_seqSetSeq(seq, map, bero);
-        return;
-    }
-    ap_vanilla_seqSetSeq(seq, map, bero);
 }
 
 /** Returns the sequence running now (e.g. SEQ_GAME while Mario walks around a map, SEQ_BATTLE in a fight). */

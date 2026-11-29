@@ -28,7 +28,7 @@
 #include "battle/battle_unit.h"
 #include "evt/evt_cmd.h"
 #include "icon_ids.h"
-#include "ap/mod.h"
+#include "ap/tattle.h"
 #include "ap/ap.h"
 
 // BattleUnit.work slots (btlevtcmd_Get/Set/AddUnitWork)
@@ -863,8 +863,8 @@ static EVT_BEGIN(partyChristineAttack_Monosiri)
     CALL(evt_btl_camera_set_mode, BTL_CAM_PRI_NORMAL, BTL_CAM_MODE_DEFAULT)
     CALL(evt_btl_camera_set_moveSpeedLv, 0, 1)
     CALL(evt_btl_camera_off_posoffset_manual, 0)
-    // AP: these two, then tattlesanity's item for the tattle (TTYDAP main_partyChristineAttack_Monosiri_evt)
-    CALL_CHILD(ap_main_partyChristineAttack_Monosiri_evt)
+    // AP: these two, then tattlesanity's item for the tattle (src/ap/ap_tattle.c)
+    CALL_CHILD(ap_tattle_christine_evt)
     CALL(ap_tattle_keep_turn, UNIT_ID_SELF) // AP: the "tattle keeps turn" setting gives the move back
     CALL(btlevtcmd_StartWaitEvent, UNIT_ID_SELF)
     RETURN

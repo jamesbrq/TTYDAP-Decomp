@@ -106,9 +106,12 @@ void dispSort(void) {
  * alpha compare and depth state its render mode asks for.
  * Colour updates are always on; alpha updates are off for cameras 4, 5 and 7.
  */
-void ap_vanilla_dispDraw(CameraId camId) {
+void dispDraw(CameraId camId) {
     s32 i;
 
+#ifdef AP_MOD
+    ap_mirror_DispDrawBegin(camId); // AP: mirror mode tracks the camera drawing (include/ap/mirror.h)
+#endif
     for (i = 0; i < entry_n; i++) {
         DispEntry* entry = pSortWork[i];
         if (entry->cameraId == camId) {
@@ -163,34 +166,12 @@ void ap_vanilla_dispDraw(CameraId camId) {
                     break;
             }
             currentWorkPtr = entry;
-#ifdef AP_MOD
-            { // AP PROF: ticks per callback function (main.c ap_prof[64..127])
-                extern u32 ap_prof[128];
-                OSTick ap_t0 = OSGetTick();
-                u32 ap_dt;
-                int ap_k;
-                entry->callback(camId, entry->param);
-                ap_dt = OSGetTick() - ap_t0;
-                for (ap_k = 64; ap_k < 128; ap_k += 2) {
-                    if (ap_prof[ap_k] == (u32)entry->callback || ap_prof[ap_k] == 0) {
-                        ap_prof[ap_k] = (u32)entry->callback;
-                        ap_prof[ap_k + 1] += ap_dt;
-                        break;
-                    }
-                }
-            }
-#else
             entry->callback(camId, entry->param);
-#endif
         }
     }
-}
-
-/** AP: the game's dispDraw; mirror mode tracks the camera drawing (include/ap/mirror.h). */
-void dispDraw(CameraId camId) {
-    ap_mirror_DispDrawBegin(camId);
-    ap_vanilla_dispDraw(camId);
+#ifdef AP_MOD
     ap_mirror_DispDrawEnd();
+#endif
 }
 
 /**

@@ -52,7 +52,7 @@
 #include "mario/mario_pouch.h"
 #include "driver/seqdrv.h"
 #include "evt/evt_save_flags.h"
-#include "ap/mod.h"
+#include "ap/misc.h"
 #include "mri_ap.h"
 
 static u8* bp;

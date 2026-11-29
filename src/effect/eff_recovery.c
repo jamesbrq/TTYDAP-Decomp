@@ -19,7 +19,6 @@
 #include "pmario_sound.h"
 #include "eff/eff_number.h"
 #include "eff/eff_stardust.h"
-#include "ap/mod.h"
 #include "ap/mirror.h"
 
 #if VERSION <= VERSION_DEMO_JP

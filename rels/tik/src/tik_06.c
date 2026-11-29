@@ -20,7 +20,7 @@
 #include "driver/itemdrv.h"
 #include "tik.h"
 #include "tik_ap.h"
-#include "ap/mod.h"
+#include "ap/misc.h"
 
 #if VERSION <= VERSION_DEMO_JP
 #include "evt/evt_snd.h"

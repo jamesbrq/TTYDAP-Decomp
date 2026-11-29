@@ -20,6 +20,7 @@
 #include "manager/evtmgr.h"
 #include "memory.h"
 #include "libc_decls.h"
+#include "ap/scaling.h"
 
 /**
  * Items an enemy can use in battle (attack, status and healing items; 0 ends the list). Besides badges, only
@@ -55,7 +56,12 @@ void BtlUnit_HpGaugeInit(BattleUnit* unit);
  * picks the talk and stay poses, applies pouch stats for Mario and the partners
  * and starts the kind's init script. Returns NULL when no slot or memory is free.
  */
-BattleUnit* ap_vanilla_BtlUnit_Entry(BattleUnitSetup* setup) {
+#ifdef AP_MOD
+/** AP: the game's BtlUnit_Entry, which the stat scaling's (below; include/ap/scaling.h) calls. */
+BattleUnit* BtlUnit_Entry_vanilla(BattleUnitSetup* setup) {
+#else
+BattleUnit* BtlUnit_Entry(BattleUnitSetup* setup) {
+#endif
     BattleWork* wp = _battleWorkPointer;
     BattleUnit* unit;
     BattleUnitPart* part;
@@ -228,16 +234,12 @@ BattleUnit* ap_vanilla_BtlUnit_Entry(BattleUnitSetup* setup) {
     return unit;
 }
 
-/** AP: the mod's hook on BtlUnit_Entry (ap/dol_hooks.txt; set by the mod, NULL before). */
-BattleUnit* (*ap_hook_BtlUnit_Entry)(BattleUnitSetup* setup) = NULL;
-
-/** AP: the mod's hook when it is set (BtlUnit_Entry_Hook), else the game's BtlUnit_Entry (ap_vanilla_BtlUnit_Entry). */
+#ifdef AP_MOD
+/** AP: the game's BtlUnit_Entry with the randomizers' stat scaling (include/ap/scaling.h). */
 BattleUnit* BtlUnit_Entry(BattleUnitSetup* setup) {
-    if (ap_hook_BtlUnit_Entry != NULL) {
-        return ap_hook_BtlUnit_Entry(setup);
-    }
-    return ap_vanilla_BtlUnit_Entry(setup);
+    return ap_scaling_BtlUnitEntry(setup);
 }
+#endif
 
 /**
  * Removes a unit from the battle: kills its wait, phase and damage scripts, drops it from the move order,

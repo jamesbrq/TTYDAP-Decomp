@@ -1500,8 +1500,8 @@ static USER_FUNC(_wave_offset) {
     return EVT_RETURN_DONE;
 }
 
-/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
-#include "ap/mod.h"
+/* AP: battle groups for the enemy and boss randomizers */
+#include "ap/area_api.h"
 #include "muj_ap.h"
 
 static BattleGroupSetup* const ap_groups[] = {

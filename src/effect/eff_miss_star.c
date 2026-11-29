@@ -7,7 +7,6 @@
 #include "system.h"
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
-#include "ap/mod.h"
 #include "ap/mirror.h"
 static void effMissStarDisp(CameraId cameraId, EffectEntry* effect);
 static void effMissStarMain(EffectEntry* effect);

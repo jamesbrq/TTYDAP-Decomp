@@ -1,9 +1,0 @@
-# tik: differences from the subrel's run-time result that were reviewed by hand (ap/tools/verify_area.py).
-tensou_init_event: the subrel wrote CASE_SMALL's threshold 20 into word 101 (the CASE's header) instead of 102, which broke the second SWITCH at run time; ported as intended: SWITCH(GSW(1707)) CASE_LESS(20). The first SWITCH is the subrel's (GSW(1700), CASE_LESS(0) twice)
-tik_04_init_evt: enemyRandomizer -> threshold 99 instead of 18; the script asks ap_tik_Ch5Threshold (LW(13))
-tik_07_init_evt: as tik_04_init_evt
-tik_15_init_evt: as tik_04_init_evt
-tik_18_init_evt: as tik_04_init_evt
-tik_16_init_evt: bluePipeToggle == 0 -> the subrel cleared the two blue tornado switches (words 86..103); the script checks the setting
-tik_17_init_evt: as tik_16_init_evt (words 96..113)
-starmaniac_talk: dazzle > 1 -> the subrel hooked the whole script (RUN_CHILD tik_starmaniac_talk_evt + RETURN); the script checks the setting and runs ap_starmaniac_talk

@@ -1,3 +1,0 @@
-# jon: differences from the subrel's run-time result that were reviewed by hand (ap/tools/verify_area.py).
-zonbaba_first_event: bossRandomizer with a non-dragon Bonetail replacement -> the subrel cleared the roar command (words 141..151); now the dispatcher ap_jon_BonetailRoar
-evt_open_box: goal 3 -> the subrel hooked word 41 (key on, then end_00 if floor 100 and GSWF(5085)); the script checks the goal (ap_evt_get_setting) after key on

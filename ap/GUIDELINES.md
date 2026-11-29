@@ -1,7 +1,7 @@
 # Guidelines for the AP mod on the decomp
 
 Set 2026-11-26. These override the earlier "append-only" and "keep the vanilla layout" rules in
-`PLAN-mod-in-dol.md` and `README.md`. Where an older document disagrees, this one wins.
+`archive/PLAN-mod-in-dol.md` and `README.md`. Where an older document disagrees, this one wins.
 
 ## 1. The layout is free
 
@@ -34,7 +34,7 @@ mod RELs are listed here, each with the step that removes it:
 |---|---|
 | `mod.rel`, `custom.rel`, `custom2.rel` | gone already (mod in main.dol, unit packs) |
 | the 26 area subrels (`mod/subrels/<area>.rel`) | the area's source in `rels/<area>/src` (done 2026-11-26) |
-| `init.rel` (runtime DOL hooks: `OWR.cpp`, `gamePatches.cpp`, `StateManager.cpp`) | done as a first step: its code runs from main.dol at boot (TTYDAP `source/init/`); its 70 function hooks and its raw code/script patches are source edits (`ap/dol_hooks.txt`, "AP:" comments; the DOL's C calls the mod through `include/ap/mod.h`) |
+| `init.rel` (runtime DOL hooks: `OWR.cpp`, `gamePatches.cpp`, `StateManager.cpp`) | done as a first step: its code runs from main.dol at boot (TTYDAP `source/init/`); its 70 function hooks and its raw code/script patches are source edits ("AP:" comments); since `archive/PLAN-mod-port.md` phase 9 the mod is C in `src/ap` and the game calls it directly |
 | `aplink.rel` (REL symbols the mod needs: las, tou, units) | done: las and tou set `ap_las17_groups` / `ap_tou_ranking_reset` in `_prolog`, clear them in `_epilog` |
 | unit packs (`mod/units/pack*.rel`) | **stay**: the one exception, see 6 |
 
@@ -61,19 +61,17 @@ mod RELs are listed here, each with the step that removes it:
   Rom.py refuses to write over a word that isn't the expected one, so a stale json can't corrupt a
   script (it once wrote 64 gor items over script commands: every gor map change crashed).
 * An edit that moves an item word (a ported script) updates its anchor; `item_anchors.py create`
-  rebuilds anchors from offsets checked by hand. `verify_area.py --remap` and `remap_offsets.py`
-  only map vanilla offsets for that.
+  rebuilds anchors from offsets checked by hand.
 
 ## 5. Checking the work
 
 * Layout and hash checks can't prove a change any more, because everything is allowed to move.
   A port is checked by what it does:
-  * compare each script against the vanilla script plus the mod's change, command by command
-    (`verify_area.py`, with the pre-port snapshot in `build/ap_preport/`);
-  * for DOL hooks, compare the edited function against the hook it replaces;
+  * compare each script against the vanilla script plus the change, command by command
+    (`ap/tools/evtdis.py` on the vanilla and the AP PLF; the port's archive-reading checkers were
+    deleted with the archive's role, `archive/PLAN-mod-port.md` cleanup);
+  * for a game function the AP code changes, compare it against the behaviour it replaces;
   * test in Dolphin.
-* Before removing a subrel or the init REL, snapshot its sources and compiled ELF into
-  `build/ap_preport/`, so the checker keeps a reference.
 * Files the mod doesn't touch still match `config/G8ME01/build.sha1`, as long as nothing they
   depend on has moved. Once the DOL shifts, every REL is rebuilt and none of them match.
 
@@ -106,8 +104,8 @@ Rules for the packs:
 
 * The fork builds and tests the US release only. EU/JP come later, through the same symbol tables.
 * Never ship Nintendo code: only bsdiff4 patches against the user's files.
-* The user's TTYDAP checkout stays untouched. Mod changes go in the sandbox
-  `ap-proto/rel`, until the mod source moves into this repository.
+* The user's TTYDAP checkout stays untouched. The mod's source is this repository's C (`src/ap`,
+  `include/ap`, the areas' `<area>_ap*.c`); the archive `ap-proto/rel` is a read-only reference.
 * Nothing is committed unless the user asks.
 
 ## 6. RAM: what a fixed size costs

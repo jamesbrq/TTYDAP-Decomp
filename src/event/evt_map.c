@@ -19,7 +19,6 @@
 #include <string.h>
 #include "evt/evt_map.h"
 #include "eff/eff_torch.h"
-#include "ap/mod.h"
 #include "ap/partner.h"
 
 /**

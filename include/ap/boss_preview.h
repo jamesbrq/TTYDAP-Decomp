@@ -1,5 +1,5 @@
 // AP: boss previews (src/ap/ap_boss_preview.c, ported from TTYDAP rel/source/BossPreview.cpp;
-// ap/PLAN-mod-port.md phase 5).
+// ap/archive/PLAN-mod-port.md phase 5).
 //
 // With the boss randomizer, a boss room's story scene shows the randomized boss instead of the original: the scene
 // NPC's model is drawn as the replacement (with its companions or attached parts), the scene's cameras and speech
@@ -24,7 +24,7 @@ void ap_boss_preview_BeforeAutoRelease(s32 group);
 /** Per frame in the field (the mod's update): loads and animates the replacement. */
 void ap_boss_preview_Update(void);
 
-// Scene state the area code sets (rels/*/ap/*.cpp, through TTYDAP BossPreview.h)
+// Scene state the area code sets (rels/aji|las|rsh/src/*_ap.c)
 BOOL ap_boss_preview_HasSmorgReplacement(void);
 void ap_boss_preview_SetSmorgFormed(BOOL formed);
 void ap_boss_preview_SetPalaceEncounter(s32 encounter);

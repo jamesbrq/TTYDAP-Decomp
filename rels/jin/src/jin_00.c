@@ -50,7 +50,6 @@
 #include "data_tables.h"
 #include "mario/mario_pouch.h"
 #include "driver/seqdrv.h"
-#include "ap/mod.h"
 
 typedef struct Teresa {
     Vec vel;

@@ -46,6 +46,7 @@
 #include "battle/battle_seq_end.h"
 #include "battle/unit_work.h"
 #include "ap/ap.h"
+#include "ap/battle_hooks.h"
 
 // external prototypes
 
@@ -294,7 +295,7 @@ static BattleWeapon* _GetFirstAttackWeapon(s32 type) {
  * closes the walls in no-escape battles; applies Lucky Start; runs the stage nozzle check;
  * then starts the turn loop. Ends the battle at once if the first strike decided it.
  */
-void ap_vanilla_btlseqFirstAct(BattleWork* wp) {
+static void btlseqFirstAct(BattleWork* wp) {
     s32 type;
     NpcBattleInfo* info;
     int i;
@@ -308,6 +309,9 @@ void ap_vanilla_btlseqFirstAct(BattleWork* wp) {
     FieldBattleInfo* fb = wp->fbatInfo;
 
     s32* id;
+#ifdef AP_MOD
+    ap_battle_FirstAct(wp); // AP: no first strike for a randomized group an Ember leads (include/ap/battle_hooks.h)
+#endif
     type = (s32)fb->firstAttack;
 
     switch (BattleGetSeq(wp, SEQ_FIRST_ACT)) {
@@ -570,18 +574,6 @@ void ap_vanilla_btlseqFirstAct(BattleWork* wp) {
             BattleSetSeq(wp, SEQ_TURN, 0x3000000);
             break;
     }
-}
-
-/** AP: the mod's hook on btlseqFirstAct (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_btlseqFirstAct)(BattleWork* wp) = NULL;
-
-/** AP: the mod's hook when it is set (btlseqFirstAct_Hook), else the game's btlseqFirstAct (ap_vanilla_btlseqFirstAct). */
-static void btlseqFirstAct(BattleWork* wp) {
-    if (ap_hook_btlseqFirstAct != NULL) {
-        ap_hook_btlseqFirstAct(wp);
-        return;
-    }
-    ap_vanilla_btlseqFirstAct(wp);
 }
 
 /**
@@ -2768,7 +2760,12 @@ BOOL BattleWaitAllActiveEvtEnd_NoBgSetEndWait(BattleWork* wp) {
  * an unused alliance counts as met), or the party ran away or the battle was interrupted.
  * Records clearConditionMet per alliance.
  */
-BOOL ap_vanilla_BattleCheckConcluded(BattleWork* wp) {
+#ifdef AP_MOD
+/** AP: the game's BattleCheckConcluded, which the AP's (below; include/ap/battle_hooks.h) calls. */
+BOOL BattleCheckConcluded_vanilla(BattleWork* wp) {
+#else
+BOOL BattleCheckConcluded(BattleWork* wp) {
+#endif
     BattleUnit* unit;
     s32 count;
     s32 i;
@@ -2820,16 +2817,13 @@ BOOL ap_vanilla_BattleCheckConcluded(BattleWork* wp) {
     return (wp->flags & (BATTLE_FLAG_ESCAPED | BATTLE_FLAG_INTERRUPT_STOP)) != 0;
 }
 
-/** AP: the mod's hook on BattleCheckConcluded (ap/dol_hooks.txt; set by the mod, NULL before). */
-BOOL (*ap_hook_BattleCheckConcluded)(BattleWork* wp) = NULL;
-
-/** AP: the mod's hook when it is set (BattleCheckConcludedHook), else the game's BattleCheckConcluded (ap_vanilla_BattleCheckConcluded). */
+#ifdef AP_MOD
+/** AP: the game's BattleCheckConcluded with the client's test battle end and the Shadow Queen room's rule for
+ *  randomized bosses (include/ap/battle_hooks.h). */
 BOOL BattleCheckConcluded(BattleWork* wp) {
-    if (ap_hook_BattleCheckConcluded != NULL) {
-        return ap_hook_BattleCheckConcluded(wp);
-    }
-    return ap_vanilla_BattleCheckConcluded(wp);
+    return ap_battle_CheckConcluded(wp);
 }
+#endif
 
 /**
  * Sets flag 2 on every stage object on background layer `layer` (0 = map object A1, 1 = A2)

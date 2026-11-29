@@ -36,7 +36,6 @@
 #include "evt/evt_npc.h"
 #include "driver/seqdrv.h"
 #include "las_ap.h"
-#include "ap/mod.h"
 
 static USER_FUNC(bonbaba_wait_landon);
 

@@ -52,7 +52,6 @@
 #include "map/sharin.h"
 #include "map/sharin.h"
 #include "rsh_ap.h"
-#include "ap/mod.h"
 #include <dolphin/pad.h>
 
 static MoamoaWork* wp;

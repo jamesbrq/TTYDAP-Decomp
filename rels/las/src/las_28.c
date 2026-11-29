@@ -37,7 +37,6 @@
 #include "las.h"
 #include "driver/seqdrv.h"
 #include "las_ap.h"
-#include "ap/mod.h"
 
 #if VERSION >= VERSION_JP
 static char name[8];

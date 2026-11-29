@@ -25,6 +25,7 @@
 #include "eff/eff_magic1_n64.h"
 #include "battle/battle_unit.h"
 #include "driver/mapdrv.h"
+#include "ap/messages.h"
 
 // MsgWinData.callback holds a function pointer in an s32 (msgWindow_Entry takes the callback as s32)
 /** A message window's MsgWinData, which lives in its userdata block. */
@@ -856,6 +857,17 @@ static BOOL msgDisp(smartEntry* smart, u8 alpha, f32 x, f32 y) {
 
 /** Draws the key-wait star at the window's bottom right corner. */
 // Original name and slot from the JP demo's link map (UNUSED there, 0x8c): its one call is inlined.
+#ifdef AP_MOD
+/** AP: msgMain and msgDisp for the AP's number prompt window (src/ap/ap_messages.c). */
+s32 ap_msgMain(smartEntry* smart) {
+    return msgMain(smart);
+}
+
+BOOL ap_msgDisp(smartEntry* smart, u8 alpha, f32 x, f32 y) {
+    return msgDisp(smart, alpha, x, y);
+}
+#endif
+
 static void msgDispKeyWait(WindowEntry* window) {
     static u16 active;
 
@@ -895,8 +907,11 @@ u16 hankakuSearch();
 void msgAnalize(smartEntry* smart, const char* msg) {
     s32 gz;
 
+#elif defined(AP_MOD)
+/* AP: the game's msgAnalize, which the AP's (after it; include/ap/messages.h) calls */
+void msgAnalize_vanilla(smartEntry* smart, char* msg) {
 #else
-void ap_vanilla_msgAnalize(smartEntry* smart, char* msg) {
+void msgAnalize(smartEntry* smart, char* msg) {
 #endif
     u16 glyphD;
     s32 wwD;
@@ -1745,17 +1760,12 @@ void ap_vanilla_msgAnalize(smartEntry* smart, char* msg) {
     }
 }
 
-/** AP: the mod's hook on msgAnalize (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_msgAnalize)(smartEntry* smart, char* msg) = NULL;
-
-/** AP: the mod's hook when it is set (MsgAnalizeHook), else the game's msgAnalize (ap_vanilla_msgAnalize). */
+#ifdef AP_MOD
+/** AP: the game's msgAnalize plus the "<numselect>" prompt (include/ap/messages.h). */
 void msgAnalize(smartEntry* smart, char* msg) {
-    if (ap_hook_msgAnalize != NULL) {
-        ap_hook_msgAnalize(smart, msg);
-        return;
-    }
-    ap_vanilla_msgAnalize(smart, msg);
+    ap_messages_Analize(smart, msg);
 }
+#endif
 #pragma opt_lifetimes reset
 
 /** Returns the message driver's work (loaded files and the key-wait star pose). */
@@ -1793,7 +1803,12 @@ static void msgSort(MessageEntry* entry) {
  * Returns the text of the message with this tag, looking in the area file then the global file;
  * if neither has it, a per-language error string.
  */
-const char* ap_vanilla_msgSearch(const char* tag) {
+#ifdef AP_MOD
+/** AP: the game's msgSearch, which the AP's (below; include/ap/messages.h) calls, for other keys too. */
+const char* msgSearch_vanilla(const char* tag) {
+#else
+const char* msgSearch(const char* tag) {
+#endif
     MessageEntry* entry;
     MsgLookupEntry* lookup;
     smartEntry* smart;
@@ -1829,16 +1844,12 @@ const char* ap_vanilla_msgSearch(const char* tag) {
     return ErrMessage[gp->language];
 }
 
-/** AP: the mod's hook on msgSearch (ap/dol_hooks.txt; set by the mod, NULL before). */
-const char* (*ap_hook_msgSearch)(const char* tag) = NULL;
-
-/** AP: the mod's hook when it is set (msgSearchHook), else the game's msgSearch (ap_vanilla_msgSearch). */
+#ifdef AP_MOD
+/** AP: the game's msgSearch with the AP's message replacements (include/ap/messages.h). */
 const char* msgSearch(const char* tag) {
-    if (ap_hook_msgSearch != NULL) {
-        return ap_hook_msgSearch(tag);
-    }
-    return ap_vanilla_msgSearch(tag);
+    return ap_messages_Search(tag);
 }
+#endif
 
 /** AP: TRUE if msgSearch finds a message for tag (it returns ErrMessage when it doesn't). */
 BOOL ap_msgFound(const char* tag) {
@@ -2010,7 +2021,7 @@ static void msgSetStayPose(smartEntry* smart) {
  * parses the text and sizes the window for its type; returns the window id.
  * callback is a function (s32 event, smartEntry*) the window notifies, 0 for none.
  */
-s32 ap_vanilla_msgWindow_Entry(const char* msg, s32 callback, s16 priority) {
+s32 msgWindow_Entry(const char* msg, s32 callback, s16 priority) {
     WindowEntry* window;
     char* copy;
     MsgWinData* data;
@@ -2095,18 +2106,10 @@ s32 ap_vanilla_msgWindow_Entry(const char* msg, s32 callback, s16 priority) {
             window->height = VERSION_PICK(0.7f, 0.9f) * GXGetTexObjHeight(getWakuTexObj(3));
             break;
     }
+#ifdef AP_MOD
+    ap_messages_WindowEntry(id); // AP: a "<numselect>" message gets the number prompt (include/ap/messages.h)
+#endif
     return id;
-}
-
-/** AP: the mod's hook on msgWindow_Entry (ap/dol_hooks.txt; set by the mod, NULL before). */
-s32 (*ap_hook_msgWindow_Entry)(const char* msg, s32 callback, s16 priority) = NULL;
-
-/** AP: the mod's hook when it is set (msgWindow_Entry_Hook), else the game's msgWindow_Entry (ap_vanilla_msgWindow_Entry). */
-s32 msgWindow_Entry(const char* msg, s32 callback, s16 priority) {
-    if (ap_hook_msgWindow_Entry != NULL) {
-        return ap_hook_msgWindow_Entry(msg, callback, priority);
-    }
-    return ap_vanilla_msgWindow_Entry(msg, callback, priority);
 }
 
 /** Window delete callback: frees the message window's parsed text. */

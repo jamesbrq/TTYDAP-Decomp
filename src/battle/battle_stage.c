@@ -17,7 +17,6 @@
 #include "libc_decls.h"
 #include "eff/eff_magic1_n64.h"
 #include "ap/ap.h"
-#include "ap/mod.h"
 #include "ap/mirror.h"
 
 typedef struct ScreenWork {
@@ -41,14 +40,16 @@ static ScreenWork* screen_wp;
 //.sdata
 static BattleSpotWork* wp = &work;
 
-// US and later: battle stage memory goes through BattleAlloc/BattleFree
-#if VERSION >= VERSION_US
+// US and later (and AP JP, BATTLE_MAP_SUBHEAP): battle stage memory goes through BattleAlloc/BattleFree
+#if BATTLE_MAP_SUBHEAP
 #define STG_ALLOC(size) BattleAlloc(size)
 #define STG_FREE(ptr) BattleFree(ptr)
-void batSpotEnd(void);
 #else
 #define STG_ALLOC(size) __memAlloc(HEAP_BATTLE, size)
 #define STG_FREE(ptr) __memFree(HEAP_BATTLE, ptr)
+#endif
+#if VERSION >= VERSION_US
+void batSpotEnd(void);
 #endif
 
 // I4 texture for TEXMAP1 in tou_gamen_screen_tev: eight rows of texels (4 bytes each), alternating white and black
@@ -919,6 +920,14 @@ static void screen_capture(CameraId camId, void* param) {
     GXPixModeSync();
     screen_wp->captured = 1;
 }
+
+#ifdef AP_MOD
+/** AP: forgets the arena big-screen work: the boss randomizer gave a stage the arena's props (src/ap/ap_randomizer.c),
+ *  so a pointer left from an earlier arena battle (map heap) must not be drawn. */
+void ap_BattleStageClearScreenWork(void) {
+    screen_wp = NULL;
+}
+#endif
 
 /** Script helper with no arguments: queues screen_capture for this frame. */
 static USER_FUNC(screen_evt_func) {

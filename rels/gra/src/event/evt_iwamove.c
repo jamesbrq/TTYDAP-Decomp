@@ -9,7 +9,6 @@
 #include "mario/mario.h"
 #include "driver/hitdrv.h"
 #include "system.h"
-#include "ap/mod.h"
 #include "ap/mirror.h"
 
 typedef struct IwaMoveWork {

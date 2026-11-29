@@ -1,7 +1,7 @@
 // AP: the fixed low-memory contract shared by the AP code in main.dol, the apworld's Rom.py (patch time) and the
 // AP client (run time). These addresses are the one fixed layout of the AP build (ap/GUIDELINES.md 1): the rest
 // of main.dol and the RELs move freely. Keep them in step with Rom.py, TTYDClient.py / dol_symbols.py and the
-// mod (TTYDAP rel/, while ap/PLAN-mod-port.md runs).
+// mod (TTYDAP rel/, while ap/archive/PLAN-mod-port.md runs).
 
 #pragma once
 

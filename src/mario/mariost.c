@@ -64,9 +64,7 @@
 #include <demo/DEMOPad.h>
 #include "ap/ap.h"
 
-#ifdef AP_MOD
-void ap_boot(SequenceType seq, const char* map, const char* bero); // the Archipelago mod (ap_dol.cpp)
-#endif
+#include "ap/main.h"
 
 //.bss
 GlobalWork marioSt;
@@ -505,12 +503,10 @@ void marioStInit(void) {
     winMgrInit();
     seqInit_MARIOSTORY();
 #ifdef AP_MOD
-    // The Archipelago mod's entry (built into main.dol, configure.py --ap-mod): runs the mod's setup,
-    // then makes this same seqSetSeq call. Same call shape, so the function keeps its size.
-    ap_boot(SEQ_LOGO, NULL, NULL);
-#else
-    seqSetSeq(SEQ_LOGO, NULL, NULL);
+    // The AP code's boot (include/ap/main.h), where the mod's entry ran: before the logo is requested
+    ap_main_Init();
 #endif
+    seqSetSeq(SEQ_LOGO, NULL, NULL);
     gp->soundMode = GW_SOUND_MODE_NO_SURROUND;
     if (OSGetSoundMode() == OS_SOUND_MODE_MONO) {
         SoundSetOutputMode(SND_OUTPUTMODE_MONO);
@@ -526,51 +522,47 @@ void marioStInit(void) {
  * One game frame: waits while a DVD error is up, reads the pads and runs every manager's main function, then the reset
  * check (gcResetCheck). In kiosk mode (GW_FLAG_E3) it also tracks input for the idle timeout.
  */
-#ifdef AP_MOD
-// AP PROF: each subsystem's ticks this frame (main.c ap_prof)
-extern u32 ap_prof[128];
-#define AP_PROF_CALL(k, call) do { OSTick ap_t0 = OSGetTick(); call; ap_prof[k] += OSGetTick() - ap_t0; } while (0)
-#else
-#define AP_PROF_CALL(k, call) call
-#endif
-void ap_vanilla_marioStMain(void) {
+void marioStMain(void) {
     int i;
 
+#ifdef AP_MOD
+    ap_main_StMain(); // AP: the AP update first (include/ap/main.h)
+#endif
     while (gp->dvdError) {
         OSYieldThread();
     }
-    AP_PROF_CALL(0, makeKey());
-    AP_PROF_CALL(1, seqMain());
-    AP_PROF_CALL(2, cardMain());
-    AP_PROF_CALL(3, bgMain());
-    AP_PROF_CALL(4, shadowMain());
-    AP_PROF_CALL(5, animMain());
-    AP_PROF_CALL(6, battleMain());
-    AP_PROF_CALL(7, camMain());
-    AP_PROF_CALL(8, windowMain());
-    AP_PROF_CALL(9, mapMain());
-    AP_PROF_CALL(10, hitMain());
-    AP_PROF_CALL(11, evtmgrMain());
-    AP_PROF_CALL(12, mapDisp());
-    AP_PROF_CALL(13, marioMain());
-    AP_PROF_CALL(14, mobjMain());
-    AP_PROF_CALL(15, npcMain());
-    AP_PROF_CALL(16, fadeMain());
-    AP_PROF_CALL(17, imgMain());
-    AP_PROF_CALL(18, lightMain());
-    AP_PROF_CALL(19, offscreenMain());
-    AP_PROF_CALL(20, itemMain());
-    AP_PROF_CALL(21, caseMain());
-    AP_PROF_CALL(22, iconMain());
-    AP_PROF_CALL(23, extMain());
-    AP_PROF_CALL(24, psndMain());
-    AP_PROF_CALL(25, winMain());
-    AP_PROF_CALL(26, statusWinMain());
-    AP_PROF_CALL(27, envMain());
-    AP_PROF_CALL(28, countDownMain());
-    AP_PROF_CALL(29, nameEntMain());
-    AP_PROF_CALL(30, winMgrMain());
-    AP_PROF_CALL(31, effMain());
+    makeKey();
+    seqMain();
+    cardMain();
+    bgMain();
+    shadowMain();
+    animMain();
+    battleMain();
+    camMain();
+    windowMain();
+    mapMain();
+    hitMain();
+    evtmgrMain();
+    mapDisp();
+    marioMain();
+    mobjMain();
+    npcMain();
+    fadeMain();
+    imgMain();
+    lightMain();
+    offscreenMain();
+    itemMain();
+    caseMain();
+    iconMain();
+    extMain();
+    psndMain();
+    winMain();
+    statusWinMain();
+    envMain();
+    countDownMain();
+    nameEntMain();
+    winMgrMain();
+    effMain();
     gcResetCheck();
     if (gp->flags & GW_FLAG_E3) {
         for (i = 0; i < 4; i++) {
@@ -624,18 +616,6 @@ void ap_vanilla_marioStMain(void) {
             none_key = OSGetTime();
         }
     }
-}
-
-/** AP: the mod's hook on marioStMain (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_marioStMain)(void) = NULL;
-
-/** AP: the mod's hook when it is set (updateEarly), else the game's marioStMain (ap_vanilla_marioStMain). */
-void marioStMain(void) {
-    if (ap_hook_marioStMain != NULL) {
-        ap_hook_marioStMain();
-        return;
-    }
-    ap_vanilla_marioStMain();
 }
 
 /** Draws the frame through the camera list (camDraw) and clears g_bFirstSmartAlloc after the first drawn frame. */

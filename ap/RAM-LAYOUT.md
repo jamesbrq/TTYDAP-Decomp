@@ -1,147 +1,101 @@
-# AP build RAM layout vs vanilla, JP (G8MJ01), 24 MB
+# AP build RAM layout, 24 MB (after the C port)
 
-Measured 2026-11-28 in Dolphin, both discs in **gor_01** (the field with the largest map files), standing
-still after the room loaded:
-- **Vanilla JP:** the clean disc, with only the new-file start changed (`aaa_00`/`prologue` → `gor_01`/`w_bero`,
-  12 bytes, `H:\parity_tmp\vanilla_JP_newfile_gor01.iso`). It was a new file, so no partner was out.
-- **AP JP:** the 2026-11-28 build (with the Zephiles fixes; the mri smart-heap diagnostic removed), loaded save,
-  Goombella out.
+Measured 2026-11-29 in Dolphin (24 MB, no RAM override) with the C-port builds. Unless a section says otherwise,
+the numbers are JP (G8MJ01), the tightest version: its font is about 126 KiB larger than US's.
 
-The same gor_01 dumps exist for both and can be redone with the scratchpad tools:
-- `heapsnap.py`: the pools.
-- `heapowners.py`: names each large default-heap block.
-- `smartlist.py`: the smart heap file list.
+Tools (session scratchpad, not in the repo): `heapsnap.py` (the heaps), `heapowners.py` (who owns each large
+default-heap block), `battlewatch.py` (packs and heap low point per battle), `frametime.py` (CPU per frame from
+vanilla's `gp->deltaGame`, any build). Each reads `GT_VERSION`; `GT_SYMS=vanilla` reads a vanilla or v0.14.1 disc.
 
-Each reads `GT_VERSION=G8MJ01`. With `GT_SYMS=vanilla` it takes the vanilla addresses from
-`config/G8MJ01/symbols.txt`; otherwise the current build's MarioSt.elf.
+## 1. Static image (main.dol + bss)
 
-## 1. Static image (main.dol + bss + stacks)
+The mod is ordinary C in the decomp (src/ap and `#ifdef AP_MOD` edits); there is no `.ap` section any more.
 
-| | vanilla JP | AP JP | change |
+| | text | data | bss | image end | vs vanilla |
+|---|---|---|---|---|---|
+| JP | +148.7 KiB | +28.7 | +71.3 | 0x80460CEC | **+246.4 KiB** |
+| US | +146.8 | +28.7 | +69.3 | 0x8046632C | +242.5 |
+| EU | +146.8 | +28.6 | +69.2 | 0x80472DEC | +242.4 |
+
+- The largest single piece of bss is the unit-pack stubs, 48 KiB (one `ApUnitStub` per randomizable unit).
+- The C++ build of v0.15 (mod in a `.ap` section) was +228 KiB on JP; the C port is about 18 KiB larger. That
+  comes out of the smart heap, which has megabytes to spare.
+
+## 2. Heaps (memory.c size_table)
+
+All three versions have 5 heaps: JP's fixed 256 KiB battle heap is gone (`BATTLE_MAP_SUBHEAP`; battles carve
+256 KiB from the map heap with `battleMapAlloc`, as US/EU carve 400 KiB).
+
+| heap | JP | US | notes |
 |---|---|---|---|
-| .text (T1) | 0x2BB900 | 0x2C0380 | +18.6 KiB (decomp AP edits) |
-| .data D2 / D3 | 0x41D00 / 0xBEBC0 | 0x41D80 / 0xBED20 | +0.5 KiB |
-| .bss | 0x61B84 | 0x62EF4 | +4.9 KiB |
-| `.ap` (the mod: text, data, bss) | — | 0x33040 | +204 KiB |
-| image end | 0x80423364 | 0x8045C380 | **+228 KiB** |
-| main stack (64 KiB) + debug stack (8 KiB) | same | same | — |
+| default | **7453 KiB** (6967 + 256 + REL buffer 230) | 7197 (6967 + 230) | JP got the old battle heap's 256 KiB |
+| map | 3472 | 3472 | vanilla |
+| ext | 224 | 224 | vanilla |
+| effect | 128 | 128 | vanilla |
+| smart | ~7535 (rest of the arena) | ~7768 | vanilla JP 7685 |
 
-So `__ArenaLo` and everything above it start 228 KiB higher.
+Anything that lowers ArenaHi (a bigger FST, a loader reserving the top of MEM1) comes straight out of the smart heap.
 
-## 2. Before the heaps
+## 3. Default heap
 
-The XFBs and the other pre-`memInit` arena allocations take 0x11B060 bytes (1132 KiB) on both:
-
-| | first heap at |
-|---|---|
-| vanilla | 0x80550400 |
-| AP | 0x805893E0 (+228 KiB) |
-
-## 3. Top of memory
-
-The apploader puts the FST at the top of MEM1, and ArenaHi sits right under it.
-
-| | vanilla JP | AP JP |
+| where | JP free (largest) | US free (largest) |
 |---|---|---|
-| FST | 0x118A1 (70.2 KiB) | 0x12782 (73.9 KiB) |
-| ArenaHi | 0x817EE740 | 0x817ED860 |
+| gor_01 | 444.6 KiB (435.2) | 404.9 (397.5) |
+| tik_01 | 436.7 (435.2) | |
+| las_29, the Shadow Queen's room | 426.6 (422.8) | |
+| the Pit (jon) | ~385, from 138.8 measured before the +256 | |
 
-The extra 3.7 KiB is the added files: gor2, mri2, tou3, the 150 unit packs and the mod files.
+The Pit runs about 50 KiB below the other maps; its area REL lives in the map heap, so that isn't the cause.
 
-## 4. Heaps (memory.c size_table; JP has the battle heap, so 6 heaps)
+What the mod keeps here: the animation test heap (animdrv TESTHEAP, 1856 KiB for 24 ghosts; vanilla 1536), the
+tracker bytecode (41 KiB), ghost slots (18 KiB) and state (6.5), the AP state (15), the mod's message tables
+(mod.txt 11.7, desc.txt 3.2), and icon.tpl's AP icons (+12). The area-REL buffer is 230 KiB (vanilla 660) thanks to
+the gor/mri/tou splits (ap/rel_splits.json).
 
-| heap | vanilla JP | AP JP | change |
+**Battles.** A battle's unit packs load whole into the default heap (the file, then trimmed to its fixed part):
+
+| pack | unit | file | after the trim |
 |---|---|---|---|
-| default | 7300 KiB | **7197** (6967 + REL buffer 230) | −103 |
-| map | 3472 | 3472 | — |
-| ext | 224 | 224 | — |
-| effect | 128 | 128 | — |
-| battle | 256 | 256 | — |
-| smart (100 % of the rest) | **7685** | **7555** | −130 |
+| 124 | Doopliss | 77.4 KiB | 59.2 |
+| 129 | Shadow Queen and her hands | 74.1 | 54.2 |
+| 096 | Lord Crump | 72.4 | 52.3 |
+| 090 | Cortez | 61.7 | 45.8 |
+| median of all 150 | | 11.1 | |
 
-The smart heap pays for the image's 228 KiB and the FST's 3.7 KiB. It gets back the 103 KiB the default heap gave up.
+The Shadow Queen's own fight (JP): 426.6 KiB free in the field, 371.9 (largest 368.5) in battle with her pack
+loaded; the battle carve used 38 of its 256 KiB. A boss fought in its own map no longer loads that map's messages
+a second time (25.5 KiB for her), and a boss's message table is freed when its battle ends (ap_scaling.c).
+Failed pack loads print a `UNIT PACK` line (ap_unit_packs.c).
 
-## 5. Default heap, gor_01
+## 4. Map heap
 
-| | vanilla JP | AP JP |
+gor_01, the largest map files on the disc: JP 3426.0 of 3472 KiB used (45.9 free), US 3411.5 (60.4 free), as in
+vanilla. The mod's message tables are not in it (msgdrv.c msgLoad puts tables 2-15 in the default heap).
+
+## 5. Smart heap
+
+gor_01 JP: about 7017 of 7535 KiB in blocks, most of it cached files the game frees on demand (`demo.tpl` alone
+is 1716 KiB). AP's live use matches vanilla's apart from the partner out.
+
+## 6. Ghosts
+
+24 ghosts standing in gor_01: the animation test heap had 1604 of 1856 KiB in live use (367 with none), 104 of
+256 pose slots and 27 of 64 animation files. Ghosts use no other heap.
+
+## 7. Frame time (CPU per frame, gor_01, budget 16.67 ms)
+
+| | v0.14.1 US | v0.15 US |
 |---|---|---|
-| used | 7010.0 KiB (420 blocks) | 7008.1 KiB (428 blocks) |
-| **free** | **290.0 KiB** (largest 223.6) | **188.9 KiB** (largest 179.2) |
+| no ghosts | 8.3-8.5 ms | 7.2-8.4 |
+| 24 ghosts, one colour | 17.3 (30 fps) | 14.3 |
+| 24 ghosts, each its own colours | (no per-player colours) | ~16.4-16.6 |
 
-Block by block the two are identical except for:
+v0.15's draw-path work: staggered ghost animation, a per-draw light cache, a per-draw colour-stage cache
+(animdrv.c, mapdrv.c), and skipping an unchanged vertex format between a model's parts (-0.4 ms at 24 ghosts).
+Tried and dropped: per-part vertex display lists (-0.1 ms for 6 KiB) and batched recolour registers (no gain).
+The heap integrity check (ap_error.c) runs once a second, not every frame.
 
-| block | vanilla JP | AP JP | change |
-|---|---|---|---|
-| animation heap (animdrv TESTHEAP) | 1536.0 | 1856.0 | +320 (24 ghosts at 51.6 KiB each) |
-| area REL buffer (gp->mapAlloc) | 660.0 | 230.0 | −430 (sections only; the mri/gor/tou splits) |
-| icon.tpl | 612.5 | 624.5 | +12 (AP icons) |
-| icon.bin | 7.5 | 7.6 | +0.1 |
-| mod: tracker bytecode (`mod::tracker::sBin`) | — | 40.9 | |
-| mod: ghost slots (`mod::ghosts::g_slots`) | — | 18.3 | |
-| mod: state (`mod::gMod`, `owr::gState`) | — | 14.6 | |
-| mod: message tables (msgWork+0x24, mod.txt) | — | 11.7 | |
-| mod: ghost state (`mod::ghosts::g_ghostState`) | — | 6.5 | |
-| mod: message index (msgSortDvdData) | — | 3.4 | |
-| mod: tracker location flags (`sLocOk`) | — | 1.5 | |
-| mod: small tables (partyPtrTbl, owr g_origKindMap, ...) | — | ~1 | |
-| **net** | | | **−101 KiB free** |
+## 8. v0.14.1 for comparison
 
-These are the same size on both and need no AP budget:
-- icon.tpl aside, the window, effect and N64-effect TPLs (314.5 / 277.7 / 230.3)
-- the game's message table (277.0)
-- the JP font (pfh, 258.7)
-- sound (275.6 + 111.4 + 87.7 + 43.1 + 69.5)
-- GX FIFO (400)
-- fileWork (176)
-- evtmgr (108 + 108)
-
-Not measured in either: the entrance table (75 KiB, only with the entrance randomizer), ghosts actually connected
-(their poses live inside the animation heap) and battles.
-
-## 6. Map heap, gor_01
-3472 KiB on both. Vanilla uses 3426.2 KiB (45.7 free), AP 3426.0 (45.9 free): identical.
-
-## 7. Smart heap, gor_01
-
-| | vanilla JP | AP JP |
-|---|---|---|
-| size | 7685 KiB | 7555 KiB |
-| in blocks | 7042.9 KiB (95) | 7250.8 KiB (99) |
-| live (no file, or the file in use) | 3376.3 KiB | 3584.1 KiB |
-
-The rest of the blocks are preloaded or released files, such as `demo.tpl` at 1716 KiB, which the game frees on
-demand.
-
-**Diffing the file lists by name and size,** the only AP-only blocks are:
-- `a/c_pkr` and `a/c_pkr-`, 206.4 KiB: Goombella. She was out on the AP save, and there was no partner on the
-  vanilla new file.
-- 1.4 KiB of anonymous blocks.
-
-Apart from the partner, AP's live use is vanilla's +1.4 KiB, inside a heap that's 130 KiB smaller. Totals in blocks
-depend on what happens to be cached, so the meaningful margin is size minus live:
-
-| | size − live |
-|---|---|
-| vanilla | 4309 KiB |
-| AP (same partner as vanilla) | 4177 KiB |
-
-**Anything that lowers ArenaHi takes the space straight from this heap.** That includes a bigger FST, or a
-loader or cheat engine reserving the top of MEM1. Dolphin reserves nothing.
-
-## 8. Hooks and diagnostics
-- smartAlloc and smartFree are hooked by the mod's SmartHeap.cpp. It frees cached files when the record list runs
-  empty, and checks for invalid frees. The per-call full scans it ran in every `mri_*` map were removed on
-  2026-11-28.
-- The `AP PROF` frame profiler is still compiled into animdrv/dispdrv/main/mariost. Its cost is small:
-  OSGetTick pairs per draw.
-
-## Summary vs vanilla JP
-
-| | change |
-|---|---|
-| default heap free in gor_01 | −101 KiB (290 → 189) |
-| map heap | unchanged |
-| smart heap | 130 KiB smaller; live contents the same, +1.4 KiB |
-
-The +320 KiB animation heap for ghosts is the one large cost. The smaller REL buffer, a slightly smaller default
-heap and the mod's ~100 KiB of tables balance it.
+v0.14.1 (the C++ mod in RELs) used about 50 MB of heaps: default 13300 KiB, map 4472, and a 31744 KiB smart heap
+at 0x82000000, past the console's 24 MB, which only Dolphin provides. v0.15 fits the console.

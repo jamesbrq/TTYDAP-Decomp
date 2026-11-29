@@ -15,7 +15,6 @@
 #include "libc_decls.h"
 #include "driver/mapdrv.h"
 #include "sdk/DEMOInit.h"
-#include "ap/mod.h"
 #include "ap/mirror.h"
 
 //.sbss
@@ -102,7 +101,7 @@ static void zFill(void) {
  * textures, advances the animation, and draws the pose as a flat screen-space quad sized to the capture,
  * scaled by distance when it has a virtual point. JP and later flag the entry when no capture is ready.
  */
-void ap_vanilla_imgDisp(CameraId camId, void* param) {
+static void imgDisp(CameraId camId, void* param) {
     ImageEntry* entry = param;
     ImageShadow* sh;
     GXTexObj* texs[3];
@@ -116,6 +115,10 @@ void ap_vanilla_imgDisp(CameraId camId, void* param) {
     f32 fh, fw, fy, fx, scale, zoff, fl, ft, rectW, rectH;
     ImageEntry* e2;
 
+#ifdef AP_MOD
+    ApMirrorImageDraw apMirror;
+    ap_mirror_ImageDrawBegin(&apMirror, camId, param); // AP: gra_00's moon tear drawn reflected (include/ap/mirror.h)
+#endif
     for (i = 0; i < 3; i++) {
         sh = entry->shadows + i;
         if (!(sh->flags & IMG_SHADOW_ACTIVE)) {
@@ -152,6 +155,9 @@ void ap_vanilla_imgDisp(CameraId camId, void* param) {
     if (first == -1) {
 #if VERSION >= VERSION_JP
         entry->flags |= IMAGE_FLAG_NO_CAPTURE;
+#endif
+#ifdef AP_MOD
+        ap_mirror_ImageDrawEnd(&apMirror, camId);
 #endif
         return;
     }
@@ -235,27 +241,32 @@ void ap_vanilla_imgDisp(CameraId camId, void* param) {
     }
     if (i < wp->count) sysWaitDrawSync();
 #endif
-}
-
-/** AP: the game's imgDisp; mirror mode draws gra_00's moon tear reflected (include/ap/mirror.h). */
-static void imgDisp(CameraId camId, void* param) {
-    ap_mirror_ImageDraw(ap_vanilla_imgDisp, camId, param);
+#ifdef AP_MOD
+    ap_mirror_ImageDrawEnd(&apMirror, camId);
+#endif
 }
 
 /**
  * Draw callback for an image's shadow: shadowId 1 blends
  * and 2 subtracts the projected shadow over a full-screen quad on the image camera; 0 draws nothing.
  */
-void ap_vanilla_imgDisp_ProjPlane(CameraId camId, void* param) {
+static void imgDisp_ProjPlane(CameraId camId, void* param) {
     ImageEntry* entry = param;
     Mtx mtx;
     Mtx mtx2;
     Vec pos;
     s32 flags;
 
+#ifdef AP_MOD
+    ApMirrorImageDraw apMirror;
+    ap_mirror_ImageDrawBegin(&apMirror, camId, param); // AP: gra_00's moon tear drawn reflected (include/ap/mirror.h)
+#endif
     // shadowId is 0, 1 or 2 (imgSetShadow); another value would leave flags and mtx unset
     switch (entry->shadowId) {
         case 0:
+#ifdef AP_MOD
+            ap_mirror_ImageDrawEnd(&apMirror, camId);
+#endif
             return;
         case 1:
             flags = MAP_OBJ_FLAG_PROJ_SHADOW;
@@ -295,11 +306,9 @@ void ap_vanilla_imgDisp_ProjPlane(CameraId camId, void* param) {
     GXColor4u8(0, 0, 0, 0);
     GXPosition3f32(-32.0f, -24.0f, 0.0f);
     GXColor4u8(0, 0, 0, 0);
-}
-
-/** AP: the game's imgDisp_ProjPlane; mirror mode draws gra_00's moon tear reflected (include/ap/mirror.h). */
-static void imgDisp_ProjPlane(CameraId camId, void* param) {
-    ap_mirror_ImageDraw(ap_vanilla_imgDisp_ProjPlane, camId, param);
+#ifdef AP_MOD
+    ap_mirror_ImageDrawEnd(&apMirror, camId);
+#endif
 }
 
 /**
@@ -337,7 +346,7 @@ static void capture(ImageShadow* sh) {
  * own buffer once when it keeps the capture) or copies its rectangle straight from the frame buffer.
  * The early demos read the offscreen texture's address into a local first; the copy is the same.
  */
-void ap_vanilla_imgCapture_Prim(ImageEntry* entry, s32 id) {
+static void imgCapture_Prim(ImageEntry* entry, s32 id) {
     ImageShadow* sh = &entry->shadows[id];
 #if VERSION <= VERSION_DEMO_JP
     void* src;
@@ -348,7 +357,13 @@ void ap_vanilla_imgCapture_Prim(ImageEntry* entry, s32 id) {
     u32 size;
     GXTexObj* obj;
     smartEntry* buf;
+#ifdef AP_MOD
+    s32 apMirror;
+#endif
     if (!(sh->flags & IMG_SHADOW_ACTIVE)) return;
+#ifdef AP_MOD
+    apMirror = ap_mirror_CaptureBegin(entry, id); // AP: gra_00's moon tear captured from the mirrored side (include/ap/mirror.h)
+#endif
     offId = sh->offscreenId;
     sh->flags |= IMG_SHADOW_PENDING;
     if (offId != -1) {
@@ -415,13 +430,9 @@ void ap_vanilla_imgCapture_Prim(ImageEntry* entry, s32 id) {
         capture(sh);
         sh->flags &= ~IMG_SHADOW_PENDING;
     }
-}
-
-/** AP: the game's imgCapture_Prim; mirror mode captures gra_00's moon tear from the mirrored side (include/ap/mirror.h). */
-static void imgCapture_Prim(ImageEntry* entry, s32 id) {
-    s32 mirror = ap_mirror_CaptureBegin(entry, id);
-    ap_vanilla_imgCapture_Prim(entry, id);
-    ap_mirror_CaptureEnd(mirror);
+#ifdef AP_MOD
+    ap_mirror_CaptureEnd(apMirror);
+#endif
 }
 
 /**

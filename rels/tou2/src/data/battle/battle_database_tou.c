@@ -1800,8 +1800,8 @@ static EVT_BEGIN(bgset_tou_screen_evt)
     RETURN
 EVT_END()
 
-/* AP: battle groups for the enemy and boss randomizers (ap/tools/area_groups.py) */
-#include "ap/mod.h"
+/* AP: battle groups for the enemy and boss randomizers */
+#include "ap/area_api.h"
 #include "tou2_ap.h"
 
 static BattleGroupSetup* const ap_groups[] = {

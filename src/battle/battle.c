@@ -22,6 +22,8 @@
 #include "statuswindow.h"
 #include "battle/battle_stage.h"
 #include "battle/battle_sub.h"
+#include "ap/scaling.h"
+#include "ap/unit_packs.h"
 
 // Separate capacities: unit-slot indexes versus the after-reaction queue.
 enum { BATTLE_UNIT_SLOT_COUNT = 64, BATTLE_AFTER_REACTION_COUNT = 64 };
@@ -76,8 +78,11 @@ BOOL battleSeqEndCheck(void) {
  * records the info and initialises the battle subsystems (pad, action-command help, icons, action commands,
  * after-reaction queue, display, units, partner info, stage, audience, Bingo).
  */
-void ap_vanilla_BattleInit(FieldBattleInfo* info) {
+void BattleInit(FieldBattleInfo* info) {
     BattleWork* wp;
+#ifdef AP_MOD
+    ap_unit_packs_OnBattleInit(info); // AP: the battle group's unit packs first (include/ap/unit_packs.h)
+#endif
 #if VERSION == VERSION_JP
     wp = _battleWorkPointer = (BattleWork*)_mapAlloc(sizeof(BattleWork));
 #else
@@ -129,18 +134,6 @@ void ap_vanilla_BattleInit(FieldBattleInfo* info) {
     BattleBreakSlot_Init();
 }
 
-/** AP: the mod's hook on BattleInit (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_BattleInit)(FieldBattleInfo* info) = NULL;
-
-/** AP: the mod's hook when it is set (BattleInit_Hook), else the game's BattleInit (ap_vanilla_BattleInit). */
-void BattleInit(FieldBattleInfo* info) {
-    if (ap_hook_BattleInit != NULL) {
-        ap_hook_BattleInit(info);
-        return;
-    }
-    ap_vanilla_BattleInit(info);
-}
-
 /**
  * Runs one battle frame: removes units marked for deletion, then the pad, sequence, action-command,
  * stage object, icon, stage, help, audience, Bingo and display managers.
@@ -179,7 +172,7 @@ static BOOL BattleMain(void) {
  * Tears a battle down: deletes every unit, ends the icon, menu, stage, audience and Bingo subsystems,
  * frees the command submenu and BattleWork, and clears _battleWorkPointer.
  */
-void ap_vanilla_BattleEnd(void) {
+void BattleEnd(void) {
     BattleWork* wp = _battleWorkPointer;
     BattleUnit* unit;
     int i;
@@ -206,18 +199,10 @@ void ap_vanilla_BattleEnd(void) {
     BattleFree(wp);
 #endif
     _battleWorkPointer = NULL;
-}
-
-/** AP: the mod's hook on BattleEnd (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_BattleEnd)(void) = NULL;
-
-/** AP: the mod's hook when it is set (BattleEnd_Hook), else the game's BattleEnd (ap_vanilla_BattleEnd). */
-void BattleEnd(void) {
-    if (ap_hook_BattleEnd != NULL) {
-        ap_hook_BattleEnd();
-        return;
-    }
-    ap_vanilla_BattleEnd();
+#ifdef AP_MOD
+    ap_unit_packs_OnBattleEnd(); // AP: the unit packs go once every unit is deleted (include/ap/unit_packs.h)
+    ap_scaling_OnBattleEnd();    // AP: and the boss's messages (include/ap/scaling.h)
+#endif
 }
 
 extern BattleUnitSetup entryunit_party[7];
@@ -428,11 +413,11 @@ void BattleIncSeq(BattleWork* wp, BattleSequence seq) {
 }
 
 /**
- * Allocates battle memory: from the battle area of the map heap in US and later,
+ * Allocates battle memory: from the battle area of the map heap in US and later (and AP JP, BATTLE_MAP_SUBHEAP),
  * from HEAP_BATTLE in JP and the early demos.
  */
 void* BattleAlloc(u32 size) {
-#if VERSION >= VERSION_US
+#if BATTLE_MAP_SUBHEAP
     return (_mapAlloc)(R_battlemapalloc_base_ptr, size);
 #else
     return __memAlloc(HEAP_BATTLE, size);
@@ -442,7 +427,7 @@ void* BattleAlloc(u32 size) {
 /** Frees memory from BattleAlloc; NULL is ignored. */
 void BattleFree(void* ptr) {
     if (ptr) {
-#if VERSION >= VERSION_US
+#if BATTLE_MAP_SUBHEAP
         (_mapFree)(R_battlemapalloc_base_ptr, ptr);
 #else
         __memFree(HEAP_BATTLE, ptr);

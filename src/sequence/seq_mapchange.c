@@ -1,6 +1,7 @@
 // Map change sequence: unloads the old map, loads the next area REL and map, and starts its scripts.
 
 #include "version.h"
+#include "ap/seq.h"
 #include "evt/evt_cam.h"
 #include "evt/evt_story.h"
 #include "evt/evt_cmd.h"
@@ -581,13 +582,16 @@ void seq_mapChangeMain(SequenceWork* work) {
  * else on the ground just inside the entrance (bero) whose name starts with a compass direction,
  * else at the origin. Syncs the camera to him afterwards.
  */
-void ap_vanilla__load(const char* prevMapName, const char* newMapName, const char* beroName) {
+void _load(const char* prevMapName, const char* newMapName, const char* beroName) {
     MapData* map;
     char mapFile[64];
     CameraParams roadOut;
     MarioWork* mw;
     CameraEntry* cam;
 
+#ifdef AP_MOD
+    ap_seq_BeforeLoad(); // AP: the per-map resets (include/ap/seq.h)
+#endif
     map = mapDataPtr(newMapName);
     strcpy(gp->beroEnterName, beroName ? beroName : "");
     strcpy(gp->currentMapName, map->mapName);
@@ -686,18 +690,9 @@ void ap_vanilla__load(const char* prevMapName, const char* newMapName, const cha
         camRoadMain(&roadOut, 1.0f + cam->marioPos.x, 1.0f + cam->marioPos.y, 1.0f + cam->marioPos.z,
                     1.0f + cam->marioAt.x, 1.0f + cam->marioAt.y, 1.0f + cam->marioAt.z, 0.0f);
     }
-}
-
-/** AP: the mod's hook on _load (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook__load)(const char* prevMapName, const char* newMapName, const char* beroName) = NULL;
-
-/** AP: the mod's hook when it is set (_load_Hook), else the game's _load (ap_vanilla__load). */
-void _load(const char* prevMapName, const char* newMapName, const char* beroName) {
-    if (ap_hook__load != NULL) {
-        ap_hook__load(prevMapName, newMapName, beroName);
-        return;
-    }
-    ap_vanilla__load(prevMapName, newMapName, beroName);
+#ifdef AP_MOD
+    ap_seq_AfterLoad(); // AP: the mod's message tables (include/ap/seq.h)
+#endif
 }
 
 #if VERSION <= VERSION_DEMO_JP

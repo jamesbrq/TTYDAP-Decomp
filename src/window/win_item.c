@@ -1,6 +1,7 @@
 // Pause menu: the item window (items, important items, mail and the Super Luigi books).
 
 #include "version.h"
+#include "ap/screens.h"
 #include "evt/evt_story.h"
 #include "win/win_main.h"
 #include "win/win_party.h"
@@ -27,7 +28,6 @@
 #include "win/win_item.h"
 #include "evt/evt_cmd.h"
 #include "evt/evt_save_flags.h"
-#include "ap/mod.h"
 
 static void itemUseDisp(WinMgrEntry* entry);
 static void itemUseDisp2(WinMgrEntry* entry);
@@ -249,7 +249,7 @@ void winItemExit(WindowWork* w) {
  * Ragged Diary in the field), else 0.
  * Luigi's books are the Super Luigi key items.
  */
-s32 ap_vanilla_winItemMain(WindowWork* w) {
+s32 winItemMain(WindowWork* w) {
     s32 cnt;
     s32 mode;
     s32 pages;
@@ -267,7 +267,15 @@ s32 ap_vanilla_winItemMain(WindowWork* w) {
     s32 i;
     f32 yoff;
     s32 k;
+#ifdef AP_MOD
+    s32 apRet;
+#endif
 
+#ifdef AP_MOD
+    if (ap_screens_WinItemMain(w, &apRet)) {
+        return apRet; // AP: the Return Pipe and the Save Block key item (include/ap/screens.h)
+    }
+#endif
     switch (w->item.state) {
         case WIN_ITEM_TABS:
             if (w->buttonTrg & PAD_BUTTON_B) {
@@ -735,17 +743,6 @@ s32 ap_vanilla_winItemMain(WindowWork* w) {
     return 0;
 }
 
-/** AP: the mod's hook on winItemMain (ap/dol_hooks.txt; set by the mod, NULL before). */
-s32 (*ap_hook_winItemMain)(WindowWork* w) = NULL;
-
-/** AP: the mod's hook when it is set (WinItemMainHook), else the game's winItemMain (ap_vanilla_winItemMain). */
-s32 winItemMain(WindowWork* w) {
-    if (ap_hook_winItemMain != NULL) {
-        return ap_hook_winItemMain(w);
-    }
-    return ap_vanilla_winItemMain(w);
-}
-
 /** Every frame: eases the list scrolls toward their pages, and the book and mail panels toward their targets. */
 void winItemMain2(WindowWork* w) {
     w->item.scrollTgt[0] = 190.0f * (f32)w->item.page[0];
@@ -977,6 +974,41 @@ enum ItemUseLayout {
     USE_LINE_H = 22,   // Mario's HP line to his FP line
     USE_ROW_H = 28,    // one row of the list (partners; Mario's row is row 0)
 };
+
+#if defined(AP_MOD)
+/**
+ * AP: itemUseDisp's partner list (TTYDAP OWR.cpp winItemBuildPartyList): the current partner, then every joined
+ * partner in winPartyDt order, away or not; the other entries of the 7 are padded with the last one listed.
+ */
+static void ap_winItemBuildPartyList(WindowPartyDt** list, s32 currentId) {
+    PouchData* pouch = pouchGetPtr();
+    s32 count = 0;
+    s32 i;
+    WindowPartyDt* pad;
+
+    for (i = 0; i < 7; i++) {
+        if (winPartyDt[i].partyId == currentId) {
+            list[count++] = &winPartyDt[i];
+            break;
+        }
+    }
+    for (i = 0; i < 7; i++) {
+        s32 id = winPartyDt[i].partyId;
+        if (id == currentId || id < 1 || id > 7) {
+            continue;
+        }
+        if (!(pouch->partyData[id].flags & POUCH_PARTY_FLAG_JOINED)) {
+            continue;
+        }
+        list[count++] = &winPartyDt[i];
+    }
+
+    pad = count > 0 ? list[count - 1] : &winPartyDt[0];
+    for (i = count; i < 7; i++) {
+        list[i] = pad;
+    }
+}
+#endif
 
 /**
  * winMgr draw callback for the item target window: Mario with his HP and FP, then each partner with HP;

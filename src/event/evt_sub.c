@@ -57,7 +57,7 @@
 #include "manager/winmgr.h"
 #include <stdio.h>
 #include <dolphin/os.h>
-#include "ap/mod.h"
+#include "ap/starstone.h"
 
 static USER_FUNC(mail_evt_gor_04_keyoff_check);
 static USER_FUNC(irai_mail_check);
@@ -65,7 +65,11 @@ static USER_FUNC(get_stop);
 static USER_FUNC(set_stop);
 static USER_FUNC(stageclear_wait);
 static USER_FUNC(stone_bg_open);
+#if defined(AP_MOD)
+USER_FUNC(stone_ry); // AP: global: the AP star scene turns the star to Mario (src/ap/ap_starstone.c)
+#else
 static USER_FUNC(stone_ry);
+#endif
 
 static s32 stop;
 
@@ -86,7 +90,7 @@ typedef struct SplineWork {
 static const GXColor coin_black = {0x00, 0x00, 0x00, 0xFF};
 
 static USER_FUNC(bgm_start_wait);
-USER_FUNC(stone_bg); // AP: global: the mod's starstone_item_z calls it
+USER_FUNC(stone_bg); // AP: global: ap_starstone_item_z calls it (src/ap/ap_starstone.c)
 static void coingetDisp(WinMgrEntry* entry);
 
 #if VERSION <= VERSION_DEMO_JP
@@ -712,9 +716,9 @@ EVT_BEGIN(evt_sub_starstone)
     IF_INT_EQUAL(LF(8), 1)
         SET_VALUE(LW(0), 22)
     END_IF
-    // AP: the mod's save and intermission skip (TTYDAP main_evt_sub_starstone_evt): on to LABEL(91) when it
-    // returns LW(1) 0, else done
-    CALL_CHILD(ap_main_evt_sub_starstone_evt)
+    // AP: the mod's save and intermission skip (src/ap/ap_starstone.c): on to LABEL(91) when it returns LW(1) 0,
+    // else done
+    CALL_CHILD(ap_starstone_save_evt)
     IF_INT_EQUAL(LW(1), 0)
         GOTO(91)
     END_IF
@@ -2247,7 +2251,11 @@ USER_FUNC(evt_sub_get_coin) {
 }
 
 /** Turns the star stone item args[0] to the yaw args[1] (degrees) while it spins up in evt_sub_starstone. */
+#if defined(AP_MOD)
+USER_FUNC(stone_ry) { // AP: global (see the declaration)
+#else
 static USER_FUNC(stone_ry) {
+#endif
     EvtWord* args = event->args;
     char* name = (char*)evtGetValue(event, args[0]);
     s32 ang = evtGetValue(event, args[1]);

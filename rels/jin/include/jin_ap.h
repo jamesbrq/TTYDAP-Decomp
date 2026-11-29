@@ -1,12 +1,12 @@
-// The jin area's AP code (rels/jin/ap/*.cpp, GCC; ap/tools/build_area_obj.py) and
+// The jin area's AP code (rels/jin/src/jin_ap*.c, in AP builds; configure.py) and
 // AP data, for the area's C sources.
 
 #pragma once
 
-#include "ap/mod.h"
+#include "ap/area_api.h"
 
-/** The area's battle groups for the enemy and boss randomizers (ap/tools/area_groups.py). */
+/** The area's battle groups for the enemy and boss randomizers. */
 extern const ApAreaGroups ap_jin_area_groups;
 
-// rels/jin/ap/jin_ap.cpp
+// rels/jin/src/jin_ap.c
 USER_FUNC(ap_jin_BossReplaced);

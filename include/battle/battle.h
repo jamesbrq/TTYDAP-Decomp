@@ -4,6 +4,7 @@
 
 #include "version.h"
 #include <dolphin/types.h>
+#include "memory.h" // BATTLE_MAP_SUBHEAP (BTL_ALLOC)
 #include "battle/battle_ac.h"
 #include "battle/battle_audience.h"
 #include "battle/battle_break_slot.h"
@@ -414,9 +415,9 @@ BattleUnit* BattleGetUnitPtr(BattleWork* wp, s32 index);
 void BattleFree(void* ptr);
 void* BattleAlloc(u32 size);
 
-// BTL_ALLOC/BTL_FREE: US and later route these battle-heap sites through BattleAlloc/BattleFree; JP and the early
-// demos call the heap directly.
-#if VERSION >= VERSION_US
+// BTL_ALLOC/BTL_FREE: US and later (and AP JP, BATTLE_MAP_SUBHEAP) route these battle-heap sites through
+// BattleAlloc/BattleFree; JP and the early demos call the heap directly.
+#if BATTLE_MAP_SUBHEAP
 #define BTL_ALLOC(size) BattleAlloc(size)
 #define BTL_FREE(ptr) BattleFree(ptr)
 #else

@@ -1,11 +1,11 @@
-// The tou area's AP code (rels/tou/ap/*.cpp, GCC; ap/tools/build_area_obj.py) and
+// The tou area's AP code (rels/tou/src/tou_ap*.c, in AP builds; configure.py) and
 // AP data, for the area's C sources.
 
 #pragma once
 
-#include "ap/mod.h"
+#include "ap/area_api.h"
 
-// rels/tou/ap/tou_ap.cpp
+// rels/tou/src/tou_ap.c
 void ap_tou_prolog(void);
 USER_FUNC(ap_tou_setRanking);
 USER_FUNC(ap_tou_checkShorts);

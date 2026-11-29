@@ -525,7 +525,12 @@ static inline s32 rollChk(void) {
  * momentum and slope push (rollData constants), jumps a little with A (not on eki_04's steep slopes),
  * and unrolls with B when there is room. Plays the rolling loop sound and squashes the tube on landing.
  */
-void ap_vanilla_mot_roll(void) {
+void mot_roll(void) {
+#ifdef AP_MOD
+    // AP: the stick as mirror mode reflects it, for the whole call (include/ap/mirror.h)
+    s8* apStickX = ap_mirror_MarioStickX();
+    s32 apFlip = ap_mirror_FlipStickX(apStickX);
+#endif
     void roll_upstairs(void);
     MarioWork* mario = marioGetPtr();
     f32 pushAng;
@@ -1178,14 +1183,9 @@ void ap_vanilla_mot_roll(void) {
         zoomOff();
     }
     makeOfs();
-}
-
-/** AP: the game's mot_roll, reading the stick as mirror mode reflects it (include/ap/mirror.h). */
-void mot_roll(void) {
-    s8* stickX = ap_mirror_MarioStickX();
-    s32 flip = ap_mirror_FlipStickX(stickX);
-    ap_vanilla_mot_roll();
-    ap_mirror_RestoreStickX(stickX, flip);
+#ifdef AP_MOD
+    ap_mirror_RestoreStickX(apStickX, apFlip);
+#endif
 }
 
 /**

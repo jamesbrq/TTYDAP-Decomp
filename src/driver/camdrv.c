@@ -203,7 +203,7 @@ inline void clampScaled(f32* val, f32 min, f32 max, f32 range) {
  * On the field the 3D view is also scaled and panned towards Mario by his camera zoom (camZoom, weighted by
  * camZoomWeight).
  */
-void ap_vanilla_camMain(void) {
+void camMain(void) {
     Mtx rot, trans;
     Mtx transMtx, scaleMtx, fxMtx;
     f32 savedProj[GX_PROJECTION_SZ], viewport[GX_VIEWPORT_SZ], proj[GX_PROJECTION_SZ];
@@ -275,12 +275,9 @@ void ap_vanilla_camMain(void) {
             camera->flags &= ~CAMERA_FLAG_PROJ_ADJUST;
         }
     }
-}
-
-/** AP: the game's camMain, then mirror mode reflects the view matrices (include/ap/mirror.h). */
-void camMain(void) {
-    ap_vanilla_camMain();
-    ap_mirror_CamMainEnd();
+#ifdef AP_MOD
+    ap_mirror_CamMainEnd(); // AP: mirror mode reflects the view matrices (include/ap/mirror.h)
+#endif
 }
 
 /**

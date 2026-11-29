@@ -1,4 +1,4 @@
-// AP: randomized field enemies (include/ap/field_enemy.h; ap/PLAN-mod-port.md phase 5). Ported from TTYDAP
+// AP: randomized field enemies (include/ap/field_enemy.h; ap/archive/PLAN-mod-port.md phase 5). Ported from TTYDAP
 // rel/source/FieldEnemy.cpp (and FieldEnemyInit.h): its 8 hooks are now calls from evt_npc.c and npcdrv.c.
 
 #include "ap/field_enemy.h"
@@ -23,14 +23,12 @@
 #include <string.h>
 
 // the game's functions (evt_npc.c, npcdrv.c)
-s32 ap_vanilla_evt_npc_setup(EventEntry* event, BOOL isFirstCall);
-s32 ap_vanilla_evt_npc_set_tribe(EventEntry* event, BOOL isFirstCall);
-s32 ap_vanilla_evt_npc_slave_entry(EventEntry* event, BOOL isFirstCall);
-s32 ap_vanilla_evt_npc_set_anim(EventEntry* event, BOOL isFirstCall);
-void ap_vanilla_npcExecAllInitEvt(void);
-BOOL ap_vanilla_npcWaitAllInitEvtEnd(void);
-void ap_vanilla_npcDelete(NpcEntry* npc);
-void ap_vanilla_npcDeleteGroup(NpcEntry* npc);
+// evt_npc.c: the game's natives
+s32 evt_npc_setup_vanilla(EventEntry* event, BOOL isFirstCall);
+s32 evt_npc_set_tribe_vanilla(EventEntry* event, BOOL isFirstCall);
+s32 evt_npc_slave_entry_vanilla(EventEntry* event, BOOL isFirstCall);
+s32 evt_npc_set_anim_vanilla(EventEntry* event, BOOL isFirstCall);
+void npcExecAllInitEvt_vanilla(void); // npcdrv.c: the game's npcExecAllInitEvt
 
 #define NPC_IN_USE 1
 #define NPC_RUNNING 2 // npcMain runs its regular event
@@ -314,6 +312,14 @@ static void captureNpc(NpcEntry* npc) {
     // gon_03's hidden Karon1 supplies c_karon_g_h to the crowd renderer: its battle id 0 makes it look like an
     // encounter, and releasing its pose would hide every falling Bones of the horde
     if (strcmp(_next_map, "gon_03") == 0 && npc == npcNameToPtr_NoAssert("\x83\x4a\x83\x8d\x83\x93" "1")) {
+        return;
+    }
+    // las_05: the hidden Dry Bones (カロン) supplies c_karon_h to the crowd renderer of the bone swarm, and Dark Bones
+    // (黒カロン) is a scripted pile with KRN_ poses and no field AI; both have battle id 0, which is the room's own
+    // Dark Bones formation, so they look like encounters (the battle itself stays randomized)
+    if (strcmp(_next_map, "las_05") == 0 &&
+        (npc == npcNameToPtr_NoAssert("\x83\x4a\x83\x8d\x83\x93") ||
+         npc == npcNameToPtr_NoAssert("\x8d\x95\x83\x4a\x83\x8d\x83\x93"))) {
         return;
     }
     if (ap_boss_preview_IsBossSceneNpc(npc) || !isEncounterEnemy(npc)) {
@@ -703,14 +709,12 @@ static void forget(NpcEntry* npc) {
 
 void ap_field_enemy_Delete(NpcEntry* npc) {
     forget(npc);
-    ap_vanilla_npcDelete(npc);
 }
 
 void ap_field_enemy_DeleteGroup(NpcEntry* npc) {
     if (npc != NULL) {
         forget(npc->master != NULL ? npc->master : npc);
     }
-    ap_vanilla_npcDeleteGroup(npc);
 }
 
 /** Runs a native with replaced arguments, putting the script's back. */
@@ -729,12 +733,12 @@ s32 ap_field_enemy_SetTribe(EventEntry* event, BOOL isFirstCall) {
     EvtWord args[2];
 
     if (actor == NULL) {
-        return ap_vanilla_evt_npc_set_tribe(event, isFirstCall);
+        return evt_npc_set_tribe_vanilla(event, isFirstCall);
     }
     // a replaced enemy keeps its new tribe
     args[0] = event->args[0];
     args[1] = (EvtWord)actor->tribe->nameJp;
-    return callWithArgs(event, isFirstCall, ap_vanilla_evt_npc_set_tribe, args);
+    return callWithArgs(event, isFirstCall, evt_npc_set_tribe_vanilla, args);
 }
 
 s32 ap_field_enemy_SlaveEntry(EventEntry* event, BOOL isFirstCall) {
@@ -743,17 +747,17 @@ s32 ap_field_enemy_SlaveEntry(EventEntry* event, BOOL isFirstCall) {
     s32 ai;
 
     if (actor == NULL) {
-        return ap_vanilla_evt_npc_slave_entry(event, isFirstCall);
+        return evt_npc_slave_entry_vanilla(event, isFirstCall);
     }
     ai = aiIndex(actor->ai);
     if (ai != 25 && ai != 26 && ai != 28 && ai != 38 && ai != 39 && ai != 41 && ai != 42 && ai != 44) {
-        return ap_vanilla_evt_npc_slave_entry(event, isFirstCall);
+        return evt_npc_slave_entry_vanilla(event, isFirstCall);
     }
     // the native AIs' slaves are the root, shield, spell, chain or other parts of the same model: they keep the
     // chosen palette and species
     memcpy(args, event->args, sizeof(args));
     args[2] = (EvtWord)actor->tribe->modelName;
-    return callWithArgs(event, isFirstCall, ap_vanilla_evt_npc_slave_entry, args);
+    return callWithArgs(event, isFirstCall, evt_npc_slave_entry_vanilla, args);
 }
 
 s32 ap_field_enemy_SetAnim(EventEntry* event, BOOL isFirstCall) {
@@ -773,17 +777,17 @@ s32 ap_field_enemy_SetAnim(EventEntry* event, BOOL isFirstCall) {
             memcpy(replacement, initial, 3);
             args[0] = event->args[0];
             args[1] = (EvtWord)replacement;
-            return callWithArgs(event, isFirstCall, ap_vanilla_evt_npc_set_anim, args);
+            return callWithArgs(event, isFirstCall, evt_npc_set_anim_vanilla, args);
         }
     }
-    return ap_vanilla_evt_npc_set_anim(event, isFirstCall);
+    return evt_npc_set_anim_vanilla(event, isFirstCall);
 }
 
 s32 ap_field_enemy_NpcSetup(EventEntry* event, BOOL isFirstCall) {
     s32 result;
 
     if (groupCount == 0) {
-        return ap_vanilla_evt_npc_setup(event, isFirstCall);
+        return evt_npc_setup_vanilla(event, isFirstCall);
     }
     // a waiting call can come with isFirstCall FALSE before it has entered the native setup: one owner of the
     // shared batch at a time
@@ -791,7 +795,7 @@ s32 ap_field_enemy_NpcSetup(EventEntry* event, BOOL isFirstCall) {
         if (owner != NULL && evtCheckID(ownerId)) {
             return EVT_RETURN_BLOCK;
         }
-        result = ap_vanilla_evt_npc_setup(event, TRUE);
+        result = evt_npc_setup_vanilla(event, TRUE);
         if (result != EVT_RETURN_BLOCK) {
             return result;
         }
@@ -800,7 +804,7 @@ s32 ap_field_enemy_NpcSetup(EventEntry* event, BOOL isFirstCall) {
     if (!prepare(TRUE)) {
         return EVT_RETURN_BLOCK;
     }
-    result = ap_vanilla_evt_npc_setup(event, FALSE);
+    result = evt_npc_setup_vanilla(event, FALSE);
     if (result == EVT_RETURN_DONE) {
         owner = NULL;
         ownerId = 0;
@@ -863,7 +867,7 @@ void ap_field_enemy_ExecAllInitEvt(void) {
         }
         handInitToNative();
     }
-    ap_vanilla_npcExecAllInitEvt();
+    npcExecAllInitEvt_vanilla();
 }
 
 BOOL ap_field_enemy_WaitAllInitEvtEnd(void) {
@@ -874,9 +878,9 @@ BOOL ap_field_enemy_WaitAllInitEvtEnd(void) {
         batchDeferred = FALSE;
         pendingCount = 0;
         handInitToNative();
-        ap_vanilla_npcExecAllInitEvt();
+        npcExecAllInitEvt_vanilla();
     }
-    return ap_vanilla_npcWaitAllInitEvtEnd();
+    return TRUE;
 }
 
 void ap_field_enemy_ResetMap(void) {

@@ -31,6 +31,14 @@
 #include "sfx_name_word.h"
 #include "koopa.h"
 #include "pmario_sound.h"
+#ifdef AP_MOD
+#include "ap/ap.h"
+// AP: faster_mario moves 1.5x as far downhill per frame (3.375 * sin(slope) vs 2.25 * sin(slope)); the ground check's
+// 2-unit step-down tolerance scales with it, so 36-50 degree slopes stay ground instead of becoming FALL_2 ledges
+#define GROUND_STEP_DOWN (AP_SETTINGS->fasterMario ? 3.0f : 2.0f)
+#else
+#define GROUND_STEP_DOWN 2.0f
+#endif
 
 /** sin and cos of an angle in degrees. */
 static inline f32 sind(f32 deg) { return sin(3.1415927f * deg / 180.0f); }
@@ -822,7 +830,7 @@ HitEntry* marioSearchGround(f32* y, f32* b, f32* c, f32 spd, f32 h) {
         }
         if (hit) {
             mario->groundSlope = ABCtoAngleY(&outNrm);
-            if (outPos.y < y0 && __fabsf(outPos.y - y0) >= 2.0f) {
+            if (outPos.y < y0 && __fabsf(outPos.y - y0) >= GROUND_STEP_DOWN) {
                 if (__fabsf(outPos.y - y0) > __fabsf(h)) {
                     *b = __fabsf(y0 - outPos.y);
                     *c = angleABf(x0, z0, outPos.x, outPos.z);

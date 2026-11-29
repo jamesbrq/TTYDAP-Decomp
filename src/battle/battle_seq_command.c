@@ -49,7 +49,6 @@
 #include "battle/battle_detect.h"
 #include "ap/ap.h"
 #include "evt/evt_story.h"
-#include "ap/mod.h"
 #include "ap/mirror.h"
 
 #define BATTLE_COMMAND_UNIT_CAPACITY ((s32)(sizeof(((BattleWork*)0)->units) / sizeof(((BattleWork*)0)->units[0])))

@@ -256,7 +256,7 @@ USER_FUNC(snd_door_out) {
  * works out where Mario stands outside (from hit[1]) and inside (from hit[3]),
  * and returns the HouseWork in args[1].
  */
-USER_FUNC(ap_vanilla_door_entry) {
+static USER_FUNC(door_entry) {
     EvtWord* args = event->args;
     HouseData* d = (HouseData*)evtGetValue(event, args[0]);
     Vec pos = {0.0f, 0.0f, 0.0f};
@@ -298,14 +298,10 @@ USER_FUNC(ap_vanilla_door_entry) {
             break;
     }
     evtSetValue(event, args[1], (EvtWord)w);
+#ifdef AP_MOD
+    ap_save_block_DoorEntry(event); // AP: the item save block records the door's interior (include/ap/save_block.h)
+#endif
     return EVT_RETURN_DONE;
-}
-
-/** AP: the game's door_entry (ap_vanilla_door_entry), then the item save block records the door's interior. */
-static s32 door_entry(EventEntry* event, BOOL isFirstCall) {
-    s32 result = ap_vanilla_door_entry(event, isFirstCall);
-    ap_save_block_DoorEntry(event);
-    return result;
 }
 
 #if VERSION <= VERSION_DEMO_JP
@@ -1877,12 +1873,15 @@ USER_FUNC(door_dark_flag) {
  * 6 in/out/wall events, 7 open/close events, 8 sound set, 9 flags,
  * 10/11 the standing spots measured from Mario's position.
  */
-USER_FUNC(ap_vanilla_evt_door_param) {
+USER_FUNC(evt_door_param) {
     EvtWord* args = event->args;
     DoorParam* d = (DoorParam*)evtGetValue(event, args[0]);
     s32 kind = evtGetValue(event, args[1]);
     Vec in = {0.0f, 0.0f, 0.0f};
     Vec out = {0.0f, 0.0f, 0.0f};
+#ifdef AP_MOD
+    ap_save_block_DoorParam(event); // AP: the item save block records a mode-3 door's interior (include/ap/save_block.h)
+#endif
 
     switch (kind) {
         case DOOR_PARAM_TYPE:
@@ -1942,12 +1941,6 @@ USER_FUNC(ap_vanilla_evt_door_param) {
             break;
     }
     return EVT_RETURN_DONE;
-}
-
-/** AP: the item save block records a mode-3 door's interior, then the game's evt_door_param (ap_vanilla_evt_door_param). */
-s32 evt_door_param(EventEntry* event, BOOL isFirstCall) {
-    ap_save_block_DoorParam(event);
-    return ap_vanilla_evt_door_param(event, isFirstCall);
 }
 
 /**

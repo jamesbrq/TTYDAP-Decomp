@@ -33,7 +33,7 @@
 #include "evt/evt_npc.h"
 #include "data_tables.h"
 #include "driver/seqdrv.h"
-#include "ap/mod.h"
+#include "ap/misc.h"
 #include "win_ap.h"
 
 static USER_FUNC(item_check_necklace_exist);

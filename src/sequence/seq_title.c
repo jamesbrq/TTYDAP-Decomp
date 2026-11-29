@@ -26,7 +26,13 @@
 static void pressStartGX(s32 alpha, f32 x, f32 y);
 #endif
 
+#if defined(AP_MOD) && VERSION >= VERSION_JP
+// AP: debug mode from boot, before the title's titleInit sets it too (the mod's applyVariousGamePatches wrote it at
+// boot): a crash before the title shows the error screen (error_handler.c) instead of hanging
+static TitleWork work2 = {NULL, {0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, -1};
+#else
 static TitleWork work2;
+#endif
 
 /**
  * Title screen state (logo animation, the press-start prompt, the debug flag);

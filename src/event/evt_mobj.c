@@ -58,8 +58,9 @@
 // 0x1C0 of the mobj, the block's in its extra event slot 0x1D8; the tracker reads them there)
 #define AP_PANEL_ITEM(mobj) (*(s32*)((u8*)(mobj) + 0x1C0))
 #define AP_POWERUP_ITEM(mobj) ((mobj)->extraEvent)
-#include "ap/mod.h"
 #include "ap/tracker.h"
+#include "ap/starstone.h"
+#include "ap/misc.h"
 
 static USER_FUNC(fire_func);
 static USER_FUNC(kpa_powerup);
@@ -2687,7 +2688,11 @@ USER_FUNC(evt_mobj_recovery_blk) {
  * sets GSWF_MAIN_SAVED_SINCE_GOOMBELLA_JOINED once Goombella has joined,
  * then runs the memory card save menu with Mario's controls locked.
  */
+#ifdef AP_MOD
+EVT_BEGIN(mobj_save_blk_sysevt) // AP: global: the Save Block key item runs it too (src/ap/ap_screens.c)
+#else
 static EVT_BEGIN(mobj_save_blk_sysevt)
+#endif
     SET_TYPE(0)
     CALL(evt_mario_key_onoff, 0)
     SET_VALUE(LF(10), 0)
@@ -3146,7 +3151,7 @@ static s32 mobj_powerupblk(MapObjectEntry* mobj) {
             psndSFXOn_3D(SFX_NAME_WORD(PSND_SFX_MOBJ_BLOCK_POWER_SHINE1 | PSND_SFX_BYPASS_MUTE), &mobj->position);
             animPoseSetAnim(mobj->poseId, "A_1", 1);
             itemEntry(mobj->position.x, mobj->position.y, mobj->position.z, "pwrblk1", AP_POWERUP_ITEM(mobj), ITEM_TYPE_POP, -1, NULL);
-            ap_powerupBlkStarstoneRotation("pwrblk1", AP_POWERUP_ITEM(mobj)); // AP: a Crystal Star turns
+            ap_starstone_PowerupBlkRotation("pwrblk1", AP_POWERUP_ITEM(mobj)); // AP: a Crystal Star turns
             mobj->state++;
             break;
         case 1:
@@ -3688,7 +3693,7 @@ BOOL mobj_kf_ride_check(f32 x, f32 z, f32 px, f32 pz, f32 r) {
  * or anything on it gives the half flip that carries Mario, partners, NPCs and items with it.
  * US and later skip a partner that is in use (PARTY_FLAG_IS_BEING_USED).
  */
-s32 ap_vanilla_mobj_kururing_floor(MapObjectEntry* mobj) {
+static s32 mobj_kururing_floor(MapObjectEntry* mobj) {
     PartyEntry* party;
     MarioWork* mario = marioGetPtr();
     s32 mode;
@@ -3844,14 +3849,10 @@ s32 ap_vanilla_mobj_kururing_floor(MapObjectEntry* mobj) {
             mobj->state = 0;
             break;
     }
+#ifdef AP_MOD
+    ap_tracker_KururingFloor(mobj); // AP: the tracker tints the panel by its check's status (include/ap/tracker.h)
+#endif
     return 0;
-}
-
-/** AP: the game's mobj_kururing_floor, then the tracker tints the panel by its check's status (include/ap/tracker.h). */
-static s32 mobj_kururing_floor(MapObjectEntry* mobj) {
-    s32 result = ap_vanilla_mobj_kururing_floor(mobj);
-    ap_tracker_KururingFloor(mobj);
-    return result;
 }
 
 /**

@@ -1,6 +1,7 @@
 // Pause menu: the journal window (map, crystal stars, badge and recipe logs, tattle log).
 
 #include "version.h"
+#include "ap/screens.h"
 
 // The early demos keep the dtrigf constants at the start of this unit's .data.
 #if VERSION <= VERSION_DEMO_JP
@@ -143,7 +144,11 @@ static TubuDt tubuDt[] = {
     {36, -34, 0, 0, STG6_27_RIVERSIDE_STATION, "gor"},
     {53, -27, 0, 0, STG6_27_RIVERSIDE_STATION, "gor"},
     {69, -12, 0, 0, STG6_27_RIVERSIDE_STATION, "gor"},
+#ifdef AP_MOD // AP: the Excess Express fast-travel node (TTYDAP init/OWR.cpp ApplyMainAssemblyPatches)
+    {85, 1, 1, 0, STG6_27_RIVERSIDE_STATION, "rsh"},
+#else
     {85, 1, 0, 0, STG6_27_RIVERSIDE_STATION, "gor"},
+#endif
     {109, 7, 0, 0, STG6_27_RIVERSIDE_STATION, "gor"},
     {132, 4, 0, 0, STG6_27_RIVERSIDE_STATION, "gor"},
     {149, -8, 0, 0, STG6_27_RIVERSIDE_STATION, "gor"},
@@ -170,8 +175,13 @@ static TubuDt tubuDt[] = {
     {-200, 171, 0, 0, STG7_08_ELITE_X_NAUTS, "moo"},
     {-209, 159, 1, 0, STG7_08_ELITE_X_NAUTS, "aji"},
     {-33, -50, 0, 0, STG8_00_START, "gor"},
+#ifdef AP_MOD // AP: a Riddle Tower node (las_09, y 12 past the Palace's old spot); the Palace node takes the last dot's place
+    {-33, -86, 1, 0, STG8_00_START, "las_09"},
+    {-33, -62, 1, 0, STG8_00_START, "las"},
+#else
     {-33, -62, 0, 0, STG8_00_START, "gor"},
     {-33, -74, 1, 0, STG8_00_START, "las"},
+#endif
 };
 #endif
 
@@ -658,7 +668,7 @@ static inline BOOL tubuCheck(u8 type) {
 
 /*
  * AP: the map's markers (mapGX, winLogMain). ap_map_markers is tubuDt plus the mod's virtual markers
- * (tattles, recipes), filled by the mod at boot (TTYDAP init/OWR.cpp). A marker shows once its area
+ * (tattles, recipes), filled at boot (src/ap/ap_screens.c ap_screens_InitMarkers). A marker shows once its area
  * was visited, GSWF(6300 + win_log_mapGX_arr[k]), or by tubuCheck; with the tracker on, every marker
  * shows, the virtual ones included. win_map_marker_tex: each big marker's texture (0xBA, the big dot,
  * until the tracker colors it: TTYDAP tracker.cpp).
@@ -678,6 +688,12 @@ u16 win_map_marker_tex[95] = {
     0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA,
     0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA, 0xBA,
 };
+
+/** AP: the 93 dots (tubuDt) for the AP code: ap_map_markers starts as a copy of them at boot and fast travel reads
+ *  the hovered dot's area (src/ap/ap_screens.c). */
+const void* ap_winLogTubuDt(void) {
+    return tubuDt;
+}
 
 static u32 ap_map_marker_count(void) {
     u32 n = 93;
@@ -706,7 +722,7 @@ static BOOL ap_map_marker_visited(u32 k) {
 /** AP: winLogMain's static name of the hovered map place, global: the mod reads it (fast travel). */
 char main_win_log_name[0x40];
 
-s32 ap_vanilla_winLogMain(WindowWork* w) {
+s32 winLogMain(WindowWork* w) {
     static char help[0x40];
     s32 i;
     s32 sel;
@@ -725,7 +741,15 @@ s32 ap_vanilla_winLogMain(WindowWork* w) {
     f32 dy;
     s32 ix;
     s32 iy;
+#ifdef AP_MOD
+    s32 apRet;
+#endif
 
+#ifdef AP_MOD
+    if (ap_screens_WinLogMain(w, &apRet)) {
+        return apRet; // AP: the map's tracker screen and fast travel (include/ap/screens.h)
+    }
+#endif
     switch (w->log.state) {
         case WIN_LOG_ENTRIES:
             if (w->buttonTrg & PAD_BUTTON_B) {
@@ -1202,17 +1226,6 @@ s32 ap_vanilla_winLogMain(WindowWork* w) {
             break;
     }
     return 0;
-}
-
-/** AP: the mod's hook on winLogMain (ap/dol_hooks.txt; set by the mod, NULL before). */
-s32 (*ap_hook_winLogMain)(WindowWork* w) = NULL;
-
-/** AP: the mod's hook when it is set (WinLogMainHook), else the game's winLogMain (ap_vanilla_winLogMain). */
-s32 winLogMain(WindowWork* w) {
-    if (ap_hook_winLogMain != NULL) {
-        return ap_hook_winLogMain(w);
-    }
-    return ap_vanilla_winLogMain(w);
 }
 
 /**

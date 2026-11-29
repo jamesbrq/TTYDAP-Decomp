@@ -1,4 +1,4 @@
-// AP: the in-game logic tracker (include/ap/tracker.h; ap/PLAN-mod-port.md phase 4). Ported from TTYDAP
+// AP: the in-game logic tracker (include/ap/tracker.h; ap/archive/PLAN-mod-port.md phase 4). Ported from TTYDAP
 // rel/source/tracker.cpp: its two hooks (mobj_kururing_floor, _animPoseDrawMtx) are now calls from those functions.
 
 #include "ap/tracker.h"
@@ -50,18 +50,7 @@ enum {
 #define TEX_NODE_COOKBOOK 200  // the cooking node
 #define TEX_NODE_GREY 202      // every location checked
 
-// The map's markers (win_log.c TubuDt ap_map_markers[95]) and their textures
-typedef struct ApMapMarker {
-    s16 x;
-    s16 y;
-    u8 big; // a location (not a trail dot)
-    u8 type;
-    u16 progress;
-    const char* map; // the map prefix ("gor"), or a virtual node ("tattle", "cook")
-} ApMapMarker;
-AP_STATIC_ASSERT(map_marker_size, sizeof(ApMapMarker) == 0xC);
-#define MAP_MARKER_COUNT 95
-extern ApMapMarker ap_map_markers[MAP_MARKER_COUNT];
+// The map's markers' textures (ApMapMarker, ap_map_markers: include/ap/tracker.h)
 extern u16 win_map_marker_tex[MAP_MARKER_COUNT];
 
 // Items whose count logic takes from a GSW ever-counter (the most ever held), not the pouch
@@ -190,7 +179,9 @@ static BOOL ensureLoaded(void) {
     return TRUE;
 }
 
-static s32 ingredientIndex(s32 item) {
+/** Cooksanity's unlock index of an item (its GSWF is INGREDIENT_FLAG_BASE + it), -1 if it is no ingredient (also
+ * the pouch's unlock, src/ap/ap_items.c). */
+s32 ap_tracker_IngredientIndex(s32 item) {
     s32 k;
 
     for (k = 0; k < (s32)(sizeof(ingredientIds) / sizeof(ingredientIds[0])); k++) {
@@ -210,7 +201,7 @@ static s32 itemCount(u16 item) {
     // Dazzle's lifetime Star Pieces: the pouch plus what the completed purchases cost
     static const s32 dazzleSpent[] = {0, 1, 3, 6, 10, 14, 18, 23, 29, 35, 42, 50, 60, 70, 85, 100};
     PouchData* pouch = pouchGetPtr();
-    s32 ingredient = ingredientIndex(item);
+    s32 ingredient = ap_tracker_IngredientIndex(item);
     s32 count;
     s32 i;
 

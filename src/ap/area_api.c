@@ -1,9 +1,9 @@
 // AP: the area RELs' entry points into main.dol for the randomizers, and the pointers areas hold while loaded.
-// Ported from TTYDAP rel/source/area_api.cpp (ap/PLAN-mod-port.md phase 1). The enemy and boss randomizers
-// themselves are still the mod's C++ (OWR.cpp) until phase 8; they're called through include/ap/mod.h.
+// Ported from TTYDAP rel/source/area_api.cpp (ap/archive/PLAN-mod-port.md phase 1). The enemy and boss randomizers
+// themselves are src/ap/ap_randomizer.c (phase 8b).
 
 #include "ap/area_api.h"
-#include "ap/mod.h"
+#include "ap/randomizer.h"
 #include "ap/state.h"
 #include "manager/evtmgr_cmd.h"
 
@@ -13,17 +13,17 @@ void (*ap_tou_ranking_reset)(void) = NULL;
 void ap_apply_area_groups(const ApAreaGroups* g) {
     ApGroupRange range;
 
-    ap_owr_ReserveAreaTables(g->groups ? g->groupEnd - g->groupStart + 1 : 0,
-                             g->bosses ? g->bossEnd - g->bossStart + 1 : 0);
+    ap_randomizer_ReserveAreaTables(g->groups ? g->groupEnd - g->groupStart + 1 : 0,
+                                    g->bosses ? g->bossEnd - g->bossStart + 1 : 0);
     if (g->groups) {
         range.start = g->groupStart;
         range.end = g->groupEnd;
-        ap_owr_ApplyEnemyGroups(g->groups - g->groupStart, &range);
+        ap_randomizer_ApplyEnemyGroups(g->groups - g->groupStart, &range);
     }
     if (g->bosses) {
         range.start = g->bossStart;
         range.end = g->bossEnd;
-        ap_owr_ApplyBossGroups(g->bosses - g->bossStart, g->bossSetups - g->bossStart, &range);
+        ap_randomizer_ApplyBossGroups(g->bosses - g->bossStart, g->bossSetups - g->bossStart, &range);
     }
 }
 

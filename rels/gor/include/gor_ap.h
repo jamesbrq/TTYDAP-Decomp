@@ -1,14 +1,14 @@
-// The gor area's AP code (rels/gor/ap/*.cpp, GCC; ap/tools/build_area_obj.py) and
+// The gor area's AP code (rels/gor/src/gor_ap*.c, in AP builds; configure.py) and
 // AP data, for the area's C sources.
 
 #pragma once
 
-#include "ap/mod.h"
+#include "ap/area_api.h"
 
-/** The area's battle groups for the enemy and boss randomizers (ap/tools/area_groups.py). */
+/** The area's battle groups for the enemy and boss randomizers. */
 extern const ApAreaGroups ap_gor_area_groups;
 
-// rels/gor/ap/gor_ap.cpp
+// rels/gor/src/gor_ap.c (both RELs) and gor_ap_01.c (gor.rel: the cooking and the iri16 gate)
 extern s32 ap_gor_apCookIngredientTbl[];
 USER_FUNC(ap_gor_apCookChk);
 USER_FUNC(ap_gor_apCookChk2);
@@ -24,7 +24,7 @@ USER_FUNC(ap_gor_iraiGetStartFlag);
 USER_FUNC(ap_gor_iraiClearStartFlag);
 USER_FUNC(ap_gor_getMonosiriItem);
 USER_FUNC(ap_gor_monosiri_check);
-// cooksanity: "dispatch: A | B" (ap/tools/verify_area.py accepts A or B where the subrel wrote B)
+// cooksanity: "dispatch: A | B" (by the seed's settings; the subrel wrote B)
 USER_FUNC(ap_gor_CookMakeTbl);    // dispatch: make_item_tbl | apMakeIngredientTbl
 USER_FUNC(ap_gor_CookEmptyMsg);   // dispatch: evt_msg_print_add | apCookEmptyMsg
 USER_FUNC(ap_gor_CookChk);        // dispatch: cook_chk | apCookChk

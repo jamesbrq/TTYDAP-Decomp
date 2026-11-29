@@ -67,6 +67,18 @@ typedef struct PaperSoundFade {
     s16 dipTime;    // 0xA, current dip level, steps toward dipTimeMax * dipPercent / 100
 } PaperSoundFade;
 
+typedef struct SoundBGMEntry {
+    const char* name;
+    u32 flags;
+    const char* path;
+    u8 volume;
+    u8 pan;
+    u8 group;
+    u8 scope;
+} SoundBGMEntry; // scope 1: scopeTimer starts at 0xFF
+
+extern SoundBGMEntry psbgmlist[]; // the BGM table, by BGM id (psndBGMOn's numeric names)
+
 typedef struct PaperSoundBGM {
     u32 listId;             // 0x0, index into psbgmlist, 0xFFFFFFFF = idle
     u32 streamId;           // 0x4, sound stream/song channel (u32: its -1 tests are unsigned compares in the retail code)

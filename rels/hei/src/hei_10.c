@@ -32,7 +32,6 @@
 #include "data_tables.h"
 #include "driver/extdrv.h"
 #include "hei.h"
-#include "ap/mod.h"
 
 typedef struct Chorobon {
     s16 flags;

@@ -69,7 +69,7 @@
 #include "driver/seqdrv.h"
 #include <dolphin/pad.h>
 #include "evt/evt_save_flags.h"
-#include "ap/mod.h"
+#include "ap/misc.h"
 #include "gor_ap.h"
 #include "ap/ap.h"
 

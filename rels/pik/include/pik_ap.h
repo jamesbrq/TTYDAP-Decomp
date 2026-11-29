@@ -1,9 +1,9 @@
-// The pik area's AP code (rels/pik/ap/*.cpp, GCC; ap/tools/build_area_obj.py) and
+// The pik area's AP code (rels/pik/src/pik_ap*.c, in AP builds; configure.py) and
 // AP data, for the area's C sources.
 
 #pragma once
 
-#include "ap/mod.h"
+#include "ap/area_api.h"
 
-/** The area's battle groups for the enemy and boss randomizers (ap/tools/area_groups.py). */
+/** The area's battle groups for the enemy and boss randomizers. */
 extern const ApAreaGroups ap_pik_area_groups;

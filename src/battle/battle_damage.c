@@ -31,6 +31,7 @@
 #include "eff/eff_fukidashi.h"
 #include "eff/eff_updown.h"
 #include "battle/unit_work.h"
+#include "ap/scaling.h"
 
 static s32 _checkDamageCode_EmergencyRevival(BattleUnit* unit, u32* flags);
 
@@ -416,7 +417,12 @@ static u32 BattleCheckPikkyoro(BattleWeapon* weapon, u32* flags) {
  * An element the part absorbs sets DAMAGE_RESULT_ABSORBED and returns the heal amount as a negative number;
  * the damage is zero when All or Nothing missed its command.
  */
-s32 ap_vanilla_BattleCalculateDamage(BattleUnit* attacker, BattleUnit* target, BattleUnitPart* part, BattleWeapon* weapon, u32* result, u32 flags) {
+#ifdef AP_MOD
+/** AP: the game's BattleCalculateDamage, which the stat scaling's (below; include/ap/scaling.h) calls. */
+s32 BattleCalculateDamage_vanilla(BattleUnit* attacker, BattleUnit* target, BattleUnitPart* part, BattleWeapon* weapon, u32* result, u32 flags) {
+#else
+static s32 BattleCalculateDamage(BattleUnit* attacker, BattleUnit* target, BattleUnitPart* part, BattleWeapon* weapon, u32* result, u32 flags) {
+#endif
     u32 defaultResult;
     BattleWork* wp = _battleWorkPointer;
     s32 damage;
@@ -656,16 +662,13 @@ skip:
     return damage;
 }
 
-/** AP: the mod's hook on BattleCalculateDamage (ap/dol_hooks.txt; set by the mod, NULL before). */
-s32 (*ap_hook_BattleCalculateDamage)(BattleUnit* attacker, BattleUnit* target, BattleUnitPart* part, BattleWeapon* weapon, u32* result, u32 flags) = NULL;
-
-/** AP: the mod's hook when it is set (AlterDamageCalculation), else the game's BattleCalculateDamage (ap_vanilla_BattleCalculateDamage). */
+#ifdef AP_MOD
+/** AP: the game's BattleCalculateDamage; a randomized unit attacks with the ATK of the unit it replaced
+ *  (include/ap/scaling.h). */
 static s32 BattleCalculateDamage(BattleUnit* attacker, BattleUnit* target, BattleUnitPart* part, BattleWeapon* weapon, u32* result, u32 flags) {
-    if (ap_hook_BattleCalculateDamage != NULL) {
-        return ap_hook_BattleCalculateDamage(attacker, target, part, weapon, result, flags);
-    }
-    return ap_vanilla_BattleCalculateDamage(attacker, target, part, weapon, result, flags);
+    return ap_scaling_CalculateDamage(attacker, target, part, weapon, result, flags);
 }
+#endif
 
 /**
  * Computes the FP damage weapon deals (its fpDamageFn), reduced by one when guarded;

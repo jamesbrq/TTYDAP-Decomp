@@ -14,12 +14,43 @@ The keys file lists one key per line (# comments allowed); the apworld keeps it 
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
-from ap_ldscript import SymbolTable  # noqa: E402
+from elftools.elf.elffile import ELFFile
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class SymbolTable:
+    """(unit, name) -> address of a linked MarioSt.elf (unit '' for globals), and address lookup."""
+
+    def __init__(self, elf: Path):
+        self.by_key: dict[tuple[str, str], int] = {}
+        self.sized = []
+        unit = ""
+        with open(elf, "rb") as f:
+            for s in ELFFile(f).get_section_by_name(".symtab").iter_symbols():
+                if s["st_info"]["type"] == "STT_FILE":
+                    unit = Path(s.name).stem
+                    continue
+                if not s.name or s["st_shndx"] == "SHN_UNDEF" or s["st_info"]["type"] == "STT_SECTION":
+                    continue
+                local = s["st_info"]["bind"] == "STB_LOCAL"
+                self.by_key.setdefault((unit if local else "", s.name), s["st_value"])
+                if s["st_size"] and s["st_info"]["type"] in ("STT_FUNC", "STT_OBJECT"):
+                    self.sized.append((s["st_value"], s["st_size"], s.name, unit if local else ""))
+        self.sized.sort()
+        self.starts = [x[0] for x in self.sized]
+
+    def containing(self, addr: int):
+        i = bisect.bisect_right(self.starts, addr) - 1
+        if i >= 0 and self.sized[i][0] <= addr < self.sized[i][0] + self.sized[i][1]:
+            v, _, name, unit = self.sized[i]
+            return unit, name, addr - v
+        return None
 
 
 def main() -> None:

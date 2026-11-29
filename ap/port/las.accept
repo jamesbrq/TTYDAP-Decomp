@@ -1,6 +1,0 @@
-# las: differences from the subrel's run-time result that were reviewed by hand (ap/tools/verify_area.py).
-# The subrel checked these settings when the area loaded; the scripts check them now.
-last_evt_3_1: cutsceneSkip -> evt_bero_mapchange("las_29", "minnnanokoe") instead of gor_01 (script IF on ap_evt_get_setting)
-last_evt_4: epilogueSkip -> evt_bero_mapchange("end_00") instead of gor_11 (script IF on ap_evt_get_setting)
-las_30_init_evt: cutsceneSkip -> uses ap_bero_entry_data_skip (e_bero leads to las_29 sekai_yami2)
-bero_entry_data: cutsceneSkip patched nextBeroName of e_bero; now the separate table ap_bero_entry_data_skip

@@ -134,6 +134,16 @@ the easy case.
 - **JP:** a different DOL size and possibly different engine buffers. The heap table may need its own JP sizes.
 - **Re-measure per version** with the room tour (`test_rooms.py`, `heap_watch.py`) and a 24-ghost check, as for
   US. Size the default and map heaps and the REL buffer from each version's numbers.
+- **JP battle memory (2026-11-28): US's scheme.** AP JP has no fixed 256 KiB battle heap (`HEAP_BATTLE`): under
+  `BATTLE_MAP_SUBHEAP` (memory.h: US and later, or `AP_MOD` JP) each battle carves a sub-heap from the map heap
+  (`battleMapAlloc`, returned by `battleMapFree` after `BattleEnd`), and `BattleAlloc`, the battle stage, seq_battle,
+  the map allocator's base argument and ap_error's battle map heap check take the US forms. The carve is 0x40000
+  (JP's battle heap, the same allocations), not US's 0x64000: JP's BattleWork (100 KiB) stays in the map heap proper
+  (battle.c BattleInit, as vanilla JP), where US puts it inside the carve. JP now has US's 5 heaps (smart heap
+  index 4) and the 256 KiB goes to the smart heap (about 7811 KiB, from RAM-LAYOUT.md's 7555). In battle the map
+  heap holds 356 KiB more than before, 44 KiB less than US's carve; the 441 KiB free in the worst boss fight
+  (size_table comment) was measured on US. To confirm on JP: the map heap's free space in Gus's gor_02 fight
+  (Cortez) and the field coming back after it. Non-AP JP is unchanged.
 
 ## Phase 6: testing
 - Per version: `ship.py` checks, the room tour with battles, a full seed playthrough slice (items in split RELs,

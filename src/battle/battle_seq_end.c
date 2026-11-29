@@ -56,8 +56,9 @@
 #include "battle/battle_actrecord.h"
 #include "battle/battle_camera.h"
 #include "battle/battle_seq.h"
-#include "ap/mod.h"
+#include "ap/misc.h"
 #include "ap/mirror.h"
+#include "ap/scaling.h"
 
 static EvtWord _rank_up_event[11];
 static EvtWord _confetti_control_event[42];
@@ -827,7 +828,7 @@ void btlseqEnd(BattleWork* wp) {
  * Starts every unit's battle-end event (unit data entry 0x3F) bound to that unit;
  * run on a win once all events have finished, on a loss, and when the battle is fled or aborted.
  */
-void ap_vanilla__ExecAllUnitBattleEndEvent(void) {
+static void _ExecAllUnitBattleEndEvent(void) {
     BattleUnit* unit;
     BattleWork* wp = _battleWorkPointer;
     s32 i;
@@ -838,25 +839,14 @@ void ap_vanilla__ExecAllUnitBattleEndEvent(void) {
     for (i = 0; i < BATTLE_UNIT_MAX; i++) {
         unit = BattleGetUnitPtr(wp, i);
         if (unit) {
-            data = BtlUnit_GetData(unit, UNIT_DATA_BATTLE_END_EVENT);
+            // AP: a randomized boss runs the replaced boss's (include/ap/scaling.h; was BtlUnit_GetData)
+            data = ap_scaling_BattleEndEvent(unit, i);
             if (data) {
                 evt = evtEntry(data, 10, 0);
                 evt->unitId = unit->unitId;
             }
         }
     }
-}
-
-/** AP: the mod's hook on _ExecAllUnitBattleEndEvent (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook__ExecAllUnitBattleEndEvent)(void) = NULL;
-
-/** AP: the mod's hook when it is set (ExecAllUnitBattleEndEvent_Hook), else the game's _ExecAllUnitBattleEndEvent (ap_vanilla__ExecAllUnitBattleEndEvent). */
-static void _ExecAllUnitBattleEndEvent(void) {
-    if (ap_hook__ExecAllUnitBattleEndEvent != NULL) {
-        ap_hook__ExecAllUnitBattleEndEvent();
-        return;
-    }
-    ap_vanilla__ExecAllUnitBattleEndEvent();
 }
 
 /** Clears the result display flags when the end-of-battle work is allocated. */

@@ -42,6 +42,7 @@
 #include "driver/animdrv.h"
 #include "eff/n64/eff_coin_n64.h"
 #include "ap/mirror.h"
+#include "ap/battle_hooks.h"
 
 /** s32* eventId */
 USER_FUNC(btlevtcmd_WaitEventEnd) {
@@ -7434,10 +7435,16 @@ USER_FUNC(btlevtcmd_GetGuardKouraId) {
 }
 
 /** Script: ends the battle early: args[0] 0 = Mario ran away, 1 = interrupted by a script. */
-USER_FUNC(ap_vanilla_btlevtcmd_InterruptStop) {
+USER_FUNC(btlevtcmd_InterruptStop) {
     s32 type = evtGetValue(event, event->args[0]);
     BattleWork* wp = _battleWorkPointer;
 
+#ifdef AP_MOD
+    // AP: with the boss randomizer a scripted end knocks the bosses out (include/ap/battle_hooks.h)
+    if (ap_battle_InterruptStop(event, isFirstCall)) {
+        return EVT_RETURN_DONE;
+    }
+#endif
     if (isFirstCall) {
         switch (type) {
             case 0:
@@ -7449,17 +7456,6 @@ USER_FUNC(ap_vanilla_btlevtcmd_InterruptStop) {
         }
     }
     return EVT_RETURN_DONE;
-}
-
-/** AP: the mod's hook on btlevtcmd_InterruptStop (ap/dol_hooks.txt; set by the mod, NULL before). */
-s32 (*ap_hook_btlevtcmd_InterruptStop)(EventEntry* event, BOOL isFirstCall) = NULL;
-
-/** AP: the mod's hook when it is set (InterruptStopHook), else the game's btlevtcmd_InterruptStop (ap_vanilla_btlevtcmd_InterruptStop). */
-s32 btlevtcmd_InterruptStop(EventEntry* event, BOOL isFirstCall) {
-    if (ap_hook_btlevtcmd_InterruptStop != NULL) {
-        return ap_hook_btlevtcmd_InterruptStop(event, isFirstCall);
-    }
-    return ap_vanilla_btlevtcmd_InterruptStop(event, isFirstCall);
 }
 
 /** Script: re-sorts the order in which units act (after a partner switch or a swap of positions). */
@@ -8090,7 +8086,7 @@ USER_FUNC(btlevtcmd_BtlStageObjFlagOnOff) {
  * Script: sets the rotation of the battle stage object named args[0] to (args[1..3]) in degrees;
  * EVT_NULLPTR leaves an axis unchanged.
  */
-USER_FUNC(ap_vanilla_btlevtcmd_BtlStageObjSetRotate) {
+USER_FUNC(btlevtcmd_BtlStageObjSetRotate) {
     EvtWord* args = event->args;
     BattleWork* wp = _battleWorkPointer;
     s32 i;
@@ -8120,18 +8116,15 @@ USER_FUNC(ap_vanilla_btlevtcmd_BtlStageObjSetRotate) {
             break;
         }
     }
+#ifdef AP_MOD
+    // AP: mirror mode turns the level-up spotlight mirrored (include/ap/mirror.h)
+    ap_mirror_StageObjSetRotate(event);
+#endif
     return EVT_RETURN_DONE;
 }
 
-/** AP: the game's btlevtcmd_BtlStageObjSetRotate; mirror mode turns the level-up spotlight mirrored (include/ap/mirror.h). */
-s32 btlevtcmd_BtlStageObjSetRotate(EventEntry* event, BOOL isFirstCall) {
-    s32 result = ap_vanilla_btlevtcmd_BtlStageObjSetRotate(event, isFirstCall);
-    ap_mirror_StageObjSetRotate(event);
-    return result;
-}
-
 /** Script: returns the rotation of the battle stage object named args[0] in args[1..3]; EVT_NULLPTR skips an axis. */
-USER_FUNC(ap_vanilla_btlevtcmd_BtlStageObjGetRotate) {
+USER_FUNC(btlevtcmd_BtlStageObjGetRotate) {
     EvtWord* args = event->args;
     BattleWork* wp = _battleWorkPointer;
     s32 i;
@@ -8158,14 +8151,11 @@ USER_FUNC(ap_vanilla_btlevtcmd_BtlStageObjGetRotate) {
             break;
         }
     }
-    return EVT_RETURN_DONE;
-}
-
-/** AP: the game's btlevtcmd_BtlStageObjGetRotate; mirror mode returns the spotlight's vanilla angles (include/ap/mirror.h). */
-s32 btlevtcmd_BtlStageObjGetRotate(EventEntry* event, BOOL isFirstCall) {
-    s32 result = ap_vanilla_btlevtcmd_BtlStageObjGetRotate(event, isFirstCall);
+#ifdef AP_MOD
+    // AP: mirror mode returns the spotlight's vanilla angles (include/ap/mirror.h)
     ap_mirror_StageObjGetRotate(event);
-    return result;
+#endif
+    return EVT_RETURN_DONE;
 }
 
 /**

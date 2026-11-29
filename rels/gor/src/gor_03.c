@@ -68,7 +68,7 @@
 #include <dolphin/pad.h>
 #include <demo/DEMOPad.h>
 #include "ap/ap.h"
-#include "ap/mod.h"
+#include "ap/misc.h"
 #include "gor_ap.h"
 
 typedef struct ExchangeRyokin {

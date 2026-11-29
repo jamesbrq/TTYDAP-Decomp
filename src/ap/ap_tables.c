@@ -1,12 +1,12 @@
-// AP: data tables the AP code shares (ported from TTYDAP rel/source/asm/asm_main.s, ap/PLAN-mod-port.md phase 1).
+// AP: data tables the AP code shares (ported from TTYDAP rel/source/asm/asm_main.s, ap/archive/PLAN-mod-port.md phase 1).
 
 #include <dolphin/types.h>
 
 /**
  * Frankly's trash can (gor_01) tattle entries, one per missable tattle, as {sw, enemy, threshold}:
  * sw is a GSW byte below 0x1000, else a GSWF flag; enemy is the tattle's unit (remapped for the enemy and boss
- * randomizers); the entry is offered once sw reaches threshold. Read by the gor REL (rels/gor/ap/gor_ap.cpp,
- * struct MonosiriEntry) and the mod's tattle remapping (AP/main.cpp). Order and count are fixed: both index it.
+ * randomizers); the entry is offered once sw reaches threshold. Read by the gor REL (rels/gor/src/gor_ap.c
+ * ap_gor_monosiri_check) and the tattle remapping (src/ap/ap_tattle.c). Order and count are fixed: both index it.
  */
 s32 monosiriSWArr[45][3] = {
     {0x17A8, 0x08, 1},

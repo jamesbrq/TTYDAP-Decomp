@@ -2,6 +2,7 @@
 // partner-specific actions (Koops, Bobbery, Flurrie, Vivian, Yoshi).
 
 #include "version.h"
+#include "ap/field_fixes.h"
 #include "evt/evt_party.h"
 #include "driver/camdrv.h"
 #include "driver/hitdrv.h"
@@ -554,12 +555,17 @@ static BOOL chkgnd(PartyEntry* p, f32 vy) {
  * Rising jumps add headroom (half the partner's height in the early demos, 37 units in JP and later).
  * args[0]: slot.
  */
-USER_FUNC(ap_vanilla_evt_party_jump_pos) {
+USER_FUNC(evt_party_jump_pos) {
     PartyEntry* p;
     EvtWord* args = event->args;
     f32 y, ff, half, dy, x, z, hgt, g;
     s32 ms, mode;
     f32 tmp[2];
+#ifdef AP_MOD
+    if (ap_field_PartyJumpGone(event, isFirstCall)) {
+        return EVT_RETURN_DONE; // AP: a partner removed mid-jump ends the jump (include/ap/field_fixes.h)
+    }
+#endif
     if (isFirstCall) {
         PartyEntry* q;
         s32 id = (*args++ == 0) ? partyCtrlNo : 1;
@@ -652,17 +658,6 @@ USER_FUNC(ap_vanilla_evt_party_jump_pos) {
             break;
     }
     return EVT_RETURN_BLOCK;
-}
-
-/** AP: the mod's hook on evt_party_jump_pos (ap/dol_hooks.txt; set by the mod, NULL before). */
-s32 (*ap_hook_evt_party_jump_pos)(EventEntry* event, BOOL isFirstCall) = NULL;
-
-/** AP: the mod's hook when it is set (evtPartyJumpPosHook), else the game's evt_party_jump_pos (ap_vanilla_evt_party_jump_pos). */
-s32 evt_party_jump_pos(EventEntry* event, BOOL isFirstCall) {
-    if (ap_hook_evt_party_jump_pos != NULL) {
-        return ap_hook_evt_party_jump_pos(event, isFirstCall);
-    }
-    return ap_vanilla_evt_party_jump_pos(event, isFirstCall);
 }
 
 /** Sends the partner to its spot behind Mario (partyMoveBehindMario); args[1] is passed through as the move option. */

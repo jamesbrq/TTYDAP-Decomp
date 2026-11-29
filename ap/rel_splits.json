@@ -23,10 +23,8 @@
    "gor_11",
    "gor_12",
    "event/evt_lect_gor",
-   "event/evt_keijiban"
-  ],
-  "ap_sources": [
-   "gor_ap.cpp"
+   "event/evt_keijiban",
+   "gor_ap_01"
   ]
  },
  "mri": {
@@ -65,9 +63,6 @@
    "mri_18",
    "mri_19",
    "mri_20"
-  ],
-  "ap_sources": [
-   "mri_ap.cpp"
   ]
  },
  "tou": {
@@ -92,9 +87,6 @@
    "tou_12",
    "tou_13",
    "tou_20"
-  ],
-  "ap_sources": [
-   "tou_ap.cpp"
   ]
  }
 }

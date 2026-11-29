@@ -1798,7 +1798,7 @@ static void __makeTechMenuFunc(BattleCommand* command, s32* count) {
  * its position plus its bintaHitOffset (scaled by size, X mirrored by facing).
  * args[0] and args[2] (the part) are read but not used.
  */
-USER_FUNC(ap_vanilla__get_bomb_hit_position) {
+static USER_FUNC(_get_bomb_hit_position) {
     BattleWork* wp = _battleWorkPointer;
     EvtWord* args = event->args;
     BattleUnit* unit;
@@ -1822,18 +1822,14 @@ USER_FUNC(ap_vanilla__get_bomb_hit_position) {
     evtSetFloat(event, outX, pos.x);
     evtSetFloat(event, outY, pos.y);
     evtSetFloat(event, outZ, pos.z);
-    return EVT_RETURN_DONE;
-}
-
-/** AP: the mod's hook on _get_bomb_hit_position (ap/dol_hooks.txt; set by the mod, NULL before). */
-s32 (*ap_hook__get_bomb_hit_position)(EventEntry* event, BOOL isFirstCall) = NULL;
-
-/** AP: the mod's hook when it is set (sandersBombHitPositionHook), else the game's _get_bomb_hit_position (ap_vanilla__get_bomb_hit_position). */
-static s32 _get_bomb_hit_position(EventEntry* event, BOOL isFirstCall) {
-    if (ap_hook__get_bomb_hit_position != NULL) {
-        return ap_hook__get_bomb_hit_position(event, isFirstCall);
+#ifdef AP_MOD
+    // AP: a target the boss randomizer can bring that stands off its spot: Blooper's left tentacle is parked offstage
+    // at x = 320, so Bobbery goes to x = 90 instead (the mod's sandersBombHitPositionHook, TTYDAP OWR.cpp)
+    if (unit->currentKind == UNIT_BLOOPER_LEFT_TENTACLE) {
+        evtSetFloat(event, outX, 90.0f);
     }
-    return ap_vanilla__get_bomb_hit_position(event, isFirstCall);
+#endif
+    return EVT_RETURN_DONE;
 }
 
 /**

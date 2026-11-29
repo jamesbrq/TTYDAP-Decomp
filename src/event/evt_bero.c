@@ -33,7 +33,10 @@
 #include "evt/evt_hit.h"
 #include "system.h"
 #include "driver/npcdrv.h"
-#include "ap/mod.h"
+#if defined(AP_MOD)
+#include "ap/state.h"
+#include "evt/evt_msg.h"
+#endif
 
 static EvtWord evt_bero_info_run_pipe_sub00[51];
 static EvtWord evt_bero_initial_pos[158];
@@ -1421,6 +1424,43 @@ static EVT_BEGIN(bero_case_init_check)
     END_IF
     RETURN
 EVT_END()
+
+#if defined(AP_MOD)
+/**
+ * AP: USER_FUNC(lasStarsCheck, out, map): 1 if map is las_28 and Mario doesn't have the
+ * crystal stars the seed's goal asks for (APSettings.collectedStars against goalStars), else 0.
+ */
+static USER_FUNC(lasStarsCheck) {
+    (void)isFirstCall;
+    if (strcmp((const char*)evtGetValue(event, event->args[1]), "las_28") != 0) {
+        evtSetValue(event, event->args[0], 0);
+        return EVT_RETURN_DONE;
+    }
+    evtSetValue(event, event->args[0], ap_settings()->collectedStars >= ap_settings()->goalStars ? 0 : 1);
+    return EVT_RETURN_DONE;
+}
+
+/**
+ * AP: the door check of bero_case_exec_door (TTYDAP bero_las_deny): the door into las_28 (LW(13)) stays shut without
+ * the stars (LW(7) 1 after the message), else bero_case_init_check between key off and on.
+ */
+static EVT_BEGIN(ap_bero_las_deny)
+    CALL(evt_mario_key_onoff, 0)
+    CALL(lasStarsCheck, LW(7), LW(13))
+    IF_INT_EQUAL(LW(7), 1)
+#if VERSION == VERSION_JP
+        CALL(evt_msg_print, 1, STRING("<system>\n\x83\x4E\x83\x8A\x83\x58\x83\x5E\x83\x8B\x83\x58\x83\x5E\x81\x5B\x82\xAA\n\x82\xBD\x82\xE8\x82\xC8\x82\xA2\x82\xCC\x82\xC5\n\x82\xB3\x82\xAB\x82\xD6\x81\x40\x82\xB7\x82\xB7\x82\xDF\x82\xDC\x82\xB9\x82\xF1\n<k>"), 0, 0)
+#else
+        CALL(evt_msg_print, 1, STRING("<system>\nYou do not have the\nrequired amount of crystal\nstars to proceed.\n<k>"), 0, 0)
+#endif
+        CALL(evt_mario_key_onoff, 1)
+        RETURN
+    END_IF
+    CALL_CHILD(bero_case_init_check)
+    CALL(evt_mario_key_onoff, 1)
+    RETURN
+EVT_END()
+#endif
 
 /**
  * Exit trigger for entrances with no walk-out: after bero_case_init_check, takes the controls, marks the exit busy and

@@ -7,7 +7,7 @@
 #include "driver/swdrv.h"
 #include "battle/battle.h"
 #include "ap/ap.h"
-#include "ap/mod.h"
+#include "ap/tattle.h"
 
 //.sdata
 #if VERSION >= VERSION_JP
@@ -388,7 +388,7 @@ void battleSetUnitMonosiriFlag(BattleUnitType kind) {
     BattleUnitType* group;
     s32 i, j, k;
 
-    ap_monosiriItemCheck(kind); // AP: tattlesanity's item for this tattle (TTYDAP AP/main.cpp)
+    ap_tattle_ItemCheck(kind); // AP: tattlesanity's item for this tattle (src/ap/ap_tattle.c)
 
     for (i = 0; ; i++) {
         group = battle_monosiri_same_tbl[i];

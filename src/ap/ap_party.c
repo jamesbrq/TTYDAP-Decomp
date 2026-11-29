@@ -1,7 +1,6 @@
-// AP: bringing out a partner or follower when the game expects one (ap/PLAN-mod-port.md phase 1).
+// AP: bringing out a partner or follower when the game expects one (ap/archive/PLAN-mod-port.md phase 1).
 // Ported from TTYDAP rel/source/util.cpp (spawnPartnerOrFollower, spawnFailsafePartnerOrFollower,
-// getFirstPartner) and source/gamePatches.cpp (cFixEvtMapSetFlagCrash). The mod's C++ keeps its own copy of
-// spawnPartnerOrFollower for OWR.cpp until phase 8.
+// getFirstPartner) and source/gamePatches.cpp (cFixEvtMapSetFlagCrash).
 
 #include "ap/partner.h"
 #include "party_member.h"

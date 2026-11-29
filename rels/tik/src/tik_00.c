@@ -63,7 +63,7 @@
 #include "mario/mario_pouch.h"
 #include "driver/seqdrv.h"
 #include "ap/ap.h"
-#include "ap/mod.h"
+#include "ap/area_api.h"
 #include "tik_ap.h"
 
 typedef struct UranaiWork {
@@ -3041,7 +3041,7 @@ EVT_BEGIN(tensou_init_event)
     SPAWN_EVENT(evt_door_open_quick)
     CALL_CHILD(tensou_return)
     // AP: the mod's chapter-7 progress byte (vanilla: GSW_STORY_PROGRESS < STG7_26_THE_HIDEOUT_EXPLODES). The
-    // subrel wrote the 20 one word early, into the CASE's header (see ap/port/tik.accept)
+    // subrel wrote the 20 one word early, into the CASE's header
     SWITCH(GSW(1707))
         CASE_LESS(20)
             IF_INT_EQUAL(GSWF_TIK_00_TELEPORT_ARRIVAL_TALK_DONE, 0)

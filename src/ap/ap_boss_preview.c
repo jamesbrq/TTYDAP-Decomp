@@ -1,4 +1,4 @@
-// AP: boss previews (include/ap/boss_preview.h; ap/PLAN-mod-port.md phase 5). Ported from TTYDAP
+// AP: boss previews (include/ap/boss_preview.h; ap/archive/PLAN-mod-port.md phase 5). Ported from TTYDAP
 // rel/source/BossPreview.cpp: its animPoseDrawMtx hook is now a call from animPoseDrawMtx.
 
 #include "ap/boss_preview.h"
@@ -23,7 +23,7 @@
 #include "seq/seq_mapchange.h"
 #include <string.h>
 
-void ap_vanilla_animPoseDrawMtx(s32 poseId, Mtx matrix, s32 xluMode, f32 rotY, f32 scale); // animdrv.c
+void animPoseDrawMtx_vanilla(s32 poseId, Mtx matrix, s32 xluMode, f32 rotY, f32 scale); // animdrv.c: the game's animPoseDrawMtx
 
 #define HOOKTAIL_ENCOUNTER 1
 #define BLOOPER_ENCOUNTER 19
@@ -611,7 +611,7 @@ static void drawBattlePart(s32 pose, Mtx matrix, f32 scale) {
     s32 pass;
 
     for (pass = 1; pass <= 3; ++pass) {
-        ap_vanilla_animPoseDrawMtx(pose, matrix, pass, 0.0f, scale);
+        animPoseDrawMtx_vanilla(pose, matrix, pass, 0.0f, scale);
     }
 }
 
@@ -689,7 +689,7 @@ static void drawShadowQueen(const Vec* position, s32 stage, f32 scale) {
             matrix[1][0] = -matrix[1][0];
             matrix[2][0] = -matrix[2][0];
         }
-        ap_vanilla_animPoseDrawMtx(extra->pose, matrix, stage, 0.0f, scale);
+        animPoseDrawMtx_vanilla(extra->pose, matrix, stage, 0.0f, scale);
     }
 }
 
@@ -754,12 +754,12 @@ void ap_boss_preview_Draw(s32 pose, Mtx matrix, s32 stage, f32 rotation, f32 sca
     s32 i;
 
     if (!canDrawFieldPreview() || !bossRandomizerOn()) {
-        ap_vanilla_animPoseDrawMtx(pose, matrix, stage, rotation, scale);
+        animPoseDrawMtx_vanilla(pose, matrix, stage, rotation, scale);
         return;
     }
     scene = findScene(gp->currentMapName);
     if (bossEnemy(scene->encounter) == scene->originalEnemy) {
-        ap_vanilla_animPoseDrawMtx(pose, matrix, stage, rotation, scale);
+        animPoseDrawMtx_vanilla(pose, matrix, stage, rotation, scale);
         return;
     }
     if (sceneReady(scene) && hiddenSupportingModel(scene, pose)) {
@@ -768,13 +768,13 @@ void ap_boss_preview_Draw(s32 pose, Mtx matrix, s32 stage, f32 rotation, f32 sca
     npc = npcNameToPtr_NoAssert(scene->npcName);
     if (!sceneReady(scene) || npc == NULL || npc->poseId != pose || npc->scale.x <= 0.001f || npc->scale.y <= 0.001f ||
         npc->scale.z <= 0.001f) {
-        ap_vanilla_animPoseDrawMtx(pose, matrix, stage, rotation, scale);
+        animPoseDrawMtx_vanilla(pose, matrix, stage, rotation, scale);
         return;
     }
     // Blooper's visible arm is its main model's (the arm NPC is an invisible collision target): native until the
     // emergence replaces the body
     if (scene->encounter == BLOOPER_ENCOUNTER && !blooperEmerged) {
-        ap_vanilla_animPoseDrawMtx(pose, matrix, stage, rotation, scale);
+        animPoseDrawMtx_vanilla(pose, matrix, stage, rotation, scale);
         return;
     }
     // room entry can draw before the replacement is loaded: nothing until it is
@@ -783,7 +783,7 @@ void ap_boss_preview_Draw(s32 pose, Mtx matrix, s32 stage, f32 rotation, f32 sca
     }
     // dragons share Hooktail's rig: its exact staging
     if (ap_boss_preview_UsesOriginalDragonScene()) {
-        ap_vanilla_animPoseDrawMtx(previewPose, matrix, stage, rotation, scale);
+        animPoseDrawMtx_vanilla(previewPose, matrix, stage, rotation, scale);
         return;
     }
     if (enemyId == 0x6b && stage != 1) {
@@ -815,7 +815,7 @@ void ap_boss_preview_Draw(s32 pose, Mtx matrix, s32 stage, f32 rotation, f32 sca
         PSMTXRotTrig(baseRotation, 'y', -0.81915204f, 0.57357644f);
         PSMTXConcat(visual, baseRotation, visual);
     }
-    ap_vanilla_animPoseDrawMtx(previewPose, visual, stage, 0.0f, scale);
+    animPoseDrawMtx_vanilla(previewPose, visual, stage, 0.0f, scale);
     if (enemyId == 0x95) {
         return;
     }
@@ -834,7 +834,7 @@ void ap_boss_preview_Draw(s32 pose, Mtx matrix, s32 stage, f32 rotation, f32 sca
             extraPosition = rowPosition(position, extra->rowOffset);
         }
         facingMatrix(extraMatrix, &extraPosition, extra->scale, !hasVolumeRig());
-        ap_vanilla_animPoseDrawMtx(extra->pose, extraMatrix, stage, 0.0f, scale);
+        animPoseDrawMtx_vanilla(extra->pose, extraMatrix, stage, 0.0f, scale);
     }
 }
 

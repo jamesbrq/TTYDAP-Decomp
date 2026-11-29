@@ -30,7 +30,11 @@
 #include "libc_decls.h"
 
 static EvtWord btlataudevtPresentItem_Damage[14];
+#if defined(AP_MOD)
+EvtWord btlataudevtPresentItem_Get[49]; // AP: global: tattlesanity's item after a tattle (src/ap/ap_tattle.c)
+#else
 static EvtWord btlataudevtPresentItem_Get[49];
+#endif
 
 /**
  * Script helper: finds the audience member currently holding an item to throw and returns its index (args[0])
@@ -300,7 +304,11 @@ EVT_END()
  * pauses the target's wait animation, hands over the item,
  * plays the catching pose and the "Got <item>!" announcement, then clears the item.
  */
+#if defined(AP_MOD)
+EVT_BEGIN(btlataudevtPresentItem_Get) // AP: global (see the declaration)
+#else
 static EVT_BEGIN(btlataudevtPresentItem_Get)
+#endif
     CALL(_get_present_target_id, LW(3))
     CALL(btlevtcmd_StopWaitEvent, UNIT_ID_SELF)
     CALL(btlevtcmd_GetUnitId, UNIT_ID_SELF, LW(0))

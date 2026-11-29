@@ -8,7 +8,7 @@
 #include "evt/evt_cmd.h"
 #include "driver/npcdrv.h"
 
-/** An area's battle groups for the enemy and boss randomizers (ap/tools/area_groups.py). A NULL table means
+/** An area's battle groups for the enemy and boss randomizers. A NULL table means
  *  the area has none. */
 typedef struct ApAreaGroups {
     BattleGroupSetup* const* groups;    // battleGroupList[groupStart..groupEnd]

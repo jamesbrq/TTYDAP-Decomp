@@ -1,14 +1,14 @@
-// The tik area's AP code (rels/tik/ap/*.cpp, GCC; ap/tools/build_area_obj.py) and
+// The tik area's AP code (rels/tik/src/tik_ap*.c, in AP builds; configure.py) and
 // AP data, for the area's C sources.
 
 #pragma once
 
-#include "ap/mod.h"
+#include "ap/area_api.h"
 
-/** The area's battle groups for the enemy and boss randomizers (ap/tools/area_groups.py). */
+/** The area's battle groups for the enemy and boss randomizers. */
 extern const ApAreaGroups ap_tik_area_groups;
 
-// rels/tik/ap/tik_ap.cpp
+// rels/tik/src/tik_ap.c
 USER_FUNC(ap_tik_checkChapterRequirements);
 USER_FUNC(ap_tik_doorStarsCheck);
 USER_FUNC(ap_tik_pitCheckpointBuffer);

@@ -42,7 +42,7 @@
 #include "evt/evt_npc.h"
 #include "driver/seqdrv.h"
 #include "ap/ap.h"
-#include "ap/mod.h"
+#include "ap/area_api.h"
 
 static USER_FUNC(getYoshiColor);
 static USER_FUNC(name_check);

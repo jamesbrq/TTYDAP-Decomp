@@ -39,7 +39,6 @@
 #include "driver/effdrv.h"
 #include "evt/evt_bero.h"
 #include "evt/evt_damage.h"
-#include "ap/mod.h"
 
 static BOOL _hitIsGroupSub(HitEntry* target, HitEntry* node, BOOL checkSibling);
 

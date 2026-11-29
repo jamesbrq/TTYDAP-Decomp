@@ -6,20 +6,11 @@
 #include <dolphin/os.h>
 #include <string.h>
 #include "manager/dvdmgr.h"
-#include "ap/mod.h"
 #if defined(AP_MOD)
 #include "ap/rel_buffer.h"
 #endif
 
-// HEAP_MALLOC block is a series of these nodes
-typedef struct MapAllocEntry MapAllocEntry;
-struct MapAllocEntry {
-    MapAllocEntry* next; // 0x0
-    u32 size; // 0x4
-    u16 inuse; // 0x8
-    u16 currId; // 0xA
-    u8 pad_C[0x20 - 0xC]; // 0xC
-};
+// MapAllocEntry, the map heap's nodes: memory.h (the AP code checks the list, src/ap/ap_error.c)
 
 //.bss
 #if VERSION > VERSION_DEMO_JP
@@ -41,7 +32,15 @@ static s32 size_table[HEAP_COUNT][2] = {
     // ghosts (animdrv.c), paid for by the mri/tou splits (the REL buffer 312 -> 231 KiB, a smaller
     // AP_REL_BUFFER_KIB), 95 KiB more heap and 144 KiB of its free space (459 KiB at its measured low, so ~315
     // now): 6967 KiB besides the buffer.
+    // AP JP: 256 KiB more, the battle heap it no longer has (BATTLE_MAP_SUBHEAP). JP has ~126 KiB less free here than
+    // US (its larger font), and a battle's unit packs load whole into this heap: measured 2026-11-29 the largest free
+    // block was 167-179 KiB in the field (129 in the Pit) and 87 in the Shadow Queen's fight, short of two big boss
+    // packs (Doopliss 77 KiB, the Shadow Queen 74) in one battle. The smart heap keeps ~7535 KiB (vanilla JP 7685).
+#if VERSION == VERSION_JP
+    {1, 6967 + 256 + AP_REL_BUFFER_KIB},
+#else
     {1, 6967 + AP_REL_BUFFER_KIB},
+#endif
 #else
     {1, 0x1C84}, // 0x721000, 7300 KiB (7.13 MiB)
 #endif
@@ -50,14 +49,19 @@ static s32 size_table[HEAP_COUNT][2] = {
     // messages loaded mid-battle split the space bmapUnLoad needs to copy the field map back after the battle);
     // those are in the default heap now (msgdrv.c msgLoad), so the fields need what vanilla's do: gor_01, the
     // largest map files on the disc, 3427 KiB measured with the tables, about 3411 without (vanilla 3411).
+    // These numbers and the 441 KiB free in battle above are from the US build (the only AP build then), with
+    // its 400 KiB battle sub-heap (BattleWork inside) carved out. AP JP has no fixed battle heap either: its
+    // battles carve 256 KiB (battleMapAlloc) and put BattleWork (100 KiB) beside it, 44 KiB less than US in the
+    // same fight, but vanilla JP's gor_01 needs 15 KiB more of this heap than US's (3426 KiB, RAM-LAYOUT.md).
+    // The carve goes back before bmapUnLoad copies the field map back, so it doesn't compete with that.
     {1, 0xD90},  // 0x364000, 3472 KiB
 #else
     {1, 0xD90},  // 0x364000, 3472 KiB (3.39 MiB)
 #endif
     {1, 0xE0},   // 0x38000, 224 KiB
     {1, 0x80},   // 0x20000, 128 KiB
-#if VERSION < VERSION_US
-    {1, 0x100},  // 0x40000, 256 KiB: the battle heap
+#if !BATTLE_MAP_SUBHEAP
+    {1, 0x100},  // 0x40000, 256 KiB: the battle heap (AP JP has none: battleMapAlloc carves it from the map heap)
 #endif
     {0, 0x64}    // the smart heap: 100 % of what is left
 };
@@ -67,7 +71,7 @@ OSHeapHandle heapHandle[HEAP_COUNT];
 void* heapStart[HEAP_COUNT];
 void* heapEnd[HEAP_COUNT];
 
-#if VERSION >= VERSION_US
+#if BATTLE_MAP_SUBHEAP
 // uninitialized .sbss is laid out in reverse definition order
 u32 mapalloc_size;
 u32 R_battlemapalloc_size;
@@ -212,7 +216,7 @@ void __memFreeDBG(HEAP_TYPE heap, void* ptr) {
 // Original name and size (0xa0) from the JP demo map (UNUSED there: every call is inlined).
 void _mapAllocInit(void) {
 // the declaration order differs per version (it sets which callee-saved register holds each)
-#if VERSION >= VERSION_US
+#if BATTLE_MAP_SUBHEAP
     u32 size;
     MapAllocEntry* entry;
     u32 total;
@@ -230,7 +234,7 @@ void _mapAllocInit(void) {
         memset(entry, 0, size);
         DCFlushRange(entry, size);
     }
-#if VERSION >= VERSION_US
+#if BATTLE_MAP_SUBHEAP
     total = mapalloc_size;
     mapalloc_base_ptr = entry;
     entry->next = NULL;
@@ -246,18 +250,28 @@ void _mapAllocInit(void) {
 #endif
 }
 
+#if BATTLE_MAP_SUBHEAP
+// The battle sub-heap's size. US: 0x64000 (400 KiB), which also holds BattleWork (0x19098, 100 KiB). AP JP:
+// 0x40000, the size of JP's battle heap, which held the same allocations (BattleAlloc, the battle stage); JP's
+// BattleWork stays in the map heap proper as in vanilla JP (battle.c BattleInit), so carving it in as well would
+// cost the same map heap space.
 #if VERSION >= VERSION_US
+#define BATTLE_MAP_SUBHEAP_SIZE 0x64000
+#else
+#define BATTLE_MAP_SUBHEAP_SIZE 0x40000
+#endif
+
 /**
- * US and later: carves a 0x64000-byte sub-heap out of the map heap for the battle's own map allocations (battle.c
- * allocates from it). Called when a battle starts (seq_battle); replaces JP's fixed battle heap.
- * Descriptive name (not in the symbol maps).
+ * US and later (and AP JP): carves a BATTLE_MAP_SUBHEAP_SIZE-byte sub-heap out of the map heap for the battle's own
+ * map allocations (battle.c allocates from it). Called when a battle starts (seq_battle); replaces JP's fixed battle
+ * heap. Descriptive name (not in the symbol maps).
  */
 void battleMapAlloc(void) {
     MapAllocEntry* entry;
     u32 size;
 
-    R_battlemapalloc_size = 0x64000;
-    entry = (_mapAlloc)(mapalloc_base_ptr, 0x64000);
+    R_battlemapalloc_size = BATTLE_MAP_SUBHEAP_SIZE;
+    entry = (_mapAlloc)(mapalloc_base_ptr, BATTLE_MAP_SUBHEAP_SIZE);
     size = R_battlemapalloc_size;
     R_battlemapalloc_base_ptr = entry;
     entry->next = NULL;
@@ -266,7 +280,7 @@ void battleMapAlloc(void) {
 }
 
 /**
- * US and later: returns the battle map sub-heap to the map heap when the battle ends (seq_battle).
+ * US and later (and AP JP): returns the battle map sub-heap to the map heap when the battle ends (seq_battle).
  * Descriptive name (not in the symbol maps).
  */
 void battleMapFree(void) {
@@ -314,7 +328,7 @@ void* (_mapAlloc)(MAPBASE_PARAM u32 size) {
         bestEntry->next = (void*)((u8*)bestEntry + fullSize);
         bestEntry->size = usableSize;
         bestEntry->inuse = 1;
-#if VERSION < VERSION_US
+#if !BATTLE_MAP_SUBHEAP
         bestEntry->currId = count++;
 #endif
 
@@ -322,7 +336,7 @@ void* (_mapAlloc)(MAPBASE_PARAM u32 size) {
         restEntry->next = oldNext;
         restEntry->size = bestSize - fullSize;
         restEntry->inuse = 0;
-#if VERSION < VERSION_US
+#if !BATTLE_MAP_SUBHEAP
         restEntry->currId = 0;
 #endif
 
@@ -370,7 +384,7 @@ void* (_mapAllocTail)(MAPBASE_PARAM u32 size) {
         freeEntry->next = (MapAllocEntry*)(((u8*)freeEntry + freeSize) - fullSize);
         freeEntry->size = freeSize - fullSize;
         freeEntry->inuse = 0;
-#if VERSION < VERSION_US
+#if !BATTLE_MAP_SUBHEAP
         freeEntry->currId = 0;
 #endif
 
@@ -379,7 +393,7 @@ void* (_mapAllocTail)(MAPBASE_PARAM u32 size) {
         result = (void*)(usedEntry + 1);
         usedEntry->size = usableSize;
         usedEntry->inuse = 1;
-#if VERSION < VERSION_US
+#if !BATTLE_MAP_SUBHEAP
         usedEntry->currId = count++;
 #endif
 
@@ -524,7 +538,7 @@ void smartAutoFree(s32 allocType) {
  * A group 4 block is only demoted to group 3, so it lives until the next group 3 free.
  * The memory is compacted later by smartGarbage.
  */
-void ap_vanilla_smartFree(smartEntry* entry) {
+void smartFree(smartEntry* entry) {
     u32 total;
 
     if (entry->type == SMART_GROUP_TEMP_KEEP) {
@@ -569,11 +583,6 @@ void ap_vanilla_smartFree(smartEntry* entry) {
     wp->waitsync++;
 }
 
-/** AP build: the game's smartFree (ap_vanilla_smartFree). */
-void smartFree(smartEntry* entry) {
-    ap_vanilla_smartFree(entry);
-}
-
 /**
  * AP: puts a record smartAlloc took back on the free list when the allocation fails (the game leaks it: after
  * enough failures there's no record left and smartAlloc reads through NULL). Ported from the mod's
@@ -603,7 +612,7 @@ static void ap_smartReturnFailedRecord(smartEntry* entry) {
  * first plainly and then after the file manager drops unused files, and returns NULL if it still does not fit.
  * Blocks can move during compaction, so callers keep the entry, not the address.
  */
-smartEntry* ap_vanilla_smartAlloc(u32 size, u8 type) {
+smartEntry* smartAlloc(u32 size, u8 type) {
     void smartAutoFree(s32 allocType);
     smartEntry* prevEntry;
     smartEntry* entry;
@@ -726,11 +735,6 @@ smartEntry* ap_vanilla_smartAlloc(u32 size, u8 type) {
         ap_smartReturnFailedRecord(entry); // AP: the record goes back on the free list
         return NULL;
     }
-}
-
-/** AP build: the game's smartAlloc (ap_vanilla_smartAlloc). */
-smartEntry* smartAlloc(u32 size, u8 type) {
-    return ap_vanilla_smartAlloc(size, type);
 }
 
 /**

@@ -1,6 +1,0 @@
-# gor: differences from the subrel's run-time result that were reviewed by hand (ap/tools/verify_area.py).
-# The 62 objects of gor_00 are the phase-1 hand port (ApplyGor00Patches; checked with verify_port.py, played).
-bottakuru_init: the subrel's hook over the whole script (RUN_CHILD bottakuru_init_evt + RETURN); the US arm now is that child's body
-kuribo4_talk: troubles -> the subrel set six item words to 0x51; the script asks ap_gor_TrunksItem (LW(13))
-cooking_evt: cooksanity -> the subrel swapped natives (now dispatchers ap_gor_Cook*), pointed the two item_tbl args at its table (now ap_gor_CookItemSelect) and replaced make_item_tbl at 483 by RUN_CHILD(ap_cook_mode_evt) + LABEL(999) (now a script IF on ap_evt_get_setting)
-evt_door_02_open: the subrel's writeEvtBranch at 68 made the SWITCH a child call of a hook that GOTOs word 101 (running the rest as the child, then the parent resumed in the old switch body); ported as intended: RUN_CHILD(evt_door_02_open_evt2), then word 101

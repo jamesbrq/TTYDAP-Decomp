@@ -13,7 +13,6 @@
 #include <dolphin/gx.h>
 #include "driver/effdrv.h"
 #include "driver/mapdrv.h"
-#include "ap/mod.h"
 #include "ap/mirror.h"
 
 static const char* anim_jp[] = {

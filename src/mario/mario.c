@@ -2,6 +2,7 @@
 // shadow, and the per-map start-up hooks.
 
 #include "version.h"
+#include "ap/rta.h"
 #include "mario/mario.h"
 #include "driver/animdrv.h"
 #include "driver/hitdrv.h"
@@ -390,9 +391,12 @@ void marioSetSpec(void) {
  * sets the standing pose and resumes the motion he was in (boat, tube, sideways, Yoshi ride),
  * otherwise plain standing; background mode always stands.
  */
-void ap_vanilla_marioEntry(void) {
+void marioEntry(void) {
     MarioWork* wp = mp;
 
+#ifdef AP_MOD
+    ap_rta_BeforeMarioEntry(); // AP: after a file load Mario starts in the paper mode he was saved in (include/ap/rta.h)
+#endif
     wp->flags |= MARIO_FLAG_ACTIVE;
     marioChgPose("M_S_1");
     if (wp->flags & MARIO_FLAG_BG_MODE) {
@@ -414,18 +418,6 @@ void ap_vanilla_marioEntry(void) {
     } else {
         marioChgMot(MARIO_MOTION_STAY);
     }
-}
-
-/** AP: the mod's hook on marioEntry (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_marioEntry)(void) = NULL;
-
-/** AP: the mod's hook when it is set (MarioEntryHook), else the game's marioEntry (ap_vanilla_marioEntry). */
-void marioEntry(void) {
-    if (ap_hook_marioEntry != NULL) {
-        ap_hook_marioEntry();
-        return;
-    }
-    ap_vanilla_marioEntry();
 }
 
 /** Lets Mario collect field items again (clears the marioItemGetDisable lock). */

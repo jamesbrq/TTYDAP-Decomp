@@ -1,4 +1,4 @@
-// AP: multiplayer ghosts (include/ap/ghosts.h; ap/PLAN-mod-port.md phase 6). Ported from TTYDAP
+// AP: multiplayer ghosts (include/ap/ghosts.h; ap/archive/PLAN-mod-port.md phase 6). Ported from TTYDAP
 // rel/source/GhostPeers.cpp: its animPoseAutoRelease hook is now a call from animPoseAutoRelease.
 
 #include "ap/ghosts.h"
@@ -22,16 +22,9 @@
 #include <dolphin/os.h>
 #include <string.h>
 
-void ap_vanilla_animPoseAutoRelease(s32 type); // animdrv.c
 // animdrv.c: the recolour of a pose's model draws, set to the ghosts' colours by ap_ghosts_Init
-extern const ApTevRecolor* (*ap_hook_animPoseRecolor)(s32 poseId, s32 texId, const AnimationPoseData* data);
 // fontmgr.c: white vertices instead of the rainbow hue for text that doesn't read them
 extern BOOL ap_font_no_vertex_color;
-
-// Profiling of the ghosts' per-frame CPU (OS ticks, 40.5 MHz), read from outside (scratchpad ghost_frames.py):
-// [0] UpdateAll, [1] DrawAll, [2] DrawNameTagsAll (last frame), [3] recolour-hook calls and [4] its ticks (last
-// frame), [5]/[6] the running ones, [7] frames
-volatile u32 ap_ghost_prof[8];
 
 ApGhostState* ap_ghost_state = NULL;
 
@@ -63,7 +56,7 @@ static const char* const agbSets[4][3] = {
 #define POSE_GROUP 2
 
 // A ghost's emblem is drawn on Mario's own model (agbSets[0]) by recolouring its textures at draw time (mapdrv.c
-// ApTevRecolor, through ap_hook_animPoseRecolor), not by loading the emblem's own set: those are the same rig with
+// ApTevRecolor, through ap_ghosts_Recolor), not by loading the emblem's own set: those are the same rig with
 // hue-shifted textures, 1.8 MB of smart heap per colour, and a fourth colour in a busy room failed to load and
 // crashed the game. A rule blends toward a target by mask (condA - condB - floor) x 4; the target is the texture's
 // channels (R, G, B), or konst colour 2/3 times one channel (KONST2/3: any RGB, shading kept). Channels 0 red,
@@ -835,14 +828,14 @@ static const ApTevRecolor* ghostRecolorImpl(s32 poseId, s32 texId, const Animati
     return rc;
 }
 
-/** ap_hook_animPoseRecolor: the ghosts' and the player's colours on Mario's models. */
-static const ApTevRecolor* ghostRecolor(s32 poseId, s32 texId, const AnimationPoseData* data) {
-    const u32 t = OSGetTick();
-    const ApTevRecolor* r = ghostRecolorImpl(poseId, texId, data);
+/** Set by ap_ghosts_Init: until then the models draw as they are. */
+static BOOL recolorOn;
 
-    ap_ghost_prof[5] = ap_ghost_prof[5] + 1;
-    ap_ghost_prof[6] = ap_ghost_prof[6] + (OSGetTick() - t);
-    return r;
+const ApTevRecolor* ap_ghosts_Recolor(s32 poseId, s32 texId, const AnimationPoseData* data) {
+    if (!recolorOn) {
+        return NULL;
+    }
+    return ghostRecolorImpl(poseId, texId, data);
 }
 
 /** Drops a slot's three body poses (an emblem change, a release). */
@@ -1517,7 +1510,7 @@ void ap_ghosts_Init(void) {
 
     memset(poseEmblem, 0xFF, sizeof(poseEmblem));
     baseHolders = 0;
-    ap_hook_animPoseRecolor = ghostRecolor;
+    recolorOn = TRUE;
     if (initialized) {
         return;
     }
@@ -2208,15 +2201,7 @@ static void updateAll(void) {
 
 /** Per frame (the mod's update): the peers' poses, sounds and hits, and the local player's state for the client. */
 void ap_ghosts_UpdateAll(void) {
-    const u32 t = OSGetTick();
-
-    ap_ghost_prof[3] = ap_ghost_prof[5];
-    ap_ghost_prof[4] = ap_ghost_prof[6];
-    ap_ghost_prof[5] = 0;
-    ap_ghost_prof[6] = 0;
-    ap_ghost_prof[7] = ap_ghost_prof[7] + 1;
     updateAll();
-    ap_ghost_prof[0] = OSGetTick() - t;
 }
 
 #define DEG_TO_RAD 0.01745329252f
@@ -2342,10 +2327,7 @@ static void drawAll(void) {
 
 /** dispEntry (CAMERA_3D): the ghosts' models. */
 void ap_ghosts_DrawAll(CameraId cameraId, void* param) {
-    const u32 t = OSGetTick();
-
     drawAll();
-    ap_ghost_prof[1] = OSGetTick() - t;
 }
 
 /** A world point on screen (the name tags' coordinates), FALSE off screen. */
@@ -2464,11 +2446,8 @@ static void drawNameTagsAll(void) {
 
 /** dispEntry (CAMERA_DEBUG_3D): the ghosts' name tags. */
 void ap_ghosts_DrawNameTagsAll(CameraId cameraId, void* param) {
-    const u32 t = OSGetTick();
-
     drawNameTagsAll();
-    ap_font_no_vertex_color = FALSE; // every exit of the tags' drawing (keep this wrapper when the profiling goes)
-    ap_ghost_prof[2] = OSGetTick() - t;
+    ap_font_no_vertex_color = FALSE; // every exit of the tags' drawing
 }
 
 #define LOBBY_HUD_ANCHOR_X 270.0f
@@ -2680,10 +2659,9 @@ void ap_ghosts_OnLocalSfxStopped(s32 channel) {
 
 /** animPoseAutoRelease: the game frees pose group `group`. The ghosts' group-2 poses are released first (their ids
  *  still valid), so they are freed exactly once whether or not the game's pass would have covered them. */
-void ap_ghosts_AutoRelease(s32 group) {
+void ap_ghosts_BeforeAutoRelease(s32 group) {
     ap_boss_preview_BeforeAutoRelease(group);
     if (group == POSE_GROUP && initialized) {
         releaseAllGhostPoses();
     }
-    ap_vanilla_animPoseAutoRelease(group);
 }

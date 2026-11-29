@@ -1,2 +1,0 @@
-# jin: differences from the subrel's run-time result that were reviewed by hand (ap/tools/verify_area.py).
-ranperu_lastbattle: bossRandomizer with Doopliss's rematch replaced -> the subrel skipped the copied partners' lines/cameras/waits (words 168..240) and Vivian's reply (306..317); the script skips those blocks on ap_jin_BossReplaced (LW(13))

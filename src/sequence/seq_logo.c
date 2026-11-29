@@ -1,6 +1,7 @@
 // Logo sequence: the boot logos and the progressive-scan prompt before the title.
 
 #include "version.h"
+#include "ap/seq.h"
 #include "seq/seq_logo.h"
 #include "libc_decls.h"
 #include "driver/arcdrv.h"
@@ -207,7 +208,7 @@ void seq_logoExit(SequenceWork* work) {
  * then the dmo_00 opening (skipped with A or Start to the title), or the kiosk menu on kiosk builds.
  * US and PAL first show the story screen (the September demos skip it); JP and the early demos read and decode the first data archive before leaving.
  */
-void ap_vanilla_seq_logoMain(SequenceWork* work) {
+void seq_logoMain(SequenceWork* work) {
     static OSTime time;
 #if VERSION < VERSION_US
     u32 size;
@@ -215,6 +216,9 @@ void ap_vanilla_seq_logoMain(SequenceWork* work) {
     FileEntry* first;
 #endif
 
+#ifdef AP_MOD
+    ap_seq_LogoMain(work); // AP: the logo skips ahead to the title (include/ap/seq.h)
+#endif
     switch (work->state) {
         case 0:
             fadeEntry(FADE_IN_BLACK, 500, (GXColor){0, 0, 0, 0xFF});
@@ -479,18 +483,6 @@ void ap_vanilla_seq_logoMain(SequenceWork* work) {
         dispEntry(CAMERA_2D, 0.0f, DISP_MODE_OPAQUE, progDisp, NULL);
 #endif
     }
-}
-
-/** AP: the mod's hook on seq_logoMain (ap/dol_hooks.txt; set by the mod, NULL before). */
-void (*ap_hook_seq_logoMain)(SequenceWork* work) = NULL;
-
-/** AP: the mod's hook when it is set (logoSkip), else the game's seq_logoMain (ap_vanilla_seq_logoMain). */
-void seq_logoMain(SequenceWork* work) {
-    if (ap_hook_seq_logoMain != NULL) {
-        ap_hook_seq_logoMain(work);
-        return;
-    }
-    ap_vanilla_seq_logoMain(work);
 }
 
 /**

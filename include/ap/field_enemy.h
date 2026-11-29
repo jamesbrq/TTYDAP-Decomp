@@ -1,5 +1,5 @@
 // AP: randomized field enemies (src/ap/ap_field_enemy.c, ported from TTYDAP rel/source/FieldEnemy.cpp;
-// ap/PLAN-mod-port.md phase 5).
+// ap/archive/PLAN-mod-port.md phase 5).
 //
 // With the enemy randomizer, a field enemy whose battle group the randomizer rewrote takes the look and the field AI
 // of its group's first enemy: its tribe (model, size, sounds), its AI events and their parts (slave NPCs). The
@@ -25,12 +25,13 @@ void ap_field_enemy_Update(void);
 /** A script positioned an enemy after its setup (the Pit): the replacement at its own height, home there. */
 void ap_field_enemy_PlaceScriptedSpawn(struct NpcEntry* npc);
 
-// The game's code calls these in place of its own (evt_npc.c, npcdrv.c)
+// In AP builds these are the game's (evt_npc.c, npcdrv.c), around its own bodies (<name>_vanilla)
 s32 ap_field_enemy_NpcSetup(struct EventEntry* event, BOOL isFirstCall);  // evt_npc_setup
 s32 ap_field_enemy_SetTribe(struct EventEntry* event, BOOL isFirstCall);  // evt_npc_set_tribe
 s32 ap_field_enemy_SlaveEntry(struct EventEntry* event, BOOL isFirstCall); // evt_npc_slave_entry
 s32 ap_field_enemy_SetAnim(struct EventEntry* event, BOOL isFirstCall);   // evt_npc_set_anim
 void ap_field_enemy_ExecAllInitEvt(void);                                 // npcExecAllInitEvt
-BOOL ap_field_enemy_WaitAllInitEvtEnd(void);                              // npcWaitAllInitEvtEnd
-void ap_field_enemy_Delete(struct NpcEntry* npc);                         // npcDelete
-void ap_field_enemy_DeleteGroup(struct NpcEntry* npc);                    // npcDeleteGroup
+// Called first by the game's (npcdrv.c)
+BOOL ap_field_enemy_WaitAllInitEvtEnd(void);      // npcWaitAllInitEvtEnd: FALSE while a deferred batch isn't ready
+void ap_field_enemy_Delete(struct NpcEntry* npc);      // npcDelete: the randomizer forgets the NPC
+void ap_field_enemy_DeleteGroup(struct NpcEntry* npc); // npcDeleteGroup: and the group
