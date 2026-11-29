@@ -6,6 +6,7 @@ build is wrong for the next: REL and unit-pack relocations into main.dol are abs
 apworld's item offsets and DOL symbols are file positions. So nothing here is incremental or skipped
 when it "didn't change"; every step runs, in dependency order, then the result is checked:
 
+   0. a checkout with no main.dol yet: placeholder unit tables and one ninja -k 0, for unit_packs.py's inputs;
    1. unit_packs.py: the unit tables (ap_unit_*.inc -> build/<version>/include/ap_generated/, for
       src/ap/ap_unit_packs.c) and include/ap/unit_stubs.h (they don't depend on addresses);
    2. configure.py --ap + ninja: main.dol (with src/ap), every area REL and the split areas' second RELs
@@ -57,6 +58,31 @@ def run(*cmd, cwd=ROOT):
 def build():
     run(PY, "configure.py", "--version", VERSION, "--ap")
     run("ninja")
+
+
+# One placeholder stub per table: enough for src/ap/ap_unit_packs.c to compile before unit_packs.py has run
+PLACEHOLDER_INCS = {
+    "ap_unit_info.inc": '{ 0, 0, 0, 0, 0, 0, 0, 0, 0, "", "", 0, 1 }, // ap_unit_stub_bootstrap\n',
+    "ap_unit_defense.inc": "{ 0, 0, 0, 0, 0 },\n",
+    "ap_unit_stubs.inc": "AP_UNIT_STUB(ap_unit_stub_bootstrap)\n",
+    "ap_unit_stub_ptrs.inc": "AP_UNIT_STUB_PTR(ap_unit_stub_bootstrap)\n",
+}
+
+
+def bootstrap():
+    """A checkout with no main.dol yet: unit_packs.py needs main.dol's symbols and the area objects, and those need
+    its unit tables. Placeholder tables let everything compile and main.dol link (the area RELs, whose battle groups
+    point at the real stubs, fail this once: ninja -k 0); unit_packs.py and the build below then do it properly."""
+    gen = BUILD / "include/ap_generated"
+    gen.mkdir(parents=True, exist_ok=True)
+    for name, text in PLACEHOLDER_INCS.items():
+        if not (gen / name).is_file():
+            (gen / name).write_text("// ship.py placeholder (first build only)\n" + text, encoding="utf-8")
+    run(PY, "configure.py", "--version", VERSION, "--ap")
+    print("$ ninja -k 0", flush=True)
+    subprocess.run(["ninja", "-k", "0"], cwd=ROOT)
+    if not (BUILD / "MarioSt.elf").is_file():
+        sys.exit("first build: main.dol did not link (see the ninja errors above)")
 
 
 def data_dir(world: Path) -> Path:
@@ -170,7 +196,7 @@ def main():
     os.environ["AP_VERSION"] = VERSION  # every tool (ap/tools/apversion.py)
 
     if not (BUILD / "MarioSt.elf").is_file():  # unit_packs.py reads main.dol's symbols (a failed link deletes it)
-        build()
+        bootstrap()
     incs = unit_packs()                                        # 1
     build()                                                    # 2
     units_file = ROOT / ("ap/area_units.json" if VERSION == "G8ME01" else f"ap/area_units_{VERSION}.json")
