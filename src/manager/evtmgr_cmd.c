@@ -6,6 +6,9 @@
 #include "memory.h"
 #include "manager/evtmgr.h"
 #include "driver/swdrv.h"
+#ifdef AP_MOD
+#include "mario/mariost.h" // gp->inBattle (evt_alloc_user_wrk)
+#endif
 #include <dolphin/os.h>
 #include <string.h>
 #include "libc_decls.h"
@@ -1233,7 +1236,7 @@ s32 evt_set_user_flg(EventEntry* entry) { // 75
 
 /**
  * ALLOCATE_UW(count, dest): allocates count words from the map heap (_mapAlloc) as the event's UW array
- * and stores the pointer in dest. The memory lives until the map heap is reset.
+ * and stores the pointer in dest. The memory lives until the map heap is reset (AP: in a battle, until it ends).
  */
 s32 evt_alloc_user_wrk(EventEntry* entry) { // 76
     EvtWord* args = entry->args;
@@ -1242,6 +1245,15 @@ s32 evt_alloc_user_wrk(EventEntry* entry) { // 76
 
     count = evtGetValue(entry, args[0]);
     index = args[1];
+#if defined(AP_MOD) && BATTLE_MAP_SUBHEAP
+    // AP: in a battle, from the battle's sub-heap, which goes whole when the battle ends. From the map heap it is
+    // never freed (Beldam's init_event allocates 10 words), and the 64-byte block can land between the free halves
+    // the field map's dat and tpl must come back to: a big field map (gor_02, with the boss randomizer) then fails
+    // bmapUnLoad's tpl allocation, and the tpl's absolute pointers only work at its old address
+    if (gp->inBattle && R_battlemapalloc_base_ptr != NULL) {
+        entry->uwBase = (_mapAlloc)(R_battlemapalloc_base_ptr, count * sizeof(s32));
+    } else
+#endif
     entry->uwBase = _mapAlloc(count * sizeof(s32));
     evtSetValue(entry, index, (EvtWord)entry->uwBase);
 

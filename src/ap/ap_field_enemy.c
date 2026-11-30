@@ -293,6 +293,26 @@ static BOOL isEncounterEnemy(NpcEntry* npc) {
 
 extern EvtWord ap_field_enemy_regularEvent[];
 
+/**
+ * Installs (on) or holds back (off) the new AI's find, lost and return events. npcMain raises the find interrupt
+ * while the move event runs, and ours waits in regularParameters until the species' parts exist: a Wizzerd that
+ * saw Mario before its limbs were made ran mahoon_find_event, whose evt_npc_set_ry on slave_0 wrote through NULL
+ * (pit floor 1, EU). So species with parts get these only once ensureInitialized finds them.
+ */
+static void armInterrupts(NpcEntry* npc, const NpcAiInfo* ai, BOOL on) {
+    npc->findEvent = on ? ai->findEvent : NULL;
+    npc->lostEvent = on ? ai->lostEvent : NULL;
+    npc->returnEvent = on ? ai->returnEvent : NULL;
+}
+
+/** The find, lost and return events are the AI's, or held back by armInterrupts (native setup didn't replace them). */
+static BOOL interruptsOurs(const NpcEntry* npc, const NpcAiInfo* ai) {
+    if (npc->findEvent == NULL && npc->lostEvent == NULL && npc->returnEvent == NULL) {
+        return TRUE;
+    }
+    return npc->findEvent == ai->findEvent && npc->lostEvent == ai->lostEvent && npc->returnEvent == ai->returnEvent;
+}
+
 static void captureNpc(NpcEntry* npc) {
     BattleGroupSetup* group;
     BattleUnitKind* kind;
@@ -352,8 +372,7 @@ static void captureNpc(NpcEntry* npc) {
     replaceAi = (actor != NULL && actor->replaceAi) || hasNativeFieldAi(npc);
     if (actor != NULL && actor->tribe == tribe && actor->ai == ai &&
         (!replaceAi || (npc->moveEvent == ap_field_enemy_regularEvent && npc->initEvent == ai->initEvent &&
-                        npc->findEvent == ai->findEvent && npc->lostEvent == ai->lostEvent &&
-                        npc->returnEvent == ai->returnEvent && npc->blowEvent == ai->blowEvent))) {
+                        interruptsOurs(npc, ai) && npc->blowEvent == ai->blowEvent))) {
         return;
     }
     for (i = 0; i < pendingCount; i++) {
@@ -472,6 +491,7 @@ static BOOL ensureInitialized(Pending* actor) {
     if (action == INIT_READY) {
         npc->initEvtId = 0;
         npc->flags |= NPC_RUNNING;
+        armInterrupts(npc, actor->ai, TRUE);
         return TRUE;
     }
     npc->flags &= ~NPC_RUNNING;
@@ -512,6 +532,7 @@ static USER_FUNC(regularParameters) {
         if (actor->initialization.ready &&
             (presentParts(actor->npc) & requiredParts(actor)) != requiredParts(actor)) {
             actor->initialization.ready = FALSE;
+            armInterrupts(actor->npc, actor->ai, FALSE);
         }
         if (!ensureInitialized(actor)) {
             return EVT_RETURN_BLOCK;
@@ -676,9 +697,8 @@ static BOOL prepare(BOOL startInit) {
                 }
             }
             npc->moveEvent = ap_field_enemy_regularEvent;
-            npc->findEvent = ai->findEvent;
-            npc->lostEvent = ai->lostEvent;
-            npc->returnEvent = ai->returnEvent;
+            // species with parts get find/lost/return once ensureInitialized sees the parts (armInterrupts)
+            armInterrupts(npc, ai, requiredParts(p) == 0);
             npc->blowEvent = ai->blowEvent;
             // the room's talk scripts and territory and search ranges stay
             npc->initEvent = ai->initEvent;
