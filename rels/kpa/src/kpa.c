@@ -416,7 +416,7 @@ EVT_BEGIN(kpa_fall_sub)
     RETURN
 EVT_END()
 
-// Descriptive name (not in the symbol maps); placeholder unk_kpa_00000a08, JP kpa .text+0x944. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_kpa_00000a08, JP kpa .text+0x944.
 #if VERSION >= VERSION_JP
 /**
  * Script helper: calls kpaFireDelete(), which removes Bowser's fire-breath effect and stops its looping sound.

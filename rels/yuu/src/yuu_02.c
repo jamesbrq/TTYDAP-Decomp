@@ -191,7 +191,7 @@ static EVT_BEGIN(minigame_view_monte)
 EVT_END()
 
 /** Script helper (JP and later): resets the camera shift (camShiftReset). */
-// Descriptive name (not in the symbol maps); placeholder unk_yuu_00001210, JP yuu .text+0x1144. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_yuu_00001210, JP yuu .text+0x1144.
 #if VERSION >= VERSION_JP
 USER_FUNC(yuu_02_cam_shift_reset) {
     camShiftReset();
@@ -199,7 +199,7 @@ USER_FUNC(yuu_02_cam_shift_reset) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder fn_31_112C, JP yuu .text+0x112C. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder fn_31_112C, JP yuu .text+0x112C.
 #if VERSION >= VERSION_JP
 /** Shows the one-entry arrow icon array (icon_monte_p[idx]). */
 void yuu_02_icon_monte_on(s32 idx) {
@@ -207,7 +207,7 @@ void yuu_02_icon_monte_on(s32 idx) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_yuu_000011e0, JP yuu .text+0x1114. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_yuu_000011e0, JP yuu .text+0x1114.
 #if VERSION >= VERSION_JP
 /** Hides the arrow icon array entry idx. */
 void yuu_02_icon_monte_off(s32 idx) {
@@ -215,7 +215,7 @@ void yuu_02_icon_monte_off(s32 idx) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_yuu_00001160, JP yuu .text+0x1094. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_yuu_00001160, JP yuu .text+0x1094.
 #if VERSION >= VERSION_JP
 /**
  * args[0] = on/off, args[1] = icon index.
@@ -237,7 +237,7 @@ USER_FUNC(yuu_02_icon_monte_onoff) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_yuu_00001054, JP yuu .text+0xF88. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_yuu_00001054, JP yuu .text+0xF88.
 #if VERSION >= VERSION_JP
 /**
  * 2D draw callback of the arrow icons (ICON_ARROW): draws each shown entry at its position, mirrored by the side
@@ -269,7 +269,7 @@ void yuu_02_icon_monte_disp(CameraId camera, void* param) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_yuu_00000f1c, JP yuu .text+0xE50. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_yuu_00000f1c, JP yuu .text+0xE50.
 #if VERSION >= VERSION_JP
 /**
  * View event that creates the single hidden arrow icon on its first call,

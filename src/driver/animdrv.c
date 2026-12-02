@@ -29,6 +29,7 @@
 #include "sdk/texPalette.h"
 #include "sdk/DEMOInit.h"
 #include "ap/error.h"
+#include "ap/prof.h"
 static void renderProc(s32 shapeId, s32 unused);
 static void materialProc(s32 shapeId, s32 xluStage);
 
@@ -2769,7 +2770,7 @@ static ApTevRecolor ap_tev_cache_recolor;
 // marks GX's vertex state dirty, so its next draw recomputes and resends it (__GXSetVCD, __GXSetVAT,
 // __GXCalculateVLim). Within one model draw nothing else touches the format, so a part whose format is already in
 // GX's shadow (as the previous part left it) only points the arrays at its vertices: 0.4 ms a frame with 24
-// ghosts in gor_01 (measured 2026-11-29).
+// ghosts in gor_01.
 extern u8* __GXData;
 #define AP_GX_VCDLO 0x14 // __GXData: vcdLo, vcdHi, vatA/B/C[8], hasNrms, hasBiNrms (the SDK's GXClearVtxDesc and
 #define AP_GX_VATA 0x1C  // GXSetVtxAttrFmt in this build)
@@ -3826,6 +3827,9 @@ void animPoseDisp_MakeExtTexture(const char* group, const char* anim, f32 frame,
     u16 w, h;
     f32 hw, hh;
     s32 i;
+#ifdef AP_MOD
+    u16 rawBox[4];
+#endif
 
     i = animPoseGetId(group);
     if (i < 0) {
@@ -3861,6 +3865,12 @@ void animPoseDisp_MakeExtTexture(const char* group, const char* anim, f32 frame,
     pose->materialFlag = matFlag;
     sysWaitDrawSync();
     GXReadBoundingBox(&left, &top, &right, &bottom);
+#ifdef AP_MOD
+    rawBox[0] = left; // AP: for the frame profiler (include/ap/prof.h)
+    rawBox[1] = top;
+    rawBox[2] = right;
+    rawBox[3] = bottom;
+#endif
     if (left > right) {
         top = left = 0;
         bottom = right = 16;
@@ -3887,6 +3897,9 @@ void animPoseDisp_MakeExtTexture(const char* group, const char* anim, f32 frame,
     h = bottom - top;
     GXSetTexCopySrc(left, top, w, h);
     GXSetTexCopyDst(w, h, GX_TF_RGB5A3, GX_FALSE);
+#ifdef AP_MOD
+    ap_prof_ExtTexture(rawBox[0], rawBox[1], rawBox[2], rawBox[3], w, h);
+#endif
     anim_ext_tex_size += GXGetTexBufferSize(w, h, GX_TF_RGB5A3, GX_FALSE, 0);
     *image = smartAlloc(GXGetTexBufferSize(w, h, GX_TF_RGB5A3, GX_FALSE, 0), SMART_GROUP_MAP);
     GXCopyTex((*image)->address, GX_TRUE);

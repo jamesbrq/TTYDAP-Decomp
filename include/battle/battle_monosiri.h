@@ -18,3 +18,7 @@ typedef struct TattleEntry {
 TattleEntry* battleGetUnitMonosiriPtr(s32 id);
 BOOL battleCheckUnitMonosiriFlag(BattleUnit* unit);
 void battleSetUnitMonosiriFlag(BattleUnitType kind);
+#ifdef AP_MOD
+/** AP: the saved tattle flags of the kind and its battle_monosiri_same_tbl group, outside a battle (the trash can). */
+void ap_battleSetMonosiriGroupFlags(BattleUnitType kind);
+#endif

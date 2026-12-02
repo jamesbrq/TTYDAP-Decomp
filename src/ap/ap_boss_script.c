@@ -1,4 +1,4 @@
-// AP: the boss randomizer's script patches (ap/archive/PLAN-mod-port.md phase 2), ported from TTYDAP
+// AP: the boss randomizer's script patches, ported from TTYDAP
 // rel/source/boss_script.cpp. A boss whose HP the randomizer scaled gets its HP thresholds (the points where it
 // changes phase or comments) scaled the same way; the words patched are in the scripts of the unit pack loaded for
 // the battle. A patch is skipped if its pack somehow isn't loaded.

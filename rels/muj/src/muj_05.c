@@ -289,7 +289,7 @@ EVT_END()
  * says stg5_muj_49.
  */
 static EVT_BEGIN(sanders_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSWF(1723))
     CASE_BETWEEN(0, 0)
     CALL(evt_pouch_check_item, ITEM_CHUCKOLA_COLA, LW(0))

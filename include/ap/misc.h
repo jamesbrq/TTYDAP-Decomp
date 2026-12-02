@@ -1,5 +1,5 @@
 // AP: small pieces of the mod the game's code and the area scripts call (src/ap/ap_misc.c, ported from TTYDAP
-// rel/source/AP/main.cpp; ap/archive/PLAN-mod-port.md phase 7).
+// rel/source/AP/main.cpp).
 
 #pragma once
 

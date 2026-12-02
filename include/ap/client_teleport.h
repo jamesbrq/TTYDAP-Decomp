@@ -1,5 +1,5 @@
 // AP: the client's requests in low memory (src/ap/ap_client_teleport.c, ported from TTYDAP
-// rel/source/ClientTeleport.cpp; ap/archive/PLAN-mod-port.md phase 4). The client writes a request and sets its status to
+// rel/source/ClientTeleport.cpp). The client writes a request and sets its status to
 // 1; the field's update (ap_client_teleport_Update) carries it out and answers in the status word. The mailbox
 // layouts are client protocol (include/ap/lowmem.h, TTYDClient.py).
 //   AP_TELEPORT_BOX_ADDR    "TTWP": warp to a room (and entrance), as fast travel

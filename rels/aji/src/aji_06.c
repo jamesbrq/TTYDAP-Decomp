@@ -2260,7 +2260,7 @@ EVT_END()
  */
 EVT_BEGIN(aji_06_init_evt)
     // Peach's visits get her own music; later visits use the fortress music and ambience.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_LESS(GSW(1707), 1)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_PEACH1"))
     CALL(evt_snd_envoff, PSND_FADEOUT)

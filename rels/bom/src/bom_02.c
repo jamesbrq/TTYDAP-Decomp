@@ -637,7 +637,7 @@ EVT_END()
  * until STG7_03_GOLDBOB, and before STG7_04_BACK_ONLINE runs the cannon-online scene (evt_taihou).
  */
 static EVT_BEGIN(talk_soncho)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL_CHILD(bom_talk_soncho_02_pre_evt)
     SWITCH(GSW(1707))
     CASE_LESS(1)
@@ -913,7 +913,7 @@ EVT_END()
 static EVT_BEGIN(talk_murabito_e)
     // Trouble Center job 30: the villager asks Mario to erase the graffiti on the 50th floor of the Pit of 100
     // Trials.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1760), 1)
     IF_INT_EQUAL(GSWF(6357), 0)
     IF_INT_EQUAL(GSW(1790), 0)
@@ -1192,7 +1192,7 @@ static s32 iri_26_item_tbl[] = {
  * per story stage (stg7_bom_16_00 to stg7_bom_17_1).
  */
 static EVT_BEGIN(talk_murabito_h)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1756), 1)
     CALL(evt_pouch_check_item, ITEM_HONEY_CANDY, LW(0))
     IF_INT_GREATER(LW(0), 0)
@@ -1482,7 +1482,7 @@ static s32 iri_25_item_tbl[] = {
  * nothing.
  */
 static EVT_BEGIN(talk_white)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1755), 1)
     IF_INT_GREATER_OR_EQUAL(GSW(1785), 5)
     IF_INT_LESS(GSW(1785), 7)

@@ -1,6 +1,6 @@
 // gor (Rogueport): the AP code only gor.rel links (ap/rel_splits.json "kept"): gor_01's cooking (cooksanity) and the
 // iri16 badge gate. gor2.rel (gor_02, gor_03) doesn't have gor_01's cooking natives these fall back to. Was the gor
-// subrel's; C since phase 7 of ap/archive/PLAN-mod-port.md.
+// subrel's.
 
 #include "gor_ap.h"
 #include "ap/items.h"

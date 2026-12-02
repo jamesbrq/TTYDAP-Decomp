@@ -293,7 +293,7 @@ EVT_END()
  * 113) in the US and PAL releases and at (750, 50, -25) in the earlier ones, facing east at STG5_34_KICKED_OFF.
  */
 static EVT_BEGIN(suifu_e_init)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1717))
     CASE_BETWEEN(7, 12)
 #if VERSION >= VERSION_US
@@ -2861,7 +2861,7 @@ EVT_BEGIN(dou_11_init_evt)
     // The bombable wall is set up; at the wave-dodging step the stranded sailors cutscenes are prepared, and at
     // the kicked-off step the escape-route scene starts.
     SPAWN_EVENT(bombwall_init)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1717))
     CASE_EQUAL(6)
     IF_INT_EQUAL(GSWF_DOU_11_SAILORS_SHOUT_SEEN, 0)

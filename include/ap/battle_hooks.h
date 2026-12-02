@@ -1,4 +1,4 @@
-// AP: the randomizers' battle rules (src/ap/ap_battle_hooks.c; ap/archive/PLAN-mod-port.md phase 8b). Ported from TTYDAP
+// AP: the randomizers' battle rules (src/ap/ap_battle_hooks.c). Ported from TTYDAP
 // rel/source/OWR.cpp (InterruptStopHook, BattleCheckConcludedHook, btlseqFirstAct_Hook, IsFirstStrikeUnsafe,
 // npcSetupBattleInfoHook, now in npcdrv.c).
 //   * With the boss randomizer, a script ending the battle (btlevtcmd_InterruptStop type 1) instead knocks out

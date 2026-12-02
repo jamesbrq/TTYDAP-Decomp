@@ -1020,7 +1020,7 @@ static EVT_BEGIN(evt_champion_win)
 EVT_END()
 
 /** Script helper (JP and later): moves the effect "belt" and the NPC ベルト to camera CAMERA_3D_EFFECTB. */
-// Descriptive name (not in the symbol maps); placeholder unk_tou_00006e08, JP tou .text+0x6D44. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_tou_00006e08, JP tou .text+0x6D44.
 #if VERSION >= VERSION_JP
 USER_FUNC(tou_08_belt_camid) {
     EffectEntry* eff = effNameToPtr("belt");
@@ -1304,7 +1304,7 @@ EVT_END()
  * flags (GSWF_TOU_08_JUMP_STORY_*), then sets up the room for the story stage.
  */
 EVT_BEGIN(tou_08_init_evt)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     // AP: the rank story bumps are removed (the subrel flattened their rank thresholds to 0; vanilla: by rank,
     // GSW_STORY_PROGRESS raised to STG3_20_12_JOLENES_SECRET, STG3_20_04_CONFISCATED, STG3_20_00_MAJORS_8TH_PLACE,
     // STG3_20_MAJORS_10TH_PLACE); the pending story-jump flags are still cleared

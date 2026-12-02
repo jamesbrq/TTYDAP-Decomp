@@ -148,7 +148,7 @@ void cardInit(void) {
     CARDInit();
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_800b0ed0, JP 0x800B0ED0. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_800b0ed0, JP 0x800B0ED0.
 /**
  * Starts watching slot A for a card being inserted or removed (memcard_watch_start);
  * also keeps cardIsExec busy for 10 frames while the probe settles. Not in the early demos.
@@ -159,14 +159,14 @@ void cardInsertWatchStart(void) {
     wp->flags |= CARD_FLAG_INSERT_WATCH;
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_800b0eac, JP 0x800B0EAC. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_800b0eac, JP 0x800B0EAC.
 /** Stops the insert watch and clears its changed flag. */
 void cardInsertWatchEnd(void) {
     wp->flags &= ~CARD_FLAG_INSERT_WATCH;
     wp->flags &= ~(CARD_FLAG_INSERT_CHANGED | CARD_FLAG_INSERT_WATCH);
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_800b0e80, JP 0x800B0E80. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_800b0e80, JP 0x800B0E80.
 /**
  * TRUE once a card was inserted or removed in slot A since cardInsertWatchStart;
  * the memory card scripts check it (memcard_watch_chk) before a format or create.

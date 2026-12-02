@@ -1,4 +1,4 @@
-// AP: the item side of the mod (include/ap/items.h; ap/archive/PLAN-mod-port.md phase 8a). Ported from TTYDAP
+// AP: the item side of the mod (include/ap/items.h). Ported from TTYDAP
 // rel/source/OWR.cpp: RecieveItems, the ingredient toast and the received-item feed, DrainReceivedFlags
 // (DeleteFieldItemForFlag, HandleMobjForFlag), swSetHook (applyShopFlagLive), the key-item helpers,
 // checkCrystalStarGoal, checkRecipeGoal, pouchGetItemHook(Impl), pouchCheckItemHook, pouchRemoveItemHook and

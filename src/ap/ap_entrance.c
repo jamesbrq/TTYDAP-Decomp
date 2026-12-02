@@ -1,4 +1,4 @@
-// AP: the entrance randomizer and the area-visit flags (include/ap/entrance.h; ap/archive/PLAN-mod-port.md phase 8c). Ported
+// AP: the entrance randomizer and the area-visit flags (include/ap/entrance.h). Ported
 // from TTYDAP rel/source/OWR.cpp (getDestination, entranceSequenceUpdate, setFirstVisitSW, kErFirstVisitRooms).
 
 #include "ap/entrance.h"

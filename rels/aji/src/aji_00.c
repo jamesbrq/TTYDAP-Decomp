@@ -292,7 +292,7 @@ EVT_END()
  * from STG7_25_THE_LAST_MAIL through STG8_END_AFTER_THE_BATTLE, the west door w_bero is shut with evt_door_msg.
  */
 EVT_BEGIN(aji_00_init_evt)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_LESS(GSW(1707), 9)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG7_DUN1"))
     ELSE

@@ -1,4 +1,4 @@
-// AP: the sequence and map-change rules (src/ap/ap_seq.c; ap/archive/PLAN-mod-port.md phase 8c). Ported from TTYDAP
+// AP: the sequence and map-change rules (src/ap/ap_seq.c). Ported from TTYDAP
 // rel/source/OWR.cpp (seqSetSeqHook, seq_gameInitHook, _load_Hook, logoSkip, OSLinkHook, OWR::SequenceInit,
 // OWR::OnModuleLoaded, GSWF_ARR).
 //   * seqSetSeq: the client's battle suppression, death link's game-over check, the entrance randomizer

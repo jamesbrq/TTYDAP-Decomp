@@ -473,7 +473,7 @@ BOOL marioCaseEventValidChk(void) {
 }
 
 /** JP and later: FALSE while Mario is in the roll motion (MARIO_MOTION_ROLL) or in Paper Mode, else TRUE. */
-// Descriptive name (not in the symbol maps); placeholder unk_8005bb80, JP 0x8005BB80. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_8005bb80, JP 0x8005BB80.
 #if VERSION >= VERSION_JP
 BOOL marioFrontActionValidChk(void) {
     if (mp->currMotionId == MARIO_MOTION_ROLL || mp->flags & MARIO_FLAG_PAPER_MODE) {
@@ -1811,7 +1811,7 @@ s32 marioAnimeId(void) {
  * JP and later: puts Mario in the damage pose M_D_1, except in the boat, roll, plane, Spring Jump and Yoshi motions and
  * while he is sideways (MARIO_DISP_FLAG_SLIT).
  */
-// Descriptive name (not in the symbol maps); placeholder unk_80058374, JP 0x80058374. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_80058374, JP 0x80058374.
 #if VERSION >= VERSION_JP
 void marioChgDamagePose(void) {
     MarioWork* wp = mp;

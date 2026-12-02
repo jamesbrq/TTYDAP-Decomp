@@ -368,7 +368,11 @@ EvtWord gor_01_init_evt[548];
 
 #if VERSION >= VERSION_JP
 SimpleRecipe R_simple_recipe_table[26];
+#if defined(AP_MOD)
+CookRecipe R_cookbook_recipe_table[292]; // AP: US's table on every version (see the table)
+#else
 CookRecipe R_cookbook_recipe_table[VERSION_PICK(289, 292)];
+#endif
 #endif
 
 static s32 naniga_okorukana_list[20];
@@ -377,7 +381,7 @@ static EvtWord cooking_evt_sub[284];
 static s32 iri_18_item_tbl[2];
 EvtWord cooking_evt[];
 
-// Descriptive name (not in the symbol maps); placeholder unk_gor_00004db4, JP gor .text+0x4CE8. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_gor_00004db4, JP gor .text+0x4CE8.
 #if VERSION >= VERSION_JP
 /**
  * Returns in args[0] how many special badges the badge shop currently has in stock (badgeShop_SpecialCheck).
@@ -1552,7 +1556,7 @@ EVT_END()
  * gives him the Old Letter and advances to STG4_35_ADVICE_FROM_PODLEY; afterwards a line per stage.
  */
 EVT_BEGIN(master_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1750), 1)
     IF_INT_EQUAL(GSW(1780), 0)
     ELSE
@@ -2344,7 +2348,7 @@ EVT_END()
  * also face him at 90) and clears GSWF_GOR_CHARLIETON_BOUGHT_THIS_VISIT.
  */
 EVT_BEGIN(bottakuru_init)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     // AP: Charlieton only once a crystal star is in (was a hook over the whole script)
     CALL(ap_gor_checkChapterClears, LW(0))
     IF_INT_LESS(LW(0), 1)
@@ -5680,7 +5684,7 @@ EVT_END()
  * -1 or -100.
  */
 EVT_BEGIN(iri_09_tentyo_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1739), 2)
     SET_VALUE(LW(0), 0)
     RETURN
@@ -5826,7 +5830,7 @@ EVT_END()
  * The "Ms. Mowz" theme plays during the talk.
  */
 static EVT_BEGIN(iri_16_tyutyu_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1746), 1)
     CALL(evt_snd_bgmoff_f, PSND_PAUSE, 2000)
     CALL(evt_snd_bgmoff, PSND_PAUSE)
@@ -6357,7 +6361,7 @@ EVT_BEGIN(gor_01_init_evt)
     // Work out which special scene this visit belongs to: Bowser's visit in Chapter 6 or the darkness scenes in
     // Chapter 8.
     SET_VALUE(LF(0), 0)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1706), 45)
     CALL(evt_mario_set_mode, 2)
     SET_VALUE(LF(0), 1)
@@ -6785,10 +6789,12 @@ SimpleRecipe R_simple_recipe_table[] = {
 
 /**
  * Zess T.'s two-ingredient recipes: pairs of ingredients and the dish they make in JP and every later version (the early demos read cooking.xml instead).
+ * AP: every version cooks US's recipes (US's rows where JP differs), so the apworld's cooking logic, written for US,
+ * holds on JP too: JP made Zess Special from Fresh Pasta + Ultra Shroom, Life Shrooms from the leaves, and so on.
  */
 #if VERSION >= VERSION_JP
 CookRecipe R_cookbook_recipe_table[] = {
-#if VERSION < VERSION_US
+#if VERSION < VERSION_US && !defined(AP_MOD) // AP: not in the AP builds (US has no Thunder Rage recipe)
     {"かみなりドッカン", "かみなりゴロゴロ", "しれんのナベ"}, // ITEM_THUNDER_RAGE + ITEM_THUNDER_BOLT -> ITEM_TRIAL_STEW
 #endif
     {"キノコ", "かみなりゴロゴロ", "びりびりキノコ"}, // ITEM_MUSHROOM + ITEM_THUNDER_BOLT -> ITEM_VOLT_SHROOM
@@ -6856,7 +6862,7 @@ CookRecipe R_cookbook_recipe_table[] = {
     {"じわじわキノコ", "きんきゅうキノコ", "ナンシーディナー"}, // ITEM_SLOW_SHROOM + ITEM_LIFE_SHROOM -> ITEM_ZESS_DINNER
     {"じわじわキノコ", "ハニーシロップ", "ハニーキノコ"}, // ITEM_SLOW_SHROOM + ITEM_HONEY_SYRUP -> ITEM_HONEY_SHROOM
     {"じわじわキノコ", "メイプルシロップ", "メイプルキノコ"}, // ITEM_SLOW_SHROOM + ITEM_MAPLE_SYRUP -> ITEM_MAPLE_SHROOM
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's recipe on every version (one cooking logic)
     {"じわじわキノコ", "ローヤルゼリー", "ローヤルキノコＳ"}, // ITEM_SLOW_SHROOM + ITEM_JAMMIN_JELLY -> ITEM_JELLY_SUPER
 #else
     // BUG: Slow Shroom + Jammin' Jelly gives Maple Super, while the rows around it give each syrup's own dish;
@@ -6914,7 +6920,7 @@ CookRecipe R_cookbook_recipe_table[] = {
     {"ふしぎなタマゴ", "きんきゅうキノコ", "キセツのオムレツ"}, // ITEM_MYSTIC_EGG + ITEM_LIFE_SHROOM -> ITEM_OMELETTE_MEAL
     {"ふしぎなタマゴ", "ドライフラワー", "うちゅうしょく"}, // ITEM_MYSTIC_EGG + ITEM_DRIED_BOUQUET -> ITEM_SPACE_FOOD
     {"おうごんはっぱ", "こおりのいぶき", "ゆきうさぎ"}, // ITEM_GOLDEN_LEAF + ITEM_ICE_STORM -> ITEM_SNOW_BUNNY
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's recipe on every version (one cooking logic)
     {"おうごんはっぱ", "キノコ", "キノコいため"}, // ITEM_GOLDEN_LEAF + ITEM_MUSHROOM -> ITEM_SHROOM_FRY
     {"おうごんはっぱ", "スーパーキノコ", "キノコホイルやき"}, // ITEM_GOLDEN_LEAF + ITEM_SUPER_SHROOM -> ITEM_SHROOM_ROAST
     {"おうごんはっぱ", "ウルトラキノコ", "キノコステーキ"}, // ITEM_GOLDEN_LEAF + ITEM_ULTRA_SHROOM -> ITEM_SHROOM_STEAK
@@ -6928,7 +6934,7 @@ CookRecipe R_cookbook_recipe_table[] = {
     {"おうごんはっぱ", "じわじわキノコ", "こうちゃキノコ"}, // ITEM_GOLDEN_LEAF + ITEM_SLOW_SHROOM -> ITEM_SHROOM_BROTH
     {"おうごんはっぱ", "ドライフラワー", "うちゅうしょく"}, // ITEM_GOLDEN_LEAF + ITEM_DRIED_BOUQUET -> ITEM_SPACE_FOOD
     {"トロピコマンゴー", "びりびりキノコ", "ナンシーディナー"}, // ITEM_KEEL_MANGO + ITEM_VOLT_SHROOM -> ITEM_ZESS_DINNER
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's recipe on every version (one cooking logic)
     {"トロピコマンゴー", "キノコ", "ナンシーディナー"}, // ITEM_KEEL_MANGO + ITEM_MUSHROOM -> ITEM_ZESS_DINNER
 #endif
     {"トロピコマンゴー", "スーパーキノコ", "ナンシーディナー"}, // ITEM_KEEL_MANGO + ITEM_SUPER_SHROOM -> ITEM_ZESS_DINNER
@@ -6939,7 +6945,7 @@ CookRecipe R_cookbook_recipe_table[] = {
     {"トロピコマンゴー", "じわじわシロップ", "フルーツパフェ"}, // ITEM_KEEL_MANGO + ITEM_GRADUAL_SYRUP -> ITEM_FRUIT_PARFAIT
     {"トロピコマンゴー", "ドライフラワー", "うちゅうしょく"}, // ITEM_KEEL_MANGO + ITEM_DRIED_BOUQUET -> ITEM_SPACE_FOOD
     {"生パスタ", "びりびりキノコ", "ナンシーディナー"}, // ITEM_FRESH_PASTA + ITEM_VOLT_SHROOM -> ITEM_ZESS_DINNER
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's recipe on every version (one cooking logic)
     {"生パスタ", "キノコ", "ナンシースペシャル"}, // ITEM_FRESH_PASTA + ITEM_MUSHROOM -> ITEM_ZESS_SPECIAL
     {"生パスタ", "スーパーキノコ", "ナンシースペシャル"}, // ITEM_FRESH_PASTA + ITEM_SUPER_SHROOM -> ITEM_ZESS_SPECIAL
     {"生パスタ", "ウルトラキノコ", "ナンシーデラックス"}, // ITEM_FRESH_PASTA + ITEM_ULTRA_SHROOM -> ITEM_ZESS_DELUXE
@@ -6977,7 +6983,7 @@ CookRecipe R_cookbook_recipe_table[] = {
     {"レッド・カラリン", "ローヤルゼリー", "スッキリドリンク"}, // ITEM_HOT_SAUCE + ITEM_JAMMIN_JELLY -> ITEM_TASTY_TONIC
     {"レッド・カラリン", "生パスタ", "カラリーナパスタ"}, // ITEM_HOT_SAUCE + ITEM_FRESH_PASTA -> ITEM_SPICY_PASTA
     {"レッド・カラリン", "おかしのもと", "ファイアキャンディ"}, // ITEM_HOT_SAUCE + ITEM_CAKE_MIX -> ITEM_FIRE_POP
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's recipe on every version (one cooking logic)
     {"カメカメはっぱ", "キノコ", "キノコいため"}, // ITEM_TURTLEY_LEAF + ITEM_MUSHROOM -> ITEM_SHROOM_FRY
     {"カメカメはっぱ", "スーパーキノコ", "キノコホイルやき"}, // ITEM_TURTLEY_LEAF + ITEM_SUPER_SHROOM -> ITEM_SHROOM_ROAST
     {"カメカメはっぱ", "ウルトラキノコ", "キノコステーキ"}, // ITEM_TURTLEY_LEAF + ITEM_ULTRA_SHROOM -> ITEM_SHROOM_STEAK
@@ -7007,7 +7013,7 @@ CookRecipe R_cookbook_recipe_table[] = {
     {"つくしんぼ", "カメカメはっぱ", "ヘルスィーサラダ"}, // ITEM_HORSETAIL + ITEM_TURTLEY_LEAF -> ITEM_HEALTHY_SALAD
     {"ピチピーチ", "びりびりキノコ", "ナンシーディナー"}, // ITEM_PEACHY_PEACH + ITEM_VOLT_SHROOM -> ITEM_ZESS_DINNER
     {"ピチピーチ", "まどわせのこな", "メロメロケーキ"}, // ITEM_PEACHY_PEACH + ITEM_RUIN_POWDER -> ITEM_HEARTFUL_CAKE
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's recipe on every version (one cooking logic)
     {"ピチピーチ", "キノコ", "ナンシーディナー"}, // ITEM_PEACHY_PEACH + ITEM_MUSHROOM -> ITEM_ZESS_DINNER
     {"ピチピーチ", "スーパーキノコ", "ナンシーディナー"}, // ITEM_PEACHY_PEACH + ITEM_SUPER_SHROOM -> ITEM_ZESS_DINNER
     {"ピチピーチ", "ウルトラキノコ", "ナンシースペシャル"}, // ITEM_PEACHY_PEACH + ITEM_ULTRA_SHROOM -> ITEM_ZESS_SPECIAL
@@ -7066,7 +7072,7 @@ CookRecipe R_cookbook_recipe_table[] = {
     {"スパゲティ", "レッド・カラリン", "カラリーナパスタ"}, // ITEM_SPAGHETTI + ITEM_HOT_SAUCE -> ITEM_SPICY_PASTA
     {"スパゲティ", "カメカメはっぱ", "カメスパ"}, // ITEM_SPAGHETTI + ITEM_TURTLEY_LEAF -> ITEM_KOOPASTA
     {"こうちゃキノコ", "レッド・カラリン", "すみぢる"}, // ITEM_SHROOM_BROTH + ITEM_HOT_SAUCE -> ITEM_INKY_SAUCE
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's recipe on every version (one cooking logic)
     {"どくキノコ", "イレカエール", "キノコ"}, // ITEM_POISON_SHROOM + ITEM_POINT_SWAP -> ITEM_MUSHROOM
     {"どくキノコ", "ドライフラワー", "うちゅうしょく"}, // ITEM_POISON_SHROOM + ITEM_DRIED_BOUQUET -> ITEM_SPACE_FOOD
     {"どくキノコ", "おうごんはっぱ", "こうちゃキノコ"}, // ITEM_POISON_SHROOM + ITEM_GOLDEN_LEAF -> ITEM_SHROOM_BROTH
@@ -7382,7 +7388,7 @@ USER_FUNC(cook_chk2) {
         evtSetValue(event, *args++, item2);
         return EVT_RETURN_DONE;
     }
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's table on every version
     for (i = 0; i < 292; i++) {
 #else
     for (i = 0; i < 289; i++) {
@@ -7776,7 +7782,7 @@ EVT_BEGIN(cooking_evt)
     CALL(evt_npc_flag_onoff, 0, STRING("ナンシー"), NPC_FLAG_NO_HIT)
 
     // Trouble Center job 18: Zess T. has asked Mario to find a Cookbook.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1748), 1)
     IF_INT_EQUAL(GSW(1778), 0)
     CALL(evt_msg_print, 0, STRING("irai_18_001"), 0, STRING("ナンシー"))

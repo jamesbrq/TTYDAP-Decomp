@@ -1106,7 +1106,7 @@ static USER_FUNC(check_tabemono) {
  * as a pig she oinks. Later talks give story text.
  */
 EVT_BEGIN(aunt_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1750), 1)
     IF_INT_EQUAL(GSW(1780), 0)
     CALL(evt_msg_print, 0, STRING("irai_20_001"), 0, STRING("me"))
@@ -2406,7 +2406,7 @@ static EVT_BEGIN(usu01_crowFG_talk_event)
     IF_INT_EQUAL(LW(15), 1)
         CALL(evt_mario_balloon_off)
         SET_VALUE(LW(15), 0)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
         IF_INT_GREATER_OR_EQUAL(GSW(1704), 1)
         CALL(evt_mario_key_onoff, 0)
         CALL(evt_party_cont_onoff, 0, 0)
@@ -2625,7 +2625,7 @@ static EVT_BEGIN(usu01_crowHI_talk_event)
     IF_INT_EQUAL(LW(15), 1)
         CALL(evt_mario_balloon_off)
         SET_VALUE(LW(15), 0)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
         IF_INT_GREATER_OR_EQUAL(GSW(1704), 1)
         CALL(evt_mario_key_onoff, 0)
         CALL(evt_party_cont_onoff, 0, 0)
@@ -2780,7 +2780,7 @@ static EVT_BEGIN(usu01_crowJ_talk_event)
     IF_INT_EQUAL(LW(15), 1)
         CALL(evt_mario_balloon_off)
         SET_VALUE(LW(15), 0)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
         IF_INT_GREATER_OR_EQUAL(GSW(1704), 0)
         CALL(evt_mario_key_onoff, 0)
         CALL(evt_party_cont_onoff, 0, 0)
@@ -3957,7 +3957,7 @@ static USER_FUNC(bgm_start_wait) {
  * BGM_EVT_PERAMAJIN1 and the curse lecture. The early demos normalize Mario first.
  */
 static EVT_BEGIN(evt_majin2)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SET_VALUE(LW(3), 0)
     CALL(evt_mario_key_onoff, 0)
     CALL(evt_mobj_wait_animation_end, STRING("pera_box"))

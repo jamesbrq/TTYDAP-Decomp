@@ -191,9 +191,9 @@ class ProjectConfig:
             None  # Object name for generating empty RELs
         )
         # Archipelago build (configure.py --ap): AP_MOD everywhere, src/ap linked into main.dol, the AP
-        # linker script (ap/tools/ap_ldscript.py), unit packs and split RELs (ap/README.md)
+        # linker script (ap/tools/ap_ldscript.py), unit packs and split RELs
         self.ap_build: bool = False
-        self.ap_c_sources: List[Path] = []  # AP: src/ap/*.c, the mod's C port (ap/archive/PLAN-mod-port.md)
+        self.ap_c_sources: List[Path] = []  # AP: src/ap/*.c, the mod's C port
         self.ap_c_cflags: List[str] = []
         self.ap_c_mw_version: Optional[str] = None
         # AP: the areas' AP-only C (rels/<area>/src/<area>_ap*.c): module name -> (sources, cflags, mw_version),

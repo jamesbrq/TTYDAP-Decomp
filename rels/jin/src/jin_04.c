@@ -393,7 +393,7 @@ EVT_BEGIN(irekawatta_mario)
     CALL(evt_party_jump_pos, 0, -92, 600, 105, 400, 0, -1000)
     CALL(evt_party_run, 0)
     CALL(evt_mario_kill_party, 0)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     GOTO(102)
     CALL(evt_pouch_party_left, 2)
     CALL(evt_pouch_party_left, 5)

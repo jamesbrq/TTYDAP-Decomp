@@ -1180,7 +1180,7 @@ EVT_BEGIN(gon_04_init_evt)
     CALL_CHILD(evt_gon_04flowblock_updown2_init)
     CALL(evt_mobj_switch_float_blk, STRING("mobj_fltsw01"), 550, 75, 137, STRING("mobj_fltbl01"), 1, PTR(evt_gon_04flowblock_updown1), LSWF_GON_04_FLOAT_BLOCK_1_MOVED)
     CALL(evt_mobj_switch_float_blk, STRING("mobj_fltsw02"), 450, 75, 60, STRING("mobj_fltbl02"), 2, PTR(evt_gon_04flowblock_updown2), LSWF_GON_04_FLOAT_BLOCK_2_MOVED)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_LESS(GSWF(6006), 1)
     CALL(evt_item_entry, STRING("key00"), ITEM_CASTLE_KEY_0x0D, -150, 150, -125, ITEM_TYPE_STILL, -1, PTR(key_get))
     END_IF

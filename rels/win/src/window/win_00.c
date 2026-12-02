@@ -1225,7 +1225,7 @@ EVT_BEGIN(win_00_init_evt)
     CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG2_WIN1"))
     CALL(evt_npc_setup, PTR(npcEnt))
     IF_INT_EQUAL(GSWF_WIN_00_NECKLACE, 1)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
         IF_INT_LESS_OR_EQUAL(GSW(1713), 11)
         CALL_CHILD(kizayarou_init)
         END_IF

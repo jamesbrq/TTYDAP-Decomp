@@ -64,7 +64,7 @@ EvtWord yuucounter_window_disp_evt[6];
 EvtWord yuucounter_window_null_evt[2];
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_yuu_00009d5c, JP yuu .text+0x9C90. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_yuu_00009d5c, JP yuu .text+0x9C90.
 #if VERSION >= VERSION_JP
 /** args[0] = on/off, args[1] = flag mask. Sets or clears those display flag bits of the counter (JP and later). */
 USER_FUNC(yuucounter_disp_flag_onoff) {

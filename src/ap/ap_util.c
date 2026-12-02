@@ -1,7 +1,7 @@
-// AP: small helpers the AP code shares (include/ap/util.h; ap/archive/PLAN-mod-port.md phase 8a). Ported from TTYDAP
+// AP: small helpers the AP code shares (include/ap/util.h). Ported from TTYDAP
 // rel/source/util.cpp (ptrIsValid, getTextMultilineIncrement, getStageRankFromLevel), common.cpp (GetCurrentMap,
 // GetCurrentArea) and OWR.cpp (checkIfInGame, checkIfInGameNotBattle, OWR::DrawString). The rest of util.cpp
-// (the partner spawns) is src/ap/ap_party.c since phase 1; util.cpp's button checks and common.cpp's other
+// (the partner spawns) is src/ap/ap_party.c; util.cpp's button checks and common.cpp's other
 // accessors and address tables had no callers and were dropped (GetStorySequence read GSW 0).
 
 #include "ap/util.h"

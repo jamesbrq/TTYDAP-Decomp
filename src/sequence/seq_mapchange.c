@@ -28,6 +28,7 @@
 #include "party.h"
 #include "pmario_sound.h"
 #include "sound.h"
+#include <dolphin/os.h>
 #include <stdio.h>
 #include <string.h>
 #include "evt/evt_lottery.h"
@@ -351,6 +352,7 @@ void seq_mapChangeMain(SequenceWork* work) {
                     if (mapPreLoad(_next_map)) {
                         FileEntry* file;
                         FileEntry* relFile = NULL; // AP: the REL's file, until it is linked
+                        u32 apRelSize = 0;         // AP: the module's bytes in the buffer, written back once linked
                         area_name = getAreaName();
                         file = fileAllocf(FILE_TYPE_RAW, mc_rel_fmt, getMarioStDvdRoot(), area_name);
                         if (file) {
@@ -358,6 +360,7 @@ void seq_mapChangeMain(SequenceWork* work) {
                             // table (a third of the file) is linked from the file, which is freed once the REL is linked
                             OSModuleHeader* rel = (OSModuleHeader*)((smartEntry*)file->data)->address;
                             u32 size = ap_rel_buffer_size(rel);
+                            apRelSize = size;
                             if (!strncmp(area_name, mc_tst, 3)) {
                                 gp->relocationBase = _mapAlloc(size);
                             } else if (!strncmp(area_name, mc_jon, 3)) {
@@ -387,7 +390,7 @@ void seq_mapChangeMain(SequenceWork* work) {
                                     OSPanic(__FILE__, __LINE__, "AP: %s.rel's bss (%d bytes, align %d) doesn't fit rel_bss",
                                             area_name, mod->bssSize, mod->bssAlign);
                                 }
-                                memset(rel_bss, 0, mod->bssSize > 0x3c4 ? mod->bssSize : 0x3c4);
+                                memset(rel_bss, 0, sizeof(rel_bss)); // AP: all of it, not only the module's bss or 0x3C4
                                 if (!OSLink(gp->relocationBase, rel_bss)) {
                                     OSPanic(__FILE__, __LINE__, "AP: OSLink failed for %s.rel", area_name);
                                 }
@@ -401,6 +404,15 @@ void seq_mapChangeMain(SequenceWork* work) {
                                 // table after the link (OSLinkFixed's cut): the file can go
                                 ((OSModuleHeader*)gp->relocationBase)->impSize = 0;
                                 fileFree(relFile);
+                            }
+                            // AP: the module is copied in by the CPU (ap_rel_copy) and OSLink writes back only its
+                            // executable sections, so its data can sit in the CPU cache while RAM still holds the
+                            // previous area's bytes. The GPU reads RAM, and an area's data has display lists and
+                            // vertex arrays (mri_puni's shadow_dl, punidrv's tables): written back here so its first
+                            // draws read them. Vanilla's copy of the whole file, relocation table last, pushed the
+                            // data out of the cache in passing; Dolphin has no cache.
+                            if (apRelSize != 0) {
+                                DCFlushRange(gp->relocationBase, apRelSize);
                             }
                             ((void (*)(void))((OSModuleHeader*)gp->relocationBase)->prolog)();
                         }

@@ -1506,7 +1506,7 @@ EVT_BEGIN(enemy_setup)
 
     // Look up this floor's species and battle, create the enemy NPC and pick a random spot for it on the left
     // or right half of the room.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL(PTR(ap_jon_FloorEnemyInfo), GSW_PIT_FLOOR, LW(0), LW(1), LW(2))
     CALL(evt_npc_entry, STRING("敵"), LW(0))
     CALL(evt_npc_set_tribe, STRING("敵"), LW(1))

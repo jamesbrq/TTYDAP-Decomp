@@ -68,7 +68,7 @@ void _prolog(void) {
     // or weak) either adds a relocation or makes rel make fail. So for this one version and REL the build runs
     // tools/drop_relocations.py between the link and rel make; it removes the relocations against the symbols
     // listed in config/G8MJ01_DEMO/unresolved_symbols.txt and leaves the zeros the linker wrote. configure.py
-    // enables it through config.rel_dropped_relocations; docs/BUILDING.md describes the step.
+    // enables it through config.rel_dropped_relocations.
     relSetEvtAddr("tst_nakayama", tst_nakayama_init_evt);
     relSetEvtAddr("tst_item_00", tst_item_00_init_evt);
     relSetEvtAddr("btl_tst_00", btl_tst_00_init_evt);

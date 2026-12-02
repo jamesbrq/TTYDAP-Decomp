@@ -837,7 +837,7 @@ EVT_END()
  * or the per-variant train theme).
  */
 EVT_BEGIN(rsh_01_init_evt)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL_CHILD(rsh_04_init_evt_evt)
     CALL_CHILD(evt_rsh_door_init)
     SET_VALUE(LW(0), PTR(&door_3))

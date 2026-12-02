@@ -706,7 +706,7 @@ static inline f32 partySpdRate(PartyEntry* party) {
 
 /**
  * Sets targetSpeed (0 = stop); when nonzero requests an easing step unless forced to move, jumping, falling or climbing a step. Returns spd.
- * Descriptive name (not in the symbol maps); placeholder unk_800c93d0, JP 0x800C93D0. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_800c93d0, JP 0x800C93D0.
  */
 #if VERSION >= VERSION_JP
 
@@ -724,7 +724,7 @@ f32 partySetTargetSpd(PartyEntry* party, f32 spd) {
 /**
  * Sets both targetSpeed and moveSpeed at once to spd scaled by Mario's playerGravity (0.75 in shallow water),
  * with no easing. Returns spd.
- * Descriptive name (not in the symbol maps); placeholder unk_800c9398, JP 0x800C9398. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_800c9398, JP 0x800C9398.
  */
 #if VERSION >= VERSION_JP
 
@@ -741,7 +741,7 @@ f32 partyForceSetSpd(PartyEntry* party, f32 spd) {
  * step: eases moveSpeed toward the target speed (targetSpeed scaled by Mario's playerGravity, 0.75 in shallow water;
  * Mario's own speed while he pushes) and returns it; with no target it slows to a stop. Otherwise returns moveSpeed
  * unchanged. Koops and Ms. Mowz call it from their walks.
- * Descriptive name (not in the symbol maps); placeholder unk_800c92c4, JP 0x800C92C4. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_800c92c4, JP 0x800C92C4.
  */
 #if VERSION >= VERSION_JP
 
@@ -862,7 +862,7 @@ void partyWalkSe(PartyEntry* party, s32 arg) {
  * Puts the partner in its standing pose (1), or the sleep pose (6) while Mario is deeply asleep
  * or PARTY_FLAG_SLEEP_ON is set. Ms. Mowz keeps her pose while chuchu_searchObject finds something to sniff out.
  * Does nothing in run mode 0.
- * Descriptive name (not in the symbol maps); placeholder unk_800c9044, JP 0x800C9044. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_800c9044, JP 0x800C9044.
  */
 #if VERSION >= VERSION_JP
 
@@ -922,7 +922,7 @@ void partyMoveAnime(PartyEntry* party, f32 spd) {
  * Turns the partner's sprite to face Mario on screen:
  * displayDirectionTarget 180 when Mario is on its left in the camera's view, else 0.
  * Used by evt_mario.c and party_motion.c.
- * Descriptive name (not in the symbol maps); placeholder unk_800c8e74, JP 0x800C8E74. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_800c8e74, JP 0x800C8E74.
  */
 #if VERSION >= VERSION_JP
 
@@ -941,7 +941,7 @@ void partySetDispDirToMario(PartyEntry* party) {
 /**
  * TRUE when hit belongs to a map object a partner must not stand on (the objNames list: chests, jump stands,
  * Save and Heart Blocks, switches). party_motion.c then hops the partner off it (partyGetFrontPos).
- * Descriptive name (not in the symbol maps); placeholder unk_800c8dd0, JP 0x800C8DD0. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_800c8dd0, JP 0x800C8DD0.
  */
 #if VERSION >= VERSION_JP
 
@@ -1419,7 +1419,7 @@ void partyChkWall(PartyEntry* party) {
     party->position.z = pos.z;
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_800c7c98, JP 0x800C7C98. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_800c7c98, JP 0x800C7C98.
 #if VERSION >= VERSION_JP
 
 /**

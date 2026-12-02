@@ -1,4 +1,4 @@
-// AP: the Crystal Stars as AP items (include/ap/starstone.h; ap/archive/PLAN-mod-port.md phase 7). Ported from TTYDAP
+// AP: the Crystal Stars as AP items (include/ap/starstone.h). Ported from TTYDAP
 // rel/source/AP/main.cpp (main_evt_sub_starstone_evt, starstone_* scripts, handleIntermissionSkip,
 // itemHandleStarstone, powerupBlkStarstoneRotation and the starstone natives).
 

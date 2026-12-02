@@ -1,4 +1,4 @@
-// AP: the mod's shared state (include/ap/state.h; ap/archive/PLAN-mod-port.md): ported from the C++ mod's
+// AP: the mod's shared state (include/ap/state.h): ported from the C++ mod's
 // StateManager.cpp (the constructor, Init, LoadEntranceData, LoadEnemyData, LoadBossData).
 
 #include "ap/state.h"

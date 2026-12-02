@@ -634,7 +634,7 @@ char* strupr(char* str);
  * PAL and the PAL demo, which build a Latin key (no message tags, upper case, accents folded, OE spelled out, C-cedilla
  * dropped).
  */
-// Descriptive name (not in the symbol maps); placeholder unk_800d06b4, JP 0x800D06B4. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_800d06b4, JP 0x800D06B4.
 #if VERSION >= VERSION_JP
 void pouchHiraToKata(const char* src, char* dst) {
     u16 c;

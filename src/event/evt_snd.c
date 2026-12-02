@@ -38,7 +38,7 @@ USER_FUNC(evt_snd_bgmon_f) {
  * Starts BGM args[1] (a literal name) with the literal PSND flags args[0], using the time args[2] ms both for its
  * fade-in and for the fade-out of the BGM it replaces; args[3] is read but not used.
  */
-// Descriptive name (not in the symbol maps); placeholder unk_8014cc24, JP 0x8014CC24. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_8014cc24, JP 0x8014CC24.
 USER_FUNC(evt_snd_bgmon_f_d) {
     EvtWord* args = event->args;
     s32 flags = args[0];

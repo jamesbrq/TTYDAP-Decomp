@@ -1239,7 +1239,7 @@ void puniswGetindex(s32 base, s32 idx, s32* val, Vec* pos) {
     pos->z = z;
 }
 
-// Kept: the target needs dead assignments kept in this block; no natural form found (cleanup_notes/mweppc_pilot.md).
+// Kept: the target needs dead assignments kept in this block; no natural form found.
 #pragma push
 #pragma opt_dead_assignments off
 /**
@@ -1577,7 +1577,7 @@ int puniMoveAtari(PuniData* p, Vec start, Vec dir, int reflect, f32 dist) {
     return ret;
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_mri_000095f0, JP mri .text+0x952C. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_mri_000095f0, JP mri .text+0x952C.
 #if VERSION >= VERSION_JP
 /**
  * Move step of the limited-speed Puni (JP and later):
@@ -1623,7 +1623,7 @@ void puniMoveHitLimited(PuniData* p, Vec start, Vec dir, f32 dist) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_mri_0000980c, JP mri .text+0x9748. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_mri_0000980c, JP mri .text+0x9748.
 #if VERSION >= VERSION_JP
 /**
  * Move step with wall collision that reflects the velocity off the wall (JP and later):
@@ -4335,7 +4335,7 @@ static void puni_puni_init(void) {
  * does neither). In idle mode it switches to wind mode when blown (breathPower over 10) or to join mode when Mario
  * is within 150; join mode hangs it under a parent (searchParent).
  */
-// Descriptive name (not in the symbol maps); placeholder unk_mri_00012d58, JP mri .text+0x12C94. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_mri_00012d58, JP mri .text+0x12C94.
 #if VERSION >= VERSION_JP
 void puniModeMain(PuniData* p) {
     switch (p->mode) {
@@ -4463,7 +4463,7 @@ void puniModeMain(PuniData* p) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder fn_19_13A90, JP mri .text+0x13A90. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder fn_19_13A90, JP mri .text+0x13A90.
 #if VERSION >= VERSION_JP
 /**
  * Moves one Puni according to its mode (JP and later):
@@ -4604,7 +4604,7 @@ static void puniOption(void) {
 #endif
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_mri_00014ad4, JP mri .text+0x14A10. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_mri_00014ad4, JP mri .text+0x14A10.
 #if VERSION >= VERSION_JP
 /**
  * Same push-apart pass as puniOption for slots 0 to 109 (JP and later),
@@ -5850,7 +5850,7 @@ static inline void puni_exit_swset(s32 off, s32 val, Vec* pos) {
     _swByteSet(off + 6, (z & 0xFF00) >> 8);
 }
 
-// Kept: the target needs dead assignments kept in this block; no natural form found (cleanup_notes/mweppc_pilot.md).
+// Kept: the target needs dead assignments kept in this block; no natural form found.
 #pragma push
 #pragma opt_dead_assignments off
 
@@ -6361,7 +6361,7 @@ USER_FUNC(evt_puni_get_lsw_index) {
     return EVT_RETURN_DONE;
 }
 
-// Kept: the target needs dead assignments kept in this block; no natural form found (cleanup_notes/mweppc_pilot.md).
+// Kept: the target needs dead assignments kept in this block; no natural form found.
 #pragma push
 #pragma opt_dead_assignments off
 

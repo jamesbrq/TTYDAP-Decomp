@@ -1,4 +1,4 @@
-// jon (Pit of 100 Trials): the AP code of this area (was the jon subrel's; C since phase 7 of ap/archive/PLAN-mod-port.md).
+// jon (Pit of 100 Trials): the AP code of this area (was the jon subrel's).
 // C names (ap_jon_*) for the area's scripts: rels/jon/include/jon_ap.h.
 
 #include "jon_ap.h"

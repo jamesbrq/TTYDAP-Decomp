@@ -604,7 +604,7 @@ EVT_BEGIN(tik_01_init_evt)
     CALL_CHILD(evt_bero_info_run)
     IF_INT_EQUAL(GSWF_GOR_CONTACT_LENS_ARRIVED, 0)
         IF_INT_EQUAL(GSWF_GOR_CONTACT_LENS_ORDERED_LATE, 1)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
             IF_INT_GREATER_OR_EQUAL(GSW(1711), 8)
             SET_VALUE(GSWF_GOR_CONTACT_LENS_ARRIVED, 1)
             END_IF

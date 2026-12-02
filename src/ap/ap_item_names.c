@@ -1,5 +1,4 @@
 // AP: the message keys the item renames use (src/ap/ap_item_data.c; from TTYDAP rel/source/AP/main.cpp, mod::owr).
-// ap/archive/PLAN-mod-port.md phase 7; read by C only since phase 8c.
 
 #include "ap/item_names.h"
 

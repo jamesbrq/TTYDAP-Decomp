@@ -3101,7 +3101,7 @@ static void winMailDisp(WindowWork* wp) {
     }
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_8014d5dc, JP 0x8014D5DC. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_8014d5dc, JP 0x8014D5DC.
 #if VERSION >= VERSION_JP
 /**
  * Draw callback (JP and later): copies the frame buffer into the window work's capture buffer (texBuf, RGB565), marks
@@ -3128,7 +3128,7 @@ void winRootBgCaptureDisp(CameraId unused, void* param) {
 /**
  * Draws the frame captured by winRootBgCaptureDisp full screen as the menu's backdrop,
  * queued each frame by winRootMain, so the field can stay switched off while the menu is open.
- * Descriptive name (not in the symbol maps); placeholder unk_8014d338, JP 0x8014D338. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_8014d338, JP 0x8014D338.
  */
 #if VERSION >= VERSION_JP
 void winRootBgDrawDisp(CameraId unused, void* param) {

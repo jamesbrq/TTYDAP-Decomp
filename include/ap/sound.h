@@ -1,4 +1,4 @@
-// AP: the music options (src/ap/ap_sound.c; ap/archive/PLAN-mod-port.md phase 8c). Ported from TTYDAP rel/source/OWR.cpp
+// AP: the music options (src/ap/ap_sound.c). Ported from TTYDAP rel/source/OWR.cpp
 // (psndBGMOn_f_d_Hook) and init/OWR.cpp (ApplyMainAssemblyPatches' music shuffle).
 //   * APSettings.music 1: only jingles play (BGM_FF_* but Doopliss's looping theme, the battle win and lose
 //     fanfares); every other BGM request is dropped.

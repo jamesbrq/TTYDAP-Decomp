@@ -616,7 +616,7 @@ USER_FUNC(mri_npc_buruburu) {
  * Skipped once the Punies have praised Mario (story progress at or past STG2_26).
  */
 EVT_BEGIN(mri_countdown)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_GREATER_OR_EQUAL(GSW(1713), 17)
     RETURN
     END_IF

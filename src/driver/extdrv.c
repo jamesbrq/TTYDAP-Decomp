@@ -130,6 +130,9 @@ void extEntry(s32 poseNum, ExtTexInfo* texInfo, void (*initFunc)(void), void (*m
     DCInvalidateRange(wp->dl, texNum * sizeof(*wp->dl));
     wp->dlSize = __memAlloc(HEAP_EXT, texNum * sizeof(u32));
     memset(wp->poses, 0, wp->poseNum * sizeof(ExtdrvPose));
+#if defined(AP_MOD)
+    memset(wp->mtxs, 0, poseNum * sizeof(Mtx)); // AP: as punidrv's puniEntry (unused poses' matrices were never set)
+#endif
     for (i = 0; i < poseNum; i++) {
         wp->sort[i].index = i;
         wp->poses[i].mtx = &wp->mtxs[i];

@@ -638,7 +638,7 @@ static EVT_BEGIN(geso_battle)
     WAIT_MS(300)
     CALL(evt_snd_sfxon, STRING("SFX_STG0_GESO_LEG_MOVE1"), LW(8))
     CALL(evt_npc_set_anim, STRING("ゲッソー"), STRING("GSO_D_1"))
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("mac_0_125"), 0, STRING("ゲッソー"))
     WAIT_MS(500)
     CALL(evt_npc_set_anim, STRING("ゲッソー"), STRING("GSO_H_1"))
@@ -1028,7 +1028,7 @@ EVT_BEGIN(tik_02_init_evt)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("bom_kabe_3"), MAP_OBJ_FLAG_HIDDEN)
     END_IF
     CALL(evt_mobj_powerupblk, STRING("pblk1"), 350, 60, 100, 0, GSWF_SHINE_06, 0)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_LESS(GSWF(6056), 1)
     CALL(evt_hit_bind_mapobj, STRING("a_ugo_yuka_1"), STRING("ugo_yuka_1"))
     CALL(evt_hit_bind_mapobj, STRING("a_ugo_yuka_2"), STRING("ugo_yuka_2"))

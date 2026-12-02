@@ -781,7 +781,7 @@ USER_FUNC(aud_suikomi) {
 #endif
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_aji_00007668, JP aji .text+0x75A4. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_aji_00007668, JP aji .text+0x75A4.
 #if VERSION >= VERSION_JP
 
 /** Script function (JP and later): fades the audience scream sound (screamId) out over 120 frames after the suction. */

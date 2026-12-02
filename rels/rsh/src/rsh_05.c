@@ -740,7 +740,7 @@ __declspec(section ".rodata") static Vec moamoa_zero_vec = {0.0f, 0.0f, 0.0f};
 // for the inline's max - min temporary): in FLEE (angle, hop speed) and KNOCKED_AWAY (speed) a randf() call
 // changes the registers; the WANDER second jump matches as randf() calls, but with them the function's
 // bottom-up inline estimate passes 7000 (6999 now), the callee limit halves to 64 and polySinf/polyCosf are no
-// longer inlined (FAKES.md)
+// longer inlined
 static void ext_moamoa_main(void) {
     MarioWork* mario;
     PartyEntry* party;

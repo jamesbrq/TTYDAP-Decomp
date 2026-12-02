@@ -288,7 +288,7 @@ EVT_END()
  */
 // Stop the stored barrel/bottle bobbing events before their downstream translation.
 EVT_BEGIN(watergate_handle)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_LESS(GSW(1717), 5)
     CALL(evt_pouch_check_item, ITEM_GATE_HANDLE, LW(0))
     IF_INT_EQUAL(LW(0), 0)

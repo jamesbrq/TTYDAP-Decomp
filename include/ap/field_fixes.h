@@ -1,4 +1,4 @@
-// AP: small field fixes on the game's functions (src/ap/ap_field_fixes.c; ap/archive/PLAN-mod-port.md phase 8c). Ported
+// AP: small field fixes on the game's functions (src/ap/ap_field_fixes.c). Ported
 // from TTYDAP rel/source/OWR.cpp (partySetForceMoveHook, evtMarioSetPoseHook, evtPartyJumpPosHook).
 //   * A script moving the partner or posing Mario while he rides Yoshi (story scenes reached in any order) first
 //     gets him off: he stands.

@@ -2,7 +2,7 @@
 // (pad icons: BattleACGetButtonIcon, _get_icon_id in ac_stick_rotate), the item table's icon ids, msgdrv's icon
 // tags and the battle menu entries; _ALT / STATUS_*: a second art set for the same thing. The other names (what the
 // icon shows) are Zephiles' IconType enum from his Practice Codes, checked on the retail games and used with his
-// permission (2026-11-05, docs/NAME_PROVENANCE.md); where both name an icon, ours stay, and his ids agreed with
+// permission; where both name an icon, ours stay, and his ids agreed with
 // ours everywhere except nine US ids we had only inferred (his are taken).
 #ifndef ICON_IDS_H
 #define ICON_IDS_H

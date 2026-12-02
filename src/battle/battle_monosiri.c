@@ -411,3 +411,28 @@ void battleSetUnitMonosiriFlag(BattleUnitType kind) {
     swSet(kind + GSWF_TATTLE_BASE);
     wp->tattledUnitTypeFlags[kind / 32] |= 1 << (kind % 32);
 }
+
+#ifdef AP_MOD
+/**
+ * AP: the saved half of battleSetUnitMonosiriFlag, for tattles learned outside a battle (Frankly's trash can,
+ * gor_02 monosiri_on): sets GSWF_TATTLE_BASE for the kind and, when a battle_monosiri_same_tbl group holds it,
+ * every kind in that group. Vanilla's trash can set the one kind only, so a later battle tattle of another unit of
+ * the group (the Sirens' four Beldam and Marilyn units) passed ap_tattle_ItemCheck and gave the item again.
+ */
+void ap_battleSetMonosiriGroupFlags(BattleUnitType kind) {
+    BattleUnitType* group;
+    s32 i, j, k;
+
+    for (i = 0; (group = battle_monosiri_same_tbl[i]) != NULL; i++) {
+        for (j = 0; group[j] != UNIT_NULL; j++) {
+            if (kind == group[j]) {
+                for (k = 0; group[k] != UNIT_NULL; k++) {
+                    swSet(group[k] + GSWF_TATTLE_BASE);
+                }
+                return;
+            }
+        }
+    }
+    swSet(kind + GSWF_TATTLE_BASE);
+}
+#endif

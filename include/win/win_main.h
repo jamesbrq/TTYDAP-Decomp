@@ -129,7 +129,7 @@ typedef struct WinLogPage {
     f32 y;          // 0x8
     f32 ty;         // 0xC
     s32 num;        // 0x10
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: JP gets US's found/total counter (win_log.c)
     s32 page;       // US and later: page shown in the "%d/%d" counter
 #endif
     s32 cursor;     // 0x14 (offsets from here on are JP; US and later add 4 for the page field)

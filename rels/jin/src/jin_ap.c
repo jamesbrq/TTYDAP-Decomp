@@ -1,4 +1,4 @@
-// jin (Creepy Steeple): the AP code of this area (was the jin subrel's; C since phase 7 of ap/archive/PLAN-mod-port.md).
+// jin (Creepy Steeple): the AP code of this area (was the jin subrel's).
 // C names (ap_jin_*) for the area's scripts: rels/jin/include/jin_ap.h.
 
 #include "jin_ap.h"

@@ -1962,7 +1962,7 @@ EVT_END()
  * gor_03_02_01 is never printed.
  */
 static EVT_BEGIN(maffia1_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1709))
     CASE_EQUAL(0)
     CALL(evt_msg_print, 0, STRING("mac_2_044_02"), 0, STRING("me"))
@@ -2061,7 +2061,7 @@ EVT_END()
 
 /** Talk event of the second henchman: the same structure as the first one's, with his own messages. */
 EVT_BEGIN(maffia2_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1709))
     CASE_EQUAL(0)
     CALL(evt_msg_print, 0, STRING("mac_2_044_03"), 0, STRING("me"))
@@ -2237,7 +2237,7 @@ static s32 iri_19_item_tbl[] = {
  * After STG5_65_TRAIN_TICKET LSWF_GOR_03_TALK_SCENE_ACTIVE is set during the talk.
  */
 EVT_BEGIN(peton_talk_common)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_GREATER(GSW(1709), 9)
     SET_VALUE(LSWF_GOR_03_TALK_SCENE_ACTIVE, 1)
     END_IF
@@ -4523,7 +4523,7 @@ EVT_END()
  */
 static EVT_BEGIN(kinopiko_b_talk)
     CALL(evt_mario_get_party, LW(0))
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1710))
     CASE_LESS(2)
     IF_INT_EQUAL(LW(0), PARTY_FLURRIE)
@@ -7630,7 +7630,7 @@ EVT_BEGIN(gor_03_init_evt)
 
     // Both wear rings from STG5_64_03_F_F_ARRIVE through STG5_66_BELDAM_FINDS_OUT.
     // From STG5_END_THE_TRAIN_LEAVES, Francesca keeps hers; Frankie wears his only after TROUBLE_IMPORTANT_THING is done.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1709))
     CASE_BETWEEN(9, 11)
     CALL(evt_npc_set_tribe, STRING("モニー"), STRING("モニー（指輪）"))

@@ -1,4 +1,4 @@
-// AP: death link (include/ap/deathlink.h; ap/archive/PLAN-mod-port.md phase 8c). Ported from TTYDAP rel/source/OWR.cpp
+// AP: death link (include/ap/deathlink.h). Ported from TTYDAP rel/source/OWR.cpp
 // (deathlink_evt, deathLinkSafeToTrigger, OWR::Update's death-link block, seqSetSeqHook's game-over check).
 
 #include "ap/deathlink.h"

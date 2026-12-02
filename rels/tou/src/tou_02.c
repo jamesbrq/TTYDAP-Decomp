@@ -2564,7 +2564,7 @@ EVT_END()
  */
 EVT_BEGIN(tou_02_init_evt)
     // Music: BGM_STG3_TOU2 from STG3_00 to STG3_12 and from STG3_33_PEACH_THE_SECRET_WEAPON on, BGM_STG3_TOU1 in between.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1703))
     CASE_BETWEEN(1, 11)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))

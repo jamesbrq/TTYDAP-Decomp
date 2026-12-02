@@ -423,7 +423,7 @@ static USER_FUNC(bgm_start_wait) {
  * The story is set to STG1_13_01_01_PAPER_MAGE_2 and the opened-chest flag is set.
  */
 static EVT_BEGIN(evt_majin2)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SET_VALUE(LW(3), FBAT_MODE_EVENT)
     CALL(evt_npc_change_fbat_mode, 7)
     CALL(evt_npc_stop_for_event)

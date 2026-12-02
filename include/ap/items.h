@@ -1,4 +1,4 @@
-// AP: the item side of the mod (src/ap/ap_items.c; ap/archive/PLAN-mod-port.md phase 8a): items and flags received from
+// AP: the item side of the mod (src/ap/ap_items.c): items and flags received from
 // the client, the item feed and the ingredient toast, the pouch's AP items, the goals. Ported from TTYDAP
 // rel/source/OWR.cpp.
 

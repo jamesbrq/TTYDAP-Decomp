@@ -1,5 +1,5 @@
-// tik (Rogueport Underground): the AP code of this area (was the tik subrel's; C since phase 7 of
-// ap/archive/PLAN-mod-port.md). C names (ap_tik_*) for the area's scripts: rels/tik/include/tik_ap.h.
+// tik (Rogueport Underground): the AP code of this area (was the tik subrel's).
+// C names (ap_tik_*) for the area's scripts: rels/tik/include/tik_ap.h.
 
 #include "tik_ap.h"
 #include "ap/state.h"

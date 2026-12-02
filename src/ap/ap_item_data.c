@@ -1,4 +1,4 @@
-// AP: the item table at boot (include/ap/item_data.h; ap/archive/PLAN-mod-port.md phase 8c). Ported from TTYDAP
+// AP: the item table at boot (include/ap/item_data.h). Ported from TTYDAP
 // rel/source/init/OWR.cpp (ApplyItemDataTablePatches): the partners, the AP item and the mod's key items get their
 // names, help texts and icons; the key items are renamed by what they open; prices are rescaled; and the seed's
 // badge BP, badge FP and partner-move FP options shuffle or reroll those costs with the game's generator seeded

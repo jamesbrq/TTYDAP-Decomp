@@ -1,4 +1,4 @@
-// AP: the Star Power display (include/ap/star_power.h; ap/archive/PLAN-mod-port.md phase 8c). Ported from TTYDAP
+// AP: the Star Power display (include/ap/star_power.h). Ported from TTYDAP
 // rel/source/OWR.cpp (DisplayStarPowerOrbs, DisplayStarPowerNumber, SetMaxSP).
 
 #include "ap/star_power.h"

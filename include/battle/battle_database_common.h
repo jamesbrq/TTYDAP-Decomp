@@ -99,7 +99,7 @@ typedef enum BattleWeaponSpecialFlags {
 } BattleWeaponSpecialFlags;
 
 // BattleWeapon.damagePattern / BattleUnit.damagePattern: the target's reaction to the hit. The names are the
-// ATTACKPATTERN_* constants of the 2024 remake (see docs/NAME_PROVENANCE.md); every value used here matches the
+// ATTACKPATTERN_* constants of the 2024 remake; every value used here matches the
 // weapon that carries it (YoshiNomikomi_Spew 5, gonbaba_fumituke 11, gesso_ikasumi 13, KaitenHammer 14,
 // ChuchurinaNormalAttackLeft 21, ...) and the default damage event's subset_ultra_hammer_acrobat (18) and
 // subsetevt_binta_damage_left/right (21/22).

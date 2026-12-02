@@ -10,6 +10,9 @@
 #include "system.h"
 #include "sdk_decls.h"
 #include "libc_decls.h"
+#ifdef AP_MOD
+#include "ap/prof.h"
+#endif
 
 char __GXErrorMessage[0x400];
 static GXRenderModeObj rmodeobj;
@@ -167,6 +170,9 @@ void DEMOBeforeRender(void) {
         GXSetDrawSync(sysGetToken());
         GXClearGPMetric();
     }
+#ifdef AP_MOD
+    ap_prof_FrameBegin(); // AP: the frame profiler (include/ap/prof.h)
+#endif
 
     if (rmode->field_rendering)
         GXSetViewportJitter(0.0f, 0.0f, (f32)rmode->fbWidth, (f32)rmode->efbHeight, 0.0f, 1.0f, VIGetNextField());
@@ -264,6 +270,9 @@ static void __NoHangRetraceCallback(u32 count) {
         if (ovFrameCount >= FrameMissThreshold) {
             __DEMODiagnoseHang();
             strcpy(__GXErrorMessage, "---------WARNING : HANG AT HIGH WATERMARK----------\n");
+#ifdef AP_MOD
+            ap_prof_WatermarkHang();
+#endif
         }
     } else {
         lastOvc = ovc;
@@ -282,18 +291,30 @@ static void __NoHangDoneRender(void) {
     GXSetColorUpdate(GX_TRUE);
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_OR, GX_ALWAYS, 0);
     GXSetAlphaUpdate(GX_TRUE);
+#ifdef AP_MOD
+    ap_prof_FrameCopyBegin();
+#endif
     GXCopyDisp(DemoCurrentBuffer, GX_TRUE);
+#ifdef AP_MOD
+    ap_prof_FrameCopyEnd();
+#endif
     GXSetDrawSync(token);
     FrameCount = 0;
 
     while ((GXReadDrawSync() != token) && !abort) {
         if (FrameCount >= FrameMissThreshold) {
             abort = TRUE;
+#ifdef AP_MOD
+            ap_prof_HangDetected();
+#endif
             __DEMODiagnoseHang();
             DEMOReInit(rmode);
             DEMOSetGPHangMetric(GX_TRUE);
         }
     }
+#ifdef AP_MOD
+    ap_prof_FrameDone(abort);
+#endif
 
     DEMOSwapBuffers();
 }

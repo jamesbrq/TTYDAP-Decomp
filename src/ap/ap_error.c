@@ -1,4 +1,4 @@
-// AP: the per-frame heap checks and on-screen error notes (include/ap/error.h; ap/archive/PLAN-mod-port.md phase 8a).
+// AP: the per-frame heap checks and on-screen error notes (include/ap/error.h).
 // Ported from TTYDAP rel/source/errorHandling.cpp (HeapCorruptionInfo, NpcNameToPtrErrorInfo,
 // AnimPoseMainErrorInfo, checkHeaps, drawErrorMessages and the npcNameToPtr / animPoseMain hooks, now direct calls
 // from npcdrv.c and animdrv.c).

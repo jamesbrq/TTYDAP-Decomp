@@ -1,5 +1,5 @@
-// AP: the client's teleport, boss and test-battle requests (include/ap/client_teleport.h; ap/archive/PLAN-mod-port.md
-// phase 4). Ported from TTYDAP rel/source/ClientTeleport.cpp.
+// AP: the client's teleport, boss and test-battle requests (include/ap/client_teleport.h).
+// Ported from TTYDAP rel/source/ClientTeleport.cpp.
 
 #include "ap/client_teleport.h"
 #include "ap/lowmem.h"

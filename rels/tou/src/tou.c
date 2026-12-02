@@ -489,7 +489,7 @@ static USER_FUNC(evt_rankingReInit) {
  * Script helper (no arguments): resets the Glitz Pit to its starting state.
  * Removes item 0x41 from the pouch, clears the lost flag of fighters 0 to 19
  * and the first-match/champion/title-match/last-opponent flags, then rebuilds the ranking.
- * Descriptive name (not in the symbol maps); placeholder unk_tou_00002e24, JP tou .text+0x2D60. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_tou_00002e24, JP tou .text+0x2D60.
  */
 #if VERSION >= VERSION_JP
 USER_FUNC(evt_rankingReset) {
@@ -1435,7 +1435,7 @@ USER_FUNC(evt_tou_print_ranking) {
 #if VERSION >= VERSION_US
 /**
  * Script helper: args[0] receives 1 if Mario's key input or control is currently disabled, else 0.
- * Descriptive name (not in the symbol maps); placeholder unk_tou_000005d0, JP tou .text+0x50C. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_tou_000005d0, JP tou .text+0x50C.
  */
 USER_FUNC(tou_mario_keyoff_check) {
     EvtWord* args = event->args;
@@ -2165,7 +2165,7 @@ EVT_BEGIN(evt_tou_match_make_default_sub)
         SET_VALUE(GSW_GLITZ_PIT_OPPONENT, LW(0))
         CALL(evt_tou_get_fighter_info, LW(0), LW(1), LW(2))
         CALL(evt_tou_get_fighter_rank, LW(0), LW(3))
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
         IF_INT_LESS(GSW(1703), 28)
         IF_INT_EQUAL(LW(3), 10)
         IF_INT_EQUAL(GSWF_TOU_ARMORED_HARRIERS_OPENING_SEEN, 0)
@@ -2509,7 +2509,7 @@ EVT_BEGIN(evt_tou_match_make_default)
         CASE_EQUAL(0)
             SET_VALUE(LF(10), 0)
             SET_VALUE(LF(11), 0)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
             SWITCH(GSW(1703))
             CASE_BETWEEN(0, 0)
             SET_VALUE(LF(10), 1)
@@ -3075,7 +3075,7 @@ static USER_FUNC(chk) {
 
 /**
  * Script helper: waits until Mario has been idle, walking or dashing (and not locked out) for 241 frames in total.
- * Descriptive name (not in the symbol maps); placeholder unk_tou_0000063c, JP tou .text+0x578. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_tou_0000063c, JP tou .text+0x578.
  */
 // Accumulate 241 eligible checks; ineligible controls or motions pause rather than reset the count.
 #if VERSION >= VERSION_JP
@@ -3105,7 +3105,7 @@ USER_FUNC(tou_mario_talk_end_wait) {
 #else
 /**
  * Script helper: args[0] receives 1 if Mario's key input or control is currently disabled, else 0.
- * Descriptive name (not in the symbol maps); placeholder unk_tou_000005d0, JP tou .text+0x50C. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_tou_000005d0, JP tou .text+0x50C.
  */
 #if VERSION >= VERSION_JP
 USER_FUNC(tou_mario_keyoff_check) {
@@ -3929,7 +3929,7 @@ EVT_BEGIN(evt_tou_match_after_default)
     // Back in the locker room: the partner is hidden for the Yoshi egg scenes,
     // and the Shady Koopa and Cleftor are placed where needed.
     SET_VALUE(LF(0), 0)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_LESS_OR_EQUAL(GSW_GLITZ_PIT_OPPONENT, 10)
     CALL(chk, LW(0))
     IF_INT_EQUAL(LW(0), 0)

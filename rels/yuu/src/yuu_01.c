@@ -832,7 +832,7 @@ EVT_BEGIN(yuu_01_init_evt)
     RETURN
 EVT_END()
 
-// Descriptive name (not in the symbol maps); placeholder unk_yuu_00005268, JP yuu .text+0x519C. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_yuu_00005268, JP yuu .text+0x519C.
 #if VERSION >= VERSION_JP
 /** Resets the camera shift offset (camShiftReset) so the camera returns to its normal framing after the minigame. */
 USER_FUNC(yuu_01_cam_shift_reset) {

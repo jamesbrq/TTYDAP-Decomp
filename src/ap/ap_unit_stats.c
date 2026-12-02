@@ -1,4 +1,4 @@
-// AP: the enemy and boss randomizers' per-unit tables (include/ap/unit_stats.h; ap/archive/PLAN-mod-port.md phase 8b).
+// AP: the enemy and boss randomizers' per-unit tables (include/ap/unit_stats.h).
 // Ported from TTYDAP rel/source/ttyd/battle_unit.cpp and the inline helpers of rel/include/ttyd/battle_unit.h.
 
 #include "ap/unit_stats.h"

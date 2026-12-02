@@ -409,7 +409,7 @@ EVT_BEGIN(tik_04_init_evt)
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)
     CALL_CHILD(evt_bero_info_run)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_LESS_OR_EQUAL(GSW(1700), 0)
     SPAWN_EVENT(puni_soguu_1)
     END_IF

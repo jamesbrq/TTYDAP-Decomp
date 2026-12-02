@@ -394,7 +394,7 @@ EVT_BEGIN(evt_hiki_open)
 
     // The partner comes over to the desk when it is the special drawer and Grubba's secret is still unknown.
     IF_STR_EQUAL(LW(0), STRING("hikidasi_H"))
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
         IF_INT_LESS(GSW(1703), 19)
         BEGIN_INLINE_EVENT
         CALL(evt_party_stop, 0)
@@ -1796,7 +1796,7 @@ EVT_BEGIN(tou_05_init_evt)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 0, STRING("kuro_Y"), MAP_OBJ_FLAG_HIDDEN)
         CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("kuro_P"), MAP_OBJ_FLAG_HIDDEN)
     END_IF
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL_CHILD(tou_05_init_evt_evt3)
     CALL(evt_npc_setup, PTR(npcEnt))
     CALL_CHILD(tou_05_init_evt_evt1)

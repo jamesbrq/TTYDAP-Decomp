@@ -1758,7 +1758,7 @@ USER_FUNC(_add_star_point_disp_offset) {
 }
 
 /** JP and later script: sets HP_GAUGE_FLAG_TIMED on the HP gauge of the unit args[0], if it exists. */
-// Descriptive name (not in the symbol maps); placeholder unk_8010ee30, JP 0x8010EE30. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_8010ee30, JP 0x8010EE30.
 #if VERSION >= VERSION_JP
 USER_FUNC(_set_hp_gauge_fade_flag) {
     BattleWork* wp = _battleWorkPointer;

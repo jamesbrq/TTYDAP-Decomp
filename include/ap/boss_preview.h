@@ -1,5 +1,4 @@
-// AP: boss previews (src/ap/ap_boss_preview.c, ported from TTYDAP rel/source/BossPreview.cpp;
-// ap/archive/PLAN-mod-port.md phase 5).
+// AP: boss previews (src/ap/ap_boss_preview.c, ported from TTYDAP rel/source/BossPreview.cpp).
 //
 // With the boss randomizer, a boss room's story scene shows the randomized boss instead of the original: the scene
 // NPC's model is drawn as the replacement (with its companions or attached parts), the scene's cameras and speech

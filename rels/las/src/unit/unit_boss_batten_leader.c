@@ -3071,7 +3071,7 @@ static EVT_BEGIN(wait_event)
     RETURN
 EVT_END()
 
-// Descriptive name (not in the symbol maps); placeholder unk_las_0000d538, JP las .text+0xD46C. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_las_0000d538, JP las .text+0xD46C.
 #if VERSION >= VERSION_JP
 
 /**

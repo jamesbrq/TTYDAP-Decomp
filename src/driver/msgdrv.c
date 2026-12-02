@@ -896,7 +896,7 @@ u16 hankakuSearch();
 
 /* FAKE: opt_lifetimes off keeps total as one web, so the rubyW conversion int shares the loop-1 accumulator register
    as in the target. The webs the target does split are split by hand: glyphD, wwD, wwR and kR (declared first so they take
-   the numbers of the split temps). See FAKES.md */
+   the numbers of the split temps). */
 #pragma opt_lifetimes off
 /**
  * Parses a message's markup into the window's character list:
@@ -927,12 +927,12 @@ void msgAnalize(smartEntry* smart, char* msg) {
        of i. fp/fx both hold flags & MSG_CHAR_DYNAMIC and ys/yx both hold y for the second ruby loop; a dead guard at the loop top
        redefines fp and ys (never runs), and fx/yx are re-copied from fp/ys before time is cleared. Same values; the fx copy
        merges only in the second colouring round and the y pair fixes the preheader order, which gives the target
-       register order (FAKES.md) */
+       register order */
     s32 nn[1];
 
     /* FAKE: zz, z3 and z4 are write-only scratch; the kR init reads them back as 0 + 1 + 2 - 3 = 0. Their three constant
        loads only exist before register allocation and fill scheduler slots, so the loop-2 counter init lands after the
-       rubyW truncation (FAKES.md) */
+       rubyW truncation */
     s32 zz[1];
     s32 z3[1];
     s32 z4[1];
@@ -1616,7 +1616,7 @@ void msgAnalize(smartEntry* smart, char* msg) {
                     j = i;
 
                     // FAKE: (u32) index casts here and in the second loop stop the IR optimizer from strength-reducing tag[j]/tag[i]; the backend
-                    // does it instead and its pointer-IV init in the preheader keeps the dead j/i steps alive, as in the target (FAKES.md)
+                    // does it instead and its pointer-IV init in the preheader keeps the dead j/i steps alive, as in the target
                     for (k = 0; k < half; k++) {
                         glyph = kanjiSearch(*(u16*)&tag[(u32)j]);
 #if VERSION <= VERSION_DEMO_JP
@@ -1652,7 +1652,7 @@ void msgAnalize(smartEntry* smart, char* msg) {
                     *(int*)z4 = 2;
                     for (kR = zz[0] + z3[0] + z4[0] - 3; kR < half; kR++) {
                         // FAKE: dead guard (never runs) redefining fp and ys at the ruby loop top; without it the whole
-                        // function colours differently and gains an instruction (FAKES.md)
+                        // function colours differently and gains an instruction
                         {
                             s32 gz = 0;
                             if (gz != 0) {

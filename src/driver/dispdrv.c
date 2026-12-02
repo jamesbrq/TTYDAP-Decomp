@@ -10,6 +10,7 @@
 #include <dolphin/mtx.h>
 #include <string.h>
 #include "ap/mirror.h"
+#include "ap/prof.h"
 
 #define DISP_MAX_ENTRIES 1024
 
@@ -166,10 +167,14 @@ void dispDraw(CameraId camId) {
                     break;
             }
             currentWorkPtr = entry;
+#ifdef AP_MOD
+            ap_prof_DispCallback(entry->callback); // AP: the frame profiler times each run (include/ap/prof.h)
+#endif
             entry->callback(camId, entry->param);
         }
     }
 #ifdef AP_MOD
+    ap_prof_DispEnd();
     ap_mirror_DispDrawEnd();
 #endif
 }

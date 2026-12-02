@@ -400,7 +400,7 @@ static s32 iri_22_item_tbl[] = {
  * he takes the Galley Pot back when Mario has it (talk_cook_nabe_return), or says a line by story stage.
  */
 EVT_BEGIN(talk_cook)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1752), 1)
     CALL(iri_22_make_item_tbl, LW(0), LW(1))
     IF_INT_EQUAL(GSW(1782), 0)
@@ -1565,7 +1565,7 @@ static USER_FUNC(omiseFukki) {
 }
 
 /** Script helper (JP and later): sets the alpha of every ready NPC except 店員 to args[0]. */
-// Descriptive name (not in the symbol maps); placeholder unk_rsh_00002634, JP rsh .text+0x2570. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_rsh_00002634, JP rsh .text+0x2570.
 #if VERSION >= VERSION_JP
 USER_FUNC(npc_alpha_except_tenin) {
     s32 alpha = evtGetValue(event, event->args[0]);

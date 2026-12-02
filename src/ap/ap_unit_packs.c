@@ -1,4 +1,4 @@
-// AP: battle units loaded per battle from unit packs (ap/archive/PLAN-mod-port.md phase 2; include/ap/unit_packs.h).
+// AP: battle units loaded per battle from unit packs (include/ap/unit_packs.h).
 // Ported from TTYDAP rel/source/unit_packs.cpp and rel_shrink.cpp (PistonMiner's MakeRelFixed).
 
 #include "ap/unit_packs.h"

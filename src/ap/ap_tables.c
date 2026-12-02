@@ -1,4 +1,4 @@
-// AP: data tables the AP code shares (ported from TTYDAP rel/source/asm/asm_main.s, ap/archive/PLAN-mod-port.md phase 1).
+// AP: data tables the AP code shares (ported from TTYDAP rel/source/asm/asm_main.s).
 
 #include <dolphin/types.h>
 

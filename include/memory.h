@@ -8,7 +8,7 @@
 
 // BATTLE_MAP_SUBHEAP: battle memory comes from a sub-heap carved from the map heap for each battle (battleMapAlloc,
 // BattleAlloc), and there is no fixed battle heap: US and later, and the AP build of JP (it takes US's scheme so
-// JP's 256 KiB battle heap isn't held for the whole game; ap/PLAN-eu-jp.md). JP and the early demos otherwise
+// JP's 256 KiB battle heap isn't held for the whole game). JP and the early demos otherwise
 // have the fixed HEAP_BATTLE, and their map heap functions take no base. 0 or 1, tested with #if.
 #if VERSION >= VERSION_US || (defined(AP_MOD) && VERSION == VERSION_JP)
 #define BATTLE_MAP_SUBHEAP 1

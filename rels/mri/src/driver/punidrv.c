@@ -148,6 +148,14 @@ void puniEntry(s32 poseNum, PunidrvTexInfo* texInfo, void (*initFunc)(void), voi
     DCInvalidateRange(wp->dl, texNum * sizeof(*wp->dl));
     wp->dlSize = __memAlloc(HEAP_EXT, texNum * sizeof(u32));
     memset(wp->poses, 0, wp->poseNum * sizeof(PunidrvPose));
+#if defined(AP_MOD)
+    // AP: the matrices too. puni_puni_shadow_disp draws a shadow for every pose, the unused ones included, through
+    // its matrix, and puniMain writes only the rotation: an unused pose's translation and scale were whatever the
+    // EXT heap held. In Dolphin (RAM zeroed at boot) that was zeros, nothing drawn; on a console under the AP heap
+    // layout it was the loader's leftovers: enormous or NaN shadow quads, a GPU hang nearly every frame in the
+    // Great Tree with a Puni following (fixed with this and memInit's zeroing)
+    memset(wp->mtxs, 0, poseNum * sizeof(Mtx));
+#endif
     for (i = 0; i < poseNum; i++) {
         wp->sort[i].index = i;
         wp->poses[i].mtx = &wp->mtxs[i];

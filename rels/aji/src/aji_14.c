@@ -283,7 +283,7 @@ static EVT_BEGIN(evt_boss)
         WAIT_MS(2533)
         CALL(evt_snd_sfxoff, LW(9))
     END_INLINE_EVENT
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL(PTR(ap_aji_Magnus2Reveal), STRING("ロボット"), STRING("R_1"))
     CALL(evt_npc_wait_anim, STRING("ロボット"), FLOAT(1.0f))
     CALL(evt_npc_set_anim, STRING("ロボット"), STRING("S_1"))

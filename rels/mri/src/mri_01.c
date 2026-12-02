@@ -736,7 +736,7 @@ EVT_END()
  * and has a different line after the praise and after the game's end.
  */
 static EVT_BEGIN(elder_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1740), 1)
     CALL(evt_pouch_check_item, ITEM_LIFE_SHROOM, LW(0))
     IF_INT_GREATER_OR_EQUAL(LW(0), 1)
@@ -862,7 +862,7 @@ EVT_END()
  * otherwise it has a line that changes after the story.
  */
 EVT_BEGIN(puni_1_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     // AP: the mod's own Puni 1 talk (by its per-chapter progress bytes; was a hook over the whole script)
     IF_INT_EQUAL(GSW(1707), 3)
         IF_INT_EQUAL(GSWF(3879), 0)
@@ -1287,7 +1287,7 @@ EVT_BEGIN(bigtree_firstbattle)
     CALL(evt_cam3d_evt_set, -28, 152, 548, -28, 57, 7, 1000, EASING_SINE_IN_OUT)
     WAIT_MS(1000)
     SET_VALUE(LW(10), STRING("ガイド"))
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL(PTR(ap_mri_GuideStartPos), 1, LW(0), LW(1), LW(2))
     CALL(evt_npc_set_position, STRING("ガイド"), LW(0), LW(1), LW(2))
     CALL(evt_mario_clear_party, 1)
@@ -3223,7 +3223,7 @@ EVT_END()
  * Sets the story to STG2_25_AFTER_THE_BOSS_BATTLE and runs the Star Stone sequence.
  */
 EVT_BEGIN(boss_battle_win)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL(PTR(ap_boss_preview_SceneCamera), 70, 156, 549, 70, 60, 7, 0, EASING_SINE_IN_OUT)
     CALL(evt_snd_bgmoff, PSND_FADEOUT)
     IF_INT_EQUAL(LW(0), 1)

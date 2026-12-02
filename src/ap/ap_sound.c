@@ -1,4 +1,4 @@
-// AP: the music options (include/ap/sound.h; ap/archive/PLAN-mod-port.md phase 8c). Ported from TTYDAP rel/source/OWR.cpp
+// AP: the music options (include/ap/sound.h). Ported from TTYDAP rel/source/OWR.cpp
 // (psndBGMOn_f_d_Hook) and init/OWR.cpp (ApplyMainAssemblyPatches' music shuffle, invalidParams).
 
 #include "ap/sound.h"

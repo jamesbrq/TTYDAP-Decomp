@@ -1603,7 +1603,7 @@ static USER_FUNC(check_ceil) {
     return EVT_RETURN_DONE;
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_tou2_000027b8, JP tou2 .text+0x26F4. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_tou2_000027b8, JP tou2 .text+0x26F4.
 #if VERSION >= VERSION_JP
 
 /**
@@ -1630,7 +1630,7 @@ USER_FUNC(eff_fall_entry) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_tou2_00002770, JP tou2 .text+0x26AC. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_tou2_00002770, JP tou2 .text+0x26AC.
 #if VERSION >= VERSION_JP
 
 /**

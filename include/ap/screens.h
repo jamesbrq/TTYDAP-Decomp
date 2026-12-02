@@ -1,4 +1,4 @@
-// AP: the pause menu's AP screens (src/ap/ap_screens.c; ap/archive/PLAN-mod-port.md phase 8c). Ported from TTYDAP
+// AP: the pause menu's AP screens (src/ap/ap_screens.c). Ported from TTYDAP
 // rel/source/OWR.cpp (WinItemMainHook, WinLogMainHook, the tracker hint and screen, the warp scripts and their user
 // funcs) and include/customWarp.h (FastTravelPair), and the map markers from init/OWR.cpp
 // (ApplyMainAssemblyPatches).

@@ -376,7 +376,7 @@ EVT_BEGIN(las_19_init_evt)
     IF_STR_EQUAL(LW(0), STRING("chgmap_evt"))
         CALL(evt_snd_bgmoff, PSND_FADEOUT)
     ELSE
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
         IF_INT_LESS(GSW(1708), 8)
         CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG8_LST1"))
         ELSE

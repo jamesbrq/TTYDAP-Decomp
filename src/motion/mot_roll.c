@@ -161,7 +161,7 @@ void marioRollFixOff(void) {
 /**
  * 1 when Mario could not unroll right now (locked, under a ceiling, not on the ground,
  * or walls too close around him); the item menu refuses items then.
- * Descriptive name (not in the symbol maps); placeholder unk_8009fcbc, JP 0x8009FCBC. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_8009fcbc, JP 0x8009FCBC.
  */
 s32 marioRollCancelDisable(void) {
     MarioWork* mario = marioGetPtr();
@@ -251,7 +251,7 @@ void marioForceRollAnime(void) {
 /**
  * Starts unrolling (ROLL_SUB_UNROLL_START) if Mario is in Tube Mode and could stand up here; returns 1 if it started.
  * Used by evt_mario when a script needs Mario out of Tube Mode (JP and later).
- * Descriptive name (not in the symbol maps); placeholder unk_8009f9c8, JP 0x8009F9C8. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_8009f9c8, JP 0x8009F9C8.
  */
 s32 marioRollTryCancel(void) {
     s32 ret = 0;

@@ -1168,7 +1168,7 @@ static f32 hair_offset[] = {
 };
 
 /** Initializes the hand lighting vector used by pose_init. */
-// Descriptive name (NAME_PROVENANCE.md): the original had an inline function here. Its {-200, 100, 500} template
+// Descriptive name: the original had an inline function here. Its {-200, 100, 500} template
 // is the target's @231, laid out at this place of the file (between the strings before shadow_queen_1000);
 // written out in pose_init it moves to codegen order and .rodata grows by 0xc. The REL map lists no function for it
 // because every call is inlined, so its name is not known.
@@ -5687,8 +5687,7 @@ static USER_FUNC(eff_queen_set_alpha_evt) {
 /**
  * JP and later: script helper run at the end of peach_entry_event. Sets BREAK_SLOT_FLAG_NO_POISON_BINGO on the
  * break slot, so a spinning reel does not stop on a third Poison Mushroom.
- * Descriptive name (not in the symbol maps); placeholder unk_las_0000af38, JP las .text+0xAE6C. See
- * docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_las_0000af38, JP las .text+0xAE6C.
  */
 #if VERSION >= VERSION_JP
 USER_FUNC(queen_break_slot_flag2_on) {

@@ -1,5 +1,4 @@
-// AP: the enemy and boss randomizers' rewrite of an area's battle groups (include/ap/randomizer.h;
-// ap/archive/PLAN-mod-port.md phase 8b). Ported from TTYDAP rel/source/OWR.cpp (ResetOriginalKindMap, ReserveAreaTables,
+// AP: the enemy and boss randomizers' rewrite of an area's battle groups (include/ap/randomizer.h). Ported from TTYDAP rel/source/OWR.cpp (ResetOriginalKindMap, ReserveAreaTables,
 // RegisterOriginalKind, ApplyEnemyGroup(s), ApplyBossGroups, GetFieldBattleLevel; the Crump party and the swapped
 // boss stages of OWR.cpp / OWR.h).
 

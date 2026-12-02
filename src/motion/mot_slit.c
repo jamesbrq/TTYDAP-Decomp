@@ -53,7 +53,7 @@ typedef enum SlitState {
 
 int __abs(int);
 
-// Descriptive name (not in the symbol maps); placeholder unk_800a4e40, JP 0x800A4E40. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_800a4e40, JP 0x800A4E40.
 #if VERSION >= VERSION_JP
 /**
  * Puts Mario straight back into Paper Mode's sideways standing state (slit state 10) after landing from a jump

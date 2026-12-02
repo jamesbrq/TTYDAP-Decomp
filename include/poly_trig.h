@@ -4,13 +4,12 @@
 
 // Polynomial sine and cosine for an angle in radians in [0, 2pi), each quadrant folded onto [0, pi/2]:
 // sin x ~ x (1 - 0.16605 x^2 + 0.00761 x^4), cos x ~ 1 - 0.4967 x^2 + 0.03705 x^4.
-// Many units carried private copies of these two inlines under their own names; the names here are descriptive
-// (see docs/NAME_PROVENANCE.md).
+// Many units carried private copies of these two inlines under their own names; the names here are descriptive.
 // FAKE: inferred original form: each quadrant's polynomial is inline asm on register variables. IRO propagates
 // every `var = constant` into its uses but never a constant into an asm operand, so a, b and c are loaded once
 // before the quadrant tests as in the target, with the callers' optimisation settings unchanged; no plain-C form
 // does that. The exact asm is unknown (several blocks give the same bytes). The private copies (hei_10, bom_01,
-// envdrv, eki_00, rsh_06, eff_starpoint) use the same block (cleanup_notes/bf/Q0/log.md, Q6/findings.md, S0/log.md).
+// envdrv, eki_00, rsh_06, eff_starpoint) use the same block.
 
 static inline f32 polySinf(register f32 x) {
     register f32 a = 0.00761f;

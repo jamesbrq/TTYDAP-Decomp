@@ -556,7 +556,7 @@ EVT_BEGIN(mri_09_init_evt)
     SPAWN_EVENT(puni_piders_check)
     SET_VALUE(LW(0), PTR(ueki_access_data))
     CALL_CHILD(evt_sub_kusa_access_entry)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1713))
     CASE_BETWEEN(8, 9)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER4"))

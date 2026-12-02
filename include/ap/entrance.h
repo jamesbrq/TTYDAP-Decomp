@@ -1,4 +1,4 @@
-// AP: the entrance randomizer and the area-visit flags (src/ap/ap_entrance.c; ap/archive/PLAN-mod-port.md phase 8c). Ported
+// AP: the entrance randomizer and the area-visit flags (src/ap/ap_entrance.c). Ported
 // from TTYDAP rel/source/OWR.cpp (getDestination, entranceSequenceUpdate, setFirstVisitSW, kErFirstVisitRooms).
 //   * warp.txt (loaded at boot into ApState.entranceData, src/ap/ap_state.c) maps a map and entrance to another;
 //     seqSetSeq takes the map change there (not while fast travelling, nor outside a file). The Excess Express maps

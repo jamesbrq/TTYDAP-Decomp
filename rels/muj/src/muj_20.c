@@ -1123,7 +1123,7 @@ EVT_BEGIN(onryo_event)
     SPAWN_EVENT(nannpc_mode_setup)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_b"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_hitobj_onoff, STRING("A_b"), 1, 0)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1705), 8)
     CALL(evt_mario_key_onoff, 0)
     CALL(evt_mario_cont_onoff, 0)
@@ -2543,7 +2543,7 @@ static USER_FUNC(fune_eff) {
  * Script helper: bends a ship position (GW(0), GW(1), GW(2)) onto a large circle of radius 6000
  * so the ship follows the curve of the horizon,
  * writing the result to LW(7) to LW(9) and the added heading to LW(0).
- * Descriptive name (not in the symbol maps); placeholder unk_muj_00004328, JP muj .text+0x4264. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_muj_00004328, JP muj .text+0x4264.
  */
 #if VERSION >= VERSION_JP
 USER_FUNC(fune_curve_pos) {
@@ -2968,7 +2968,7 @@ EVT_BEGIN(muj_20_init_evt)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_hai_r_04"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_hai_r_05"), MAP_OBJ_FLAG_HIDDEN)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_fune_m"), MAP_OBJ_FLAG_HIDDEN)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1715), 10)
     CALL(evt_mario_set_mode, 2)
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_a1"), MAP_OBJ_FLAG_HIDDEN)

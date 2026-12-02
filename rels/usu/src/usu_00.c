@@ -802,7 +802,7 @@ EVT_END()
  * then takes it back (item menu) and pays the reward; otherwise it says the line for the current story progress.
  */
 EVT_BEGIN(village_chief_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1747), 1)
     IF_INT_EQUAL(GSW(1777), 0)
     CALL(evt_msg_print, 0, STRING("irai_17_00"), 0, 0)
@@ -1861,7 +1861,7 @@ static EVT_BEGIN(usu00_vivian_joinup_event)
     CALL(evt_cam3d_evt_set_npc_rel, STRING("ビビアン"), 0, 50, 290, 0, 45, 14, 800, EASING_SINE_IN_OUT)
     WAIT_MS(800)
     SET_VALUE(LW(8), STRING("ビビアン"))
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SET_VALUE(LW(3), PARTY_VIVIAN)
     CALL_CHILD(usu_party_evt)
     RETURN
@@ -2040,7 +2040,7 @@ static EVT_BEGIN(usu00_crowAB_talk_event)
     IF_INT_EQUAL(LW(15), 1)
         CALL(evt_mario_balloon_off)
         SET_VALUE(LW(15), 0)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
         IF_INT_GREATER_OR_EQUAL(GSW(1704), 0)
         CALL(evt_mario_key_onoff, 0)
         CALL(evt_party_cont_onoff, 0, 0)
@@ -2192,7 +2192,7 @@ static EVT_BEGIN(usu00_crowCDE_talk_event)
     IF_INT_EQUAL(LW(15), 1)
         CALL(evt_mario_balloon_off)
         SET_VALUE(LW(15), 0)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
         IF_INT_GREATER_OR_EQUAL(GSW(1704), 0)
         CALL(evt_mario_key_onoff, 0)
         CALL(evt_party_cont_onoff, 0, 0)
@@ -4359,7 +4359,7 @@ EVT_END()
 EVT_BEGIN(usu_00_init_evt)
     // In Bowser's interlude (from Peach's talk with TEC to Bowser's town visit) Mario is Bowser; GF(1) marks it.
     SET_VALUE(GF(1), 0)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_GREATER_OR_EQUAL(GSW(1717), 22)
     IF_INT_LESS_OR_EQUAL(GSW(1717), 23)
     CALL(evt_mario_set_mode, 2)

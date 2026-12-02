@@ -393,7 +393,7 @@ static s32 iri_14_item_tbl[] = {
  * Mario hands one over, gets 30 coins and the request is marked solved. Otherwise she says majinaisi_00.
  */
 EVT_BEGIN(majinaisi_direct_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1744), 1)
     IF_INT_EQUAL(GSW(1774), 0)
     CALL(evt_msg_print, 0, STRING("irai_14_00"), 0, 0)

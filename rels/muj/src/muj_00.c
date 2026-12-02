@@ -986,7 +986,7 @@ EVT_END()
  * (parked off the map) and sets GSWF_MUJ_WHACKA_FIRST_TALK_DONE. JP and later play SFX_BTL_DAMAGED_PLIABLE1.
  */
 EVT_BEGIN(koburon_dead)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     // AP: the Whacka gives the seed's eight items in turn (ap_muj_WhackaPrepare; was a hook over the script)
     CALL(ap_muj_WhackaPrepare, LW(3))
     CALL(evt_npc_get_position, STRING("me"), LW(0), LW(1), LW(2))
@@ -3114,7 +3114,7 @@ EVT_BEGIN(kaizoku_vs_dai3)
     SET_VALUE(GW(6), -2000)
     SPAWN_EVENT_GET_ID(PTR(kaizoku_move_every), LW(11))
     CALL(evt_mapobj_flag_onoff, MAPOBJ_GROUP, 1, STRING("S_hai"), MAP_OBJ_FLAG_HIDDEN)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL(PTR(ap_boss_preview_ArenaCamera), -847, 334, 977, -847, 78, -475, 0, EASING_SINE_IN_OUT)
     CALL(evt_seq_wait, SEQ_GAME)
     CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg5_muj_118"), 0, STRING("第三勢力幹部"))
@@ -4422,7 +4422,7 @@ EVT_BEGIN(muj_00_init_evt)
     END_INLINE_EVENT
 
     // Pick the background music for the current part of the story.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_GREATER_OR_EQUAL(GSW(1717), 25)
     IF_INT_EQUAL(GSWF_GOR_SAILING_TO_KEELHAUL, 1)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_STG5_GHOST_SHIP1"))

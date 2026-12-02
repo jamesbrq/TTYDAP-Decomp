@@ -1272,7 +1272,7 @@ EVT_END()
  * and the Bowser interlude.
  */
 EVT_BEGIN(pik_02_init_evt)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_LESS(GSW(1706), 40)
     SET_VALUE(LW(0), PTR(bero_data))
     CALL(evt_bero_get_info)

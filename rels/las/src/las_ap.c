@@ -1,4 +1,4 @@
-// las (Palace of Shadow): the AP code of this area (was the las subrel's; C since phase 7 of ap/archive/PLAN-mod-port.md).
+// las (Palace of Shadow): the AP code of this area (was the las subrel's).
 // C names (ap_las_*) for the area's scripts: rels/las/include/las_ap.h.
 
 #include "las_ap.h"

@@ -1,6 +1,6 @@
 // AP: the area RELs' entry points into main.dol for the randomizers, and the pointers areas hold while loaded.
-// Ported from TTYDAP rel/source/area_api.cpp (ap/archive/PLAN-mod-port.md phase 1). The enemy and boss randomizers
-// themselves are src/ap/ap_randomizer.c (phase 8b).
+// Ported from TTYDAP rel/source/area_api.cpp. The enemy and boss randomizers
+// themselves are src/ap/ap_randomizer.c.
 
 #include "ap/area_api.h"
 #include "ap/randomizer.h"

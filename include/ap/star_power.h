@@ -1,4 +1,4 @@
-// AP: the Star Power display (src/ap/ap_star_power.c; ap/archive/PLAN-mod-port.md phase 8c). Ported from TTYDAP
+// AP: the Star Power display (src/ap/ap_star_power.c). Ported from TTYDAP
 // rel/source/OWR.cpp (DisplayStarPowerOrbs, DisplayStarPowerNumber, SetMaxSP).
 //   * The gauge draws up to 8 orbs (the maximum / 100, rounded up), full ones from the crystal stars' colours.
 //   * The HUD shows the Star Power numerically (in 0.01 units) below the status window, once there is any.

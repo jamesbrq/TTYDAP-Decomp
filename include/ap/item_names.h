@@ -1,5 +1,5 @@
-// AP: the message keys the item renames use (src/ap/ap_item_names.c; ap/archive/PLAN-mod-port.md phase 7). Read at boot by
-// src/ap/ap_item_data.c (phase 8c; was TTYDAP init/OWR.cpp).
+// AP: the message keys the item renames use (src/ap/ap_item_names.c). Read at boot by
+// src/ap/ap_item_data.c (was TTYDAP init/OWR.cpp).
 
 #pragma once
 

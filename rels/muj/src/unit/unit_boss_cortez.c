@@ -1800,7 +1800,7 @@ EVT_END()
 
 /**
  * Script helper: writes the current volume of sound effect args[0] to args[1].
- * Descriptive name (not in the symbol maps); placeholder unk_muj_0000652c, JP muj .text+0x6468. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_muj_0000652c, JP muj .text+0x6468.
  */
 #if VERSION >= VERSION_JP
 USER_FUNC(_cortez_get_sfx_vol) {

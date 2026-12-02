@@ -1,4 +1,4 @@
-// AP: small field fixes on the game's functions (include/ap/field_fixes.h; ap/archive/PLAN-mod-port.md phase 8c). Ported
+// AP: small field fixes on the game's functions (include/ap/field_fixes.h). Ported
 // from TTYDAP rel/source/OWR.cpp (partySetForceMoveHook, evtMarioSetPoseHook, evtPartyJumpPosHook).
 
 #include "ap/field_fixes.h"

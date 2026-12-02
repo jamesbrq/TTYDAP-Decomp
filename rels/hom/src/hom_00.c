@@ -913,7 +913,7 @@ EVT_BEGIN(hom_00_init_evt)
     END_IF
 
     // Late in the story the crossing barrier is shown in its open position.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_GREATER_OR_EQUAL(GSW(1706), 43)
     CALL(evt_bero_get_entername, LW(0))
     CALL(evt_sub_get_system_flag, LW(1))

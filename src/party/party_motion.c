@@ -45,7 +45,7 @@ void hitcheck_party_motion_stay_fly(PartyEntry* party);
 void hitcheck_party_motion_stay(PartyEntry* party);
 
 /** JP and later: sets touch_wall_ct back to 60. */
-// Descriptive name (not in the symbol maps); placeholder unk_8014c47c, JP 0x8014C47C. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_8014c47c, JP 0x8014C47C.
 #if VERSION >= VERSION_JP
 void partyResetTouchWallCt(void) {
     touch_wall_ct = 60.0f;
@@ -363,7 +363,7 @@ void party_motion_stay(PartyEntry* party) {
  * Motion 0 of the wait move mode: stands, clears the footmarks on entry
  * and goes back to run mode 2 once Mario is over 31 units away;
  * then the same floor, talk and Ms. Mowz handling as party_motion_stay.
- * Descriptive name (not in the symbol maps); placeholder unk_8014bbc8, JP 0x8014BBC8. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_8014bbc8, JP 0x8014BBC8.
  */
 #if VERSION >= VERSION_JP
 
@@ -386,7 +386,7 @@ void party_motion_wait(PartyEntry* party) {
     // units away): partyChkWall casts partySearchFrontWall's rays along Mario's push (partyMarioHosei, 4 units a frame
     // while he stands) and on a hit slides the partner along that wall with reflect2 without checking any other wall,
     // and no partyChkWallAround follows (unlike party_motion_stay). In a corner the slide carries the partner's centre
-    // past the other wall, whose back face no ray sees (see KNOWN_GAME_BUGS.md).
+    // past the other wall, whose back face no ray sees.
     if (!(party->flags & PARTY_FLAG_DISABLE_FRONT_WALL_CHK)) {
         partyChkWall(party);
     }

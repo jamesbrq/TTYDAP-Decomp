@@ -68,7 +68,7 @@
  * Identity function on a float (returns x).
  */
 // FAKE: invented identity inline on one of two otherwise identical atan2 lines; written out, the FPR colouring
-// differs (12 forms tried). See FAKES.md.
+// differs (12 forms tried).
 static inline f32 fid(f32 x) { return x; }
 #include "cam_kaiten.h"
 #include "tik_ap.h"
@@ -1421,7 +1421,7 @@ static USER_FUNC(evtflash) {
     return EVT_RETURN_DONE;
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_tik_0000247c, JP tik .text+0x23B8. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_tik_0000247c, JP tik .text+0x23B8.
 #if VERSION >= VERSION_JP
 
 /**

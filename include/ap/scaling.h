@@ -1,4 +1,4 @@
-// AP: stat scaling for randomized enemies and bosses (src/ap/ap_scaling.c; ap/archive/PLAN-mod-port.md phase 8b). Ported from
+// AP: stat scaling for randomized enemies and bosses (src/ap/ap_scaling.c). Ported from
 // TTYDAP rel/source/OWR.cpp (BtlUnit_Entry_Hook, ExecAllUnitBattleEndEvent_Hook, ScaleUnitStats,
 // AlterDamageCalculation and the scale-exclusion tables).
 //

@@ -85,7 +85,7 @@ s32 marioUseParty(void) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps; docs/NAME_PROVENANCE.md).
+// Descriptive name (not in the symbol maps).
 #if VERSION >= VERSION_JP
 
 /**

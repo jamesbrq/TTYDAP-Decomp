@@ -982,7 +982,7 @@ EVT_END()
  */
 EVT_BEGIN(talk_g_4)
     // Before STG3_03_GRUBBA, the guard lets Mario through the first time he asks to become a fighter.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1703))
     CASE_LESS(4)
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
@@ -2631,7 +2631,7 @@ EVT_BEGIN(tou_04_init_evt)
 
     // Choose the music and ambience for the story point: none during Grubba's plans, Grubba's theme while his
     // walk-and-talk escort runs, BGM_STG3_TOU2 in the early and late story and BGM_STG3_TOU1 in between.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1703), 19)
     CALL(evt_snd_bgmoff, PSND_FADEOUT)
     CALL(evt_snd_envoff, PSND_FADEOUT)

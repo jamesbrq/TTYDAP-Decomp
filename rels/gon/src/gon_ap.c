@@ -1,4 +1,4 @@
-// gon (Hooktail Castle): the AP code of this area (was the gon subrel's; C since phase 7 of ap/archive/PLAN-mod-port.md).
+// gon (Hooktail Castle): the AP code of this area (was the gon subrel's).
 // C names (ap_gon_*) for the area's scripts: rels/gon/include/gon_ap.h.
 
 #include "gon_ap.h"

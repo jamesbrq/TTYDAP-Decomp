@@ -1,4 +1,4 @@
-// rsh (Excess Express): the AP code of this area (was the rsh subrel's; C since phase 7 of ap/archive/PLAN-mod-port.md).
+// rsh (Excess Express): the AP code of this area (was the rsh subrel's).
 // C names (ap_rsh_*) for the area's scripts: rels/rsh/include/rsh_ap.h.
 
 #include "rsh_ap.h"

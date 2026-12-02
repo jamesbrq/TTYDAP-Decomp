@@ -5095,7 +5095,7 @@ static USER_FUNC(zakoEntryFall) {
     return EVT_RETURN_DONE;
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_800ece0c, JP 0x800ECE0C. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_800ece0c, JP 0x800ECE0C.
 #if VERSION >= VERSION_JP
 /**
  * Makes a fire effect at args[0-2] for the calling NPC and keeps it burning for args[3] frames,

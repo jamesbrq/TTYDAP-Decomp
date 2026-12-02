@@ -1,4 +1,4 @@
-// AP: the AP code's boot and per-frame update (src/ap/ap_main.c; ap/archive/PLAN-mod-port.md phase 8c). Ported from TTYDAP
+// AP: the AP code's boot and per-frame update (src/ap/ap_main.c). Ported from TTYDAP
 // rel/source/mod.cpp (updateEarly, draw), init/main.cpp (initMain), init/OWR.cpp (the OWR constructor), the init
 // gamePatches.cpp (the debug-mode patch: seq_title.c's work starts with it now) and OWR.cpp (OWR::Update).
 

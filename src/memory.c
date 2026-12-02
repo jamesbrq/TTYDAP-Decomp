@@ -33,7 +33,7 @@ static s32 size_table[HEAP_COUNT][2] = {
     // AP_REL_BUFFER_KIB), 95 KiB more heap and 144 KiB of its free space (459 KiB at its measured low, so ~315
     // now): 6967 KiB besides the buffer.
     // AP JP: 256 KiB more, the battle heap it no longer has (BATTLE_MAP_SUBHEAP). JP has ~126 KiB less free here than
-    // US (its larger font), and a battle's unit packs load whole into this heap: measured 2026-11-29 the largest free
+    // US (its larger font), and a battle's unit packs load whole into this heap: measured, the largest free
     // block was 167-179 KiB in the field (129 in the Pit) and 87 in the Shadow Queen's fight, short of two big boss
     // packs (Doopliss 77 KiB, the Shadow Queen 74) in one battle. The smart heap keeps ~7535 KiB (vanilla JP 7685).
 #if VERSION == VERSION_JP
@@ -52,7 +52,7 @@ static s32 size_table[HEAP_COUNT][2] = {
     // These numbers and the 441 KiB free in battle above are from the US build (the only AP build then), with
     // its 400 KiB battle sub-heap (BattleWork inside) carved out. AP JP has no fixed battle heap either: its
     // battles carve 256 KiB (battleMapAlloc) and put BattleWork (100 KiB) beside it, 44 KiB less than US in the
-    // same fight, but vanilla JP's gor_01 needs 15 KiB more of this heap than US's (3426 KiB, RAM-LAYOUT.md).
+    // same fight, but vanilla JP's gor_01 needs 15 KiB more of this heap than US's (3426 KiB).
     // The carve goes back before bmapUnLoad copies the field map back, so it doesn't compete with that.
     {1, 0xD90},  // 0x364000, 3472 KiB
 #else
@@ -127,6 +127,14 @@ void memInit(void) {
     arenaLo = (void*)OSRoundUp32B(arenaLo);
     arenaHi = (void*)OSRoundDown32B(arenaHi);
     cursor = arenaLo;
+#if defined(AP_MOD)
+    // AP: the heaps start zeroed, as in Dolphin (RAM cleared at boot). On a console the loader (Nintendont, the
+    // system menu) leaves its own data in RAM, and code that reads memory it never wrote then sees that data where
+    // Dolphin sees zeros: punidrv's pose matrices (puniEntry; the shadow of each of the 210 poses drawn with garbage,
+    // a GPU hang a frame in the Great Tree) lay on such memory once the AP heap layout moved the EXT heap.
+    memset(arenaLo, 0, (u8*)arenaHi - (u8*)arenaLo);
+    DCFlushRange(arenaLo, (u8*)arenaHi - (u8*)arenaLo);
+#endif
 
     for (i = 0; i < HEAP_COUNT; i++) {
         if (size_table[i][0] == 1) {

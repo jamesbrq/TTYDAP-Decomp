@@ -1064,7 +1064,7 @@ EVT_END()
  * Script helper (JP and later): returns TRUE in args[0] while Mario's keys or control are off (marioKeyOffChk or
  * marioCtrlOffChk), else FALSE.
  */
-// Descriptive name (not in the symbol maps); placeholder unk_hei_000002a8, JP hei .text+0x1E4. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_hei_000002a8, JP hei .text+0x1E4.
 #if VERSION >= VERSION_JP
 USER_FUNC(hei_00_mario_keyoff_check) {
     EvtWord* args = event->args;

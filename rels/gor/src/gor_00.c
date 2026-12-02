@@ -80,7 +80,7 @@ static KaitenParam* ckpw;
 
 /** Returns its f32 argument unchanged. */
 // FAKE: invented identity inline on one of two otherwise identical atan2 lines; written out, the FPR colouring
-// differs (12 forms tried). See FAKES.md.
+// differs (12 forms tried).
 static inline f32 fid(f32 x) { return x; }
 static void gundan1000tai_seq01(NanNPC* npc);
 static void gundan1000tai_seq00(NanNPC* npc);
@@ -5857,7 +5857,7 @@ static USER_FUNC(get_yoshi_color) {
     return EVT_RETURN_DONE;
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_gor_000006d8, JP gor .text+0x60C. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_gor_000006d8, JP gor .text+0x60C.
 #if VERSION >= VERSION_JP
 /**
  * Deletes every NPC on the map, cancelling their regular events first. Used to clear the cast for the epilogue.

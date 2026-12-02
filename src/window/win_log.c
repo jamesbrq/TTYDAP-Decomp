@@ -517,13 +517,13 @@ void winLogInit(WindowWork* w) {
     w->log.stoneAlphaTgt = w->log.stoneAlpha = 0.0f;
 
     w->log.badge.num = 0;
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: the found/total counter on JP too
     w->log.badge.page = 0;
 #endif
     for (i = BADGE_MIN; i < BADGE_MAX; i++) {
         if (itemDataTable[i].type_sort_order != -1) {
             w->log.badgeIds[w->log.badge.num++] = i - BADGE_MIN;
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: the found/total counter on JP too
             if (swGet(i - BADGE_MIN + GSWF_BADGE_FOUND_BASE)) {
                 w->log.badge.page++;
             }
@@ -540,13 +540,13 @@ void winLogInit(WindowWork* w) {
     w->log.badge.iconY = w->log.badge.iconTy = -300.0f;
 
     w->log.recipe.num = 0;
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: the found/total counter on JP too
     w->log.recipe.page = 0;
 #endif
     for (i = ITEM_SHROOM_FRY; i < ITEM_MAX; i++) {
         if (itemDataTable[i].type_sort_order != -1) {
             w->log.recipeIds[w->log.recipe.num++] = i - ITEM_SHROOM_FRY;
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: the found/total counter on JP too
             if (swGet(i - ITEM_SHROOM_FRY + AP_GSWF_RECIPE_BASE)) {
                 w->log.recipe.page++;
             }
@@ -1397,7 +1397,7 @@ void winLogDisp(CameraId cam, void* param, s32 idx) {
     // badge.page holds the found count), the frame texture 0x95 and the badge's icon 4 lower, if it has been found.
     if (w->log.badge.x < 320.0f && w->log.badge.y > -240.0f) {
         winHakoGX(w, 0, x + w->log.badge.x, y + w->log.badge.y);
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: the found/total counter on JP too
         {
             GXColor black;
             char buf[0x100];
@@ -1427,7 +1427,7 @@ void winLogDisp(CameraId cam, void* param, s32 idx) {
     // Recipe log: the same with box type 1, frame texture 0x96 and the recipe's icon 10 lower
     if (w->log.recipe.x < 320.0f && w->log.recipe.y > -240.0f) {
         winHakoGX(w, 1, x + w->log.recipe.x, y + w->log.recipe.y);
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: the found/total counter on JP too
         {
             GXColor black;
             char buf[0x100];

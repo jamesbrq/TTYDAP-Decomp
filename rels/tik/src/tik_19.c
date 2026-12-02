@@ -247,7 +247,7 @@ static USER_FUNC(bgm_start_wait) {
  * GSW_STORY_PROGRESS STG0_12_02_PAPER_MAGE_1. The early demos normalize Mario first.
  */
 static EVT_BEGIN(evt_majin2)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SET_VALUE(LW(3), 0)
     CALL(evt_mario_key_onoff, 0)
     CALL(evt_mobj_wait_animation_end, STRING("box"))

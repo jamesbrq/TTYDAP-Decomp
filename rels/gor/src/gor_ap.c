@@ -1,5 +1,5 @@
 // gor (Rogueport): the AP code both Rogueport RELs link (gor.rel and gor2.rel, ap/rel_splits.json; was the gor
-// subrel's; C since phase 7 of ap/archive/PLAN-mod-port.md). C names (ap_gor_*) for the area's scripts and C:
+// subrel's). C names (ap_gor_*) for the area's scripts and C:
 // rels/gor/include/gor_ap.h; gor_01's cooking: gor_ap_01.c.
 
 #include "gor_ap.h"

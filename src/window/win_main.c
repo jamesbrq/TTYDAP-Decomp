@@ -1041,7 +1041,7 @@ static USER_FUNC(party_color) {
 
 #if VERSION >= VERSION_JP
 /** Forces every partner out of Paper Mode (allPartyForceSlitOff). */
-// Descriptive name (not in the symbol maps); placeholder unk_80177cf8, JP 0x80177CF8. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_80177cf8, JP 0x80177CF8.
 USER_FUNC(all_party_slit_off) {
     allPartyForceSlitOff();
     return EVT_RETURN_DONE;
@@ -1381,7 +1381,7 @@ void winTexSet(u32 textureId, Vec translate, Vec scale, GXColor color) {
  * Draws texture textureId of the window textures (winTexTpl) on the 2D camera as a quad centred at translate, scale
  * times its size, tinted color, with nearest filtering and alpha blending. JP and later.
  */
-// Descriptive name (not in the symbol maps); placeholder unk_80177008, JP 0x80177008. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_80177008, JP 0x80177008.
 void winTexSetNearest(u32 textureId, Vec translate, Vec scale, GXColor color) {
     Mtx trans;
     Mtx scl;
@@ -1650,7 +1650,7 @@ static USER_FUNC(wait) {
 #if VERSION >= VERSION_JP
 
 /** Clears WINDOW_FLAG_LECTURE_KEY_MASK in the menu work. */
-// Descriptive name (not in the symbol maps); placeholder unk_80175e98, JP 0x80175E98. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_80175e98, JP 0x80175E98.
 USER_FUNC(lecture_key_mask_off) {
     wp->flags &= ~WINDOW_FLAG_LECTURE_KEY_MASK;
     return EVT_RETURN_DONE;

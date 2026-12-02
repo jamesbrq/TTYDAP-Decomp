@@ -1,4 +1,4 @@
-// AP: mirror mode (include/ap/mirror.h; ap/archive/PLAN-mod-port.md phase 3). Ported from TTYDAP
+// AP: mirror mode (include/ap/mirror.h). Ported from TTYDAP
 // rel/source/MirrorMode.cpp: its 17 hooks are now calls from the game's functions into here.
 
 #include "ap/mirror.h"

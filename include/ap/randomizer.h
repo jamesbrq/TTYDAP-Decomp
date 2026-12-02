@@ -1,5 +1,5 @@
-// AP: the enemy and boss randomizers' rewrite of an area's battle groups (src/ap/ap_randomizer.c; ap/archive/PLAN-mod-port.md
-// phase 8b). Ported from TTYDAP rel/source/OWR.cpp (ResetOriginalKindMap, ReserveAreaTables, RegisterOriginalKind,
+// AP: the enemy and boss randomizers' rewrite of an area's battle groups (src/ap/ap_randomizer.c).
+// Ported from TTYDAP rel/source/OWR.cpp (ResetOriginalKindMap, ReserveAreaTables, RegisterOriginalKind,
 // ApplyEnemyGroup(s), ApplyBossGroups, GetFieldBattleLevel).
 //
 // As an area REL loads (its _prolog, src/ap/area_api.c) its formations get the units of their loadout (enemies.bin,

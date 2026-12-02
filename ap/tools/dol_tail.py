@@ -8,7 +8,7 @@ vanilla file layout: same sections at the same offsets, extra sections appended 
 
     python ap/tools/dol_tail.py <ap.dol> <vanilla.dol> [-o out.dol]   (default: in place)
 
-Once the vanilla sections themselves change (the layout is free, ap/GUIDELINES.md), dtk's DOL is
+Once the vanilla sections themselves change (the layout is free), dtk's DOL is
 kept as it is: .init stays first at file offset 0x100 (the low-memory block Rom.py writes by
 offset), everything else Rom.py finds through data/dol_symbols.json and the DOL header.
 """

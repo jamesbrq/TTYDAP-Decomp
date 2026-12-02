@@ -1,4 +1,4 @@
-// AP: mirror mode (src/ap/ap_mirror.c, ported from TTYDAP rel/source/MirrorMode.cpp; ap/archive/PLAN-mod-port.md phase 3).
+// AP: mirror mode (src/ap/ap_mirror.c, ported from TTYDAP rel/source/MirrorMode.cpp).
 //
 // With the seed's mirrorMode setting on (never on the title demo's dmo REL), the world is drawn reflected in x:
 // camMain negates the x row of the 3D, effect and background cameras' view matrices, cull modes swap while those

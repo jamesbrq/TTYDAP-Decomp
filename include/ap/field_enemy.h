@@ -1,5 +1,4 @@
-// AP: randomized field enemies (src/ap/ap_field_enemy.c, ported from TTYDAP rel/source/FieldEnemy.cpp;
-// ap/archive/PLAN-mod-port.md phase 5).
+// AP: randomized field enemies (src/ap/ap_field_enemy.c, ported from TTYDAP rel/source/FieldEnemy.cpp).
 //
 // With the enemy randomizer, a field enemy whose battle group the randomizer rewrote takes the look and the field AI
 // of its group's first enemy: its tribe (model, size, sounds), its AI events and their parts (slave NPCs). The

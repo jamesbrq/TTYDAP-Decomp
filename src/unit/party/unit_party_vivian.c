@@ -1575,7 +1575,7 @@ static USER_FUNC(_get_move_frame) {
     return EVT_RETURN_DONE;
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_8017d03c, JP 0x8017D03C. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_8017d03c, JP 0x8017D03C.
 #if VERSION >= VERSION_JP
 /**
  * Takes target unit args[0] and a position in args[1]-args[3]

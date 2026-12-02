@@ -1,4 +1,4 @@
-// hei (Petal Meadows): the AP code of this area (was the hei subrel's; C since phase 7 of ap/archive/PLAN-mod-port.md).
+// hei (Petal Meadows): the AP code of this area (was the hei subrel's).
 // C names (ap_hei_*) for the area's scripts: rels/hei/include/hei_ap.h.
 
 #include "hei_ap.h"

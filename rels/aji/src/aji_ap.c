@@ -1,4 +1,4 @@
-// aji (X-Naut Fortress): the AP code of this area (was the aji subrel's; C since phase 7 of ap/archive/PLAN-mod-port.md).
+// aji (X-Naut Fortress): the AP code of this area (was the aji subrel's).
 // C names (ap_aji_*) for the area's scripts: rels/aji/include/aji_ap.h.
 
 #include "aji_ap.h"

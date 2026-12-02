@@ -1,4 +1,4 @@
-// AP: death link (src/ap/ap_deathlink.c; ap/archive/PLAN-mod-port.md phase 8c). Ported from TTYDAP rel/source/OWR.cpp
+// AP: death link (src/ap/ap_deathlink.c). Ported from TTYDAP rel/source/OWR.cpp
 // (deathlink_evt, deathLinkSafeToTrigger, OWR::Update's death-link block, seqSetSeqHook's game-over check).
 //   * Out: Mario's first game over since the title sets APSettings.deathLinkSent (the client sends it and clears it).
 //   * In: the client sets APSettings.deathLinkTriggered; the AP update starts a game over once the current

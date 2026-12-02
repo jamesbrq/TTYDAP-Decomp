@@ -1,5 +1,4 @@
-// AP: multiplayer ghosts (src/ap/ap_ghosts.c, ported from TTYDAP rel/source/GhostPeers.cpp;
-// ap/archive/PLAN-mod-port.md phase 6).
+// AP: multiplayer ghosts (src/ap/ap_ghosts.c, ported from TTYDAP rel/source/GhostPeers.cpp).
 //
 // The client writes the other players on the multiworld (their map, position, animation, paper rig, colours and
 // sounds) into GhostState, which ap_ghosts_Init allocates and points APSettings.ghostState at. Each frame the peers

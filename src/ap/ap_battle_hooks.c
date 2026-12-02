@@ -1,4 +1,4 @@
-// AP: the boss and enemy randomizers' battle rules (include/ap/battle_hooks.h; ap/archive/PLAN-mod-port.md phase 8b). Ported
+// AP: the boss and enemy randomizers' battle rules (include/ap/battle_hooks.h). Ported
 // from TTYDAP rel/source/OWR.cpp (InterruptStopHook, BattleCheckConcludedHook, btlseqFirstAct_Hook,
 // IsFirstStrikeUnsafe; npcSetupBattleInfoHook is in npcdrv.c).
 

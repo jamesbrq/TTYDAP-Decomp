@@ -910,7 +910,7 @@ static EVT_BEGIN(koopa_evt)
     WAIT_MS(300)
     CALL(evt_npc_get_position, STRING("シュリョー"), LW(2), LW(3), LW(4))
     ADD(LW(3), 300)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL(PTR(ap_las_BowserReveal), STRING("クッパ"), LW(2), LW(3), LW(4))
     CALL(evt_npc_set_ry, STRING("クッパ"), 270)
     CALL(evt_npc_flag_onoff, 1, STRING("クッパ"), NPC_FLAG_NO_HIT)
@@ -1784,7 +1784,7 @@ EVT_END()
  * Peach (koopa_evt), other entrances run syuryo_evt; the from26 entrance drops Mario and the partner in from above.
  */
 EVT_BEGIN(las_28_init_evt)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1708), 16)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_EVT_DANGER2"))
     CALL(evt_snd_envoff, PSND_FADEOUT)

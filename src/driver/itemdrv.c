@@ -614,13 +614,13 @@ void itemModeChange(ItemEntry* entry, u16 mode) {
     entry->subState = 0;
 }
 
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's full-table slot search on every version
 
 /**
  * Returns the first replaceable dropped item (coin, heart, flower) with this item id,
  * so itemEntry can reuse its slot when the table is full; NULL if none.
  */
-// FAKE: invented one-use inline helper (no map name); writing it out changes the code (FAKES.md)
+// FAKE: invented one-use inline helper (no map name); writing it out changes the code
 static inline ItemEntry* itemFindDeletable(ItemWork* wp, s32 itemId) {
     ItemEntry* entry;
     ItemEntry* found;
@@ -654,7 +654,7 @@ ItemEntry* itemEntry(f32 x, f32 y, f32 z, const char* name, s32 itemId, u16 type
     ItemWork* wp = itemGetWork();
     int i;
     ItemEntry* entry;
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's full-table slot search on every version
     // FAKE: e/base and the explicit coin/flower search loops (the heart search uses the helper) steer register
     // numbering: the search pointer must be a named local and the entries base a named web.
     ItemEntry* e;
@@ -695,7 +695,7 @@ ItemEntry* itemEntry(f32 x, f32 y, f32 z, const char* name, s32 itemId, u16 type
             break;
         }
     }
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's full-table slot search on every version
     base = wp->entries;
     for (entry = base, i = 0; i < wp->count; i++, entry++) {
 #else
@@ -707,7 +707,7 @@ ItemEntry* itemEntry(f32 x, f32 y, f32 z, const char* name, s32 itemId, u16 type
     }
 
     if (i >= wp->count) {
-#if VERSION <= VERSION_JP
+#if VERSION <= VERSION_JP && !defined(AP_MOD) // AP: US's search (JP returned NULL far more: npcdrv)
         // BUG: with every slot in use, only the first slot is checked for a replaceable coin (and below, flower and
         // heart), so a replaceable item in any other slot is never freed; US and later search every slot.
         entry = wp->entries;

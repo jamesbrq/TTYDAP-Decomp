@@ -402,7 +402,7 @@ EVT_END()
  * and day 1, day 2 and later lines.
  */
 static EVT_BEGIN(talk_gurume)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1706))
     CASE_LESS(4)
     CALL(evt_msg_print, 0, STRING("stg6_rsh_12"), 0, 0)
@@ -775,7 +775,7 @@ EVT_BEGIN(talk_yuurei)
 
     // The ghost's music plays and her quest begins.
     CALL(evt_snd_bgmon, PSND_SLOT(1), STRING("BGM_EVT_STG5_GHOST1"))
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1706))
     CASE_LESS(17)
     SET_VALUE(LW(13), 0)
@@ -1257,7 +1257,7 @@ static USER_FUNC(toron_check) {
  * Script helper (JP and later): blocks while Mario's roll cancel is disabled or his slit movement goes on
  * (marioRollCancelDisable, marioSlitContinueChk).
  */
-// Descriptive name (not in the symbol maps); placeholder unk_rsh_00002384, JP rsh .text+0x22C0. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_rsh_00002384, JP rsh .text+0x22C0.
 // Wait until neither roll-cancel protection nor continued slit movement prevents normalization.
 #if VERSION >= VERSION_JP
 USER_FUNC(mario_normalize_wait) {
@@ -1594,7 +1594,7 @@ static EVT_BEGIN(evt_toron_appear)
     WAIT_FRAMES(1)
 
     // Wait until Mario has found the clue and hides in the shadows with Vivian.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_LESS(GSW(1706), 27)
     GOTO(100)
     END_IF
@@ -2006,7 +2006,7 @@ EVT_END()
  * the shelf signs, and the music for the story stage.
  */
 static EVT_BEGIN(rsh_02_init_evt)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL_CHILD(rsh_04_init_evt_evt)
     CALL_CHILD(evt_rsh_door_init)
     SET_VALUE(LW(0), PTR(&door_3))

@@ -1,5 +1,5 @@
-// AP: the shops' AP side (src/ap/ap_shop.c, ported from TTYDAP rel/source/AP/main.cpp; ap/archive/PLAN-mod-port.md
-// phase 7): which shelves are sold out by the purchase-limit setting, the AP items' descriptions and the
+// AP: the shops' AP side (src/ap/ap_shop.c, ported from TTYDAP rel/source/AP/main.cpp):
+// which shelves are sold out by the purchase-limit setting, the AP items' descriptions and the
 // remote shop rewards. The checks are GSWF(6200 + shop * 6 + shelf), shop the index in ap_shop_goods.
 
 #pragma once

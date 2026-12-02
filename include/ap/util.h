@@ -1,4 +1,4 @@
-// AP: small helpers the AP code shares (src/ap/ap_util.c; ap/archive/PLAN-mod-port.md phase 8a). Ported from TTYDAP
+// AP: small helpers the AP code shares (src/ap/ap_util.c). Ported from TTYDAP
 // rel/source/util.cpp, common.cpp and OWR.cpp (checkIfInGame, checkIfInGameNotBattle, OWR::DrawString).
 
 #pragma once

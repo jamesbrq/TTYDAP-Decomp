@@ -180,7 +180,7 @@ EVT_BEGIN(bonbaba_evt)
     WAIT_MS(500)
 
     // A voice from the dark calls to them; Mario and his partner are startled and the danger music starts.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL(PTR(ap_boss_preview_SceneDialogue), 0, STRING("stg8_las_44"), 0, STRING("ボンババ"))
     CALL(evt_mario_get_pos, 0, LW(0), LW(1), LW(2))
     CALL(evt_snd_sfxon_3d, STRING("SFX_VOICE_MARIO_FIND1_3"), LW(0), LW(1), LW(2), 0)
@@ -705,7 +705,7 @@ EVT_END()
  * and blocks with an Ultra Shroom and Jammin' Jelly.
  */
 EVT_BEGIN(las_26_init_evt)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSWF(6072), 0)
     CALL(evt_snd_bgmoff, PSND_FADEOUT)
     CALL(evt_snd_envon, PSND_RESTART | PSND_FADEIN, STRING("ENV_STG8_LAS1"))

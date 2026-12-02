@@ -324,7 +324,7 @@ static USER_FUNC(evt_rankingReInit) {
  * Script helper that resets the arena ranking when the player starts the tournament again:
  * saves and frees the old table, takes the Champ's Belt from the inventory,
  * clears the per-fighter and story flags of the Glitz Pit run, and builds a fresh ranking.
- * Descriptive name (not in the symbol maps); placeholder unk_tou2_00004b50, JP tou2 .text+0x4A8C. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_tou2_00004b50, JP tou2 .text+0x4A8C.
  */
 #if VERSION >= VERSION_JP
 USER_FUNC(tou2_rankingReset) {

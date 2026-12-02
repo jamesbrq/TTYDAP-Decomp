@@ -142,7 +142,7 @@ static u8 gor_fune_dl_0_size_tbl[] = { 0x02, 0x02};
 static u8* gor_fune_dl_1_tbl[] = { gor_fune_dl_1_0, gor_fune_dl_1_1 };
 static u8 gor_fune_dl_1_size_tbl[] = { 0x02, 0x02};
 
-// Descriptive name (not in the symbol maps); placeholder unk_80224298, JP 0x80224298. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_80224298, JP 0x80224298.
 #if VERSION >= VERSION_JP
 /**
  * Returns the water colour for the current map:

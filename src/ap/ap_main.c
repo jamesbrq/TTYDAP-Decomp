@@ -1,4 +1,4 @@
-// AP: the AP code's boot and per-frame update (include/ap/main.h; ap/archive/PLAN-mod-port.md phase 8c). Ported from TTYDAP
+// AP: the AP code's boot and per-frame update (include/ap/main.h). Ported from TTYDAP
 // rel/source/mod.cpp (updateEarly, draw), init/main.cpp (initMain), init/OWR.cpp (the OWR constructor:
 // ApplyMainAssemblyPatches, ApplyItemDataTablePatches, the client mailboxes) and OWR.cpp (OWR::Update).
 
@@ -19,6 +19,7 @@
 #include "ap/tracker.h"
 #include "ap/unit_packs.h"
 #include "ap/util.h"
+#include "ap/prof.h"
 #include "driver/dispdrv.h"
 #include "driver/seqdrv.h"
 #include "driver/swdrv.h"
@@ -126,6 +127,7 @@ void ap_main_StMain(void) {
     update();
     ap_tracker_PanelOverlayTick();
     ap_ghosts_UpdateAll();
+    ap_prof_Update();  // the frame profiler, L+R+Z (include/ap/prof.h)
 
     dispEntry(CAMERA_DEBUG_3D, 0.0f, DISP_MODE_ALPHA_TEST, drawErrors, NULL);
     dispEntry(CAMERA_3D, 0.0f, DISP_MODE_ALPHA_TEST, ap_ghosts_DrawAll, NULL);

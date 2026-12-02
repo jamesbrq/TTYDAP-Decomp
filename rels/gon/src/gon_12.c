@@ -130,7 +130,7 @@ static USER_FUNC(evt_chuchu_back_loop) {
  */
 static EVT_BEGIN(chuchurina_sogu)
     // Ms. Mowz is only met once; after that she is removed from the room.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_GREATER_OR_EQUAL(GSWF(6016), 1)
     CALL(evt_npc_set_position, STRING("チュチュリーナ"), 0, -1000, 0)
     RETURN

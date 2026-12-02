@@ -717,7 +717,7 @@ EVT_END()
  * and chatter up to the end of chapter 8. In chapter 7 he gives the General White hint (JP and later).
  */
 EVT_BEGIN(boss_noko_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1738), 1)
     CALL(evt_npc_flag_onoff, 1, STRING("me"), NPC_FLAG_NO_HIT)
     BEGIN_INLINE_EVENT
@@ -946,7 +946,7 @@ EVT_END()
  * partner; after STG8_END_AFTER_THE_BATTLE only US and the September 2004 US demo keep that test.
  */
 static EVT_BEGIN(nokorin_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1701))
     CASE_LESS(9)
     IF_INT_EQUAL(GSWF_NOK_KOOPIE_KOO_FIRST_TALK_DONE, 0)

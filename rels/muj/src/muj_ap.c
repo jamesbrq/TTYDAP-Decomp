@@ -1,5 +1,5 @@
-// muj (Keelhaul Key): the AP code and data of this area (was the muj subrel's; C since phase 7 of
-// ap/archive/PLAN-mod-port.md). C names (ap_muj_*) for the area's scripts: rels/muj/include/muj_ap.h.
+// muj (Keelhaul Key): the AP code and data of this area (was the muj subrel's).
+// C names (ap_muj_*) for the area's scripts: rels/muj/include/muj_ap.h.
 
 #include "muj_ap.h"
 #include "driver/swdrv.h"

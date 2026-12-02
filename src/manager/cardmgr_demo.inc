@@ -1017,7 +1017,7 @@ static void memcard_probe(void) {
             result = CARD_RESULT_FATAL_ERROR;
             break;
         }
-        timeout = (u32)timeout; // FAKE: no-op self-assignment the target compiles to a register copy; see FAKES.md
+        timeout = (u32)timeout; // FAKE: no-op self-assignment the target compiles to a register copy;
     }
 
     if (result == CARD_RESULT_READY && sectorSize != 0x2000) {

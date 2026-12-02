@@ -1,4 +1,4 @@
-// AP: the per-frame heap checks and on-screen error notes (src/ap/ap_error.c; ap/archive/PLAN-mod-port.md phase 8a).
+// AP: the per-frame heap checks and on-screen error notes (src/ap/ap_error.c).
 // Ported from TTYDAP rel/source/errorHandling.cpp.
 
 #pragma once

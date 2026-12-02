@@ -3691,7 +3691,7 @@ EVT_BEGIN(tou_01_init_evt)
 
     // The NPC scripts (init and talk events) are not attached when Mario arrives for the chapter 8 scenes.
     SET_VALUE(LF(0), 0)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1708), 16)
     CALL(evt_bero_get_entername, LW(0))
     IF_STR_EQUAL(LW(0), STRING("sekai_yami1"))

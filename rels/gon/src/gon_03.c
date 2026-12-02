@@ -359,7 +359,7 @@ EVT_END()
  */
 static EVT_BEGIN(senkaron_event)
     // Only before the Dull Bones leader fight has happened: the swarm is set up and the music stops.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_LESS_OR_EQUAL(GSW(1711), 5)
     CALL(senkaronFlagOffMesPushing)
     SET_VALUE(GW(14), 0)
@@ -1002,7 +1002,7 @@ static EVT_BEGIN(senkaron_escape_event)
     RETURN
 EVT_END()
 
-// Descriptive name (not in the symbol maps); placeholder unk_gon_00000374, JP gon .text+0x290. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_gon_00000374, JP gon .text+0x290.
 #if VERSION >= VERSION_JP
 /**
  * Script helper (all but the early demos): writes 1 into LW(0)

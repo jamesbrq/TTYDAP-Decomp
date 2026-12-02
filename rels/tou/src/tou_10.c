@@ -113,7 +113,7 @@ static EvtWord first_tamago[52];
 static EvtWord evt_block[5];
 EvtWord tou_10_init_evt[255];
 
-// Descriptive name (not in the symbol maps); placeholder unk_tou_00006e5c, JP tou .text+0x6D98. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_tou_00006e5c, JP tou .text+0x6D98.
 #if VERSION >= VERSION_JP
 /** Script helper: args[0] receives 1 if Mario's key input or control is currently disabled, else 0. */
 USER_FUNC(tou_10_mario_keyoff_check) {
@@ -135,7 +135,7 @@ s32 tou_10_mario_talk_end_wait(void) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_tou_00006ec8, JP tou .text+0x6E04. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_tou_00006ec8, JP tou .text+0x6E04.
 
 // Accumulate 241 eligible checks; blocked controls or other motions pause rather than reset the count.
 #if VERSION >= VERSION_JP
@@ -2021,7 +2021,7 @@ EVT_END()
  */
 EVT_BEGIN(tou_10_init_evt)
     // Music for the story stage, and the story jump to the Yoshi egg stage (GSWF_TOU_10_JUMP_STORY_TO_EGG).
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1703))
     CASE_BETWEEN(1, 11)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))

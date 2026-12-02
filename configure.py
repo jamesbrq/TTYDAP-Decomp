@@ -138,7 +138,7 @@ parser.add_argument(
     "--ap",
     dest="ap",
     action="store_true",
-    help="the Archipelago build: AP_MOD, src/ap in main.dol, unit packs (ap/README.md; implies --non-matching)",
+    help="the Archipelago build: AP_MOD, src/ap in main.dol, unit packs (implies --non-matching)",
 )
 parser.add_argument(
     "--no-progress",
@@ -2329,7 +2329,7 @@ for lib in config.libs:
 
 if config.ap_build:
     # Every C source of an AP build sees AP_MOD: the AP versions of DOL code (mariost.c's ap_main_Init, memory.c's
-    # heaps, the emblem model choices, animdrv's heap, ...) and of the area scripts (the subrel port's
+    # heaps, the emblem model choices, animdrv's heap, ...) and of the area scripts (their
     # `#if defined(AP_MOD)` blocks) for every game version
     for lib in config.libs:
         for obj in lib.get("objects", []):
@@ -2339,15 +2339,15 @@ if config.ap_build:
                 obj.options["extra_asflags"] = [*obj.options["extra_asflags"], "--defsym AP_MOD=1"]
 
 if config.ap_build:
-    # AP: the mod's C (ap/archive/PLAN-mod-port.md): every src/ap/*.c, compiled like the game's C (cflags_static,
+    # AP: the mod's C: every src/ap/*.c, compiled like the game's C (cflags_static,
     # AP_MOD) and linked into main.dol after the game's objects. They aren't game units, so they're outside the
     # split config and config.libs.
     config.ap_c_sources = sorted(Path("src/ap").glob("*.c"))
     # The game's small-data thresholds (cflags_sdata): small AP globals go to .sdata/.sbss like the game's, so the
-    # game units can read them r13-relative (ap/archive/PLAN-mod-port.md, cleanup).
+    # game units can read them r13-relative.
     config.ap_c_cflags = [*cflags_static, "-DAP_MOD", "-lang=c"]
     config.ap_c_mw_version = config.linker_version
-    # AP: the areas' AP-only C (rels/<area>/src/<area>_ap*.c, ap/archive/PLAN-mod-port.md phase 7): compiled with the REL's
+    # AP: the areas' AP-only C (rels/<area>/src/<area>_ap*.c): compiled with the REL's
     # flags and AP_MOD, linked into its REL after its units (tools/project.py). Smallest code: no inlining and not the
     # MSL PCH (its 160 bytes of math constants in every unit are only there to match the vanilla units). A split
     # area's (ap/rel_splits.json) go into both its RELs unless its "kept" list names them.

@@ -857,7 +857,7 @@ s32 kpaGetAttackMode(void) {
 
 /**
  * Removes the fire breath effect and stops its sound. Called by the kpa map scripts.
- * Descriptive name (not in the symbol maps); placeholder unk_801f8cd0, JP 0x801F8CD0. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_801f8cd0, JP 0x801F8CD0.
  */
 void kpaFireDelete(void) {
     if (fireefp) {

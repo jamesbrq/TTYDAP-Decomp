@@ -728,7 +728,7 @@ void zakogun_ext_main2(void) {
                 }
                 break;
             case 50:
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: US's removed-target check on every version
                 tgt = BattleGetUnitPtr(wp, work->targetId);
                 if (tgt != NULL) {
                     BtlUnit_GetPos(tgt, &x, &y, &z);

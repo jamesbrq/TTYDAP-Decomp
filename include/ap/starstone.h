@@ -1,5 +1,4 @@
-// AP: the Crystal Stars as AP items (src/ap/ap_starstone.c, ported from TTYDAP rel/source/AP/main.cpp;
-// ap/archive/PLAN-mod-port.md phase 7). A star item picked up anywhere plays evt_sub_starstone turned to the side Mario
+// AP: the Crystal Stars as AP items (src/ap/ap_starstone.c, ported from TTYDAP rel/source/AP/main.cpp). A star item picked up anywhere plays evt_sub_starstone turned to the side Mario
 // faces, gives the star (or the AP item in its place) and its pickup script, then skips the intermission and checks
 // the crystal-star goal; GSWF(6119) marks a scene started this way, GSW(1725) the side (0..3).
 

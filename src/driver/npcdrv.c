@@ -2237,7 +2237,7 @@ static inline void fbatRecoverItems(NpcEntry* npc) {
         if (b->recoveredItems[i]) {
 #if VERSION <= VERSION_DEMO_JP
             itemEntry(npc->position.x, npc->position.y, npc->position.z, NULL, b->recoveredItems[i], ITEM_TYPE_SCATTER_NO_PICKUP_TIMED, -1, NULL);
-#elif VERSION >= VERSION_US
+#elif VERSION >= VERSION_US || defined(AP_MOD) // AP: US's NULL check on every version
             ItemEntry* item = itemEntry(npc->position.x, npc->position.y, npc->position.z, NULL, b->recoveredItems[i], ITEM_TYPE_DROP_LONG, -1, NULL);
             if (item) {
                 itemFlagOn(item, ITEM_FLAG_LOST_BADGE_TO_SHOP);
@@ -3713,7 +3713,7 @@ void npcGetBackItemEntry(NpcEntry* npc) {
         if (info->recoveredItems[i]) {
 #if VERSION <= VERSION_DEMO_JP
             itemEntry(npc->position.x, npc->position.y, npc->position.z, NULL, info->recoveredItems[i], ITEM_TYPE_SCATTER_NO_PICKUP_TIMED, -1, NULL);
-#elif VERSION >= VERSION_US
+#elif VERSION >= VERSION_US || defined(AP_MOD) // AP: US's NULL check on every version
             ItemEntry* item = itemEntry(npc->position.x, npc->position.y, npc->position.z, NULL, info->recoveredItems[i], ITEM_TYPE_DROP_LONG, -1, NULL);
             if (item) {
                 itemFlagOn(item, ITEM_FLAG_LOST_BADGE_TO_SHOP);

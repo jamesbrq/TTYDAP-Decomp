@@ -1,5 +1,4 @@
-// AP: the in-game logic tracker (src/ap/ap_tracker.c, ported from TTYDAP rel/source/tracker.cpp;
-// ap/archive/PLAN-mod-port.md phase 4).
+// AP: the in-game logic tracker (src/ap/ap_tracker.c, ported from TTYDAP rel/source/tracker.cpp).
 //
 // /mod/tracker.bin (worlds/ttyd/Tracker.py, "TRK2") holds the seed's regions, connections, locations and their
 // rules as bytecode. Twice a second the tracker re-solves which locations are in logic from the pouch, the

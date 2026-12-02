@@ -1,7 +1,7 @@
 # DOL names the AP RELs import that a version's vanilla RELs don't, kept by the DOL link (ap/tools/ap_ldscript.py).
 # JP: tik_00's AP script calls evt_msg_fmt_int (src/event/evt_msg.c, JP's AP-only copy)
 evt_msg_fmt_int
-# The AP state (src/ap/ap_state.c, ap/archive/PLAN-mod-port.md): the area RELs' AP code reads it
+# The AP state (src/ap/ap_state.c): the area RELs' AP code reads it
 ap_state
 ap_settings
 # The area RELs' entry points (src/ap/area_api.c): only area RELs use them
@@ -11,6 +11,8 @@ ap_las17_groups
 ap_tou_ranking_reset
 # The trash can tattle table (src/ap/ap_tables.c): the gor REL reads it
 monosiriSWArr
+# The trash can sets a tattle's whole group (src/battle/battle_monosiri.c): the gor REL calls it
+ap_battleSetMonosiriGroupFlags
 # Mirror mode (src/ap/ap_mirror.c): gra_05's rock push reads the stick through it
 ap_mirror_KeyGetStickX
 # Boss previews (src/ap/ap_boss_preview.c): the boss rooms' scripts call the natives, the areas' AP C
@@ -30,12 +32,12 @@ ap_boss_preview_SetMagnus2Revealed
 ap_boss_preview_UsesOriginalDragonScene
 # Field enemies (src/ap/ap_field_enemy.c): the Pit's scripted spawns (rels/jon/src/jon_ap.c)
 ap_field_enemy_PlaceScriptedSpawn
-# Phase 7 (ap/archive/PLAN-mod-port.md): natives only the area scripts call (src/ap/ap_misc.c) and the trash can's tattle
+# Natives only the area scripts call (src/ap/ap_misc.c) and the trash can's tattle
 # remaps (src/ap/ap_tattle.c) for the gor REL
 ap_irai_complete_item_get
 ap_evt_msg_numselect
 ap_tattle_RemapWord1
 ap_tattle_RemapStatic
-# Phase 8a: cooksanity's state and the recipes goal (src/ap/ap_items.c) for the gor REL (rels/gor/src/gor_ap_01.c)
+# Cooksanity's state and the recipes goal (src/ap/ap_items.c) for the gor REL (rels/gor/src/gor_ap_01.c)
 ap_cookGiveItem
 ap_items_CheckRecipeGoal

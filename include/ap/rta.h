@@ -1,4 +1,4 @@
-// AP: the run timer and the run-integrity checks (src/ap/ap_rta.c; ap/archive/PLAN-mod-port.md phase 8c). Ported from TTYDAP
+// AP: the run timer and the run-integrity checks (src/ap/ap_rta.c). Ported from TTYDAP
 // rel/source/OWR.cpp (the RTA timer and credits results, updatePaperModePersistence, MarioEntryHook, DVDMgrOpenHook).
 //
 // Save-persisted, in the GSW bytes (the client and the apworld's verification.py read them):

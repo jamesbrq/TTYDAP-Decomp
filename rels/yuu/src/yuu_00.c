@@ -108,7 +108,7 @@ static MonteTable montetable[] = {
 };
 
 /** Script helper (JP and later): resets the camera shift (camShiftReset). */
-// Descriptive name (not in the symbol maps); placeholder unk_yuu_00004250, JP yuu .text+0x4184. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_yuu_00004250, JP yuu .text+0x4184.
 #if VERSION >= VERSION_JP
 USER_FUNC(yuu_00_cam_shift_reset) {
     camShiftReset();

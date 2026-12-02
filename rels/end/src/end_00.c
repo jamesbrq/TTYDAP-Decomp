@@ -228,7 +228,7 @@ void _unresolved(void) {
 /**
  * Map TEV callback that makes a model draw as a flat white silhouette:
  * it replaces the colour of the stage before the callback's stage with solid white (colour inputs 0, 0, 0 and 1).
- * Descriptive name (not in the symbol maps); placeholder unk_end_00002508, JP end .text+0x2444. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_end_00002508, JP end .text+0x2444.
  */
 void end_silhouette_tev(MapTevCallbackInfo* info) {
     GXSetTevColorIn(info->tevStage - 1, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ONE);
@@ -238,7 +238,7 @@ void end_silhouette_tev(MapTevCallbackInfo* info) {
  * Animation GX callback used with the silhouette:
  * sets opaque drawing with the alpha test at 0x80 and depth writes on, so the silhouettes have clean edges,
  * and records the display mode for the animation driver.
- * Descriptive name (not in the symbol maps); placeholder unk_end_00002494, JP end .text+0x23D0. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_end_00002494, JP end .text+0x23D0.
  */
 void end_silhouette_rendermode(s32 wXluStage) {
     animGetPtr()->currDispMode = wXluStage;
@@ -252,7 +252,7 @@ void end_silhouette_rendermode(s32 wXluStage) {
  * Draw callback for one parade character (CreditActor):
  * draws its pose three times as a solid white silhouette (three animation draw passes)
  * unless the roll has ended (GF(10) set).
- * Descriptive name (not in the symbol maps); placeholder unk_end_000023ac, JP end .text+0x22E8. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_end_000023ac, JP end .text+0x22E8.
  */
 void end_credit_npc_disp(CameraId cameraId, void* param) {
     CreditActor* actor = param;
@@ -273,7 +273,7 @@ void end_credit_npc_disp(CameraId cameraId, void* param) {
  * before sending the next one: 0 for a character with its own script,
  * 1 for a normal silhouette (about 2 seconds), and in the Japanese release
  * and later 2 for the Gazigazi (a longer 6 second wait). Out-of-range numbers give 0.
- * Descriptive name (not in the symbol maps); placeholder unk_end_000022e8, JP end .text+0x2224. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_end_000022e8, JP end .text+0x2224.
  */
 USER_FUNC(evt_end_credit_npc_get_wait_type) {
     EvtWord* args = event->args;
@@ -687,7 +687,7 @@ CreditNpc R_credits_npc_info[] = {
 #endif
 };
 
-// Descriptive name (not in the symbol maps); placeholder unk_end_00001d90, JP end .text+0x1CCC. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_end_00001d90, JP end .text+0x1CCC.
 /**
  * Runs one silhouette of the character parade (credit NPC number args[0] in R_credits_npc_info).
  * Characters with their own script (evt) just start it.
@@ -978,7 +978,7 @@ USER_FUNC(evt_end_credit_npc_preload) {
  * draws the picture selected by GW(11) from ending.tpl in the position given by GW(12), with the fade alpha.
  * The Japanese release and later also draw the overlay picture and the cross-blend of end_image_blend_loop;
  * for picture 9 they show the version where Ms. Mowz was met with Koops if that flag is set.
- * Descriptive name (not in the symbol maps); placeholder unk_end_00001324, JP end .text+0x1260. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_end_00001324, JP end .text+0x1260.
  */
 void end_image_disp(CameraId cameraId, void* param) {
     s32 i;
@@ -1715,7 +1715,7 @@ const char* end_moa_ext_pose = "S_1";
 
 /**
  * Script helper: queues the ending picture draw callback (end_image_disp) for this frame.
- * Descriptive name (not in the symbol maps); placeholder unk_end_000012e0, JP end .text+0x121C. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_end_000012e0, JP end .text+0x121C.
  */
 USER_FUNC(evt_end_image_disp_entry) {
     dispEntry(CAMERA_3D, 0.0f, DISP_MODE_CUSTOM_LAST, end_image_disp, NULL);
@@ -1724,14 +1724,14 @@ USER_FUNC(evt_end_image_disp_entry) {
 
 /**
  * Script helper: sets the opacity (0 to 255) of the ending picture to args[0].
- * Descriptive name (not in the symbol maps); placeholder unk_end_000012a4, JP end .text+0x11E0. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_end_000012a4, JP end .text+0x11E0.
  */
 USER_FUNC(evt_end_image_set_alpha) {
     end_wp->alpha = evtGetValue(event, event->args[0]);
     return 2;
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_end_00001268, JP end .text+0x11A4. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_end_00001268, JP end .text+0x11A4.
 #if VERSION >= VERSION_JP
 /**
  * Script helper: sets args[0] as alpha2, the opacity of the overlay picture end_image_disp draws over the
@@ -1745,7 +1745,7 @@ USER_FUNC(evt_end_image_set_overlay_alpha) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_end_0000122c, JP end .text+0x1168. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_end_0000122c, JP end .text+0x1168.
 #if VERSION >= VERSION_JP
 /**
  * Script helper: selects what end_image_disp draws (args[0]): 0 the current picture, 1 images 49 and 50 blended,
@@ -1757,7 +1757,7 @@ USER_FUNC(evt_end_image_set_mode) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_end_000011f0, JP end .text+0x112C. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_end_000011f0, JP end .text+0x112C.
 #if VERSION >= VERSION_JP
 /**
  * Script helper: sets args[0] (0 to 255) as the TEV blend alpha of the ending pictures:
@@ -1770,7 +1770,7 @@ USER_FUNC(evt_end_image_set_blend) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_end_00000bc8, JP end .text+0xB04. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_end_00000bc8, JP end .text+0xB04.
 /**
  * Script helper that runs the whole staff roll:
  * steps through end_staff_roll_msg_tbl, and for each entry opens two groups of up to three message windows
@@ -1995,7 +1995,7 @@ USER_FUNC(evt_end_staff_roll_msg_main) {
     return 0;
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_end_00000a6c, JP end .text+0x9A8. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_end_00000a6c, JP end .text+0x9A8.
 /**
  * Script helper: prepares the staff roll.
  * On the first call it resets the roll state, mutes the sound effects,
@@ -2057,7 +2057,7 @@ USER_FUNC(evt_end_staff_roll_init) {
     return 2;
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_end_00000a14, JP end .text+0x950. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_end_00000a14, JP end .text+0x950.
 /**
  * Cleans up after the staff roll: frees the ending picture file, lets sound effects play again and,
  * in the versions before US, switches back to Japanese text (and in the early demos reloads the global messages).
@@ -2077,7 +2077,7 @@ void end_staff_roll_exit(void) {
 #endif
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_end_000009cc, JP end .text+0x908. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_end_000009cc, JP end .text+0x908.
 /**
  * Script helper: puts the font and messages back to normal before the game continues:
  * restores Japanese text where the credits switched it (versions before US) and, after the early demos,
@@ -2101,7 +2101,7 @@ USER_FUNC(evt_end_font_restore) {
 }
 
 /** Script helper: sets the sound flag PSND_FLAG_BGM_WAIT_0. */
-// Descriptive name (not in the symbol maps); placeholder unk_end_000009a4, JP end .text+0x8E0. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_end_000009a4, JP end .text+0x8E0.
 USER_FUNC(end_bgm_wait_stop) {
     psndSetFlag(PSND_FLAG_BGM_WAIT_0);
     return 2;
@@ -2110,7 +2110,7 @@ USER_FUNC(end_bgm_wait_stop) {
 /**
  * Script helper: turns the NPC named by args[0] into a solid white silhouette by hooking the silhouette TEV callback
  * and GX callback into its animation pose.
- * Descriptive name (not in the symbol maps); placeholder unk_end_00000938, JP end .text+0x874. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_end_00000938, JP end .text+0x874.
  */
 USER_FUNC(evt_end_npc_silhouette_on) {
     NpcEntry* npc = npcNameToPtr((const char*)evtGetValue(event, event->args[0]));
@@ -2121,7 +2121,7 @@ USER_FUNC(evt_end_npc_silhouette_on) {
     return 2;
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_end_000008bc, JP end .text+0x7F8. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_end_000008bc, JP end .text+0x7F8.
 #if VERSION >= VERSION_JP
 /** Random float in [min, max] from rand(). */
 f32 end_randf(f32 min, f32 max) {
@@ -2131,7 +2131,7 @@ f32 end_randf(f32 min, f32 max) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_end_000006f8, JP end .text+0x634. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_end_000006f8, JP end .text+0x634.
 #if VERSION >= VERSION_JP
 /**
  * Ext-pose init for the Smorg silhouette in the credits:
@@ -2158,7 +2158,7 @@ void end_ext_moamoa_init(void) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_end_00000440, JP end .text+0x37C. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_end_00000440, JP end .text+0x37C.
 #if VERSION >= VERSION_JP
 /**
  * Per-frame update of the Smorg silhouette: places each small Moamoa on its chain between two joints of the big
@@ -2220,7 +2220,7 @@ void end_ext_moamoa_main(void) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_end_0000039c, JP end .text+0x2D8. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_end_0000039c, JP end .text+0x2D8.
 #if VERSION >= VERSION_JP
 /**
  * Draw callback for the Smorg silhouette: draws all the small Moamoa in plain white using the silhouette render
@@ -2238,7 +2238,7 @@ void end_ext_disp(CameraId cameraId, void* param) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_end_0000035c, JP end .text+0x298. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_end_0000035c, JP end .text+0x298.
 #if VERSION >= VERSION_JP
 /** Queues end_ext_disp into the 3D camera every frame. */
 void end_ext_moamoa_dispent(void) {
@@ -2246,7 +2246,7 @@ void end_ext_moamoa_dispent(void) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_end_0000012c, JP end .text+0x68. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_end_0000012c, JP end .text+0x68.
 #if VERSION >= VERSION_JP
 /**
  * Script helper: allocates the Smorg silhouette's tables (300 Moamoa, 40 animation frames,
@@ -2289,7 +2289,7 @@ USER_FUNC(evt_end_moamoa_init) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_end_000000c4, JP end .text+0x0. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_end_000000c4, JP end .text+0x0.
 #if VERSION >= VERSION_JP
 /** Script helper: turns off the joint tracking, frees the Smorg silhouette's tables and resets the ext-pose driver. */
 USER_FUNC(evt_end_moamoa_exit) {

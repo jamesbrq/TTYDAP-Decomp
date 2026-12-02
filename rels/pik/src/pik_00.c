@@ -1376,7 +1376,7 @@ static EVT_BEGIN(talk_papa_taihou_kyoka)
                 CALL(evt_msg_print, 0, STRING("stg7_pik_17"), 0, STRING("ナリキンパパ"))
 
                 // Goldbob gives Mario the Goldbob Guide and returns the coins.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
                 CALL(evt_item_entry, STRING("a"), ITEM_GOLDBOB_GUIDE, 0, -1000, 0, ITEM_TYPE_STILL, GSWF(6115), 0)
                 CALL(evt_item_get_item, STRING("a"))
                 CALL(evt_item_get_item_end_wait, STRING("a"))
@@ -1538,7 +1538,7 @@ static s32 iri_29_item_tbl[] = {
  * stg7_pik_20 until the cannon is approved and stg7_pik_21 after, and stg7_pik_21_2 after the game.
  */
 static EVT_BEGIN(talk_mama)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1759), 1)
     IF_INT_LESS(GSW(1789), 3)
     CALL(evt_pouch_check_item, ITEM_PRESENT, LW(0))
@@ -1870,7 +1870,7 @@ static s32 iri_23_item_tbl[] = {
  * STG8_END_AFTER_THE_BATTLE).
  */
 static EVT_BEGIN(talk_madam)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1753), 1)
     CALL(evt_pouch_check_item, ITEM_WRESTLING_MAG, LW(0))
     IF_INT_GREATER(LW(0), 0)

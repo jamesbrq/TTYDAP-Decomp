@@ -1,4 +1,4 @@
-// AP: the item save block (ap/archive/PLAN-mod-port.md phase 1), ported from TTYDAP rel/source/SaveBlock.cpp.
+// AP: the item save block, ported from TTYDAP rel/source/SaveBlock.cpp.
 // The map's door interiors are recorded as its doors are set up (door_entry, evt_door_param). An item save
 // (the Save Block item; OWR.cpp's script sets SetItemSaveActive around it) made while Mario is inside one is
 // written with Mario at that interior's exterior door instead. Live coordinates and ordinary saves are untouched.

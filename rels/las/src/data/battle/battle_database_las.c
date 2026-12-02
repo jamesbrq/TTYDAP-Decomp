@@ -3584,7 +3584,7 @@ static EVT_BEGIN(stg_08_6_init_sub_event)
 EVT_END()
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_las_00007774, JP las .text+0x76A8. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_las_00007774, JP las .text+0x76A8.
 #if VERSION >= VERSION_JP
 /**
  * Script helper (runs every frame until hi_fire_end_flag is set):
@@ -3622,7 +3622,7 @@ USER_FUNC(hi_fire_main) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_las_0000775c, JP las .text+0x7690. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_las_0000775c, JP las .text+0x7690.
 #if VERSION >= VERSION_JP
 /**
  * Script helper: raises hi_fire_end_flag so hi_fire_main stops

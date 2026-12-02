@@ -83,7 +83,7 @@ void windowLoadTpl(const char* name) {
 #else
 /**
  * Completion callback of the msgWindow.tpl DVD read in windowTexSetup.
- * Descriptive name (not in the symbol maps); placeholder unk_8007f204, JP 0x8007F204. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_8007f204, JP 0x8007F204.
  */
 void windowTexSetup_callback(s32 error, DVDFileInfo* info) {
     DVDEntry* entry = info->cb.userData;

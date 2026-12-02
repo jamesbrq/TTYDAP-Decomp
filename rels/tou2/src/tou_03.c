@@ -2338,7 +2338,7 @@ static EVT_BEGIN(evt_match)
         CASE_EQUAL(0)
             IF_INT_EQUAL(GSWF_TOU_RAWK_HAWK_OPENING_SEEN, 0)
                 SET_VALUE(GSWF_TOU_RAWK_HAWK_OPENING_SEEN, 1)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
                 IF_INT_LESS(GSW(1703), 28)
                 CALL_CHILD(evt_champ_opening)
                 ELSE
@@ -3161,7 +3161,7 @@ EVT_BEGIN(evt_champ_opening)
     CALL(evt_npc_flag_onoff, 1, STRING("ガンス"), NPC_FLAG_INSTANT_TURN)
     CALL(evt_set_dir_to_target, STRING("ガンス"), STRING("敵１"))
     CALL(evt_set_dir_to_target, STRING("敵１"), STRING("ガンス"))
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL(PTR(ap_boss_preview_ArenaCamera), 0, 192, 620, 0, 95, -145, 0, EASING_SINE_IN_OUT)
     CALL(evt_npc_set_tribe, STRING("敵１"), STRING("ブレッドハートベルト"))
     BEGIN_INLINE_EVENT
@@ -3479,7 +3479,7 @@ EVT_BEGIN(evt_champ_opening_re)
     CALL(evt_npc_set_position, STRING("敵１"), 550, 0, 0)
     SET_FLOAT_VALUE(LW(0), FLOAT(-180.0f))
     CALL_CHILD(e_door_open)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL(PTR(ap_boss_preview_ArenaCamera), 475, 134, 533, 475, 38, -8, 0, EASING_LINEAR)
     WAIT_FRAMES(1)
     BEGIN_INLINE_EVENT
@@ -4051,7 +4051,7 @@ EVT_BEGIN(evt_default_opening)
     // The announcer waits in the ring; Mario and the partner wait at the west steps, the opponents at the east.
     CALL(evt_mario_key_onoff, 0)
     CALL(evt_party_stop, 0)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_LESS(GSW(1703), 28)
     SET_VALUE(LW(0), STRING("ガンス"))
     ELSE
@@ -4648,7 +4648,7 @@ static EVT_BEGIN(evt_default_lose)
     CALL(evt_eff, STRING(""), STRING("confetti"), 3, LW(0), LW(1), LW(2), 300, 0, 0, 0, 0, 0, 0, 0)
     CALL(evt_snd_sfxon, STRING("SFX_STG3_WIN_AUDIENCE1"), 0)
     CALL(evt_tou_get_fighter_info, GSW_GLITZ_PIT_OPPONENT, LW(0), LW(1))
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_LESS(GSW(1703), 28)
 #if VERSION >= VERSION_US
     CALL(evt_msg_print_insert, 0, STRING("stg3_tou_118_61"), 0, STRING("ガンス"), LW(0))
@@ -4871,7 +4871,7 @@ static EVT_BEGIN(evt_champion2)
     CALL(evt_party_cont_onoff, 0, 0)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))
     CALL(evt_snd_bgm_scope, 0, 1)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL(PTR(ap_boss_preview_ArenaCamera), 50, 155, 273, 50, 106, -8, 0, EASING_LINEAR)
     CALL(evt_npc_set_position, STRING("敵１"), 80, 60, 0)
     CALL(evt_npc_set_ry, STRING("敵１"), 270)
@@ -5468,7 +5468,7 @@ static EVT_BEGIN(evt_boss)
             END_IF
         END_LOOP
     END_INLINE_EVENT
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL(PTR(ap_boss_preview_ArenaCamera), 0, 170, 385, 0, 135, -11, 300, EASING_SINE_IN_OUT)
     WAIT_MS(300)
     CALL(gans_white_on)
@@ -6550,7 +6550,7 @@ EVT_END()
  */
 EVT_BEGIN(tou_03_init_evt)
     // Ambience: silence during Grubba's finale, otherwise the arena crowd noise.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1703))
     CASE_EQUAL(19)
     CALL(evt_snd_bgmoff, PSND_FADEOUT)

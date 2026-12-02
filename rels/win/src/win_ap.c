@@ -1,4 +1,4 @@
-// win (Boggly Woods): the AP code of this area (was the win subrel's; C since phase 7 of ap/archive/PLAN-mod-port.md).
+// win (Boggly Woods): the AP code of this area (was the win subrel's).
 // C names (ap_win_*) for the area's scripts: rels/win/include/win_ap.h.
 
 #include "win_ap.h"

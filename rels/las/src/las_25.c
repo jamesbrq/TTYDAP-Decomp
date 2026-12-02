@@ -269,7 +269,7 @@ EVT_END()
  * After STG8_06_MOVING_PLANETS it uses the moved layout with a Plane Mode panel.
  */
 EVT_BEGIN(las_25_init_evt)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_LESS(GSW(1708), 8)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG8_LST1"))
     ELSE

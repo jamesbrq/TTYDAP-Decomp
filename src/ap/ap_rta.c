@@ -1,4 +1,4 @@
-// AP: the run timer and the run-integrity checks (include/ap/rta.h; ap/archive/PLAN-mod-port.md phase 8c). Ported from TTYDAP
+// AP: the run timer and the run-integrity checks (include/ap/rta.h). Ported from TTYDAP
 // rel/source/OWR.cpp (readRtcSeconds, inEndingArea, updateSaveFileActive, maintainRunIntegrity, monitorWallClock,
 // finalizeWallClock, updateRtaTimer, MarioEntryHook, updatePaperModePersistence, rtaTimerDisp, fnv1a32,
 // creditsResultsDisp, DVDMgrOpenHook).

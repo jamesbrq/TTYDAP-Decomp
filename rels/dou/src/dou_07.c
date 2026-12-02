@@ -337,7 +337,7 @@ static USER_FUNC(bgm_start_wait) {
  */
 EVT_BEGIN(peramajin_after)
     // The chest has opened: Mario receives the Boat Curse and the music changes.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SET_VALUE(LW(3), 0)
     CALL(evt_mario_key_onoff, 0)
     CALL(evt_mobj_wait_animation_end, STRING("mobj_box00"))

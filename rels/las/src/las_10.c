@@ -1469,7 +1469,7 @@ EVT_END()
  */
 EVT_BEGIN(las_10_init_evt)
     // Music: the second Palace theme, depending on how Mario arrived.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1708), 7)
     CALL(evt_bero_get_entername, LW(0))
     IF_STR_EQUAL(LW(0), STRING("ret_chgmap_evt"))

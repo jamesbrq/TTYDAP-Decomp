@@ -30,7 +30,7 @@ typedef struct ZakoGun {
 typedef struct ZakoGunWork {
     s32 flag;
     s32 targetId;
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: on every version (unit_boss_gundan_zako_group2.c)
     Vec targetPos; // last known target position (zakogun_ext_main2), used when the target unit is gone
 #endif
     s32 state;

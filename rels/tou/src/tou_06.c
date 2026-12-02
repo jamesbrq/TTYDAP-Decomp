@@ -701,7 +701,7 @@ EVT_BEGIN(tou_06_init_evt)
     CALL(evt_run_case_evt, CASE_STAND_ON, 1, STRING("ana"), 0, PTR(evt_ana), 0)
 
     // Flurrie can blow away each container; the labelled second container has its own removal flag.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_LESS(GSWF(6031), 1)
     CALL(evt_cloud_init)
     CALL(evt_cloud_ent, 0, STRING("kontena"), STRING("a_kon_H"), PTR(evt_kontena))

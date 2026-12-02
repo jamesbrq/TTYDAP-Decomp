@@ -86,7 +86,7 @@ USER_FUNC(evt_party_dispflg_onoff) {
 /**
  * Sets or clears PartyTrigFlags bits on a partner slot.
  * args: slot (0 = active partner, else follower), the mask (literal), on/off.
- * Descriptive name (not in the symbol maps); placeholder unk_800e71bc, JP 0x800E71BC. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_800e71bc, JP 0x800E71BC.
  */
 USER_FUNC(evt_party_trigflg_onoff) {
     PartyEntry* p;

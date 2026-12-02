@@ -1,4 +1,4 @@
-// AP: the mod's shared state (ported from the C++ mod's StateManager; ap/archive/PLAN-mod-port.md). src/ap/ap_state.c
+// AP: the mod's shared state (ported from the C++ mod's StateManager). src/ap/ap_state.c
 // allocates and loads it at boot (ap_state_Init). Only the AP C (src/ap, the areas' <area>_ap*.c) uses it, all
 // built with this header: neither the client nor the disc data reads it by offset, so its layout is free.
 

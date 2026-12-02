@@ -503,7 +503,7 @@ static EVT_BEGIN(evt_machibuse)
         CALL(evt_mario_set_pose, STRING("M_N_3"))
     END_INLINE_EVENT
     CALL(evt_npc_set_position, STRING("にせマリオ"), -125, 240, -25)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     // AP: always stg4_gra_00 (the subrel set the story value to 99, "never"; vanilla:
     // GSW_STORY_PROGRESS == STG4_13_VIVIAN_JOINS printed stg4_gra_05)
     CALL(evt_msg_print, 0, STRING("stg4_gra_00"), 0, STRING("にせマリオ"))

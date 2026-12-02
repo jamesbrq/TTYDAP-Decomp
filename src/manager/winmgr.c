@@ -35,7 +35,7 @@ typedef struct WinMgrSelectTbl {
     WinMgrDesc* descriptors; // 0x4
 } WinMgrSelectTbl;
 
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: the equipped-badge lamp in the sell list on JP too
 u16 pouchEquipBadge(s32 index);
 s32 select_comp_bteresa(const void* a, const void* b);
 #endif
@@ -187,7 +187,7 @@ static s32 iconid_conv(s32 icon);
  * Sets args[0] to 1 when a joined partner can still be ranked up (rank below 1, or below 2 once
  * GSWF_GOR_UP_ARROW_USED is set), otherwise 0.
  */
-// Descriptive name (not in the symbol maps); placeholder unk_80239b2c, JP 0x80239B2C. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_80239b2c, JP 0x80239B2C.
 USER_FUNC(evt_win_party_lankup_chk) {
     PouchData* pouch;
     u16* p;
@@ -224,7 +224,7 @@ USER_FUNC(evt_win_party_lankup_chk) {
  * sets args[0] to 1 when at least two partners have joined,
  * one of them can still be ranked up (same limit as evt_win_party_lankup_chk) and one has a rank to give;
  * otherwise 0.
- * Descriptive name (not in the symbol maps); placeholder unk_802399f8, JP 0x802399F8. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_802399f8, JP 0x802399F8.
  */
 #if VERSION >= VERSION_JP
 USER_FUNC(evt_win_party_lankdown_chk) {
@@ -751,7 +751,7 @@ WinMgrSelect* winMgrSelectEntry(EvtWord type, s32 newItem, BOOL cancelOk) {
             for (i = 0; i < MAX_BADGES; i++) {
                 id = (u16)pouchHaveBadge(i);
                 if (id) {
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: the equipped-badge lamp in the sell list on JP too
                     if (sel->type == SELECT_TYPE_BADGE_SELL && id == pouchEquipBadge(i)) {
                         sel->items[sel->numItems].flags |= SELECT_ITEM_EQUIPPED;
                     }
@@ -980,7 +980,7 @@ WinMgrSelect* winMgrSelectEntry(EvtWord type, s32 newItem, BOOL cancelOk) {
     return sel;
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_80237a2c, JP 0x80237A2C. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_80237a2c, JP 0x80237A2C.
 #if VERSION >= VERSION_JP
 /**
  * qsort comparator for selection list items: by Star Piece price (PAL and the PAL demo: then by type order). Not in the
@@ -1018,7 +1018,7 @@ s32 select_comp_starpiece(const void* a, const void* b) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_802379e4, JP 0x802379E4. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_802379e4, JP 0x802379E4.
 #if VERSION >= VERSION_JP
 /** qsort comparator for selection list items: by item type order. Not in the early demos. */
 s32 select_comp_type(const void* a, const void* b) {
@@ -1192,7 +1192,7 @@ void winMgrSelectDelete(WinMgrSelect* sel) {
     __memFree(HEAP_DEFAULT, s);
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_80237448, JP 0x80237448. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_80237448, JP 0x80237448.
 #if VERSION >= VERSION_JP
 /** Returns the cursor row of selection list sel. Not in the early demos. */
 s32 winMgrSelectGetCursor(WinMgrSelect* sel) {
@@ -1401,7 +1401,7 @@ static void select_disp(WinMgrEntry* entry) {
             winFontSet((Vec){entry->x + SELECT_NAME_X, sel->scrollY + (ofs + (entry->y - 32 - i * SELECT_ROW_H)), 0.0f},
                        (Vec){1.0f, 1.0f, 1.0f}, black, msgSearch(item->name));
 #else
-#if VERSION >= VERSION_US
+#if VERSION >= VERSION_US || defined(AP_MOD) // AP: the equipped-badge lamp in the sell list on JP too
             // an equipped badge: the lamp icon, three-quarters opaque, left of the badge's icon
             if (sel->items[i].flags & SELECT_ITEM_EQUIPPED) {
                 if (sel->items[i].flags & SELECT_ITEM_GRAY) {

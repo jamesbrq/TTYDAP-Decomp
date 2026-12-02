@@ -1,5 +1,5 @@
 // mri (Great Boggly Tree): the AP code both Boggly Tree RELs link (mri.rel and mri2.rel, ap/rel_splits.json; was the
-// mri subrel's; C since phase 7 of ap/archive/PLAN-mod-port.md). C names (ap_mri_*) for the area's scripts:
+// mri subrel's). C names (ap_mri_*) for the area's scripts:
 // rels/mri/include/mri_ap.h.
 
 #include "mri_ap.h"

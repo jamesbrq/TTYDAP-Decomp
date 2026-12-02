@@ -1,4 +1,4 @@
-// AP: boss previews (include/ap/boss_preview.h; ap/archive/PLAN-mod-port.md phase 5). Ported from TTYDAP
+// AP: boss previews (include/ap/boss_preview.h). Ported from TTYDAP
 // rel/source/BossPreview.cpp: its animPoseDrawMtx hook is now a call from animPoseDrawMtx.
 
 #include "ap/boss_preview.h"

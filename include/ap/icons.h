@@ -1,6 +1,6 @@
 // AP: the icons the apworld appends to icon.bin (data/icon.bsdiff4), after the game's own: JP has 536 icons, US and
 // PAL 572 (include/icon_ids.h). The mod's IconType enum ended with them (TTYDAP rel/include/ttyd/icondrv.h,
-// icondrv_jp.inc); ap/archive/PLAN-mod-port.md phase 8c.
+// icondrv_jp.inc).
 
 #pragma once
 

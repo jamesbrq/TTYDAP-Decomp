@@ -527,7 +527,7 @@ EVT_END()
  * Message callback (JP and later): on type 5 it starts the event UNK_0x00022c3c and keeps it in LW(8), unless the one
  * there is still running.
  */
-// Descriptive name (not in the symbol maps); placeholder unk_aji_00000ed0, JP aji .text+0xE0C. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_aji_00000ed0, JP aji .text+0xE0C.
 #if VERSION >= VERSION_JP
 void kuti_callback(s32 type, void** work) {
     EventEntry* evt = ((MsgWinData*)*work)->event;

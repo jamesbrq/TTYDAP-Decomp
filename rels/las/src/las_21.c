@@ -491,7 +491,7 @@ EVT_END()
  * with their float switches. A blue jump stand is placed in every story state.
  */
 EVT_BEGIN(las_21_init_evt)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_LESS(GSW(1708), 8)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG8_LST1"))
     ELSE

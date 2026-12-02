@@ -365,7 +365,7 @@ const char* winZenkakuStr(s32 n) {
 #if VERSION >= VERSION_US
 char winZenkakuStrPad_buf[0x100];
 
-// Descriptive name (not in the symbol maps); placeholder unk_8016af5c, JP 0x8016AF5C. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_8016af5c, JP 0x8016AF5C.
 char* winZenkakuStrPad(s32 n, s32 digits) {
     char buf[0x100];
     sprintf(buf, "%%0%dd", digits);
@@ -377,7 +377,7 @@ char* winZenkakuStrPad(s32 n, s32 digits) {
 char winZenkakuStrPad_tmp[0x100];
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_8016af5c, JP 0x8016AF5C. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_8016af5c, JP 0x8016AF5C.
 #if VERSION >= VERSION_JP
 char* winZenkakuStrPad(s32 n, s32 digits) {
     const char* tbl[10] = {"０", "１", "２", "３", "４",

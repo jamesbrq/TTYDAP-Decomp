@@ -451,7 +451,7 @@ EVT_END()
  * after the Puni praise he says a thank-you line.
  */
 static EVT_BEGIN(guide_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL_CHILD(guide_talk_evt)
     RETURN
 #else
@@ -1885,7 +1885,7 @@ EVT_BEGIN(mri_00_init_evt)
     CALL(evt_cam_road_reset)
 
     // After Bowser's Petalburg scene and the boss, set up the Punies' thank-you scenes (mario_see_you).
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1713), 16)
     CALL(evt_mario_get_party, LW(15))
     IF_INT_EQUAL(LW(15), PARTY_NONE)

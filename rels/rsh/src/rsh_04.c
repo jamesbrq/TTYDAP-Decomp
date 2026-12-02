@@ -743,7 +743,7 @@ static EVT_BEGIN(evt_daijisouna_kami)
     CALL(evt_set_dir_to_target, STRING("サラリーマン"), STRING("mario"))
     CALL(evt_set_dir_to_target, STRING("me"), STRING("mario"))
     CALL(evt_npc_flag_onoff, 0, STRING("ポワン探偵"), NPC_FLAG_NO_HIT)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL_CHILD(rsh_evt_daijisouna_kami_paper_check)
     IF_INT_LESS(LW(0), 1)
     RETURN
@@ -883,7 +883,7 @@ static s32 item_tbl2[] = {
  * day 3 and return-trip lines.
  */
 static EVT_BEGIN(talk_syashou)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1706))
     CASE_BETWEEN(14, 20)
     CALL(evt_snd_bgmoff, PSND_SILENT | PSND_SILENT_LEVEL(4))
@@ -1420,7 +1420,7 @@ static s32 item_tbl3[] = {
  * otherwise lines by story stage (none from STG6_44_END_OF_DAY_2 on).
  */
 static EVT_BEGIN(talk_konari)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1706))
     CASE_LESS(8)
     CALL(evt_msg_print, 0, STRING("stg6_rsh_17"), 0, 0)
@@ -1993,7 +1993,7 @@ EVT_END()
  * the shelf signs, the cabin watchers (evt_narikin_room, evt_powan_room), and the music for the story stage.
  */
 static EVT_BEGIN(rsh_04_init_evt)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL_CHILD(rsh_04_init_evt_evt)
     CALL_CHILD(evt_rsh_door_init)
     SET_VALUE(LW(0), PTR(&door_3))

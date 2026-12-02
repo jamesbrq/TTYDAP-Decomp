@@ -9895,7 +9895,7 @@ BOOL psndBGMOn(u32 flags, char* bgm_name) {
 #endif
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_800d7270, JP 0x800D7270. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_800d7270, JP 0x800D7270.
 /** Starts BGM bgm_name with flags and fade-in time (psndBGMOn_f_d; JP and later pass a 750 ms fade-out for the previous BGM). */
 #if VERSION <= VERSION_DEMO_JP
 BOOL psndBGMOn_f(u32 flags, char* bgm_name, u32 fadetime, s32 unused) {

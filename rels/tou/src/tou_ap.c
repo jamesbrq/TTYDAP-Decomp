@@ -1,5 +1,5 @@
 // tou (Glitzville): the AP code both Glitzville RELs link (tou.rel and tou3.rel, ap/rel_splits.json; was the tou
-// subrel's; C since phase 7 of ap/archive/PLAN-mod-port.md). C names (ap_tou_*) for the area's scripts:
+// subrel's). C names (ap_tou_*) for the area's scripts:
 // rels/tou/include/tou_ap.h.
 
 #include "tou_ap.h"

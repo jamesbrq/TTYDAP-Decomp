@@ -722,7 +722,7 @@ USER_FUNC(evt_mario_set_dir_npc) {
  * Turns Mario towards the point (args[0], args[1]) on the x-z plane: the angle to it, relative to the 3D camera yaw,
  * becomes his move and view direction, and his display direction target is 180 for an angle under 180, else 0.
  */
-// Descriptive name (not in the symbol maps); placeholder unk_800e23e0, JP 0x800E23E0. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_800e23e0, JP 0x800E23E0.
 USER_FUNC(evt_mario_set_dir_pos) {
     EvtWord* args = event->args;
     MarioWork* mp = marioGetPtr();

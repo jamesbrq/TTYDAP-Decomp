@@ -384,7 +384,7 @@ static EVT_BEGIN(nokotaro_get)
         CALL(evt_party_move_behind_mario, 0)
     END_INLINE_EVENT
 #endif
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SET_VALUE(LW(3), 400)
     CALL_CHILD(hei_party_evt)
     RETURN

@@ -1,4 +1,4 @@
-// AP: multiplayer ghosts (include/ap/ghosts.h; ap/archive/PLAN-mod-port.md phase 6). Ported from TTYDAP
+// AP: multiplayer ghosts (include/ap/ghosts.h). Ported from TTYDAP
 // rel/source/GhostPeers.cpp: its animPoseAutoRelease hook is now a call from animPoseAutoRelease.
 
 #include "ap/ghosts.h"

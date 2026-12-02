@@ -381,7 +381,7 @@ EVT_BEGIN(tou_11_init_evt)
         SPAWN_EVENT(evt_tojikome)
         RETURN
     END_IF
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1703))
     CASE_BETWEEN(1, 11)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG3_TOU2"))

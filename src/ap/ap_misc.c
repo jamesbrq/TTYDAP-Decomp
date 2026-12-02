@@ -1,5 +1,5 @@
-// AP: small pieces of the mod the game's code and the area scripts call (include/ap/misc.h; ap/archive/PLAN-mod-port.md
-// phase 7). Ported from TTYDAP rel/source/AP/main.cpp (irai_complete_item_get, irai_complete_reward,
+// AP: small pieces of the mod the game's code and the area scripts call (include/ap/misc.h).
+// Ported from TTYDAP rel/source/AP/main.cpp (irai_complete_item_get, irai_complete_reward,
 // irai_complete_item_delete, evt_msg_numselect, applyExpMultiplier, getBlockVisibility).
 
 #include "ap/misc.h"

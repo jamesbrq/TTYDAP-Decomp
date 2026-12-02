@@ -164,7 +164,7 @@ __declspec(section ".sdata2") const u32 seq_logo_zero_color[2];
 
 static EvtWord evt_shake[12];
 
-// Descriptive name (not in the symbol maps); placeholder unk_800f2398, JP 0x800F2398. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_800f2398, JP 0x800F2398.
 #if VERSION >= VERSION_JP
 /**
  * Script command (JP and later): resets fade slot 4 and keeps the calling event's print window id in the load

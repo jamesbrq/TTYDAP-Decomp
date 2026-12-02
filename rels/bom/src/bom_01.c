@@ -1011,7 +1011,7 @@ static void jump(s32 i, s32 next, f32 x, f32 y, f32 z, f32 speed, f32 gravity) {
 }
 
 // Kept (pattern): propagation off for ext_main (lifetimes needs no pragma: cases 1 and 3 declare their own locals);
-// the target needs it, no natural form found (cleanup_notes/bf/W2b/log.md, cleanup_notes/bf/X3b/log.md).
+// the target needs it, no natural form found.
 #pragma opt_propagation off
 
 /**

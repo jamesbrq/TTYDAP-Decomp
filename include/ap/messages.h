@@ -1,4 +1,4 @@
-// AP: the message side of the mod (src/ap/ap_messages.c; ap/archive/PLAN-mod-port.md phase 8a): msgSearch's replacements,
+// AP: the message side of the mod (src/ap/ap_messages.c): msgSearch's replacements,
 // the "<numselect>" number prompt, the badges' FP costs in their descriptions. Ported from TTYDAP
 // rel/source/OWR.cpp (msgSearchHook, badgeFpDescription, MsgAnalizeHook, msgWindow_Entry_Hook, the numeric window).
 

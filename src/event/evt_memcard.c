@@ -30,7 +30,7 @@ static USER_FUNC(memcard_code) {
 /**
  * Clears cardmgr's read buffer so the next check rereads the card;
  * evt_memcard_check in JP and later calls it before a retry.
- * Descriptive name (not in the symbol maps); placeholder unk_802564b4, JP 0x802564B4. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_802564b4, JP 0x802564B4.
  */
 #if VERSION >= VERSION_JP
 USER_FUNC(memcard_buf_reset) {
@@ -41,7 +41,7 @@ USER_FUNC(memcard_buf_reset) {
 
 /**
  * Starts watching the card slot for the card being pulled or swapped while a format or create prompt is open.
- * Descriptive name (not in the symbol maps); placeholder unk_80256490, JP 0x80256490. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_80256490, JP 0x80256490.
  */
 #if VERSION >= VERSION_JP
 USER_FUNC(memcard_watch_start) {
@@ -53,7 +53,7 @@ USER_FUNC(memcard_watch_start) {
 /**
  * Sets args[0] to 1 if the card in the slot changed since memcard_watch_start, else 0;
  * the scripts then print msg_out_mcard_warnning and abandon the format or create.
- * Descriptive name (not in the symbol maps); placeholder unk_80256428, JP 0x80256428. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_80256428, JP 0x80256428.
  */
 #if VERSION >= VERSION_JP
 USER_FUNC(memcard_watch_chk) {
@@ -70,7 +70,7 @@ USER_FUNC(memcard_watch_chk) {
 
 /**
  * Stops the card-slot watch started by memcard_watch_start.
- * Descriptive name (not in the symbol maps); placeholder unk_80256404, JP 0x80256404. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_80256404, JP 0x80256404.
  */
 #if VERSION >= VERSION_JP
 USER_FUNC(memcard_watch_end) {

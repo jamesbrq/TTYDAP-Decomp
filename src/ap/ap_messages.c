@@ -1,4 +1,4 @@
-// AP: the message side of the mod (include/ap/messages.h; ap/archive/PLAN-mod-port.md phase 8a). Ported from TTYDAP
+// AP: the message side of the mod (include/ap/messages.h). Ported from TTYDAP
 // rel/source/OWR.cpp: msgSearchHook and badgeFpDescription, MsgAnalizeHook, msgWindow_Entry_Hook and the number
 // prompt window (handleNumericInput, numericWindow_Main, numericWindow_Disp, replaceMultipleCharacters). The hooks
 // are direct calls from msgdrv.c now.

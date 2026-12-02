@@ -1,4 +1,4 @@
-// AP: randomized field enemies (include/ap/field_enemy.h; ap/archive/PLAN-mod-port.md phase 5). Ported from TTYDAP
+// AP: randomized field enemies (include/ap/field_enemy.h). Ported from TTYDAP
 // rel/source/FieldEnemy.cpp (and FieldEnemyInit.h): its 8 hooks are now calls from evt_npc.c and npcdrv.c.
 
 #include "ap/field_enemy.h"

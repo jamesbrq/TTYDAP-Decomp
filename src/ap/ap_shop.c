@@ -1,4 +1,4 @@
-// AP: the shops' AP side (include/ap/shop.h; ap/archive/PLAN-mod-port.md phase 7). Ported from TTYDAP
+// AP: the shops' AP side (include/ap/shop.h). Ported from TTYDAP
 // rel/source/AP/main.cpp (giveShopItem, setShopFlags, checkShopFlag, shopItemDescription, goods).
 
 #include "ap/shop.h"

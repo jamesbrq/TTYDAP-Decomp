@@ -297,7 +297,7 @@ void cloudLockAnimationsOn(PartyEntry* party) {
 #if VERSION <= VERSION_DEMO_JP
 static inline void cloud_hover_init(PartyEntry* party) {
 #else
-// Descriptive name (not in the symbol maps); placeholder unk_801820d0, JP 0x801820D0. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_801820d0, JP 0x801820D0.
 void cloud_hover_init(PartyEntry* party) {
 #endif
     party->work.cloud.hoverAngle = 0.0f;
@@ -308,7 +308,7 @@ void cloud_hover_init(PartyEntry* party) {
 #if VERSION <= VERSION_DEMO_JP
 static inline void cloud_hover_main(PartyEntry* party) {
 #else
-// Descriptive name (not in the symbol maps); placeholder unk_8018206c, JP 0x8018206C. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_8018206c, JP 0x8018206C.
 void cloud_hover_main(PartyEntry* party) {
 #endif
     f32 a;

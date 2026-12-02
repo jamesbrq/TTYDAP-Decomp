@@ -303,7 +303,7 @@ EVT_END()
  * Sets the story to STG6_50_THE_SANCTUM_MANAGER and switches the gate's bero on.
  */
 static EVT_BEGIN(evt_powan)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL_CHILD(pik_evt_powan_evt)
     IF_INT_EQUAL(LW(0), 1)
     RETURN
@@ -754,7 +754,7 @@ static s32 iri_29_item_tbl3[] = {
  * During the Bowser interlude he reacts to Bowser, and depending on the answer runs away.
  */
 EVT_BEGIN(konarikin_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1759), 1)
     IF_INT_LESS(GSW(1789), 3)
     IF_INT_EQUAL(GSW(1789), 0)
@@ -1823,7 +1823,7 @@ EVT_BEGIN(pik_01_init_evt)
     SET_VALUE(LF(0), 0)
 
     // Set up the Bowser interlude state when the story is between Lord Crump's defeat and the sanctum.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_GREATER_OR_EQUAL(GSW(1707), 16)
     IF_INT_LESS(GSW(1707), 18)
     CALL(evt_mario_set_mode, 2)

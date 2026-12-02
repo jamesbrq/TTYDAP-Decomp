@@ -600,7 +600,7 @@ static USER_FUNC(yuuminigame_end) {
     return EVT_RETURN_DONE;
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_802243a4, JP 0x802243A4. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_802243a4, JP 0x802243A4.
 #if VERSION >= VERSION_JP
 /** Returns the script set by evtYuuSetWindowEvt (the minigame's window event) in args[0]. */
 USER_FUNC(yuuminigame_get_window_evt) {
@@ -609,7 +609,7 @@ USER_FUNC(yuuminigame_get_window_evt) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_8022439c, JP 0x8022439C. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_8022439c, JP 0x8022439C.
 #if VERSION >= VERSION_JP
 /** JP and later: sets the script window_open runs as a child before the quit prompt; each minigame sets its own. */
 void evtYuuSetWindowEvt(EvtWord* evt) {

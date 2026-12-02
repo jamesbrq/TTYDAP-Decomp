@@ -1,4 +1,4 @@
-// AP: the in-game logic tracker (include/ap/tracker.h; ap/archive/PLAN-mod-port.md phase 4). Ported from TTYDAP
+// AP: the in-game logic tracker (include/ap/tracker.h). Ported from TTYDAP
 // rel/source/tracker.cpp: its two hooks (mobj_kururing_floor, _animPoseDrawMtx) are now calls from those functions.
 
 #include "ap/tracker.h"

@@ -1555,7 +1555,7 @@ static void _ssDVDReadAsync_cache_next(s32 result, DVDFileInfo* fileInfo);
 static void SoundSSPlayChEx_main(s32 result, DVDFileInfo* fileInfo);
 
 /** Rounds x up to a multiple of 32 bytes (DVD and DMA alignment). */
-// FAKE: invented one-use inline helper (no map name); writing it out changes the code (FAKES.md)
+// FAKE: invented one-use inline helper (no map name); writing it out changes the code
 static inline u32 _ssAlign32(u32 x) {
     return (x + 0x1F) & ~0x1F;
 }
@@ -2110,7 +2110,7 @@ static u32 _sscallback(void* p_b1, u32 p_l1, void* p_b2, u32 p_l2, u32 user) {
         }
 
         // FAKE: loop 2 reads through its own copy of src8; the copy takes the pre-RA scheduler's cycle-1 slot so `mr dst,buffer2`
-        // issues after mulhwu (magic constant and dst then share r3, as in the target); the copy itself colours to a self-move (FAKES.md)
+        // issues after mulhwu (magic constant and dst then share r3, as in the target); the copy itself colours to a self-move
         src8b = src8;
         dst = buffer2;
         n = ((len2 + 13) / 14) * 8;

@@ -98,7 +98,7 @@ USER_FUNC(tou_07_mario_keyoff_check) {
 
 /**
  * Script helper: re-enables sound effects (clears the SFX mute flag).
- * Descriptive name (not in the symbol maps); placeholder unk_tou_00006bd8, JP tou .text+0x6B14. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_tou_00006bd8, JP tou .text+0x6B14.
  */
 #if VERSION >= VERSION_JP
 USER_FUNC(tou_07_snd_on) {
@@ -109,7 +109,7 @@ USER_FUNC(tou_07_snd_on) {
 
 /**
  * Script helper: mutes sound effects (sets the SFX mute flag), used while Mario sleeps in the bed.
- * Descriptive name (not in the symbol maps); placeholder unk_tou_00006c00, JP tou .text+0x6B3C. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_tou_00006c00, JP tou .text+0x6B3C.
  */
 #if VERSION >= VERSION_JP
 USER_FUNC(tou_07_snd_off) {
@@ -953,7 +953,7 @@ static USER_FUNC(paper_on) {
 
 /**
  * Script helper: hides the belt item's icon.
- * Descriptive name (not in the symbol maps); placeholder unk_tou_00006cfc, JP tou .text+0x6C38. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_tou_00006cfc, JP tou .text+0x6C38.
  */
 #if VERSION >= VERSION_JP
 USER_FUNC(tou_07_icon_off) {
@@ -965,7 +965,7 @@ USER_FUNC(tou_07_icon_off) {
 /**
  * Script helper: moves the belt's star stone effect ("belt")
  * and the belt NPC (ベルト) to camera 7 (CAMERA_3D_EFFECTB).
- * Descriptive name (not in the symbol maps); placeholder unk_tou_00006d34, JP tou .text+0x6C70. See docs/NAME_PROVENANCE.md.
+ * Descriptive name (not in the symbol maps); placeholder unk_tou_00006d34, JP tou .text+0x6C70.
  */
 #if VERSION >= VERSION_JP
 USER_FUNC(tou_07_belt_camid) {

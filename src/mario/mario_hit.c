@@ -2544,7 +2544,7 @@ HitEntry* dou10_yoko_yari3(void) {
 #endif
 
 /** marioHitCheckVec that stores the hit in *out and returns whether there was one. */
-// FAKE: invented inline wrapper (not in the JP demo map); written out at its one call marioChkFrontStep returns NULL in r29, not r3 (FAKES.md)
+// FAKE: invented inline wrapper (not in the JP demo map); written out at its one call marioChkFrontStep returns NULL in r29, not r3
 static inline BOOL marioHitCheckVecChk(Vec* p, Vec* d, Vec* op, Vec* on, f32* di, HitEntry** out) {
     *out = marioHitCheckVec(p, d, op, on, di);
     return *out != NULL;

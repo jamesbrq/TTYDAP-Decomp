@@ -1,4 +1,4 @@
-// AP: the enemy and boss randomizers' per-unit tables (src/ap/ap_unit_stats.c; ap/archive/PLAN-mod-port.md phase 8b). Ported
+// AP: the enemy and boss randomizers' per-unit tables (src/ap/ap_unit_stats.c). Ported
 // from TTYDAP rel/source/ttyd/battle_unit.cpp (the chapter stats, the ATK tables) and rel/include/ttyd/battle_unit.h
 // (GetEnemyYPosition, GetEnemyXPosition, GetBossMsgMap). Unit ids are BattleUnitType numbers.
 

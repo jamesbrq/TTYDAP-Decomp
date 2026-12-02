@@ -832,7 +832,7 @@ __declspec(section ".rodata") static Vec moamoa_zero_vec = {0.0f, 0.0f, 0.0f};
 // for the inline's max - min temporary): in FLEE (angle, hop speed) and KNOCKED_AWAY (speed) a randf() call
 // changes the registers; the WANDER second jump and the ESCAPE_RUN jump match as randf() calls, but with them
 // the function's bottom-up inline estimate passes 7000 (6999 now), the callee limit halves to 128 and
-// moamoa_pose_change is no longer inlined (FAKES.md)
+// moamoa_pose_change is no longer inlined
 static void ext_moamoa_main(void) {
     MarioWork* mario = marioGetPtr();
     PartyEntry* party = partyGetPtr(0);
@@ -1812,7 +1812,7 @@ EVT_BEGIN(evt_elv_down)
     CALL(evt_mapobj_clear_offscreen, 1, STRING("s_eki_00"))
     CALL(evt_mapobj_set_offscreen, 1, STRING("s_eki_07"), STRING("offscreen"))
     CALL(evt_img_onoff, STRING("capture_img"), 1)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_LESS(GSW(1720), 6)
     CALL(evt_moamoa_flag_onoff, 0, MOAMOA_WORK_FLAG_ACTIVE)
     CALL(evt_moamoa_flag_onoff, 1, MOAMOA_WORK_FLAG_DRAW_OFFSCREEN)
@@ -2203,7 +2203,7 @@ EVT_END()
  * depending on GF(0), the current floor, and flips GF(0).
  */
 EVT_BEGIN(evt_elv)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL_CHILD(evt_elv_evt)
     IF_INT_EQUAL(LW(0), 0)
     RETURN

@@ -318,7 +318,7 @@ static NpcSetupInfo npcEnt[] = {
  * music by story stage, NPCs, a Star Piece, and the big block created only before STG3_20_16_FLATTENED.
  */
 EVT_BEGIN(tou_12_init_evt)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1703), 19)
     CALL(evt_snd_bgmoff, PSND_FADEOUT)
     CALL(evt_snd_envoff, PSND_FADEOUT)

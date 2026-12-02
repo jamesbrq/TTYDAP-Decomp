@@ -3084,7 +3084,7 @@ static USER_FUNC(card_camid) {
     return EVT_RETURN_DONE;
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_tik_000005e8, JP tik .text+0x524. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_tik_000005e8, JP tik .text+0x524.
 #if VERSION >= VERSION_JP
 
 /**
@@ -3100,7 +3100,7 @@ USER_FUNC(supotto_blendmode) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_tik_000005c0, JP tik .text+0x4FC. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_tik_000005c0, JP tik .text+0x4FC.
 #if VERSION >= VERSION_JP
 
 /** Script helper (JP and later). Mutes sound effects (PSND_FLAG_MUTE_SFX). */
@@ -3110,7 +3110,7 @@ USER_FUNC(tik_snd_off) {
 }
 #endif
 
-// Descriptive name (not in the symbol maps); placeholder unk_tik_00000598, JP tik .text+0x4D4. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_tik_00000598, JP tik .text+0x4D4.
 #if VERSION >= VERSION_JP
 
 /** Script helper (JP and later). Unmutes sound effects (clears PSND_FLAG_MUTE_SFX). */

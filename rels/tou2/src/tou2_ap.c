@@ -1,5 +1,5 @@
-// tou2 (Glitzville arena): the AP code of this area (was the tou2 subrel's; C since phase 7 of
-// ap/archive/PLAN-mod-port.md). C names (ap_tou2_*) for the area's scripts: rels/tou2/include/tou2_ap.h.
+// tou2 (Glitzville arena): the AP code of this area (was the tou2 subrel's).
+// C names (ap_tou2_*) for the area's scripts: rels/tou2/include/tou2_ap.h.
 
 #include "tou2_ap.h"
 #include "ap/state.h"

@@ -19,7 +19,7 @@ static void hitReCalcMatrix2(HitEntry* hit, Mtx mtx, BOOL recursion);
 static void hitPreCheck(void);
 
 #if VERSION >= VERSION_JP
-HitEntry* hitActiveListTop; // head of the active hit list (descriptive name, see docs/NAME_PROVENANCE.md)
+HitEntry* hitActiveListTop; // head of the active hit list (descriptive name,
 #endif
 
 /** Boot setup for the collision driver; empty, all state lives with the loaded maps. */

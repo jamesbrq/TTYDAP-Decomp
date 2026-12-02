@@ -1,4 +1,4 @@
-// AP: tattlesanity (src/ap/ap_tattle.c, ported from TTYDAP rel/source/AP/main.cpp; ap/archive/PLAN-mod-port.md phase 7).
+// AP: tattlesanity (src/ap/ap_tattle.c, ported from TTYDAP rel/source/AP/main.cpp).
 // A first tattle of an enemy type gives that tattle's item (the seed's tattle table at AP_TATTLE_ITEMS_ADDR) through
 // the audience's present-item event; the trash can's tattle list (gor_02) follows the enemy and boss randomizers.
 

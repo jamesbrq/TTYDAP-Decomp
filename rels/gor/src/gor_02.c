@@ -2030,7 +2030,7 @@ EVT_END()
  * time since GSW_GOR_FRANKLY_STG6_START_TIME (mac_6_006_01 to _06), and kurihakase_after3minutes after 3 minutes.
  */
 static EVT_BEGIN(kurihakase_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_GREATER_OR_EQUAL(GSW(1708), 19)
     IF_INT_EQUAL(GSWF(1249), 0)
     CALL(evt_msg_print, 0, STRING("gor_02_029"), 0, STRING("me"))
@@ -2854,7 +2854,7 @@ EVT_END()
  * and lets Mario hand it over (evt_unlock_npc); otherwise a line per story stage.
  */
 EVT_BEGIN(tozokudan2_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1731), TROUBLE_NEED_A_KEY)
     CALL(evt_pouch_check_item, ITEM_HOUSE_KEY, LW(0))
     IF_INT_GREATER_OR_EQUAL(LW(0), 1)
@@ -2992,7 +2992,7 @@ EVT_END()
  * and the letter is read (mac_4_077 to mac_4_083).
  */
 static EVT_BEGIN(sanders_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1705))
     CASE_LESS(2)
     CALL(evt_msg_print, 0, STRING("mac_4_049_01"), 0, STRING("me"))
@@ -3358,7 +3358,7 @@ static s32 item_tbl[] = {
  * Battle Trunks one at a time from a list; otherwise one line per story stage.
  */
 EVT_BEGIN(kuribo4_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL(ap_gor_TrunksItem, LW(13)) // AP: the trunks job's item: 0x51 with troublesanity, else the Battle Trunks
     IF_INT_EQUAL(GSW(1732), 1)
     IF_INT_EQUAL(GSW(1762), 1)
@@ -4413,7 +4413,7 @@ static EVT_BEGIN(evt_door_03_close)
     CALL(evt_snd_bgmon, PSND_CONTINUE | PSND_UNSILENT, 0)
     CALL(evt_snd_envon, PSND_CONTINUE | PSND_UNSILENT, 0)
     CALL(evt_snd_env_lpf, 0, 0)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1705), 3)
     IF_INT_EQUAL(GSWF_GOR_BOBBERY_DECLINE_REMARK_DONE, 0)
     CALL(evt_door_end_wait)
@@ -5286,7 +5286,7 @@ static USER_FUNC(stonechangertn) {
     return EVT_RETURN_DONE;
 }
 
-// Descriptive name (not in the symbol maps); placeholder unk_gor_0000574c, JP gor .text+0x5680. See docs/NAME_PROVENANCE.md.
+// Descriptive name (not in the symbol maps); placeholder unk_gor_0000574c, JP gor .text+0x5680.
 #if VERSION >= VERSION_JP
 /**
  * Returns in args[0] the direction Mario's sprite is turning toward (displayDirectionTarget: 0 for facing right,
@@ -7389,7 +7389,11 @@ static USER_FUNC(monosiri_on) {
     s32 id = evtGetValue(event, args[0]);
     TattleEntry* tattle = battleGetUnitMonosiriPtr(id);
 
+#ifdef AP_MOD
+    ap_battleSetMonosiriGroupFlags(id); // AP: the whole tattle group, as a battle tattle sets it
+#else
     swSet(id + GSWF_TATTLE_BASE);
+#endif
     evtSetValue(event, args[1], (EvtWord)msgSearch(tattle->enemyTag));
     return EVT_RETURN_DONE;
 }
@@ -7733,7 +7737,7 @@ EVT_END()
  */
 EVT_BEGIN(gor_02_init_evt)
     // Music and ambience: Frankly's theme during his scenes, otherwise the Rogueport theme.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     CALL_CHILD(gor_02_init_evt1)
     SET_VALUE(LW(0), PTR(bero_entry_data))
     CALL(evt_bero_get_info)

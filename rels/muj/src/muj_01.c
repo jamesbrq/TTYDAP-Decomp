@@ -645,7 +645,7 @@ static USER_FUNC(evt_mario_get_reqdir) {
  * if the missing-sailor conversation has not yet run, then he talks according to the story stage.
  */
 static EVT_BEGIN(marco_talk)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1719))
     CASE_BETWEEN(1, 4)
     IF_INT_EQUAL(GSWF_MUJ_01_BOBBERY_MISSING_SCENE_SEEN, 0)

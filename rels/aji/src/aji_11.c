@@ -396,7 +396,7 @@ EVT_END()
  * STG5_46 Peach (Mario mode 1, no partner) runs peach_evt_stg5. Also spawns evt_gajigaji and evt_emergency.
  */
 EVT_BEGIN(aji_11_init_evt)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     SWITCH(GSW(1717))
     CASE_BETWEEN(20, 21)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG7_DUN1"))

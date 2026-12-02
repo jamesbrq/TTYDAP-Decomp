@@ -964,7 +964,7 @@ static EVT_BEGIN(evt_train)
     WAIT_MS(4000)
     CALL(evt_cam3d_evt_set, 410, 90, 571, 410, 90, 121, 2000, EASING_SINE_OUT)
     WAIT_MS(9500)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_GREATER_OR_EQUAL(GSW(1706), 49)
     SET_VALUE(GSWF_RSH_NEW_PASSENGERS_PENDING, 1)
     END_IF

@@ -3808,7 +3808,7 @@ EVT_BEGIN(aji_17_init_evt)
     CALL(evt_mapobj_scale, 0, STRING("ren2"), 5, 5, 1)
 
     // Peach's scenes: each story point from chapter 1 to chapter 6 starts its own conversation with TEC.
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_EQUAL(GSW(1711), 10)
     SPAWN_EVENT(peach_evt_stg1)
     END_IF

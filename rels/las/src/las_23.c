@@ -248,7 +248,7 @@ static HitDamageReturn dmgRetPoint[] = {
  * afterwards it switches to the moved layout with the west door leading to a different entrance in las_21 (w_bero_mapchg).
  */
 EVT_BEGIN(las_23_init_evt)
-#if defined(AP_MOD) // AP: the subrel port's script (every version's AP build)
+#if defined(AP_MOD) // AP: the randomizer's version of this script
     IF_INT_LESS(GSW(1708), 8)
     CALL(evt_snd_bgmon, PSND_FADEOUT, STRING("BGM_STG8_LST1"))
     ELSE

@@ -1,4 +1,4 @@
-// AP: tattlesanity (include/ap/tattle.h; ap/archive/PLAN-mod-port.md phase 7). Ported from TTYDAP
+// AP: tattlesanity (include/ap/tattle.h). Ported from TTYDAP
 // rel/source/AP/main.cpp (main_partyChristineAttack_Monosiri_evt, checkTattleItem, monosiriItemCheck,
 // monosiriRemapWord1, monosiriRemapStatic).
 
